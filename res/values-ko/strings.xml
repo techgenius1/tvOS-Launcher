@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">현재 상영 중</string>
+    <string name="cinema_loading">영화 불러오는 중…</string>
+    <string name="cinema_unavailable">이용 가능한 영화가 없습니다</string>
+    <string name="cinema_unavailable_detail">이 국가의 상영 정보가 없습니다.</string>
+    <string name="cinema_failed_detail">상영 정보를 불러오지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="cinema_trailer">예고편</string>
+    <string name="cinema_trailer_error">예고편을 재생할 수 없습니다.</string>
     <string name="text_12_hour" formatted="false">"12시간제"</string>
     <string name="text_24_hour" formatted="false">"24시간제"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"커다란 글래스 시계와 번갈아 바뀌는 배경 장면"</string>

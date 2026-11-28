@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Ora al cinema</string>
+    <string name="cinema_loading">Caricamento film…</string>
+    <string name="cinema_unavailable">Nessun film disponibile</string>
+    <string name="cinema_unavailable_detail">Nessuna programmazione disponibile per questo paese.</string>
+    <string name="cinema_failed_detail">Impossibile caricare la programmazione. Riprova.</string>
+    <string name="cinema_trailer">Trailer</string>
+    <string name="cinema_trailer_error">Impossibile riprodurre il trailer.</string>
     <string name="text_12_hour" formatted="false">"12 ore"</string>
     <string name="text_24_hour" formatted="false">"24 ore"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Un grande orologio di vetro e scene a rotazione"</string>

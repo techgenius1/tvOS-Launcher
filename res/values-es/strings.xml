@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Ahora en cines</string>
+    <string name="cinema_loading">Cargando películas…</string>
+    <string name="cinema_unavailable">No hay películas disponibles</string>
+    <string name="cinema_unavailable_detail">No hay cartelera disponible para este país.</string>
+    <string name="cinema_failed_detail">No se pudo cargar la cartelera. Inténtalo de nuevo.</string>
+    <string name="cinema_trailer">Tráiler</string>
+    <string name="cinema_trailer_error">No se pudo reproducir el tráiler.</string>
     <string name="text_12_hour" formatted="false">"12 horas"</string>
     <string name="text_24_hour" formatted="false">"24 horas"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Un gran reloj de cristal y escenas que rotan"</string>

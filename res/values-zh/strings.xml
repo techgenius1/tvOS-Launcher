@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">正在影院上映</string>
+    <string name="cinema_loading">正在加载电影…</string>
+    <string name="cinema_unavailable">暂无影片</string>
+    <string name="cinema_unavailable_detail">此国家或地区暂无影院排片信息。</string>
+    <string name="cinema_failed_detail">无法加载影院排片信息，请重试。</string>
+    <string name="cinema_trailer">预告片</string>
+    <string name="cinema_trailer_error">无法播放预告片。</string>
     <string name="text_12_hour" formatted="false">"12 小时制"</string>
     <string name="text_24_hour" formatted="false">"24 小时制"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"大号玻璃时钟与轮换场景"</string>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">İndi kinoteatrlarda</string>
+    <string name="cinema_loading">Filmlər yüklənir…</string>
+    <string name="cinema_unavailable">Film tapılmadı</string>
+    <string name="cinema_unavailable_detail">Bu ölkə üçün kino seansları mövcud deyil.</string>
+    <string name="cinema_failed_detail">Kino seanslarını yükləmək mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="cinema_trailer">Treyler</string>
+    <string name="cinema_trailer_error">Treyleri oynatmaq mümkün olmadı.</string>
     <string name="text_12_hour" formatted="false">"12 saat"</string>
     <string name="text_24_hour" formatted="false">"24 saat"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Böyük şüşə saat, növbə ilə dəyişən səhnələr"</string>

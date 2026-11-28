@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">À l’affiche</string>
+    <string name="cinema_loading">Chargement des films…</string>
+    <string name="cinema_unavailable">Aucun film disponible</string>
+    <string name="cinema_unavailable_detail">Aucune programmation disponible pour ce pays.</string>
+    <string name="cinema_failed_detail">Impossible de charger la programmation. Réessayez.</string>
+    <string name="cinema_trailer">Bande-annonce</string>
+    <string name="cinema_trailer_error">Impossible de lire la bande-annonce.</string>
     <string name="text_12_hour" formatted="false">"12 heures"</string>
     <string name="text_24_hour" formatted="false">"24 heures"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Une grande horloge en verre et des scènes qui défilent"</string>

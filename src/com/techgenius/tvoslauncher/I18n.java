@@ -41,7 +41,7 @@ public final class I18n {
 
     private static final String[] LANGUAGE_CODES = {
         LANG_EN, LANG_TR, LANG_AZ, LANG_SV, LANG_HI, LANG_ES, LANG_FR, LANG_DE, LANG_IT,
-        LANG_RU, LANG_PT, LANG_PT_BR, LANG_PL, LANG_AR, LANG_JA, LANG_ZH, LANG_KO, LANG_HE
+        LANG_RU, LANG_PT, LANG_PT_BR, LANG_PL, LANG_AR, LANG_JA, LANG_ZH, LANG_KO, LANG_HE, LANG_VI
     };
 
     private static final Set<String> SUPPORTED = new HashSet<>(Arrays.asList(LANGUAGE_CODES));
@@ -290,6 +290,10 @@ public final class I18n {
     public static String t(Context c, String enKey) {
         if (enKey == null) return "";
         String lang = getLang(c);
+        if (LANG_VI.equals(lang)) {
+            String direct = I18nVi.dictionaryString(c, enKey);
+            if (direct != null) return direct;
+        }
         if (LANG_HE.equals(lang)) {
             String direct = translateOther(c, lang, enKey);
             if (!direct.equals(enKey)) return direct;
@@ -314,7 +318,7 @@ public final class I18n {
             if (dyn != null) return dyn;
         }
         if (LANG_VI.equals(lang)) {
-            String dyn = I18nVi.dynamic(en);
+            String dyn = I18nVi.dynamic(c, en);
             if (dyn != null) return dyn;
         }
         // Dynamic pattern translations
@@ -458,7 +462,13 @@ public final class I18n {
     public static String profileName(Context c, String name) {
         if (name == null) return "";
         String lang = getLang(c);
-        if (LANG_VI.equals(getLang(c))) return I18nVi.profileName(name);
+        if (LANG_VI.equals(lang)) {
+            if (name.equals("Default") || name.equals("Varsayılan")) return resourceString(c, R.string.profile_name_default);
+            if (name.equals("Kids") || name.equals("Çocuklar")) return resourceString(c, R.string.profile_name_kids);
+            if (name.matches("(?:Person|Profile|Kişi|Profil) [1-3]"))
+                return resourceString(c, R.string.profile_name_person, name.substring(name.lastIndexOf(' ') + 1));
+            return name;
+        }
         if (LANG_HE.equals(lang)) {
             if (name.equals("Default") || name.equals("Varsay\u0131lan")) return resourceString(c, R.string.profile_name_default);
             if (name.startsWith("Person ")) return resourceString(c, R.string.profile_name_person, name.substring("Person ".length()));

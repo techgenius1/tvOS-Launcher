@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Vizyondakiler</string>
+    <string name="cinema_loading">Filmler yükleniyor…</string>
+    <string name="cinema_unavailable">Film bulunamadı</string>
+    <string name="cinema_unavailable_detail">Bu ülke için sinema gösterim bilgisi bulunamadı.</string>
+    <string name="cinema_failed_detail">Sinema gösterim bilgileri yüklenemedi. Lütfen tekrar deneyin.</string>
+    <string name="cinema_trailer">Fragman</string>
+    <string name="cinema_trailer_error">Fragman oynatılamadı.</string>
     <string name="message_no_place_found">"“%1$s” için konum bulunamadı."</string>
     <string name="message_location_set">"Konum %1$s olarak ayarlandı."</string>
     <string name="message_update_current">"Sürümünüz güncel (v%1$s)"</string>

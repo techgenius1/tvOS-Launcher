@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Agora nos cinemas</string>
+    <string name="cinema_loading">A carregar filmes…</string>
+    <string name="cinema_unavailable">Não há filmes disponíveis</string>
+    <string name="cinema_unavailable_detail">Não há programação de cinema disponível para este país.</string>
+    <string name="cinema_failed_detail">Não foi possível carregar a programação. Tente novamente.</string>
+    <string name="cinema_trailer">Trailer</string>
+    <string name="cinema_trailer_error">Não foi possível reproduzir o trailer.</string>
     <string name="text_12_hour" formatted="false">"12 horas"</string>
     <string name="text_1_set_tvos_launcher_as_default_via_local" formatted="false">"1. Set tvOS Launcher as Default via Local ADB"</string>
     <string name="text_24_hour" formatted="false">"24 horas"</string>

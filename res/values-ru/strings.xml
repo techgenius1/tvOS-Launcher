@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Сейчас в кино</string>
+    <string name="cinema_loading">Загрузка фильмов…</string>
+    <string name="cinema_unavailable">Нет доступных фильмов</string>
+    <string name="cinema_unavailable_detail">Расписание киносеансов для этой страны недоступно.</string>
+    <string name="cinema_failed_detail">Не удалось загрузить расписание. Попробуйте ещё раз.</string>
+    <string name="cinema_trailer">Трейлер</string>
+    <string name="cinema_trailer_error">Не удалось воспроизвести трейлер.</string>
     <string name="text_12_hour" formatted="false">"12 часов"</string>
     <string name="text_24_hour" formatted="false">"24 часа"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Большие стеклянные часы и сменяющиеся сцены"</string>

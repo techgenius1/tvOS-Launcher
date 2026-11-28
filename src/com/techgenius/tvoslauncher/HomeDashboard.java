@@ -363,7 +363,7 @@ public final class HomeDashboard {
         if (WIDGET_CRICKET.equals(id)) return I18n.resourceString(c, R.string.text_live_cricket_scores);
         if (WIDGET_NEWS.equals(id)) return I18n.resourceString(c, R.string.text_dash_news);
         if (WIDGET_TOP_MEDIA.equals(id)) return I18n.resourceString(c, R.string.text_dash_top_media);
-        if (WIDGET_CINEMAS.equals(id)) return I18n.t(c, "dash_now_in_cinemas");
+        if (WIDGET_CINEMAS.equals(id)) return I18n.resourceString(c, R.string.text_dash_now_in_cinemas);
         return id;
     }
 
@@ -3767,8 +3767,9 @@ public final class HomeDashboard {
 
     /** Text for an empty list: { title, detail for the dialog, short detail for the card }. */
     private static String[] cinemaEmptyText(Context c, boolean failed) {
-        String detail = I18n.t(c, failed ? "cinema_failed_detail" : "cinema_unavailable_detail");
-        return new String[]{I18n.t(c, "cinema_unavailable"), detail, detail};
+        String detail = I18n.resourceString(c, failed
+                ? R.string.cinema_failed_detail : R.string.cinema_unavailable_detail);
+        return new String[]{I18n.resourceString(c, R.string.cinema_unavailable), detail, detail};
     }
 
     /** Loads a poster URL into the view, memory- and disk-cached. */
@@ -3825,7 +3826,7 @@ public final class HomeDashboard {
         View dot = new View(host);
         head.addView(dot, new LinearLayout.LayoutParams(dp(host, 6), dp(host, 6)));
         TextView headerTitle = new TextView(host);
-        styleUnifiedWidgetHeader(host, dot, headerTitle, I18n.t(host, "dash_now_in_cinemas"));
+        styleUnifiedWidgetHeader(host, dot, headerTitle, I18n.resourceString(host, R.string.text_dash_now_in_cinemas));
         head.addView(headerTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final TextView countryTv = new TextView(host);
         countryTv.setTextColor(0x88FFFFFF);
@@ -3878,7 +3879,7 @@ public final class HomeDashboard {
                 if (films.isEmpty()) {
                     bindCinemaPoster(host, posterView, null, 0);
                     if (!state[0]) {
-                        titleTv.setText(I18n.t(host, "cinema_loading"));
+                        titleTv.setText(I18n.resourceString(host, R.string.cinema_loading));
                         metaTv.setText("");
                     } else {
                         String[] msg = cinemaEmptyText(host, state[1]);
@@ -3964,7 +3965,7 @@ public final class HomeDashboard {
         row.addView(col, clp);
 
         final TextView action = new TextView(host);
-        action.setText("\u25B6  " + I18n.t(host, "cinema_trailer"));
+        action.setText("\u25B6  " + I18n.resourceString(host, R.string.cinema_trailer));
         action.setTextColor(0xB8FFFFFF);
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         action.setSingleLine(true);
@@ -3990,7 +3991,7 @@ public final class HomeDashboard {
         LinearLayout panel = createModalContainer(host, dp(host, 580));
 
         TextView title = new TextView(host);
-        title.setText(I18n.t(host, "dash_now_in_cinemas"));
+        title.setText(I18n.resourceString(host, R.string.text_dash_now_in_cinemas));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
@@ -4006,7 +4007,7 @@ public final class HomeDashboard {
 
         if (films.isEmpty()) {
             String[] msg = answered ? cinemaEmptyText(host, failed)
-                    : new String[]{I18n.t(host, "cinema_loading"), ""};
+                    : new String[]{I18n.resourceString(host, R.string.cinema_loading), ""};
             TextView body = new TextView(host);
             body.setText(msg[0] + (msg[1].isEmpty() ? "" : "\n" + msg[1]));
             body.setTextColor(0xE6FFFFFF);
@@ -4015,7 +4016,7 @@ public final class HomeDashboard {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             blp.topMargin = dp(host, 12);
             panel.addView(body, blp);
-            final TextView refresh = createActionPill(host, I18n.s(host, "Refresh", "Yenile"));
+            final TextView refresh = createActionPill(host, I18n.resourceString(host, R.string.text_refresh));
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             rlp.topMargin = dp(host, 14);

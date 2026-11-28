@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">עכשיו בקולנוע</string>
+    <string name="cinema_loading">טוען סרטים…</string>
+    <string name="cinema_unavailable">אין סרטים זמינים</string>
+    <string name="cinema_unavailable_detail">אין לוח הקרנות זמין במדינה זו.</string>
+    <string name="cinema_failed_detail">לא ניתן לטעון את לוח ההקרנות. נא לנסות שוב.</string>
+    <string name="cinema_trailer">קדימון</string>
+    <string name="cinema_trailer_error">לא ניתן להפעיל את הקדימון.</string>
     <string name="message_no_place_found">"לא נמצא מקום בשם \"%1$s\"."</string>
     <string name="message_location_set">"המיקום הוגדר: %1$s."</string>
     <string name="message_update_current">"הגרסה המותקנת היא העדכנית ביותר (v%1$s)"</string>

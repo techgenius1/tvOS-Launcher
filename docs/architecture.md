@@ -61,6 +61,8 @@ live in the language resource files, with `res/values/legacy_error_index.xml` ma
 resources. The Hebrew dictionary also lives in resources; `res/values/legacy_he_index.xml` maps
 old keys to those resources. Hebrew dynamic rules still translate errors and nested values in
 several migrated messages; their formatted text and plurals are Android resources as well.
+Vietnamese uses `res/values-vi/strings.xml` and `res/values/legacy_vi_index.xml` in the same way;
+its legacy dynamic patterns also resolve their text and plurals from resources.
 The error index reuses existing UI resources where compatible. The legacy Turkish dictionary
 translated only the keys in `legacy_error_turkish_keys`; all other indexed Turkish error lookups
 deliberately use the English resource value even if the corresponding UI string is translated.

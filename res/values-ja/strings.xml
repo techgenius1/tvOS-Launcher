@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">現在上映中</string>
+    <string name="cinema_loading">映画を読み込み中…</string>
+    <string name="cinema_unavailable">映画がありません</string>
+    <string name="cinema_unavailable_detail">この国の上映情報はありません。</string>
+    <string name="cinema_failed_detail">上映情報を読み込めませんでした。もう一度お試しください。</string>
+    <string name="cinema_trailer">予告編</string>
+    <string name="cinema_trailer_error">予告編を再生できませんでした。</string>
     <string name="text_12_hour" formatted="false">"12時間表示"</string>
     <string name="text_24_hour" formatted="false">"24時間表示"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"大きなガラス時計と切り替わるシーン"</string>

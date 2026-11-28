@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">يعرض الآن في السينما</string>
+    <string name="cinema_loading">جارٍ تحميل الأفلام…</string>
+    <string name="cinema_unavailable">لا توجد أفلام متاحة</string>
+    <string name="cinema_unavailable_detail">لا تتوفر مواعيد عرض سينمائية لهذا البلد.</string>
+    <string name="cinema_failed_detail">تعذر تحميل مواعيد العرض. يرجى المحاولة مرة أخرى.</string>
+    <string name="cinema_trailer">الإعلان التشويقي</string>
+    <string name="cinema_trailer_error">تعذر تشغيل الإعلان التشويقي.</string>
     <string name="text_12_hour" formatted="false">"12 ساعة"</string>
     <string name="text_24_hour" formatted="false">"24 ساعة"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"ساعة زجاجية كبيرة ومشاهد متناوبة"</string>

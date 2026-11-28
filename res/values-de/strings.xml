@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Jetzt im Kino</string>
+    <string name="cinema_loading">Filme werden geladen…</string>
+    <string name="cinema_unavailable">Keine Filme verfügbar</string>
+    <string name="cinema_unavailable_detail">Für dieses Land ist kein Kinoprogramm verfügbar.</string>
+    <string name="cinema_failed_detail">Das Kinoprogramm konnte nicht geladen werden. Bitte erneut versuchen.</string>
+    <string name="cinema_trailer">Trailer</string>
+    <string name="cinema_trailer_error">Der Trailer konnte nicht abgespielt werden.</string>
     <string name="text_12_hour" formatted="false">"12 Stunden"</string>
     <string name="text_24_hour" formatted="false">"24 Stunden"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Große Glasuhr, wechselnde Szenen"</string>

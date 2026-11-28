@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Agora nos cinemas</string>
+    <string name="cinema_loading">Carregando filmes…</string>
+    <string name="cinema_unavailable">Nenhum filme disponível</string>
+    <string name="cinema_unavailable_detail">Não há programação de cinema disponível para este país.</string>
+    <string name="cinema_failed_detail">Não foi possível carregar a programação. Tente novamente.</string>
+    <string name="cinema_trailer">Trailer</string>
+    <string name="cinema_trailer_error">Não foi possível reproduzir o trailer.</string>
     <string name="text_applications" formatted="false">"Aplicativos"</string>
     <string name="text_apps_825c0a" formatted="false">"Aplicativos"</string>
     <string name="text_back" formatted="false">"Voltar"</string>

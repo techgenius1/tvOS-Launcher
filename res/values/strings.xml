@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Now in Cinemas</string>
+    <string name="cinema_loading">Loading films…</string>
+    <string name="cinema_unavailable">No films available</string>
+    <string name="cinema_unavailable_detail">No cinema listings are available for this country.</string>
+    <string name="cinema_failed_detail">Could not load cinema listings. Please try again.</string>
+    <string name="cinema_trailer">Trailer</string>
+    <string name="cinema_trailer_error">Could not play the trailer.</string>
     <string-array name="welcome_greetings" translatable="false">
         <item>"Welcome"</item>
         <item>"Hoş Geldiniz"</item>
@@ -1717,4 +1724,27 @@
     <string name="search_keywords_storage" formatted="false">"storage space memory"</string>
     <string name="search_keywords_tv_settings" formatted="false">"settings system device"</string>
     <string name="search_available_on">"On %1$s"</string>
+    <string name="legacy_vi_027e3446b98e" formatted="false">"news_country_setting"</string>
+    <string name="legacy_vi_084280e81b1f" formatted="false">"releases_country_setting"</string>
+    <string name="legacy_vi_1c4e144578a4" formatted="false">"cp_bg_blurry"</string>
+    <string name="legacy_vi_2de18324b3b6" formatted="false">"releases_country_auto"</string>
+    <string name="legacy_vi_59e70c08817e" formatted="false">"football_fav_teams"</string>
+    <string name="legacy_vi_61bf0afd5fc3" formatted="false">"releases_loading"</string>
+    <string name="legacy_vi_637196bc38c6" formatted="false">"news_country_auto"</string>
+    <string name="legacy_vi_917eab39d3f9" formatted="false">"caffeine_desc"</string>
+    <string name="legacy_vi_97541b4ca8cd" formatted="false">"caffeine_title"</string>
+    <string name="legacy_vi_9d31ebe8fcbf" formatted="false">"football_loading"</string>
+    <string name="legacy_vi_b7414242996e" formatted="false">"keep_watching"</string>
+    <string name="legacy_vi_bafd151a86f9" formatted="false">"tomorrow"</string>
+    <string name="legacy_vi_c8c92083da15" formatted="false">"dash_football"</string>
+    <string name="legacy_vi_cde0fb0dec14" formatted="false">"settings"</string>
+    <string name="legacy_vi_d5225746a06c" formatted="false">"align_dynamic"</string>
+    <string name="legacy_vi_dynamic_hours" formatted="false">"%1$s hours"</string>
+    <string name="legacy_vi_dynamic_minutes" formatted="false">"%1$s minutes"</string>
+    <string name="legacy_vi_dynamic_move" formatted="false">"Move %1$s"</string>
+    <string name="legacy_vi_dynamic_seconds" formatted="false">"%1$s seconds"</string>
+    <string name="legacy_vi_e5e72beb4e3c" formatted="false">"weather"</string>
+    <string name="legacy_vi_ed5eb9a37e2d" formatted="false">"now"</string>
+    <string name="legacy_vi_f25043a95472" formatted="false">"dash_news"</string>
+    <string name="legacy_vi_f4a4b8372325" formatted="false">"football_no_matches"</string>
 </resources>

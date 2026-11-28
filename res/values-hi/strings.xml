@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">अभी सिनेमाघरों में</string>
+    <string name="cinema_loading">फ़िल्में लोड हो रही हैं…</string>
+    <string name="cinema_unavailable">कोई फ़िल्म उपलब्ध नहीं है</string>
+    <string name="cinema_unavailable_detail">इस देश के लिए सिनेमा की सूची उपलब्ध नहीं है।</string>
+    <string name="cinema_failed_detail">सिनेमा की सूची लोड नहीं हो सकी। कृपया फिर से प्रयास करें।</string>
+    <string name="cinema_trailer">ट्रेलर</string>
+    <string name="cinema_trailer_error">ट्रेलर नहीं चलाया जा सका।</string>
     <string name="text_12_hour" formatted="false">"12 घंटे"</string>
     <string name="text_24_hour" formatted="false">"24 घंटे"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"बड़ी कांच की घड़ी, बदलते हुए दृश्य"</string>

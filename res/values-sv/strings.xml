@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">På bio nu</string>
+    <string name="cinema_loading">Läser in filmer…</string>
+    <string name="cinema_unavailable">Inga filmer tillgängliga</string>
+    <string name="cinema_unavailable_detail">Inget bioprogram är tillgängligt för detta land.</string>
+    <string name="cinema_failed_detail">Kunde inte läsa in bioprogrammet. Försök igen.</string>
+    <string name="cinema_trailer">Trailer</string>
+    <string name="cinema_trailer_error">Kunde inte spela upp trailern.</string>
     <string name="text_12_hour" formatted="false">"12 timmar"</string>
     <string name="text_24_hour" formatted="false">"24 timmar"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"En stor glasklocka med scener som turas om"</string>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="text_dash_now_in_cinemas">Teraz w kinach</string>
+    <string name="cinema_loading">Ładowanie filmów…</string>
+    <string name="cinema_unavailable">Brak dostępnych filmów</string>
+    <string name="cinema_unavailable_detail">Brak repertuaru kinowego dla tego kraju.</string>
+    <string name="cinema_failed_detail">Nie udało się załadować repertuaru. Spróbuj ponownie.</string>
+    <string name="cinema_trailer">Zwiastun</string>
+    <string name="cinema_trailer_error">Nie można odtworzyć zwiastuna.</string>
     <string name="message_no_place_found">"Nie znaleziono miejsca „%1$s”."</string>
     <string name="message_location_set">"Ustawiono lokalizację: %1$s."</string>
     <string name="message_update_current">"Masz aktualną wersję (v%1$s)"</string>
