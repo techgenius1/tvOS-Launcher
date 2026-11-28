@@ -14,8 +14,9 @@ import java.util.WeakHashMap;
 
 /**
  * Multi-language localization support for tvOS Launcher:
- * English, Turkish, Azerbaijani, Swedish, Hindi, Spanish, French, German, Italian, Russian,
- * Portuguese (Portugal and Brazil), Polish, Arabic, Japanese, Chinese, Korean and Hebrew.
+ * English (en), Turkish (tr), Swedish (sv), Hindi/Indian (hi), Spanish (es), French (fr),
+ * German (de), Italian (it), Russian (ru), Portuguese (pt), Arabic (ar),
+ * Japanese (ja), Chinese (zh), Korean (ko), Hebrew (he) and Vietnamese (vi).
  */
 public final class I18n {
     public static final String LANG_EN = "en";
@@ -36,6 +37,7 @@ public final class I18n {
     public static final String LANG_ZH = "zh";
     public static final String LANG_KO = "ko";
     public static final String LANG_HE = "he";
+    public static final String LANG_VI = "vi";
 
     private static final String[] LANGUAGE_CODES = {
         LANG_EN, LANG_TR, LANG_AZ, LANG_SV, LANG_HI, LANG_ES, LANG_FR, LANG_DE, LANG_IT,
@@ -154,6 +156,7 @@ public final class I18n {
             case LANG_ZH: return Locale.forLanguageTag("zh-CN");
             case LANG_KO: return Locale.forLanguageTag("ko-KR");
             case LANG_HE: return Locale.forLanguageTag("he-IL");
+            case LANG_VI: return Locale.forLanguageTag("vi-VN");
             default: return Locale.US;
         }
     }
@@ -310,6 +313,10 @@ public final class I18n {
             String dyn = I18nHe.dynamic(c, en);
             if (dyn != null) return dyn;
         }
+        if (LANG_VI.equals(lang)) {
+            String dyn = I18nVi.dynamic(en);
+            if (dyn != null) return dyn;
+        }
         // Dynamic pattern translations
         if (en.endsWith("% used · Recent Apps")) {
             String num = en.substring(0, en.length() - "% used · Recent Apps".length());
@@ -358,6 +365,8 @@ public final class I18n {
         String lang = getLang(c);
         Locale loc = locale(c);
         switch (lang) {
+            case LANG_VI:
+                return new SimpleDateFormat("EEEE, 'ng\u00e0y' d 'th\u00e1ng' M 'n\u0103m' yyyy", loc).format(date);
             case LANG_TR:
             case LANG_AZ:
                 return new SimpleDateFormat("d MMMM EEEE", loc).format(date);
@@ -449,6 +458,7 @@ public final class I18n {
     public static String profileName(Context c, String name) {
         if (name == null) return "";
         String lang = getLang(c);
+        if (LANG_VI.equals(getLang(c))) return I18nVi.profileName(name);
         if (LANG_HE.equals(lang)) {
             if (name.equals("Default") || name.equals("Varsay\u0131lan")) return resourceString(c, R.string.profile_name_default);
             if (name.startsWith("Person ")) return resourceString(c, R.string.profile_name_person, name.substring("Person ".length()));
