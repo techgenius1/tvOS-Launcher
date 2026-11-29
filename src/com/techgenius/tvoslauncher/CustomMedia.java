@@ -2069,8 +2069,10 @@ public final class CustomMedia {
 
     public static void ensureStoragePermissions(Activity a) {
         if (a == null) return;
-        // Also grant silently via LocalAdb if paired and in Persistent ADB Mode
-        if (LocalAdb.isPaired(a) && LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_PERSISTENT) {
+        // Also grant silently via LocalAdb if paired and in Persistent ADB Mode or ADB WiFi Mode
+        if (LocalAdb.isPaired(a)
+                && (LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_PERSISTENT
+                    || LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_WIFI)) {
             new Thread(() -> {
                 try {
                     String pkg = a.getPackageName();

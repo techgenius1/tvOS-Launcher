@@ -242,7 +242,6 @@
     <string name="text_clear_aeec76" formatted="false">"ניקוי"</string>
     <string name="text_clear_all_remapped_buttons" formatted="false">"ניקוי כל הלחצנים הממופים"</string>
     <string name="text_clear_continue_watching_history" formatted="false">"ניקוי היסטוריית המשך הצפייה"</string>
-    <string name="text_clear_d47414" formatted="false">"ניקוי"</string>
     <string name="text_clear_filter" formatted="false">"ניקוי הסינון"</string>
     <string name="text_clear_filter_show_all" formatted="false">"ניקוי הסינון (הצגת הכול)"</string>
     <string name="text_clock_alignment" formatted="false">"יישור השעון"</string>
@@ -498,13 +497,11 @@
     <string name="text_keep_alive_disabled" formatted="false">"השמירה על פעילות כבויה."</string>
     <string name="text_keep_alive_enabled" formatted="false">"השמירה על פעילות הופעלה."</string>
     <string name="text_keep_screen_awake" formatted="false">"מסך פעיל ללא כיבוי"</string>
-    <string name="text_keep_typing_to_search_movies_and_shows" formatted="false">"אפשר להמשיך להקליד כדי לחפש סרטים וסדרות"</string>
     <string name="text_keeps_network_adb_enabled_for_cleanyourt" formatted="false">"משאיר את ADB ברשת פעיל לצורך הסרת אפליקציות מיותרות ב-CleanYourTV (לתשומת לבך: פורט 5555 נשארת פתוחה ברשת המקומית)"</string>
     <string name="text_key" formatted="false">"מקש: "</string>
     <string name="text_l" formatted="false">"מינ׳:"</string>
     <string name="text_language" formatted="false">"שפה"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"שפה, מזג אוויר, סצנות, אפליקציות ואנשים"</string>
-    <string name="text_larger_dock_extra_apps_automatically_mov" formatted="false">"Dock גדול יותר — אפליקציות עודפות יועברו אוטומטית לאפליקציות נוספות במקרה הצורך"</string>
     <string name="text_last_channel" formatted="false">"הערוץ הקודם"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"הפעלה אוטומטית עם הדלקת המערכת"</string>
     <string name="text_left" formatted="false">"שמאלה"</string>
@@ -621,7 +618,6 @@
     <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OK לפתיחה  ·  החזקת OK לשחזור"</string>
     <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"OK לפתיחה  ·  החזקת OK לשחזור  ·  חזרה למסך הקודם"</string>
     <string name="text_ok_to_switch_or_edit" formatted="false">"OK להחלפה או לעריכה"</string>
-    <string name="legacy_he_on_prefix" formatted="false">"ב-"</string>
     <string name="text_on_default" formatted="false">"מופעל (ברירת מחדל)"</string>
     <string name="status_on" formatted="false">"מופעל"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"ב-Google TV, אם setupwraith מושבת, יש לוודא שרשת ה-Wi-Fi נוספה מחדש בהגדרות ה-Wi-Fi."</string>
@@ -669,7 +665,6 @@
     <string name="text_people_c31d4d" formatted="false">"אנשים"</string>
     <string name="text_permission_status" formatted="false">"מצב ההרשאות"</string>
     <string name="text_permissions_granted_adb_closed" formatted="false">"ההרשאות ניתנו ו-ADB נסגר"</string>
-    <string name="text_persistent_adb_mode_keep_network_adb_ope" formatted="false">"מצב ADB קבוע — השארת ADB ברשת פתוח (אופציונלי)"</string>
     <string name="text_persistent_adb_mode_selected_port_5555_s" formatted="false">"נבחר מצב ADB קבוע — פורט 5555 יישאר פתוח עבור CleanYourTV וכלי ADB."</string>
     <string name="text_persistent_adb_setup" formatted="false">"הגדרת ADB קבוע"</string>
     <string name="text_pictures" formatted="false">"תמונות"</string>
@@ -812,7 +807,6 @@
     <string name="text_screen_saver" formatted="false">"שומר מסך"</string>
     <string name="text_screensaver" formatted="false">"שומר מסך"</string>
     <string name="text_search_946f53" formatted="false">"חיפוש"</string>
-    <string name="text_search_apps_movies_and_shows" formatted="false">"חיפוש אפליקציות, סרטים וסדרות"</string>
     <string name="text_search_button" formatted="false">"לחצן חיפוש"</string>
     <string name="text_search_by_name" formatted="false">"חיפוש לפי שם"</string>
     <string name="text_search_def46e" formatted="false">"🔍 חיפוש…"</string>
@@ -886,7 +880,6 @@
     <string name="text_small_clock" formatted="false">"שעון קטן"</string>
     <string name="text_smaller_more_compact_dock" formatted="false">"Dock קטן וקומפקטי יותר"</string>
     <string name="text_sound" formatted="false">"שמע"</string>
-    <string name="text_space" formatted="false">"רווח"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"גודל Dock סטנדרטי כמו ב-Apple tvOS"</string>
     <string name="text_start" formatted="false">"התחלה ‹"</string>
     <string name="text_start_with_the_tv" formatted="false">"הפעלה יחד עם הטלוויזיה"</string>
@@ -957,7 +950,6 @@
     <string name="text_tv_speakers" formatted="false">"רמקולי הטלוויזיה"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher ייפתח מיד עם הדלקת המערכת."</string>
     <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"האפליקציה tvOS Launcher פועלת בצורה הטובה ביותר כמסך הבית. יש לאשר את ההרשאות האלה פעם אחת; כל מה שהטלוויזיה הזו לא תומכת בו ידולג."</string>
-    <string name="text_type_to_search_your_apps_settings_movies" formatted="false">"אפשר להקליד כדי לחפש אפליקציות, הגדרות, סרטים וסדרות"</string>
     <string name="text_unexpected_server_error" formatted="false">"אירעה שגיאה לא צפויה בשרת"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"הסרת התקנה"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"הסרת התקנה"</string>
@@ -1197,7 +1189,6 @@
     <string name="folder_no_image_files" formatted="false">"אין בתיקייה זו קובצי תמונה (%1$s)"</string>
     <string name="settings_restore_from_download" formatted="false">"שחזור מ-Download/%1$s"</string>
     <string name="settings_restore_from_folder" formatted="false">"שחזור מתיקייה זו (%1$s)"</string>
-    <string name="dock_size_changed" formatted="false">"גודל ה-Dock הוגדר ל-%1$s%%."</string>
     <string name="cyt_restore_saved_confirmation" formatted="false">"נמצאו נתונים שמורים של אפליקציות מושבתות (%1$s חבילות).\n\nלהפעיל מחדש באמצעות ADB את כל %1$s החבילות השמורות?"</string>
     <string name="folder_shuffle_enabled" formatted="false">"הצגה אקראית מתיקייה הופעלה: %1$s"</string>
     <string name="lock_folder_shuffle_enabled" formatted="false">"הצגה אקראית מתיקייה הופעלה במסך הנעילה: %1$s"</string>
@@ -1235,142 +1226,7 @@
     <string name="profile_name_kids" formatted="false">"ילדים"</string>
     <string name="profile_name_person" formatted="false">"פרופיל %1$s"</string>
     <string name="profile_name_profile" formatted="false">"פרופיל %1$s"</string>
-    <string name="legacy_he_text_e3b0c44298" formatted="false">""</string>
-    <string name="legacy_error_free_ccebf23d24" formatted="false">" פנוי"</string>
-    <string name="legacy_error_minute_e00000d893" formatted="false">" דקה"</string>
-    <string name="legacy_error_add_a_person_309e22dac5" formatted="false">"+ הוספת אדם"</string>
-    <string name="legacy_error_add_new_button_to_remap_bbc1125205" formatted="false">"+ הוספת לחצן חדש למיפוי"</string>
-    <string name="legacy_error_a_small_weather_display_on_home_wit_19aaf9e964" formatted="false">"תצוגת מזג אוויר קטנה במסך הבית, עם תחזית ל-5 ימים."</string>
-    <string name="legacy_error_adb_permissions_451adb98f2" formatted="false">"ADB והרשאות"</string>
-    <string name="legacy_error_applications_fa3dec2685" formatted="false">"אפליקציות"</string>
-    <string name="legacy_error_accessories_b08648dbd6" formatted="false">"אביזרים"</string>
-    <string name="legacy_he_all_341_c5540847a4" formatted="false">"הכול (341)"</string>
-    <string name="legacy_he_all_341_tv_models_ccd1e9f493" formatted="false">"כל 341 דגמי הטלוויזיה"</string>
-    <string name="legacy_error_automatic_d461a493a3" formatted="false">"אוטומטי"</string>
-    <string name="legacy_error_automatic_setup_d8ce96413f" formatted="false">"הגדרה אוטומטית"</string>
-    <string name="legacy_error_avatar_color_7c73323031" formatted="false">"צבע הדמות"</string>
-    <string name="legacy_error_avatar_color_87f835ea14" formatted="false">"צבע הדמות…"</string>
-    <string name="legacy_error_button_mapper_service_516a7641b3" formatted="false">"שירות מיפוי הלחצנים"</string>
-    <string name="legacy_error_change_what_this_button_opens_0c7956f2f7" formatted="false">"שינוי מה שהלחצן הזה פותח…"</string>
-    <string name="legacy_error_check_permissions_4f4ffcde63" formatted="false">"בדיקת הרשאות"</string>
-    <string name="legacy_error_checking_github_releases_for_the_la_70ea1523c9" formatted="false">"מתבצעת בדיקה ב-GitHub Releases אם יש גרסה חדשה…"</string>
-    <string name="legacy_error_checking_for_updates_3bbfc1bb9d" formatted="false">"מתבצעת בדיקת עדכונים"</string>
-    <string name="legacy_error_choose_a_look_b0197fc035" formatted="false">"בחירת מראה"</string>
-    <string name="legacy_error_choose_how_to_grant_permissions_bce1ef190d" formatted="false">"בחירת אופן מתן ההרשאות"</string>
-    <string name="legacy_error_choose_icon_for_8ffffe2f45" formatted="false">"בחירת סמל עבור "</string>
-    <string name="legacy_error_choose_new_icon_file_51b8d338e7" formatted="false">"בחירת קובץ סמל חדש…"</string>
-    <string name="legacy_error_choose_new_image_4e083a8186" formatted="false">"בחירת תמונה חדשה…"</string>
-    <string name="legacy_error_classic_top_shelf_content_d32fd61430" formatted="false">"תוכן המדף העליון הקלאסי"</string>
-    <string name="legacy_he_classic_top_shelf_suggestions_e94f17dee4" formatted="false">"הצעות למדף העליון הקלאסי"</string>
-    <string name="legacy_error_classic_background_e6c62ea46d" formatted="false">"רקע קלאסי"</string>
-    <string name="legacy_error_clean_5137c8760c" formatted="false">"ניקוי"</string>
-    <string name="legacy_error_cleanyourtv_beta_runs_the_cleanyour_36754ded33" formatted="false">"הכלי CleanYourTV (בטא) מריץ את פרופילי הסרת האפליקציות המיותרות של CleanYourTV ישירות בטלוויזיה דרך ADB מקומי, ללא צורך במחשב. יש לבחור את דגם הטלוויזיה (או לסרוק לפי חבילות אפליקציות המערכת המותקנות), לבחור אילו אפליקציות מיותרות ואפליקציות טלמטריה להשבית, ואפשר לשחזר אותן בכל עת בלחיצה אחת."</string>
-    <string name="legacy_error_cleaned_b8fa1c69b2" formatted="false">"נוקה · "</string>
-    <string name="legacy_error_clear_all_button_mappings_05b5f94a5b" formatted="false">"ניקוי כל מיפויי הלחצנים"</string>
-    <string name="legacy_error_clock_style_2020700db5" formatted="false">"סגנון שעון"</string>
-    <string name="legacy_error_connected_paired_port_5555_open_96f4110956" formatted="false">"מחובר ומצומד (פורט 5555 פתוחה)"</string>
-    <string name="legacy_error_could_not_decode_image_file_9aeb05d774" formatted="false">"לא ניתן לפענח את קובץ התמונה"</string>
-    <string name="legacy_error_could_not_reach_github_releases_ple_f56e67ee43" formatted="false">"לא ניתן להתחבר ל-GitHub Releases. יש לבדוק את החיבור לאינטרנט."</string>
-    <string name="legacy_error_current_version_v_b7f8adcdff" formatted="false">"הגרסה הנוכחית: v"</string>
-    <string name="legacy_error_custom_2_6270e7f85a" formatted="false">"מותאם אישית 2"</string>
-    <string name="legacy_error_custom_3_e4222ac6d8" formatted="false">"מותאם אישית 3"</string>
-    <string name="legacy_error_custom_4_b20dec98ad" formatted="false">"מותאם אישית 4"</string>
-    <string name="legacy_error_custom_5_6db5ba8e39" formatted="false">"מותאם אישית 5"</string>
-    <string name="legacy_he_dashboard_widgets_4_horizontal_tile_3979f14004" formatted="false">"ווידג'טים בלוח המידע (4 אריחים בשורה)"</string>
-    <string name="legacy_error_default_icon_restored_4651574a02" formatted="false">"סמל ברירת המחדל שוחזר"</string>
-    <string name="legacy_error_delete_profile_47311af432" formatted="false">"מחיקת הפרופיל"</string>
-    <string name="legacy_error_download_install_680ffe96e7" formatted="false">"הורדה והתקנה"</string>
-    <string name="legacy_error_downloading_latest_apk_from_github_9a141b483e" formatted="false">"מתבצעת הורדה של קובץ ה-APK העדכני מ-GitHub…"</string>
-    <string name="legacy_error_each_tv_brand_uses_different_packag_ec560b3b62" formatted="false">"כל יצרן טלוויזיות משתמש בשמות חבילות ופעילויות שונים עבור Wi-Fi, ‏Bluetooth, שמע ומקורות קלט. יש לבחור אפליקציה ואז את הפעילות המדויקת שתיפתח מלוח הבקרה (ומאפליקציית מקורות הקלט ב-Dock)."</string>
-    <string name="legacy_error_each_person_gets_their_own_pinned_a_350015e5c6" formatted="false">"לכל אדם יש אפליקציות מוצמדות ורשימת המשך צפייה משלו."</string>
-    <string name="legacy_error_easy_setup_automatic_via_adb_3f7a6b2155" formatted="false">"הגדרה קלה (אוטומטית דרך ADB)"</string>
-    <string name="legacy_error_enable_tvos_launcher_in_android_tv__63d54093cc" formatted="false">"יש להפעיל את tvOS Launcher בהגדרות הנגישות של Android TV כדי שלחצני השלט הממופים ושכבת לוח הבקרה יפעלו מעל כל אפליקציה."</string>
-    <string name="legacy_error_fewer_apps_cfd46af9c4" formatted="false">"פחות אפליקציות"</string>
-    <string name="legacy_error_glass_82c268188c" formatted="false">"זכוכית"</string>
-    <string name="legacy_error_grant_all_via_adb_320e08a9da" formatted="false">"מתן כל ההרשאות דרך ADB"</string>
-    <string name="legacy_error_grant_permissions_now_859526e49d" formatted="false">"מתן הרשאות עכשיו"</string>
-    <string name="legacy_error_grant_permissions_one_by_one_manual_b5cbe865ab" formatted="false">"מתן הרשאות אחת-אחת באופן ידני"</string>
-    <string name="legacy_error_grant_storage_permission_76e254101d" formatted="false">"מתן הרשאת אחסון"</string>
-    <string name="legacy_error_grant_19c1380d8a" formatted="false">"מתן הרשאה ‹"</string>
-    <string name="legacy_error_grants_all_required_permissions_aut_811773c2f1" formatted="false">"מעניק את כל ההרשאות הנדרשות באופן אוטומטי בבת אחת"</string>
-    <string name="legacy_error_home_dashboard_5531ff6113" formatted="false">"לוח המידע במסך הבית"</string>
-    <string name="legacy_error_heavy_snow_0e40289d61" formatted="false">"שלג כבד"</string>
-    <string name="legacy_error_hidden_from_dock_press_ok_to_show_1290340827" formatted="false">"מוסתר מה-Dock · לחיצה על OK תציג"</string>
-    <string name="legacy_error_hide_from_all_apps_f82d9040ea" formatted="false">"הסתרה מכל האפליקציות"</string>
-    <string name="legacy_error_home_system_7ed5ca2145" formatted="false">"מסך הבית ומערכת"</string>
-    <string name="legacy_error_home_dashboard_d1e758408c" formatted="false">"לוח המידע במסך הבית"</string>
-    <string name="legacy_error_home_dashboard_widgets_1149c5b41e" formatted="false">"ווידג'טים בלוח המידע במסך הבית…"</string>
-    <string name="legacy_error_installing_update_29e74e90ba" formatted="false">"מתבצעת התקנה של העדכון…"</string>
-    <string name="legacy_error_keep_alive_194eed9348" formatted="false">"שמירה על פעילות"</string>
-    <string name="legacy_error_keep_alive_auto_repair_permissions_64dec5b4f2" formatted="false">"שמירה על פעילות (תיקון אוטומטי של הרשאות)"</string>
-    <string name="legacy_error_keep_watching_fea850b766" formatted="false">"המשך צפייה"</string>
-    <string name="legacy_error_latest_github_version_v_81c9e53520" formatted="false">"הגרסה העדכנית ב-GitHub: v"</string>
-    <string name="legacy_error_listen_for_a_remote_key_press_b07b1c60a5" formatted="false">"האזנה ללחיצת מקש בשלט"</string>
-    <string name="legacy_error_look_and_scenes_d899765a88" formatted="false">"מראה וסצנות"</string>
-    <string name="legacy_error_manual_permissions_bbed716e43" formatted="false">"הרשאות ידניות"</string>
-    <string name="legacy_error_modern_eef6c7f6dd" formatted="false">"מודרני"</string>
-    <string name="legacy_error_more_apps_2216905b85" formatted="false">"אפליקציות נוספות"</string>
-    <string name="legacy_error_more_apps_ea224e3aeb" formatted="false">"אפליקציות נוספות"</string>
-    <string name="legacy_error_move_left_in_dock_d545778104" formatted="false">"הזזה שמאלה ב-Dock"</string>
-    <string name="legacy_error_move_right_in_dock_b44019a1fc" formatted="false">"הזזה ימינה ב-Dock"</string>
-    <string name="legacy_error_no_recent_apps_6337834ebc" formatted="false">"אין אפליקציות אחרונות"</string>
-    <string name="legacy_error_not_paired_adb_off_0b378808e9" formatted="false">"לא מצומד (ADB כבוי)"</string>
-    <string name="legacy_error_output_b2439bcb8d" formatted="false">"פלט"</string>
-    <string name="legacy_error_presentation_classic_shelf_9e32077c30" formatted="false">"מצגת ומדף קלאסי"</string>
-    <string name="legacy_error_profiles_3e77bfe515" formatted="false">"פרופילים"</string>
-    <string name="legacy_error_paired_ready_2379bb9b76" formatted="false">"מצומד ומוכן"</string>
-    <string name="legacy_he_persistent_adb_mode_keep_port_5555__6898113324" formatted="false">"מצב ADB קבוע (השארת פורט 5555 פתוחה)"</string>
-    <string name="legacy_error_pin_to_home_db029e6fe7" formatted="false">"הצמדה למסך הבית"</string>
-    <string name="legacy_error_port_5555_open_ready_to_pair_59e62f7f6c" formatted="false">"פורט 5555 פתוחה · מוכן לצימוד"</string>
-    <string name="legacy_error_port_5555_open_tap_to_pair_3b338792bb" formatted="false">"פורט 5555 פתוחה (לחיצה לצימוד)"</string>
-    <string name="legacy_error_power_off_sleep_timer_permission_ddd313295f" formatted="false">"הרשאה לכיבוי ולטיימר שינה"</string>
-    <string name="legacy_error_press_ok_on_an_app_to_show_or_hide__924fe7b892" formatted="false">"יש ללחוץ על OK על אפליקציה כדי להציג אותה ב-Dock של מסך הבית או להסתיר אותה ממנו."</string>
-    <string name="legacy_error_profiles_535e52e4a2" formatted="false">"פרופילים"</string>
-    <string name="legacy_error_quick_buttons_c1ecfd327d" formatted="false">"לחצנים מהירים"</string>
-    <string name="legacy_error_remapped_buttons_c7ad2f6241" formatted="false">"לחצנים ממופים"</string>
-    <string name="legacy_error_remote_fixes_dbaca856c6" formatted="false">"תיקונים לשלט"</string>
-    <string name="legacy_error_re_download_cleanyourtv_512abbde4f" formatted="false">"הורד מחדש CleanYourTV"</string>
-    <string name="legacy_error_refresh_weather_now_995b85be8d" formatted="false">"רענון מזג האוויר עכשיו"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"הסרה מה-Dock"</string>
-    <string name="legacy_error_rounded_0a62cd800f" formatted="false">"מעוגל"</string>
-    <string name="legacy_he_scanning_installed_system_packages__c89e27386e" formatted="false">"מתבצעת סריקה של חבילות המערכת המותקנות דרך ADB והשוואה מול 341 דגמי טלוויזיה…"</string>
-    <string name="legacy_error_select_your_language_to_begin_2878d6f6a0" formatted="false">"יש לבחור שפה כדי להתחיל"</string>
-    <string name="legacy_error_serif_1b5e747e50" formatted="false">"סריף"</string>
-    <string name="legacy_error_settings_reset_to_defaults_f10770eb1d" formatted="false">"ההגדרות אופסו לברירת המחדל."</string>
-    <string name="legacy_error_settings_c239b59a77" formatted="false">"הגדרות ‹"</string>
-    <string name="legacy_error_setup_complete_5983596601" formatted="false">"ההגדרה הושלמה"</string>
-    <string name="legacy_error_show_in_dock_press_ok_to_hide_c6db8a2352" formatted="false">"מוצג ב-Dock · לחיצה על OK תסתיר"</string>
-    <string name="legacy_error_showers_b77eaa0a3f" formatted="false">"ממטרים"</string>
-    <string name="legacy_error_sleep_d466bcf52e" formatted="false">"שינה"</string>
-    <string name="legacy_error_some_tvs_disable_accessibility_or_o_6fb4d5d368" formatted="false">"יש טלוויזיות שמשביתות את הנגישות או הרשאות אחרות באופן אוטומטי ברקע. כשהאפשרות \"שמירה על פעילות\" מופעלת, tvOS Launcher בודק את מצב ההרשאות ברקע באופן קל, ללא עומס נוסף על ה-RAM או ה-CPU, ומשחזר באופן אוטומטי דרך ADB כל הרשאה שהושבתה."</string>
-    <string name="legacy_error_stencil_0d2302c761" formatted="false">"סטנסיל"</string>
-    <string name="legacy_error_storage_folders_65d3d1d26d" formatted="false">"תיקיות אחסון"</string>
-    <string name="legacy_error_switch_39921a740b" formatted="false">"מעבר"</string>
-    <string name="legacy_error_system_file_picker_c706f36550" formatted="false">"בוחר הקבצים של המערכת…"</string>
-    <string name="legacy_he_this_tv_has_no_inputs_062f3f25f4" formatted="false">"אין לטלוויזיה זו מקורות קלט"</string>
-    <string name="legacy_error_unpin_from_home_df00f5de07" formatted="false">"ביטול ההצמדה למסך הבית"</string>
-    <string name="legacy_error_up_to_date_105c24d6fc" formatted="false">"מעודכן"</string>
-    <string name="legacy_error_update_check_failed_2983d175b8" formatted="false">"בדיקת העדכונים נכשלה"</string>
-    <string name="legacy_error_update_failed_5da8e751a4" formatted="false">"העדכון נכשל"</string>
-    <string name="legacy_error_updated_3a5ecca188" formatted="false">"עודכן"</string>
-    <string name="legacy_error_updating_tvos_launcher_56b2074873" formatted="false">"העדכון של tvOS Launcher מתבצע"</string>
-    <string name="legacy_error_wallpaper_f7d9acadfd" formatted="false">"תמונת רקע"</string>
-    <string name="legacy_error_you_are_running_the_latest_version_e9af7e897b" formatted="false">"הגרסה המותקנת היא העדכנית ביותר."</string>
-    <string name="legacy_error_parent_folder_27421160e5" formatted="false">"➡  .. (תיקיית האב)"</string>
-    <string name="legacy_error_back_to_storage_folders_a393f054ee" formatted="false">"➡  חזרה לתיקיות האחסון"</string>
-    <string name="legacy_he_browse_search_all_341_tv_models_638ce40f94" formatted="false">"📋 עיון / חיפוש בכל 341 דגמי הטלוויזיה"</string>
-    <string name="legacy_he_dynamic_09aabeb4c03e" formatted="false">"דגם הטלוויזיה המדויק זוהה ונבחר אוטומטית:\n\n• %1$s"</string>
-    <string name="legacy_he_dynamic_82314871b94c" formatted="false">"כולן מושבתות (%1$s)"</string>
-    <string name="legacy_he_dynamic_f9b11dd83db2" formatted="false">"%1$s פעילות / %2$s נמצאו ‹"</string>
-    <string name="legacy_he_dynamic_5cacc9d910db" formatted="false">"נמצאו נתונים שמורים של אפליקציות מושבתות (%1$s חבילות).\n\nלהפעיל מחדש באמצעות ADB את כל %2$s החבילות השמורות?"</string>
-    <string name="legacy_he_dynamic_15b45c924e73" formatted="false">"נוספה תמונת רקע מותאמת אישית מס' %1$s."</string>
-    <string name="legacy_he_dynamic_f6e850b4f2e6" formatted="false">"לא ניתן היה לכתוב לקובץ Download/%1$s%2$s\n\nיש לאשר גישה לאחסון ולנסות שוב."</string>
-    <string name="legacy_he_dynamic_5b540d791476" formatted="false">"לפני %1$s ימים"</string>
-    <string name="legacy_he_dynamic_703dfc96737f" formatted="false">"%1$s%% בשימוש · %2$s"</string>
-    <string name="legacy_he_dynamic_699b3b53a882" formatted="false">"%1$s%% בשימוש · %2$s"</string>
-    <string name="legacy_he_dynamic_92ea28b4da86" formatted="false">"RAM: %1$s בשימוש מתוך %2$s"</string>
-    <string name="legacy_he_dynamic_b61dee1514f6" formatted="false">"שורת \"המשך צפייה\" ב-Dock תפסיק להציג תכנים מ-%1$s. האפליקציה %2$s עצמה תישאר מחוברת."</string>
-    <string name="legacy_he_dynamic_edecd490aeae" formatted="false">"מסכי בית של המערכת שמותקנים בטלוויזיה זו (%1$s)"</string>
     <string name="language_option_title" formatted="false">"עברית"</string>
     <string name="language_option_description" formatted="false">"שימוש ב-tvOS Launcher בעברית"</string>
     <string name="presentation_web_presentation_tvos_launcher_c959811f" formatted="false">"מצגת · tvOS Launcher"</string>
@@ -1527,4 +1383,301 @@
     <string name="search_keywords_apps" formatted="false">"אפליקציות הסרה אחסון"</string>
     <string name="search_keywords_storage" formatted="false">"אחסון מקום זיכרון"</string>
     <string name="search_available_on">"ב-%1$s"</string>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — ניפוי באגים אלחוטי (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — ניפוי באגים אלחוטי (פורט %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi מחובר (פורט %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi לא מצומד · לחיצה לצימוד באמצעות קוד"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi מצומד (יש להפעיל ניפוי באגים אלחוטי בעת הצורך)"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi מצומד · ניפוי באגים אלחוטי מופעל"</string>
+    <string name="adb_wifi_autopair_title">"צימוד אוטומטי ל-ADB WiFi"</string>
+    <string name="adb_wifi_autopairing">"מבצע צימוד אוטומטי עם ניפוי באגים אלחוטי…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 יש ללחוץ על “הפעלת שכבת-על לצימוד אוטומטי” כדי לצמד ישירות מעל אפשרויות למפתחים"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ צימוד אוטומטי ללא מגע מוכן (קורא אוטומטית את הפורט והקוד בן 6 הספרות מהמסך)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ שכבת-על עליונה מוכנה (מזהה את הפורט אוטומטית + מציגה לוח מקשים על המסך)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"תצוגה מעל אפליקציות אחרות"</string>
+    <string name="adb_wifi_btn_grant_manual">"מתן הרשאות / צימוד ידני"</string>
+    <string name="adb_wifi_btn_open_a11y">"פתיחת הגדרות נגישות"</string>
+    <string name="adb_wifi_btn_pair">"צימוד"</string>
+    <string name="adb_wifi_btn_pair_manual">"צימוד ידני"</string>
+    <string name="adb_wifi_btn_start_overlay">"הפעלת שכבת-על לצימוד אוטומטי →"</string>
+    <string name="adb_wifi_btn_try_again">"ניסיון חוזר"</string>
+    <string name="adb_wifi_connect_port_found">"✓ ניפוי באגים אלחוטי מופעל (פורט חיבור: %1$d) — יש לפתוח צימוד באמצעות קוד"</string>
+    <string name="adb_wifi_connected_granting_msg">"הצימוד הצליח! מאתר את פורט ניפוי הבאגים האלחוטי ומעניק הרשאות…"</string>
+    <string name="adb_wifi_connected_returning_settings">"מחובר בפורט %1$d — חוזר להגדרות…"</string>
+    <string name="adb_wifi_connected_returning_setup">"מחובר בפורט %1$d — חוזר להגדרה…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi מחובר"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ פורט הצימוד זוהה אוטומטית: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (ניפוי באגים אלחוטי)"</string>
+    <string name="adb_wifi_enter_6_digits">"יש להזין את כל 6 הספרות המוצגות על המסך."</string>
+    <string name="adb_wifi_enter_port_and_code">"יש להזין את פורט הצימוד והקוד בן 6 הספרות, או להשתמש בהפעלת שכבת-על לצימוד אוטומטי."</string>
+    <string name="adb_wifi_hint_code">"קוד בן 6 ספרות (גיבוי ידני)"</string>
+    <string name="adb_wifi_hint_connect_port">"פורט חיבור (זיהוי אוטומטי)"</string>
+    <string name="adb_wifi_hint_ip">"כתובת IP (ברירת מחדל: 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"פורט צימוד (גיבוי ידני)"</string>
+    <string name="adb_wifi_instructions">"איך עובד הצימוד האוטומטי של ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. יש להפעיל אפשרויות למפתחים (הגדרות → מערכת → מידע כללי → ללחוץ 7 פעמים על מספר Build).\n2. יש ללחוץ למטה על “הפעלת שכבת-על לצימוד אוטומטי →” (פותח את אפשרויות למפתחים עם עזר צף מעליהן).\n3. יש להפעיל ניפוי באגים אלחוטי → לפתוח “צימוד מכשיר עם קוד צימוד”.\n4. יש להישאר במסך הזה! tvOS Launcher מזהה אוטומטית את פורט הצימוד, קורא את הקוד בן 6 הספרות ישירות מהמסך ומצמד אוטומטית."</string>
+    <string name="adb_wifi_invalid_pair_port">"מספר פורט הצימוד אינו תקין."</string>
+    <string name="adb_wifi_keypad_prompt">"יש להזין את הקוד בן 6 הספרות המוצג מימין (חזרה להסתרת לוח המקשים):"</string>
+    <string name="adb_wifi_listening">"🔍 מאזין לשירות הצימוד של ניפוי באגים אלחוטי…"</string>
+    <string name="adb_wifi_overlay_failed">"לא ניתן להציג את שכבת-העל. יש להפעיל נגישות או תצוגה מעל אפליקציות אחרות."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"יש לפתוח ניפוי באגים אלחוטי → “צימוד מכשיר עם קוד צימוד”. הפורט והקוד ייקראו אוטומטית."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"יש לפתוח ניפוי באגים אלחוטי → “צימוד מכשיר עם קוד צימוד”. הפורט יתמלא אוטומטית ולוח המקשים יופיע."</string>
+    <string name="adb_wifi_overlay_perm_msg">"מכיוון ש-Android TV סוגר את קוד הצימוד של ניפוי הבאגים האלחוטי ברגע שיוצאים מההגדרות, tvOS Launcher צריך לצוף מעל מסך הצימוד.\n\n• הפעלת שירות הנגישות של tvOS Launcher (מומלץ): קורא אוטומטית את פורט הצימוד והקוד בן 6 הספרות ללא הקלדה.\n• או מתן הרשאה ל“תצוגה מעל אפליקציות אחרות”: מזהה את פורט הצימוד דרך mDNS ומציג לוח מקשים מהיר מעל קוד הצימוד."</string>
+    <string name="adb_wifi_overlay_perm_title">"נדרשת שכבת-על לצימוד ADB WiFi"</string>
+    <string name="adb_wifi_pair_failed_banner">"הצימוד נכשל — יש להשאיר את “צימוד באמצעות קוד” פתוח או לנסות שוב."</string>
+    <string name="adb_wifi_pair_failed_msg">"לא ניתן לצמד עם ניפוי באגים אלחוטי (%1$s).\n\nיש להשתמש ב“הפעלת שכבת-על לצימוד אוטומטי →” כדי שקוד הצימוד יישאר פתוח על המסך בזמן הצימוד."</string>
+    <string name="adb_wifi_pair_failed_title">"צימוד ADB WiFi נכשל"</string>
+    <string name="adb_wifi_pair_service_found">"✓ שירות הצימוד נמצא (פורט %1$d) — קורא את הקוד…"</string>
+    <string name="adb_wifi_paired_granting">"✓ צומד! מתחבר ומעניק הרשאות…"</string>
+    <string name="adb_wifi_paired_short">"✓ צומד דרך ADB WiFi!"</string>
+    <string name="adb_wifi_paired_success_sub">"ניפוי באגים אלחוטי צומד בהצלחה"</string>
+    <string name="adb_wifi_pairing_progress_msg">"משלים צימוד ניפוי באגים אלחוטי ב-TLS / SPAKE2…"</string>
+    <string name="adb_wifi_pairing_progress_title">"מצמד ADB WiFi…"</string>
+    <string name="adb_wifi_port_code_detail">"פורט: %1$d  ·  קוד: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi מוכן! כל ההרשאות הוענקו."</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi דורש Android 11 ומעלה."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ נדרשת גרסת Android 11+ עבור ADB WiFi (מכשיר זה מריץ Android %1$s)."</string>
+    <string name="adb_wifi_returning_settings">"חוזר להגדרות…"</string>
+    <string name="adb_wifi_returning_setup">"חוזר להגדרה…"</string>
+    <string name="adb_wifi_toast_paired_granted">"ADB WiFi צומד וכל ההרשאות הוענקו!"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"צומד! יש להשאיר ניפוי באגים אלחוטי מופעל ולהזין את פורט החיבור אם ההרשאות טרם הוענקו."</string>
+    <string name="adb_wifi_waiting_mdns">"ממתין לפורט הצימוד דרך mDNS…"</string>
+    <string name="bm_search_overlay">"חיפוש (שכבת-על)"</string>
+    <string name="bm_vol_fix_mode_3">"מצב 3 (Onn TV Box / ללא גלישת יתר)"</string>
+    <string name="cal_add_event">"הוספת אירוע"</string>
+    <string name="cal_add_event_dialog_title">"הוספת אירוע ליומן"</string>
+    <string name="cal_all_day">"כל היום"</string>
+    <string name="cal_badge_today">"%1$d היום"</string>
+    <string name="cal_badge_upcoming">"%1$d קרובים"</string>
+    <string name="cal_empty_card">"אין אירועים קרובים · לחיצה להוספה או לסנכרון"</string>
+    <string name="cal_event_time_hint">"שעה HH:MM (אופציונלי, ריק = כל היום)"</string>
+    <string name="cal_event_title_hint">"שם האירוע (למשל: רופא שיניים, ארוחת ערב)"</string>
+    <string name="cal_google_synced">"סנכרון Google / מכשיר ✓"</string>
+    <string name="cal_header_today">"היום"</string>
+    <string name="cal_header_tomorrow">"מחר"</string>
+    <string name="cal_ical_dialog_msg">"יש להדביק את כתובת ה-iCal (.ics) הפרטית מיומן Google, Apple iCloud או Nextcloud (השאירו ריק לניקוי)."</string>
+    <string name="cal_ical_dialog_title">"כתובת iCal (.ics) ליומן"</string>
+    <string name="cal_ical_synced">"iCal מסונכרן ✓"</string>
+    <string name="cal_ical_url_btn">"כתובת iCal (.ics)"</string>
+    <string name="cal_loading">"טוען אירועים קרובים…"</string>
+    <string name="cal_no_upcoming_14d">"אין אירועים קרובים ב-14 הימים הבאים.\nאפשר להוסיף אירוע ביתי, לסנכרן את יומן Google/המכשיר או להדביק כתובת iCal (.ics) של יומן Google."</string>
+    <string name="cal_source_device">"יומן Google / המכשיר"</string>
+    <string name="cal_source_local">"אירוע מקומי"</string>
+    <string name="cal_sync_google">"סנכרון יומן Google / המכשיר"</string>
+    <string name="cal_synced_toast">"היומן סונכרן."</string>
+    <string name="cal_today">"היום"</string>
+    <string name="cal_tomorrow_short">"מחר"</string>
+    <string name="notes_add_item_hint">"הוספת פריט לקניות, משימה או תזכורת…"</string>
+    <string name="notes_all_done">"הכול הושלם"</string>
+    <string name="notes_clear_done">"ניקוי פריטים שהושלמו"</string>
+    <string name="notes_empty_card">"לחיצה להוספת רשימת קניות, תזכורת או פתק משותף…"</string>
+    <string name="notes_memo_header">"פתק מהיר / תזכורת"</string>
+    <string name="notes_memo_hint">"כתיבת פתק משותף לבית כאן…"</string>
+    <string name="notes_no_items">"אין עדיין פריטים ברשימה. יש להקליד למעלה וללחוץ על הוספה."</string>
+    <string name="notes_remaining_count">"נותרו %1$d"</string>
+    <string name="notes_save_and_close">"שמירה וסגירה"</string>
+    <string name="notes_widget_title_dialog">"כותרת ווידג\'ט הפתקים"</string>
+    <string name="scene_dock_full">"ה-Dock מלא (עד %1$d אפליקציות בגודל ה-Dock הנוכחי). יש להסיר אפליקציה או לשנות את גודל ה-Dock."</string>
+    <string name="scene_move_dock_arrows">"הזזת %1$s  ·  חצים, OK לסיום"</string>
+    <string name="scene_move_to_row">"העברה לשורה %1$d"</string>
+    <string name="search_app_shortcut">"קיצור דרך לחיפוש באפליקציה"</string>
+    <string name="search_empty_hint">"יש ללחוץ OK על תיבת החיפוש כדי לפתוח את המקלדת, או להשתמש במיקרופון לחיפוש."</string>
+    <string name="search_hint_click_to_type">"לחיצה להקלדה — חיפוש אפליקציות, סרטים, YouTube…"</string>
+    <string name="search_keep_typing_all">"אפשר להמשיך להקליד כדי לחפש אפליקציות, YouTube, סרטים וסדרות"</string>
+    <string name="search_no_results_in_app">"אין תוצאות באפליקציה זו"</string>
+    <string name="search_no_searchable_apps_tv">"לא נמצאו אפליקציות הניתנות לחיפוש בטלוויזיה זו."</string>
+    <string name="search_open_full_search_in_app">"פתיחת חיפוש מלא ב-%1$s"</string>
+    <string name="search_open_in_other_apps">"פתיחת חיפוש באפליקציות אחרות"</string>
+    <string name="search_open_search_in_app">"פתיחת חיפוש ב-%1$s"</string>
+    <string name="search_reset_defaults">"איפוס לברירות מחדל"</string>
+    <string name="search_sources_subtitle">"בחירת האפליקציות שיכולות להופיע בלשוניות החיפוש ובחיפוש באפליקציות."</string>
+    <string name="search_sources_title">"אפליקציות לחיפוש"</string>
+    <string name="search_tab_all">"הכול"</string>
+    <string name="settings_adb_mode_persistent_port">"מצב ADB קבוע — השארת ADB ברשת פתוח (פורט 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"מצב ADB WiFi — צימוד ניפוי באגים אלחוטי (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"חיפוש באפליקציות"</string>
+    <string name="settings_calendar_ical_url">"כתובת iCal (.ics) ליומן…"</string>
+    <string name="settings_configured_check">"מוגדר ✓"</string>
+    <string name="settings_dock_larger_sub">"Dock גדול יותר — אפליקציות עודפות עוברות לאפליקציות נוספות"</string>
+    <string name="settings_dock_max_apps">"עד %1$d אפליקציות ב-Dock"</string>
+    <string name="settings_dock_size_set_max">"גודל ה-Dock הוגדר ל-%1$d%% (עד %2$d אפליקציות)."</string>
+    <string name="settings_in_app_tab_api">"API של לשוניות באפליקציה"</string>
+    <string name="settings_installed_searchable_apps">"אפליקציות מותקנות לחיפוש"</string>
+    <string name="settings_no_searchable_apps">"לא נמצאו אפליקציות הניתנות לחיפוש במכשיר זה."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"מצומד · צימוד מחדש או הזנת פורט חיבור (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"צימוד עם קוד בן 6 ספרות והוראות שלב אחר שלב (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"צימוד ADB WiFi (ניפוי באגים אלחוטי)…"</string>
+    <string name="settings_reset_searchable_apps">"איפוס אפליקציות לחיפוש לברירות המחדל"</string>
+    <string name="settings_reset_searchable_apps_done">"האפליקציות לחיפוש אופסו לברירות המחדל."</string>
+    <string name="settings_searchable_apps_heading">"אפליקציות לחיפוש"</string>
+    <string name="settings_searchable_apps_info">"בחירת האפליקציות המותקנות שיוכלו להופיע בלשוניות החיפוש ובחיפוש באפליקציות. אפליקציות כמו Google Play Store, MX Player, יומן ו-App Manager מושבתות כברירת מחדל."</string>
+    <string name="settings_searchable_apps_sub">"בחירת האפליקציות שיופיעו בלשוניות החיפוש ובתוצאות ›"</string>
+    <string name="settings_searchable_apps_title">"אפליקציות לחיפוש…"</string>
+    <string name="settings_show_greeting_line">"הצגת שורת ברכה"</string>
+    <string name="setup_adb_mode_wifi_desc">"משתמש בניפוי באגים אלחוטי עם קוד צימוד בן 6 ספרות — עובד כשפורט 5555 מושבת ב-Android 14"</string>
+    <string name="setup_adb_mode_wifi_title">"מצב: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"יומן"</string>
+    <string name="text_dash_notes">"פתקים משותפים"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"נדרש אישור ADB או שהוא בוטל. בצע צימוד מחדש בהגדרות → מתקדם → ADB מקומי, או התקן ידנית למטה."</string>
+    <string name="update_adb_fail_blocked">"הטלוויזיה חסמה את ההתקנה האוטומטית דרך ADB (%1$s)."</string>
+    <string name="update_adb_fail_generic">"לא ניתן להשלים את ההתקנה האוטומטית דרך ADB (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"פורט ה-ADB אינו זמין בטלוויזיה זו."</string>
+    <string name="update_adb_fail_wifi_unavailable">"ניפוי באגים אלחוטי כבוי או מנותק. הפעל אותו באפשרויות מפתח, או התקן ידנית למטה."</string>
+    <string name="update_adb_failed_title">"עדכון ADB אוטומטי נכשל — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"אפשר אפליקציות לא ידועות"</string>
+    <string name="update_manual_btn_alt_installer">"מתקין חלופי"</string>
+    <string name="update_manual_btn_install">"התקן ידנית"</string>
+    <string name="update_manual_file_hint">"אם הטלוויזיה חוסמת התקנה מתוך האפליקציה, פתח את קובץ ה-APK השמור למעלה דרך כל מנהל קבצים."</string>
+    <string name="update_manual_installer_failed">"שגיאת מתקין: %1$s"</string>
+    <string name="update_manual_perm_needed">"אפשר \'התקנת אפליקציות ממקורות לא ידועים\' עבור tvOS Launcher, ולאחר מכן חזור לכאן להתקנה."</string>
+    <string name="update_manual_saved_apk">"קובץ ה-APK לעדכון כבר הורד ומוכן להתקנה:\n%1$s"</string>
+    <string name="update_manual_title">"התקנה ידנית — v%1$s"</string>
+
+    <!-- Full 100% locale coverage strings -->
+    <string name="cyt_checking_model_empty">"בודק חבילות מותקנות דרך ADB עבור …"</string>
+    <string name="cyt_checking_model_wifi_empty">"בודק חבילות מותקנות ומצב Wi-Fi דרך ADB עבור …"</string>
+    <string name="cyt_core_package_warning_hebrew_fallback">"%1$s (%2$s) היא חבילת ליבה של המערכת.\\n\\nהשבתתה עלולה לפגוע בהגדרות המערכת, בכניסות הטלוויזיה או לגרום לחוסר יציבות. להשבית בכל זאת?"</string>
+    <string name="cyt_critical_service_warning_hebrew_fallback">"%1$s (%2$s) הוא שירות מערכת חיוני הנדרש לשלט הטלוויזיה ולקישוריות Bluetooth.\\n\\nלא ניתן להשבית אותו בשום מצב."</string>
+    <string name="cyt_disabled_for_model_empty">"הושבתו בהצלחה %1$s חבילות עבור .\\n\\n• רשימת האפליקציות המושבתות נשמרה (%3$s אפליקציות) לשחזור בלחיצה אחת.\\n• מצב החבילות נכתב לדיסק (sync)."</string>
+    <string name="cyt_no_direct_model_empty">"אין התאמה ישירה לשם הדגם עבור . השתמש בסריקת אפליקציות המערכת המותקנות דרך ADB למעלה כדי למצוא את פרופיל הטלוויזיה הקרוב ביותר."</string>
+    <string name="cyt_no_model_packages_empty">"אף אחת מהחבילות הרשומות ב- אינה מותקנת בטלוויזיה זו."</string>
+    <string name="cyt_no_model_packages_scan_hebrew_fallback">"אף אחת מהחבילות הרשומות ב-%1$s (%2$s) אינה מותקנת בטלוויזיה זו.\\n\\nהאם ברצונך לסרוק את האפליקציות המותקנות בטלוויזיה דרך ADB כדי למצוא את דגם הטלוויזיה התואם ביותר?"</string>
+    <string name="cyt_one_model_kept">"דגם 1 נשמר (%1$s) · לחץ להורדת הכול"</string>
+    <string name="cyt_reenable_model_packages_empty">"הפעל מחדש את כל החבילות ב-"</string>
+    <string name="cyt_restore_model_confirmation_empty">"לא נמצאה רשימה שמורה של אפליקציות מושבתות.\\n\\nהשחזור ישתמש בדגם הטלוויזיה שבחרת () ויפעיל מחדש את %2$s החבילות שלו דרך ADB."</string>
+    <string name="cyt_restore_selected_model_empty">"שחזור פרופיל הדגם הנבחר ( — %2$s חבילות)"</string>
+    <string name="cyt_select_apps_for_model_empty">"בחירת אפליקציות להשבתה —  (נמצאו %2$s)"</string>
+    <string name="cyt_selected_model_empty">"דגם נבחר: "</string>
+    <string name="folder_shuffle_enabled_empty">"ערבוב תיקייה הופעל: "</string>
+    <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some">"מסך הבית של ממיר Amlogic OEM — זהירות: השבתה עלולה לגרום ללולאת אתחול (bootloop) בחלק מהמכשירים; נסה קודם \'הגדר כברירת מחדל + הפעלה באתחול\'"</string>
+    <string name="lock_folder_shuffle_enabled_empty">"ערבוב תיקיית מסך הנעילה הופעל: "</string>
+    <string name="message_all_1_s_tv_models">"כל %1$s דגמי הטלוויזיה"</string>
+    <string name="message_browse_search_all_1_s_tv_models">"📋 עיון / חיפוש בכל %1$s דגמי הטלוויזיה"</string>
+    <string name="message_connected_paired_port_1_s_open">"מחובר ומותאם (פורט %1$s פתוח)"</string>
+    <string name="message_could_not_download_cleanyourtv_from_github_1_s">"לא ניתן להוריד את CleanYourTV מ-GitHub.\\n\\n%1$s"</string>
+    <string name="message_deleting_unnecessary_model_files_1_s_2_s">"מוחק קובצי דגמים מיותרים… (%1$s / %2$s)"</string>
+    <string name="message_downloaded_1_s_tv_models_ready">"הורדה הושלמה (%1$s דגמי טלוויזיה מוכנים)"</string>
+    <string name="message_downloading_to_download_folder_1_s">"מוריד לתיקיית ההורדות… (%1$s)"</string>
+    <string name="message_persistent_adb_mode_keep_port_1_s_open">"מצב ADB קבוע (שמור פורט %1$s פתוח)"</string>
+    <string name="message_port_1_s_open_ready_to_pair">"פורט %1$s פתוח · מוכן להתאמה"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and">"סורק חבילות מערכת מותקנות דרך ADB ומשווה מול %1$s דגמי טלוויזיה…"</string>
+    <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ קובצי הטלוויזיה שנבחרו חסרים (%1$s) — הורד שוב את CleanYourTV"</string>
+    <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"דגם הטלוויזיה שנבחר:\\n%1$s\\n\\nהאם למחוק את שאר קובצי הדגמים המיותרים של CleanYourTV כדי לפנות שטח אחסון?"</string>
+    <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"מחלץ דגמי טלוויזיה בתיקיית ההורדות… (%1$s קבצים)"</string>
+    <string name="message_update_signature_mismatch">"העדכון שהורד (v%1$s) חתום במפתח שונה מהאפליקציה המותקנת אצלך.\\n\\nמערכת Android מחייבת הסרת התקנה לפני החלפת חתימה. להתקנה, גבה את ההגדרות שלך תחת הגדרות -&gt; גיבוי ושחזור, ולאחר מכן התקן מחדש."</string>
+    <string name="power_service_desc">"מאפשר ל-tvOS Launcher מאת techgenius למפות מחדש כפתורי שלט, לפתוח את שכבת לוח הבקרה מעל כל אפליקציה, להעביר את הטלוויזיה למצב שינה (כיבוי, טיימר שינה) ולסגור אפליקציות ברקע."</string>
+    <string name="scene_gradient_aurora">"@string/wallpaper_aurora"</string>
+    <string name="scene_photo_tessellated">"@string/wallpaper_tessellated_pavement"</string>
+    <string name="search_keywords_input">"קלט מקור כניסה hdmi av טלוויזיה"</string>
+    <string name="search_keywords_tv_settings">"הגדרות מערכת מכשיר"</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5">"תצוגת מזג אוויר קטנה במסך הבית עם תחזית ל-5 ימים (מסנכרנת גם את מיקום זמני התפילה)."</string>
+    <string name="text_added_custom_wallpaper_s" formatted="false">"נוסף טפט מותאם אישית מס׳ %s."</string>
+    <string name="text_all_disabled_s" formatted="false">"כל המושבתים (%s)"</string>
+    <string name="text_all_s" formatted="false">"הכול (%s)"</string>
+    <string name="text_always_on">"פועל תמיד"</string>
+    <string name="text_android_power_menu">"תפריט כיבוי של Android"</string>
+    <string name="text_android_power_menu_shutdown_reboot_stand">"תפריט כיבוי של Android (כיבוי / אתחול / המתנה)"</string>
+    <string name="text_apps_using_nuvio">"אפליקציות המשתמשות ב-Nuvio"</string>
+    <string name="text_automatically_follows_your_weather_locat">"עוקב אוטומטית אחר מיקום מזג האוויר שלך"</string>
+    <string name="text_bluetooth">"Bluetooth"</string>
+    <string name="text_by_default_live_news_automatically_syncs">"כברירת מחדל, חדשות חיות מסונכרנות אוטומטית עם שפת הלאנצ׳ר שנבחרה. בחירת מדינה למעלה עוקפת הגדרה זו עבור ווידג׳ט החדשות."</string>
+    <string name="text_by_default_prayer_times_syncs_with_the_w">"כברירת מחדל, זמני התפילה מסתנכרנים עם מיקום מזג האוויר שנבחר בהגדרה הראשונית או בהגדרות מזג האוויר. חפש או בחר עיר למעלה כדי להגדיר מיקום נפרד לזמני התפילה."</string>
+    <string name="text_city_or_country_e_g_istanbul_london">"עיר או מדינה, לדוגמה איסטנבול, לונדון"</string>
+    <string name="text_clean_up_space">"לפנות מקום?"</string>
+    <string name="text_cleaning_up_files">"מנקה קבצים…"</string>
+    <string name="text_cleanyourtv_downloaded_to_download_folde">"CleanYourTV הורד לתיקיית ההורדות."</string>
+    <string name="text_cleanyourtv_files_missing">"⚠️ קובצי CleanYourTV חסרים"</string>
+    <string name="text_country">"מדינה"</string>
+    <string name="text_dashboard_widgets">"ווידג׳טים בלוח המחוונים"</string>
+    <string name="text_default_screen_off">"ברירת מחדל (כיבוי מסך)"</string>
+    <string name="text_depth_effect_foreground_png">"קדמת אפקט עומק (PNG) #"</string>
+    <string name="text_depth_effect_foreground_removed">"קדמת אפקט העומק הוסרה."</string>
+    <string name="text_depth_effect_foreground_updated">"קדמת אפקט העומק עודכנה."</string>
+    <string name="text_download_all_tv_models_again">"להוריד שוב את כל דגמי הטלוויזיה?"</string>
+    <string name="text_download_cleanyourtv_first">"יש להוריד תחילה את CleanYourTV"</string>
+    <string name="text_download_cleanyourtv_now">"הורד את CleanYourTV כעת"</string>
+    <string name="text_download_cleanyourtv_required">"נדרשת הורדת CleanYourTV"</string>
+    <string name="text_download_failed">"ההורדה נכשלה"</string>
+    <string name="text_downloading_cleanyourtv">"מוריד את CleanYourTV…"</string>
+    <string name="text_downloading_to_download_folder">"מוריד לתיקיית ההורדות…"</string>
+    <string name="text_enable_accessibility_service_in_settings">"הפעל את שירות הנגישות בהגדרות כדי לפתוח את תפריט הכיבוי של Android"</string>
+    <string name="text_enter_any_club_or_national_team">"הזן שם מועדון או נבחרת לאומית…"</string>
+    <string name="text_filter_all_matches">"סינון: כל המשחקים"</string>
+    <string name="text_filter_favorites">"סינון: ★ מועדפים"</string>
+    <string name="text_hide_inputs_or_change_name_of_hdmi_tv_in">"הסתר כניסות או שנה שמות של כניסות HDMI וטלוויזיה ›"</string>
+    <string name="text_home_screen_search_shortcut">"קיצור דרך לחיפוש במסך הבית"</string>
+    <string name="text_installed_system_launchers_on_this_tv_s" formatted="false">"לאנצ׳רים מובנים המותקנים בטלוויזיה זו (%s)"</string>
+    <string name="text_link_nuvio_forks_like_nuvio_native_legac">"קשר גרסאות משנה של Nuvio (כגון Nuvio Native Legacy) המחוברות לאותו חשבון Nuvio. אריח הדוק שלהן יציג את \'המשך צפייה\' של Nuvio, והחיפוש יפתח בהן כותרים."</string>
+    <string name="text_live_news_headlines">"כותרות חדשות חיות"</string>
+    <string name="text_loading_cricket_scores">"טוען תוצאות קריקט…"</string>
+    <string name="text_loading_imdb_top">"טוען דירוגי IMDb Top…"</string>
+    <string name="text_loading_top_headlines">"טוען כותרות ראשיות…"</string>
+    <string name="text_loading_tv_models">"טוען דגמי טלוויזיה…"</string>
+    <string name="text_location_mode">"מצב מיקום"</string>
+    <string name="text_next_b8f003">"הבא: "</string>
+    <string name="text_no_keep_all">"לא, שמור הכול"</string>
+    <string name="text_no_matching_city_or_country_found">"לא נמצאה עיר או מדינה תואמת."</string>
+    <string name="text_no_upcoming_or_live_matches_found_for_yo">"לא נמצאו משחקים קרובים או חיים עבור הקבוצות המועדפות שלך."</string>
+    <string name="text_none_choose_png">"ללא — בחר PNG ›"</string>
+    <string name="text_not_downloaded_tap_to_download">"לא הורד · לחץ להורדה ›"</string>
+    <string name="text_official_app">"אפליקציה רשמית"</string>
+    <string name="text_only_your_currently_selected_tv_model_is">"רק דגם הטלוויזיה שנבחר כעת נשמר בתיקיית ההורדות.\\n\\nהאם ברצונך להוריד שוב את כל דגמי CleanYourTV כדי לבחור דגם טלוויזיה אחר?"</string>
+    <string name="text_open_settings">"פתח הגדרות"</string>
+    <string name="text_persistent_adb_mode_required">"נדרש מצב ADB קבוע"</string>
+    <string name="text_please_download_cleanyourtv_first_it_wil">"יש להוריד תחילה את CleanYourTV. הגרסה העדכנית תורד לתיקיית ההורדות ותחלץ את פרופילי הטלוויזיה."</string>
+    <string name="text_popular_cities">"ערים פופולריות"</string>
+    <string name="text_power_menu">"תפריט כיבוי"</string>
+    <string name="text_prayer_times_location_01fe75">"מיקום זמני תפילה"</string>
+    <string name="text_prayer_times_location_3a3188">"מיקום זמני תפילה"</string>
+    <string name="text_preparing_download_folder">"מכין את תיקיית ההורדות…"</string>
+    <string name="text_preparing_to_clean_up_unnecessary_files">"מתכונן לניקוי קבצים מיותרים…"</string>
+    <string name="text_preparing_uninstall">"מתכונן להסרת התקנה…"</string>
+    <string name="text_press_ok_to_select_this_city">"לחץ OK לבחירת עיר זו"</string>
+    <string name="text_press_ok_to_select_this_country">"לחץ OK לבחירת מדינה זו"</string>
+    <string name="text_recent_apps_manager_cannot_clear_apps_wh">"מנהל האפליקציות האחרונות אינו יכול לנקות אפליקציות כאשר מצב ADB מאובטח פעיל.\\n\\nהפעל מצב ADB קבוע בנתיב הגדרות › מתקדם › מצב פעולת ADB כדי להשתמש בתכונת האפליקציות האחרונות."</string>
+    <string name="text_refresh_scores">"רענן תוצאות"</string>
+    <string name="text_remove_foreground_cutout">"הסר חיתוך קדמי"</string>
+    <string name="text_restore_apps_launchers_first">"שחזר אפליקציות ולאנצ׳רים תחילה"</string>
+    <string name="text_restore_debloated_apps_disabled_launcher">"שחזר אפליקציות שהוסרו ולאנצ׳רים מושבתים, בטל הרשאות והסר התקנה ›"</string>
+    <string name="text_retry">"נסה שוב"</string>
+    <string name="text_revoking_all_permissions_and_opening_and">"מבטל את כל ההרשאות ופותח את מסך הסרת ההתקנה של Android…"</string>
+    <string name="text_s_active_s_found" formatted="false">"%s פעילים / %s נמצאו ›"</string>
+    <string name="text_scroll_for_more">"גלול לעוד ›"</string>
+    <string name="text_search_city_or_country_65bcc6">"חיפוש עיר או מדינה"</string>
+    <string name="text_search_city_or_country_96234e">"חפש עיר או מדינה…"</string>
+    <string name="text_search_city_or_country_e_g_istanbul_lond">"חפש עיר או מדינה (לדוגמה איסטנבול, לונדון)…"</string>
+    <string name="text_search_failed_check_internet_connection">"החיפוש נכשל. בדוק את החיבור לאינטרנט."</string>
+    <string name="text_seconds_344f8a">"שניות"</string>
+    <string name="text_select_transparent_png_foreground">"בחר קדמת PNG שקופה"</string>
+    <string name="text_set_png_cutout">"מוגדר (חיתוך PNG) ›"</string>
+    <string name="text_settings_602_scan_641">"הגדרות (#602 · סריקה 641)"</string>
+    <string name="text_show_native_android_shutdown_reboot_and">"הצג את תפריט הכיבוי, האתחול וההמתנה המובנה של Android"</string>
+    <string name="text_skip_restore_continue">"דלג על שחזור והמשך"</string>
+    <string name="text_sources_input_602_scan_757">"מקורות / קלט (#602 · סריקה 757)"</string>
+    <string name="text_suggested">"מוצע"</string>
+    <string name="text_sync_with_weather">"סנכרן עם מזג האוויר"</string>
+    <string name="text_sync_with_weather_location">"סנכרן עם מיקום מזג האוויר"</string>
+    <string name="text_tip_press_and_hold_ok_on_any_widget_on_t">"טיפ: לחץ לחיצה ארוכה על OK בכל ווידג׳ט במסך הבית כדי לפתוח את התפריט שלו להזזה (סידור מחדש) או להשבתה."</string>
+    <string name="text_top_movies_web_series">"סרטים וסדרות רשת מובילים"</string>
+    <string name="text_top_right_search_shortcut">"קיצור דרך לחיפוש בפינה הימנית העליונה"</string>
+    <string name="text_turn_off_screen_put_tv_to_sleep">"כבה מסך / העבר טלוויזיה למצב שינה"</string>
+    <string name="text_update_signature_mismatch">"אי-התאמת חתימת עדכון"</string>
+    <string name="text_update_signature_mismatch_cannot_update">"אי-התאמת חתימת עדכון: לא ניתן לעדכן במקום."</string>
+    <string name="text_web_series">"סדרות רשת"</string>
+    <string name="text_wi_fi">"Wi-Fi"</string>
+    <string name="text_yes_delete_unnecessary_files">"כן, מחק קבצים מיותרים"</string>
+    <string name="text_your_selected_tv_model_s_files_in_the_do">"הקבצים של דגם הטלוויזיה שבחרת בתיקיית ההורדות נמחקו.\\n\\nהאם ברצונך להוריד שוב את CleanYourTV כדי להמשיך?"</string>
+    <string name="uninstall_restore_permissions_explanation">"לפני הסרת ההתקנה של tvOS Launcher:\\n\\n1. טען / הפעל מחדש אפליקציות שהוסרו ולאנצ׳רים מובנים מושבתים כדי שלטלוויזיה יהיה מסך בית תקין.\\n2. בטל אוטומטית את כל ההרשאות המיוחדות של tvOS Launcher (נגישות, שמירה פעילה, תפקיד מסך בית ברירת מחדל) כדי ש-Android יוכל להסיר את ההתקנה בצורה תקינה.\\n3. פתח את מסך הסרת ההתקנה של Android עבור tvOS Launcher.\\n\\nכיצד ברצונך להמשיך?"</string>
+    <string name="unit_row_one">"שורה"</string>
+    <string name="unit_row_other">"שורות"</string>
+    <string name="widget_cleanup_cleaning">"מנקה…"</string>
+    <string name="widget_cleanup_free_short">"%1$s פנוי"</string>
+    <string name="widget_cleanup_freed_mb">"פונו %1$d MB"</string>
+    <string name="widget_cleanup_optimized">"הזיכרון ממוטב"</string>
+    <string name="widget_cleanup_tap_clean">"לחץ OK לניקוי הזיכרון"</string>
+    <string name="widget_cleanup_title">"ניקוי זיכרון"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
 </resources>

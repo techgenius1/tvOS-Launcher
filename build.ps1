@@ -31,10 +31,22 @@ New-Item -ItemType Directory -Force -Path "build\gen", "build\classes", "build\d
 & "$BT\aapt2.exe" compile --dir res -o build\res.zip
 if ($LASTEXITCODE -ne 0) { throw "aapt2 compile failed" }
 
-& "$BT\aapt2.exe" link -o build\unsigned.apk -I "$JAR" --manifest AndroidManifest.xml `
+& "$BT\aapt2.exe" link -o build\linked.apk -I "$JAR" --manifest AndroidManifest.xml `
     --java build\gen --min-sdk-version 23 --target-sdk-version 34 `
-    --version-code 17 --version-name "2.2.5" build\res.zip
+    --version-code 18 --version-name "2.3.0" build\res.zip
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
+
+# Preserve dynamic getIdentifier() drawable names (provider_*) while collapsing long string key names
+$keepLines = @()
+Get-ChildItem -Recurse -File -Path res -Filter "provider_*" -ErrorAction SilentlyContinue | ForEach-Object {
+    $keepLines += "drawable/$($_.BaseName)#no_collapse"
+}
+$keepLines | Set-Content -Encoding ascii build\aapt2_keep.cfg
+
+& "$BT\aapt2.exe" optimize -o build\unsigned.apk `
+    --collapse-resource-names --shorten-resource-paths `
+    --resources-config-path build\aapt2_keep.cfg build\linked.apk
+if ($LASTEXITCODE -ne 0) { throw "aapt2 optimize failed" }
 
 $javaFiles = Get-ChildItem -Recurse -Path src, build\gen -Filter "*.java" | Select-Object -ExpandProperty FullName
 $javaFiles | Out-File -Encoding ascii build\sources.txt

@@ -10,6 +10,8 @@
     <string-array name="welcome_greetings" translatable="false">
         <item>"Welcome"</item>
         <item>"Hoş Geldiniz"</item>
+        <item>"Ласкаво просимо"</item>
+        <item>"Добро пожаловать"</item>
         <item>"Välkommen"</item>
         <item>"स्वागत है"</item>
         <item>"স্বাগতম"</item>
@@ -279,7 +281,6 @@
     <string name="text_clear_aeec76" formatted="false">"Clear"</string>
     <string name="text_clear_all_remapped_buttons" formatted="false">"Clear all remapped buttons"</string>
     <string name="text_clear_continue_watching_history" formatted="false">"Clear Continue Watching history"</string>
-    <string name="text_clear_d47414" formatted="false">"clear"</string>
     <string name="text_clear_filter" formatted="false">"Clear filter"</string>
     <string name="text_clear_filter_show_all" formatted="false">"Clear filter (Show all)"</string>
     <string name="text_clock_alignment" formatted="false">"Clock alignment"</string>
@@ -535,7 +536,6 @@
     <string name="text_i_understand_open_manual_debloat" formatted="false">"I Understand — Open Manual Debloat"</string>
     <string name="text_images" formatted="false">"images"</string>
     <string name="text_images_videos_and_webpages_sent_from_any" formatted="false">"Images, videos and webpages sent from any phone or computer on the same Wi-Fi. For everyone on this TV."</string>
-    <string name="text_in_app_results" formatted="false">"In-App Results"</string>
     <string name="text_in_control_center_needs_location_access" formatted="false">"In Control Center (needs location access)"</string>
     <string name="text_included_in_rotation" formatted="false">"Included in rotation"</string>
     <string name="text_indigo" formatted="false">"Indigo"</string>
@@ -556,13 +556,11 @@
     <string name="text_keep_alive_disabled" formatted="false">"Keep Alive disabled."</string>
     <string name="text_keep_alive_enabled" formatted="false">"Keep Alive enabled."</string>
     <string name="text_keep_screen_awake" formatted="false">"Keep Screen Awake"</string>
-    <string name="text_keep_typing_to_search_movies_and_shows" formatted="false">"Keep typing to search movies and shows"</string>
     <string name="text_keeps_network_adb_enabled_for_cleanyourt" formatted="false">"Keeps network ADB enabled for CleanYourTV debloating (Note: leaves port 5555 open on LAN)"</string>
     <string name="text_key" formatted="false">"Key: "</string>
     <string name="text_l" formatted="false">"L:"</string>
     <string name="text_language" formatted="false">"Language"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Language, weather, scenes, apps and people"</string>
-    <string name="text_larger_dock_extra_apps_automatically_mov" formatted="false">"Larger dock — extra apps automatically move to Other apps if needed"</string>
     <string name="text_last_channel" formatted="false">"Last Channel"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Launch automatically on system boot"</string>
     <string name="text_left" formatted="false">"Left"</string>
@@ -693,7 +691,6 @@
     <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OK to open  ·  Hold OK to restore"</string>
     <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"OK to open  ·  Hold OK to restore  ·  Back to go back"</string>
     <string name="text_ok_to_switch_or_edit" formatted="false">"OK to switch or edit"</string>
-    <string name="legacy_he_on_prefix" formatted="false">"On "</string>
     <string name="text_on_default" formatted="false">"On (Default)"</string>
     <string name="status_on" formatted="false">"On"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"On Google TV, if you disable setupwraith, make sure your Wi-Fi network was re-added in Wi-Fi Settings."</string>
@@ -743,7 +740,6 @@
     <string name="text_people_c31d4d" formatted="false">"PEOPLE"</string>
     <string name="text_permission_status" formatted="false">"PERMISSION STATUS"</string>
     <string name="text_permissions_granted_adb_closed" formatted="false">"Permissions Granted &amp; ADB Closed"</string>
-    <string name="text_persistent_adb_mode_keep_network_adb_ope" formatted="false">"Persistent ADB Mode — Keep Network ADB Open (Optional)"</string>
     <string name="text_persistent_adb_mode_required" formatted="false">"Persistent ADB Mode Required"</string>
     <string name="text_persistent_adb_mode_selected_port_5555_s" formatted="false">"Persistent ADB Mode selected — Port 5555 stays open for CleanYourTV &amp; ADB tools."</string>
     <string name="text_persistent_adb_setup" formatted="false">"Persistent ADB Setup"</string>
@@ -906,7 +902,6 @@
     <string name="text_screensaver" formatted="false">"Screensaver"</string>
     <string name="text_scroll_for_more" formatted="false">"Scroll for more ›"</string>
     <string name="text_search_946f53" formatted="false">"Search"</string>
-    <string name="text_search_apps_movies_and_shows" formatted="false">"Search apps, movies and shows"</string>
     <string name="text_search_button" formatted="false">"Search Button"</string>
     <string name="text_search_by_name" formatted="false">"Search by name"</string>
     <string name="text_search_city_or_country_65bcc6" formatted="false">"Search City or Country"</string>
@@ -916,7 +911,6 @@
     <string name="text_search_failed_check_internet_connection" formatted="false">"Search failed. Check internet connection."</string>
     <string name="text_search_filter_by_brand_or_model" formatted="false">"🔍 Search / Filter by brand or model…"</string>
     <string name="text_search_for_a_city_or_town" formatted="false">"Search for a city or town…"</string>
-    <string name="text_search_in_apps" formatted="false">"Search in Apps"</string>
     <string name="text_search_tv_model_or_brand" formatted="false">"Search TV Model or Brand"</string>
     <string name="text_searching" formatted="false">"Searching…"</string>
     <string name="text_seconds_344f8a" formatted="false">"seconds"</string>
@@ -992,7 +986,6 @@
     <string name="text_smaller_more_compact_dock" formatted="false">"Smaller, more compact dock"</string>
     <string name="text_sound" formatted="false">"Sound"</string>
     <string name="text_sources_input_602_scan_757" formatted="false">"Sources / Input (#602 · Scan 757)"</string>
-    <string name="text_space" formatted="false">"space"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"Standard Apple tvOS dock size"</string>
     <string name="text_start" formatted="false">"Start ›"</string>
     <string name="text_start_with_the_tv" formatted="false">"Start with the TV"</string>
@@ -1070,7 +1063,6 @@
     <string name="text_tv_speakers" formatted="false">"TV Speakers"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher will launch immediately on system boot."</string>
     <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"tvOS Launcher works best as the home screen. Allow these once; anything this TV doesn't support is skipped."</string>
-    <string name="text_type_to_search_your_apps_settings_movies" formatted="false">"Type to search your apps, settings, movies and shows"</string>
     <string name="text_unexpected_server_error" formatted="false">"Unexpected server error"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"Uninstall"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"UNINSTALL"</string>
@@ -1335,7 +1327,6 @@
     <string name="settings_restore_from_download" formatted="false">"Restore from Download/%1$s"</string>
     <string name="settings_restore_from_folder" formatted="false">"Restore from this folder (%1$s)"</string>
     <string name="uninstall_restore_permissions_explanation" formatted="false">"Before uninstalling tvOS Launcher:\n\n1. Reload / re-enable any debloated apps and disabled system launchers so your TV has a working stock home screen.\n2. Automatically revoke all tvOS Launcher special permissions (Accessibility, Keep Alive, Default Home role) so Android can uninstall cleanly.\n3. Open the Android app uninstall screen for tvOS Launcher.\n\nHow would you like to proceed?"</string>
-    <string name="dock_size_changed" formatted="false">"Dock size set to %1$s%%."</string>
     <string name="cyt_restore_saved_confirmation" formatted="false">"Found saved disabled-app data (%1$s packages).\n\nRe-enable all %1$s saved packages over ADB?"</string>
     <string name="folder_shuffle_enabled" formatted="false">"Folder shuffle enabled: %1$s"</string>
     <string name="folder_shuffle_enabled_empty" formatted="false">"Folder shuffle enabled: "</string>
@@ -1389,183 +1380,7 @@
     <string name="profile_name_kids" formatted="false">"Kids"</string>
     <string name="profile_name_person" formatted="false">"Person %1$s"</string>
     <string name="profile_name_profile" formatted="false">"Profile %1$s"</string>
-    <string name="legacy_error_choose_action_403e2eb1f6" formatted="false">" - Choose Action"</string>
-    <string name="legacy_error_active_2a222bd79b" formatted="false">" active"</string>
-    <string name="legacy_error_found_710b0411e0" formatted="false">" found"</string>
-    <string name="legacy_error_free_ccebf23d24" formatted="false">" free"</string>
-    <string name="legacy_error_minute_e00000d893" formatted="false">" minute"</string>
-    <string name="legacy_error_d_pad_navigation_ok_and_back_are_ke_64801f9ee7" formatted="false">"(D-pad navigation, OK and Back are kept for normal navigation.)"</string>
-    <string name="legacy_error_add_a_person_309e22dac5" formatted="false">"+ Add a person"</string>
-    <string name="legacy_error_add_new_button_to_remap_bbc1125205" formatted="false">"+ Add new button to remap"</string>
-    <string name="legacy_error_a_small_weather_display_on_home_wit_19aaf9e964" formatted="false">"A small weather display on Home, with a 5-day forecast."</string>
-    <string name="legacy_error_adb_permissions_451adb98f2" formatted="false">"ADB &amp; PERMISSIONS"</string>
-    <string name="legacy_error_applications_fa3dec2685" formatted="false">"APPLICATIONS"</string>
-    <string name="legacy_error_accessories_b08648dbd6" formatted="false">"Accessories"</string>
-    <string name="legacy_error_automatic_d461a493a3" formatted="false">"Automatic"</string>
-    <string name="legacy_error_automatic_setup_d8ce96413f" formatted="false">"Automatic Setup"</string>
-    <string name="legacy_error_avatar_color_7c73323031" formatted="false">"Avatar Color"</string>
-    <string name="legacy_error_avatar_color_87f835ea14" formatted="false">"Avatar color…"</string>
-    <string name="legacy_error_build_in_actions_e2a57ada34" formatted="false">"BUILD-IN ACTIONS"</string>
-    <string name="legacy_error_blurry_current_content_blur_4a1054836b" formatted="false">"Blurry (Current content blur)"</string>
-    <string name="legacy_error_button_mapper_service_516a7641b3" formatted="false">"Button Mapper service"</string>
-    <string name="legacy_error_change_what_this_button_opens_0c7956f2f7" formatted="false">"Change what this button opens…"</string>
-    <string name="legacy_error_check_permissions_4f4ffcde63" formatted="false">"Check Permissions"</string>
-    <string name="legacy_error_checking_github_releases_for_the_la_70ea1523c9" formatted="false">"Checking GitHub releases for the latest version…"</string>
-    <string name="legacy_error_checking_for_updates_3bbfc1bb9d" formatted="false">"Checking for Updates"</string>
-    <string name="legacy_error_choose_a_look_b0197fc035" formatted="false">"Choose a look"</string>
-    <string name="legacy_error_choose_how_to_grant_permissions_bce1ef190d" formatted="false">"Choose how to grant permissions"</string>
-    <string name="legacy_error_choose_icon_for_8ffffe2f45" formatted="false">"Choose icon for "</string>
-    <string name="legacy_error_choose_new_icon_file_51b8d338e7" formatted="false">"Choose new icon file…"</string>
-    <string name="legacy_error_choose_new_image_4e083a8186" formatted="false">"Choose new image…"</string>
-    <string name="legacy_error_city_name_e_g_instanbul_f4d0c7eac7" formatted="false">"City name, e.g. Instanbul"</string>
-    <string name="legacy_error_city_name_e_g_instanbul_8632013492" formatted="false">"City name, e.g. Instanbul…"</string>
-    <string name="legacy_error_classic_top_shelf_content_d32fd61430" formatted="false">"Classic Top Shelf content"</string>
-    <string name="legacy_error_classic_background_e6c62ea46d" formatted="false">"Classic background"</string>
-    <string name="legacy_error_clean_5137c8760c" formatted="false">"Clean"</string>
-    <string name="legacy_error_cleanyourtv_beta_runs_the_cleanyour_36754ded33" formatted="false">"CleanYourTV (Beta) runs the CleanYourTV debloat profiles directly on your TV over Local ADB without needing a PC. Choose your TV model (or scan by installed system app packages), pick which bloatware and telemetry apps to disable, and restore them anytime with one tap."</string>
-    <string name="legacy_error_cleaned_b8fa1c69b2" formatted="false">"Cleaned · "</string>
-    <string name="legacy_error_clear_all_button_mappings_05b5f94a5b" formatted="false">"Clear all button mappings"</string>
-    <string name="legacy_error_clock_style_2020700db5" formatted="false">"Clock style"</string>
-    <string name="legacy_error_connected_paired_port_5555_open_96f4110956" formatted="false">"Connected &amp; Paired (Port 5555 Open)"</string>
-    <string name="legacy_error_control_panel_background_4e3133c08f" formatted="false">"Control Panel background"</string>
-    <string name="legacy_error_could_not_decode_image_file_9aeb05d774" formatted="false">"Could not decode image file"</string>
-    <string name="legacy_error_could_not_reach_github_releases_ple_f56e67ee43" formatted="false">"Could not reach GitHub Releases. Please check your internet connection."</string>
-    <string name="legacy_error_current_version_v_b7f8adcdff" formatted="false">"Current version: v"</string>
-    <string name="legacy_error_custom_2_6270e7f85a" formatted="false">"Custom 2"</string>
-    <string name="legacy_error_custom_3_e4222ac6d8" formatted="false">"Custom 3"</string>
-    <string name="legacy_error_custom_4_b20dec98ad" formatted="false">"Custom 4"</string>
-    <string name="legacy_error_custom_5_6db5ba8e39" formatted="false">"Custom 5"</string>
-    <string name="legacy_error_default_icon_restored_4651574a02" formatted="false">"Default icon restored"</string>
-    <string name="legacy_error_delete_profile_47311af432" formatted="false">"Delete profile"</string>
-    <string name="legacy_error_disable_stock_tv_launcher_tcl_phili_b3988da24a" formatted="false">"Disable Stock TV Launcher (TCL / Philips / Google TV)"</string>
-    <string name="legacy_error_download_install_680ffe96e7" formatted="false">"Download &amp; Install"</string>
-    <string name="legacy_error_downloading_latest_apk_from_github_9a141b483e" formatted="false">"Downloading latest APK from GitHub…"</string>
-    <string name="legacy_error_dynamic_b6ee7b3e8d" formatted="false">"Dynamic"</string>
-    <string name="legacy_error_each_tv_brand_uses_different_packag_ec560b3b62" formatted="false">"Each TV brand uses different package and activity names for Wi-Fi, Bluetooth, Sound, and Inputs. Choose an app and then pick the exact activity to launch from the Control Panel (and from the Inputs app on the dock)."</string>
-    <string name="legacy_error_each_person_gets_their_own_pinned_a_350015e5c6" formatted="false">"Each person gets their own pinned apps and Continue Watching list."</string>
-    <string name="legacy_error_easy_setup_automatic_via_adb_3f7a6b2155" formatted="false">"Easy Setup (Automatic via ADB)"</string>
-    <string name="legacy_error_enable_5342e09f27" formatted="false">"Enable"</string>
-    <string name="legacy_error_enable_tvos_launcher_in_android_tv__63d54093cc" formatted="false">"Enable tvOS Launcher in Android TV Accessibility Settings so remapped remote buttons and the Control Panel overlay work over any app."</string>
-    <string name="legacy_error_enabled_92c1cdfdf4" formatted="false">"Enabled"</string>
-    <string name="legacy_error_fewer_apps_cfd46af9c4" formatted="false">"Fewer apps"</string>
-    <string name="legacy_error_glass_82c268188c" formatted="false">"Glass"</string>
-    <string name="legacy_error_grant_all_via_adb_320e08a9da" formatted="false">"Grant All via ADB"</string>
-    <string name="legacy_error_grant_permissions_now_859526e49d" formatted="false">"Grant Permissions Now"</string>
-    <string name="legacy_error_grant_permissions_one_by_one_manual_b5cbe865ab" formatted="false">"Grant permissions one by one manually"</string>
-    <string name="legacy_error_grant_storage_permission_76e254101d" formatted="false">"Grant storage permission"</string>
-    <string name="legacy_error_grant_19c1380d8a" formatted="false">"Grant ›"</string>
-    <string name="legacy_error_grants_all_required_permissions_aut_811773c2f1" formatted="false">"Grants all required permissions automatically at once"</string>
-    <string name="legacy_error_home_dashboard_5531ff6113" formatted="false">"HOME DASHBOARD"</string>
-    <string name="legacy_error_heavy_snow_0e40289d61" formatted="false">"Heavy Snow"</string>
-    <string name="legacy_error_hidden_from_dock_press_ok_to_show_1290340827" formatted="false">"Hidden from dock · press OK to show"</string>
-    <string name="legacy_error_hide_from_all_apps_f82d9040ea" formatted="false">"Hide from All Apps"</string>
-    <string name="legacy_error_home_system_7ed5ca2145" formatted="false">"Home &amp; System"</string>
-    <string name="legacy_error_home_dashboard_d1e758408c" formatted="false">"Home Dashboard"</string>
-    <string name="legacy_error_home_dashboard_widgets_1149c5b41e" formatted="false">"Home Dashboard widgets…"</string>
-    <string name="legacy_error_home_screen_a9bd313674" formatted="false">"Home Screen"</string>
-    <string name="legacy_error_humidity_46819ccb5e" formatted="false">"Humidity"</string>
-    <string name="legacy_error_installing_update_29e74e90ba" formatted="false">"Installing update…"</string>
-    <string name="legacy_error_keep_alive_194eed9348" formatted="false">"KEEP ALIVE"</string>
-    <string name="legacy_error_keep_alive_auto_repair_permissions_64dec5b4f2" formatted="false">"Keep Alive (Auto-repair permissions)"</string>
-    <string name="legacy_error_keep_watching_fea850b766" formatted="false">"Keep watching"</string>
-    <string name="legacy_error_latest_github_version_v_81c9e53520" formatted="false">"Latest GitHub version: v"</string>
-    <string name="legacy_error_listen_for_a_remote_key_press_b07b1c60a5" formatted="false">"Listen for a remote key press"</string>
-    <string name="legacy_error_loading_matches_ad34faae05" formatted="false">"Loading matches…"</string>
-    <string name="legacy_error_loading_titles_be1d486f11" formatted="false">"Loading titles…"</string>
-    <string name="legacy_error_look_and_scenes_d899765a88" formatted="false">"Look and scenes"</string>
-    <string name="legacy_error_manual_permissions_bbed716e43" formatted="false">"Manual Permissions"</string>
-    <string name="legacy_error_mode_2_hy320_projector_ef5ee01ce9" formatted="false">"Mode 2 (Hy320 / Projector)"</string>
-    <string name="legacy_error_mode_2_hy320_projector_audioservice_60a1cd7cd6" formatted="false">"Mode 2 — HY320 / Projector (AudioService &amp; IR pulse-birst mode)"</string>
-    <string name="legacy_error_mode_persistent_adb_setup_keep_adb__df15d3c67c" formatted="false">"Mode: Persistent ADB Setup (keep ADB Open)"</string>
-    <string name="legacy_error_modern_eef6c7f6dd" formatted="false">"Modern"</string>
-    <string name="legacy_error_more_apps_2216905b85" formatted="false">"More Apps"</string>
-    <string name="legacy_error_more_apps_ea224e3aeb" formatted="false">"More apps"</string>
-    <string name="legacy_error_most_watched_68c54c41e7" formatted="false">"Most Watched"</string>
-    <string name="legacy_error_move_left_in_dock_d545778104" formatted="false">"Move left in dock"</string>
-    <string name="legacy_error_move_right_in_dock_b44019a1fc" formatted="false">"Move right in dock"</string>
-    <string name="legacy_error_next_wallpaper_324bb3e2c2" formatted="false">"Next Wallpaper"</string>
-    <string name="legacy_error_no_recent_apps_6337834ebc" formatted="false">"No recent apps"</string>
-    <string name="legacy_error_no_screensaver_or_skleep_while_pres_f11df8428e" formatted="false">"No screensaver or skleep while presenting"</string>
-    <string name="legacy_error_not_paired_adb_off_0b378808e9" formatted="false">"Not paired (ADB off)"</string>
-    <string name="legacy_error_output_b2439bcb8d" formatted="false">"Output"</string>
-    <string name="legacy_error_presentation_classic_shelf_9e32077c30" formatted="false">"PRESENTATION &amp;CLASSIC SHELF"</string>
-    <string name="legacy_error_profiles_3e77bfe515" formatted="false">"PROFILES"</string>
-    <string name="legacy_error_paired_ready_2379bb9b76" formatted="false">"Paired &amp; Ready"</string>
-    <string name="legacy_error_pin_to_home_db029e6fe7" formatted="false">"Pin to Home"</string>
-    <string name="legacy_error_port_5555_open_ready_to_pair_59e62f7f6c" formatted="false">"Port 5555 Open · Ready to Pair"</string>
-    <string name="legacy_error_port_5555_open_tap_to_pair_3b338792bb" formatted="false">"Port 5555 open (Tap to pair)"</string>
-    <string name="legacy_error_power_off_sleep_timer_permission_ddd313295f" formatted="false">"Power Off &amp; Sleep Timer permission"</string>
-    <string name="legacy_error_press_ok_on_an_app_to_show_or_hide__924fe7b892" formatted="false">"Press OK on an app to show or hide it from the home screen dock."</string>
-    <string name="legacy_error_press_the_button_on_your_remote_tha_31115834c8" formatted="false">"Press the button on your remote that you want to remap"</string>
-    <string name="legacy_error_profile_d696a35bdd" formatted="false">"Profile"</string>
-    <string name="legacy_error_profiles_535e52e4a2" formatted="false">"Profiles"</string>
-    <string name="legacy_error_quick_buttons_c1ecfd327d" formatted="false">"Quick buttons"</string>
-    <string name="legacy_error_remapped_buttons_c7ad2f6241" formatted="false">"REMAPPED BUTTONS"</string>
-    <string name="legacy_error_remote_fixes_dbaca856c6" formatted="false">"REMOTE FIXES"</string>
-    <string name="legacy_error_re_download_cleanyourtv_512abbde4f" formatted="false">"Re-download CleanYourTV"</string>
-    <string name="legacy_error_refresh_weather_now_995b85be8d" formatted="false">"Refresh weather now"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Remove from dock"</string>
-    <string name="legacy_error_restore_a76e13b983" formatted="false">"Restore"</string>
-    <string name="legacy_error_rounded_0a62cd800f" formatted="false">"Rounded"</string>
-    <string name="legacy_error_screen_6e56137e21" formatted="false">"Screen"</string>
-    <string name="legacy_error_screen_off_d658cfab35" formatted="false">"Screen off"</string>
-    <string name="legacy_error_select_your_language_to_begin_2878d6f6a0" formatted="false">"Select your language to begin"</string>
-    <string name="legacy_error_send_any_android_keyevent_keycode_w_971fee0a57" formatted="false">"Send any Android KeyEvent keycode without 4rd-party apps"</string>
-    <string name="legacy_error_serif_1b5e747e50" formatted="false">"Serif"</string>
-    <string name="legacy_error_set_default_via_local_adb_067b44d9c3" formatted="false">"Set Default via Local ADB"</string>
-    <string name="legacy_error_settings_reset_to_defaults_f10770eb1d" formatted="false">"Settings reset to defaults."</string>
-    <string name="legacy_error_settings_c239b59a77" formatted="false">"Settings ›"</string>
-    <string name="legacy_error_setup_complete_5983596601" formatted="false">"Setup Complete"</string>
-    <string name="legacy_error_show_in_dock_press_ok_to_hide_c6db8a2352" formatted="false">"Show in dock · press OK to hide"</string>
-    <string name="legacy_error_showers_b77eaa0a3f" formatted="false">"Showers"</string>
-    <string name="legacy_error_sleep_d466bcf52e" formatted="false">"Sleep"</string>
-    <string name="legacy_error_some_tvs_disable_accessibility_or_o_6fb4d5d368" formatted="false">"Some TVs disable Accessibility or other permissions automatically in the background. When Keep Alive is on, tvOS Launcher lightly checks permission status in the background without extra RAM or CPU load and automatically restores any disabled permissions via ADB."</string>
-    <string name="legacy_error_stencil_0d2302c761" formatted="false">"Stencil"</string>
-    <string name="legacy_error_storage_folders_65d3d1d26d" formatted="false">"Storage folders"</string>
-    <string name="legacy_error_switch_39921a740b" formatted="false">"Switch"</string>
-    <string name="legacy_error_switch_7156dbe932" formatted="false">"Switch: "</string>
-    <string name="legacy_error_system_file_picker_c706f36550" formatted="false">"System file picker…"</string>
-    <string name="legacy_error_tv_input_shortcut_04ee12cd52" formatted="false">"TV Input Shortcut"</string>
-    <string name="legacy_error_transparent_aac7e89fcd" formatted="false">"Transparent"</string>
-    <string name="legacy_error_unpin_from_home_df00f5de07" formatted="false">"Unpin from Home"</string>
-    <string name="legacy_error_up_to_date_105c24d6fc" formatted="false">"Up to Date"</string>
-    <string name="legacy_error_update_check_failed_2983d175b8" formatted="false">"Update Check Failed"</string>
-    <string name="legacy_error_update_failed_5da8e751a4" formatted="false">"Update Failed"</string>
-    <string name="legacy_error_updated_3a5ecca188" formatted="false">"Updated"</string>
-    <string name="legacy_error_updating_tvos_launcher_56b2074873" formatted="false">"Updating tvOS Launcher"</string>
-    <string name="legacy_error_updating_dfe40efe92" formatted="false">"Updating…"</string>
-    <string name="legacy_error_wallpaper_f7d9acadfd" formatted="false">"WALLPAPER"</string>
-    <string name="legacy_error_wind_d151346fe7" formatted="false">"Wind"</string>
-    <string name="legacy_error_you_are_running_the_latest_version_e9af7e897b" formatted="false">"You are running the latest version."</string>
-    <string name="legacy_error_home_settings_343f965e26" formatted="false">"Home Settings"</string>
-    <string name="legacy_error_keep_watching_b741424299" formatted="false">"Keep watching"</string>
-    <string name="legacy_error_now_ed5eb9a37e" formatted="false">"Now"</string>
-    <string name="legacy_error_sleep_timer_2310f8fd86" formatted="false">"Sleep Timer"</string>
-    <string name="legacy_error_c_celsius_0532f5b86c" formatted="false">"°C (Celsius)"</string>
-    <string name="legacy_error_f_fahrenheit_28bf499373" formatted="false">"°F (Fahrenheit)"</string>
-    <string name="legacy_error_parent_folder_27421160e5" formatted="false">"⬅  .. (Parent folder)"</string>
-    <string name="legacy_error_back_to_storage_folders_a393f054ee" formatted="false">"⬅  Back to storage folders"</string>
-    <string name="legacy_he_text_e3b0c44298" formatted="false">""</string>
-    <string name="legacy_he_all_341_c5540847a4" formatted="false">"All (341)"</string>
-    <string name="legacy_he_all_341_tv_models_ccd1e9f493" formatted="false">"All 341 TV Models"</string>
-    <string name="legacy_he_classic_top_shelf_suggestions_e94f17dee4" formatted="false">"Classic Top Shelf suggestions"</string>
-    <string name="legacy_he_dashboard_widgets_4_horizontal_tile_3979f14004" formatted="false">"DASHBOARD WIDGETS (4 HORIZONTAL TILES)"</string>
-    <string name="legacy_he_persistent_adb_mode_keep_port_5555__6898113324" formatted="false">"Persistent ADB Mode (Keep port 5555 open)"</string>
-    <string name="legacy_he_scanning_installed_system_packages__c89e27386e" formatted="false">"Scanning installed system packages over ADB and comparing across 341 TV models…"</string>
-    <string name="legacy_he_this_tv_has_no_inputs_062f3f25f4" formatted="false">"This TV has no inputs"</string>
-    <string name="legacy_he_browse_search_all_341_tv_models_638ce40f94" formatted="false">"📋 Browse / Search All 341 TV Models"</string>
-    <string name="legacy_he_dynamic_09aabeb4c03e" formatted="false">"Exact TV model found and selected automatically:\n\n• %1$s"</string>
-    <string name="legacy_he_dynamic_82314871b94c" formatted="false">"All disabled (%1$s)"</string>
-    <string name="legacy_he_dynamic_f9b11dd83db2" formatted="false">"%1$s active / %2$s found ›"</string>
-    <string name="legacy_he_dynamic_5cacc9d910db" formatted="false">"Found saved disabled-app data (%1$s packages).\n\nRe-enable all %2$s saved packages over ADB?"</string>
-    <string name="legacy_he_dynamic_15b45c924e73" formatted="false">"Added custom wallpaper #%1$s."</string>
-    <string name="legacy_he_dynamic_f6e850b4f2e6" formatted="false">"Could not write to Download/%1$s%2$s\n\nPlease allow storage access and try again."</string>
-    <string name="legacy_he_dynamic_5b540d791476" formatted="false">"%1$s days ago"</string>
-    <string name="legacy_he_dynamic_703dfc96737f" formatted="false">"%1$s%% used · Recent Apps"</string>
-    <string name="legacy_he_dynamic_699b3b53a882" formatted="false">"%1$s%% used · Clean"</string>
-    <string name="legacy_he_dynamic_92ea28b4da86" formatted="false">"RAM %1$s used of %2$s"</string>
-    <string name="legacy_he_dynamic_b61dee1514f6" formatted="false">"Continue watching on the dock will stop showing your %1$s titles. The %2$s app itself stays signed in."</string>
-    <string name="legacy_he_dynamic_edecd490aeae" formatted="false">"INSTALLED SYSTEM LAUNCHERS ON THIS TV (%1$s)"</string>
     <string name="language_option_title" formatted="false">"English"</string>
     <string name="language_option_description" formatted="false">"Use tvOS Launcher in English"</string>
     <string name="presentation_web_presentation_tvos_launcher_c959811f" formatted="false">"Presentation · tvOS Launcher"</string>
@@ -1724,27 +1539,165 @@
     <string name="search_keywords_storage" formatted="false">"storage space memory"</string>
     <string name="search_keywords_tv_settings" formatted="false">"settings system device"</string>
     <string name="search_available_on">"On %1$s"</string>
-    <string name="legacy_vi_027e3446b98e" formatted="false">"news_country_setting"</string>
-    <string name="legacy_vi_084280e81b1f" formatted="false">"releases_country_setting"</string>
-    <string name="legacy_vi_1c4e144578a4" formatted="false">"cp_bg_blurry"</string>
-    <string name="legacy_vi_2de18324b3b6" formatted="false">"releases_country_auto"</string>
-    <string name="legacy_vi_59e70c08817e" formatted="false">"football_fav_teams"</string>
-    <string name="legacy_vi_61bf0afd5fc3" formatted="false">"releases_loading"</string>
-    <string name="legacy_vi_637196bc38c6" formatted="false">"news_country_auto"</string>
-    <string name="legacy_vi_917eab39d3f9" formatted="false">"caffeine_desc"</string>
-    <string name="legacy_vi_97541b4ca8cd" formatted="false">"caffeine_title"</string>
-    <string name="legacy_vi_9d31ebe8fcbf" formatted="false">"football_loading"</string>
-    <string name="legacy_vi_b7414242996e" formatted="false">"keep_watching"</string>
-    <string name="legacy_vi_bafd151a86f9" formatted="false">"tomorrow"</string>
-    <string name="legacy_vi_c8c92083da15" formatted="false">"dash_football"</string>
-    <string name="legacy_vi_cde0fb0dec14" formatted="false">"settings"</string>
-    <string name="legacy_vi_d5225746a06c" formatted="false">"align_dynamic"</string>
-    <string name="legacy_vi_dynamic_hours" formatted="false">"%1$s hours"</string>
-    <string name="legacy_vi_dynamic_minutes" formatted="false">"%1$s minutes"</string>
-    <string name="legacy_vi_dynamic_move" formatted="false">"Move %1$s"</string>
-    <string name="legacy_vi_dynamic_seconds" formatted="false">"%1$s seconds"</string>
-    <string name="legacy_vi_e5e72beb4e3c" formatted="false">"weather"</string>
-    <string name="legacy_vi_ed5eb9a37e2d" formatted="false">"now"</string>
-    <string name="legacy_vi_f25043a95472" formatted="false">"dash_news"</string>
-    <string name="legacy_vi_f4a4b8372325" formatted="false">"football_no_matches"</string>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — Wireless Debugging (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — Wireless Debugging (Port %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi Connected (Port %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi Not Paired · Tap to Pair with Code"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi Paired (Turn on Wireless Debugging when needed)"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi Paired · Wireless Debugging On"</string>
+    <string name="adb_wifi_autopair_title">"ADB WiFi Auto-Pair"</string>
+    <string name="adb_wifi_autopairing">"Auto-pairing with Wireless Debugging…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 Click “Start Auto-Pair Overlay” to pair right over Developer Options"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ Hands-Free Auto-Pair Ready (reads Port &amp; 6-digit Code automatically on screen)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ Always-On-Top Overlay Ready (auto-detects Port + shows on-screen keypad)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"Display Over Other Apps"</string>
+    <string name="adb_wifi_btn_grant_manual">"Grant / Manual Pair"</string>
+    <string name="adb_wifi_btn_open_a11y">"Open Accessibility Settings"</string>
+    <string name="adb_wifi_btn_pair">"Pair"</string>
+    <string name="adb_wifi_btn_pair_manual">"Pair Manually"</string>
+    <string name="adb_wifi_btn_start_overlay">"Start Auto-Pair Overlay →"</string>
+    <string name="adb_wifi_btn_try_again">"Try Again"</string>
+    <string name="adb_wifi_connect_port_found">"✓ Wireless Debugging ON (Connect Port: %1$d) — open Pair with code"</string>
+    <string name="adb_wifi_connected_granting_msg">"Pairing succeeded! Discovering Wireless Debugging port and granting permissions…"</string>
+    <string name="adb_wifi_connected_returning_settings">"Connected on port %1$d — returning to Settings…"</string>
+    <string name="adb_wifi_connected_returning_setup">"Connected on port %1$d — returning to Setup…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi Connected"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ Auto-detected Pairing Port: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (Wireless Debugging)"</string>
+    <string name="adb_wifi_enter_6_digits">"Enter all 6 digits shown on screen."</string>
+    <string name="adb_wifi_enter_port_and_code">"Enter Pairing Port &amp; 6-digit Code, or use Start Auto-Pair Overlay."</string>
+    <string name="adb_wifi_hint_code">"6-digit Code (manual fallback)"</string>
+    <string name="adb_wifi_hint_connect_port">"Connect Port (auto-detected)"</string>
+    <string name="adb_wifi_hint_ip">"IP Address (default: 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"Pairing Port (manual fallback)"</string>
+    <string name="adb_wifi_instructions">"How ADB WiFi Auto-Pair works (Chromecast Google TV Android 14 / Android 11+):\n1. Enable Developer Options (Settings → System → About → tap OS Build 7 times).\n2. Click “Start Auto-Pair Overlay →” below (opens Developer Options with a floating helper on top).\n3. Turn ON Wireless debugging → open “Pair device with pairing code”.\n4. Stay on that screen! tvOS Launcher auto-detects the Pairing Port &amp; reads the 6-digit Code right off the screen and pairs automatically."</string>
+    <string name="adb_wifi_invalid_pair_port">"Invalid pairing port number."</string>
+    <string name="adb_wifi_keypad_prompt">"Enter the 6-digit code shown on the right (Back to hide keypad):"</string>
+    <string name="adb_wifi_listening">"🔍 Listening for Wireless Debugging pairing service…"</string>
+    <string name="adb_wifi_overlay_failed">"Could not show overlay. Please enable Accessibility or Display over other apps."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"Open Wireless debugging → “Pair device with pairing code”. Port &amp; code will be read automatically."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"Open Wireless debugging → “Pair device with pairing code”. Port will auto-fill &amp; keypad will appear."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Because Android TV closes the Wireless Debugging pairing code as soon as you leave Settings, tvOS Launcher needs to float over the pairing screen.\n\n• Enable tvOS Launcher Accessibility Service (Recommended): reads the pairing port &amp; 6-digit code automatically with zero typing.\n• Or allow “Display over other apps”: detects the pairing port via mDNS and shows a quick keypad right over the pairing code."</string>
+    <string name="adb_wifi_overlay_perm_title">"Overlay Needed for ADB WiFi Pairing"</string>
+    <string name="adb_wifi_pair_failed_banner">"Pairing failed — keep “Pair with code” open or retry."</string>
+    <string name="adb_wifi_pair_failed_msg">"Could not pair with Wireless Debugging (%1$s).\n\nUse “Start Auto-Pair Overlay →” so the pairing code stays open on screen while pairing."</string>
+    <string name="adb_wifi_pair_failed_title">"ADB WiFi Pairing Failed"</string>
+    <string name="adb_wifi_pair_service_found">"✓ Pairing service found (Port %1$d) — reading code…"</string>
+    <string name="adb_wifi_paired_granting">"✓ Paired! Connecting &amp; granting permissions…"</string>
+    <string name="adb_wifi_paired_short">"✓ Paired via ADB WiFi!"</string>
+    <string name="adb_wifi_paired_success_sub">"Wireless Debugging paired successfully"</string>
+    <string name="adb_wifi_pairing_progress_msg">"Completing TLS / SPAKE2 Wireless Debugging pairing…"</string>
+    <string name="adb_wifi_pairing_progress_title">"Pairing ADB WiFi…"</string>
+    <string name="adb_wifi_port_code_detail">"Port: %1$d  ·  Code: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi Ready! All permissions granted."</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi requires Android 11 or newer."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ Android 11+ is required for ADB WiFi (this device is Android %1$s)."</string>
+    <string name="adb_wifi_returning_settings">"Returning to Settings…"</string>
+    <string name="adb_wifi_returning_setup">"Returning to Setup…"</string>
+    <string name="adb_wifi_toast_paired_granted">"ADB WiFi paired and all permissions granted!"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"Paired! Keep Wireless Debugging ON and enter the Connect Port if permissions weren\'t granted yet."</string>
+    <string name="adb_wifi_waiting_mdns">"Waiting for pairing port via mDNS…"</string>
+    <string name="bm_search_overlay">"Search (Overlay)"</string>
+    <string name="bm_vol_fix_mode_3">"Mode 3 (Onn TV Box / Zero-Overshoot)"</string>
+    <string name="cal_add_event">"Add Event"</string>
+    <string name="cal_add_event_dialog_title">"Add Calendar Event"</string>
+    <string name="cal_all_day">"All day"</string>
+    <string name="cal_badge_today">"%1$d today"</string>
+    <string name="cal_badge_upcoming">"%1$d upcoming"</string>
+    <string name="cal_empty_card">"No upcoming events · Tap to add or sync"</string>
+    <string name="cal_event_time_hint">"Time HH:MM (optional, blank = All day)"</string>
+    <string name="cal_event_title_hint">"Event title (e.g. Dentist, Dinner)"</string>
+    <string name="cal_google_synced">"Google / Device Sync ✓"</string>
+    <string name="cal_header_today">"TODAY"</string>
+    <string name="cal_header_tomorrow">"TOMORROW"</string>
+    <string name="cal_ical_dialog_msg">"Paste your private iCal (.ics) URL from Google Calendar, Apple iCloud, or Nextcloud (leave blank to clear)."</string>
+    <string name="cal_ical_dialog_title">"Calendar iCal (.ics) URL"</string>
+    <string name="cal_ical_synced">"iCal Synced ✓"</string>
+    <string name="cal_ical_url_btn">"iCal (.ics) URL"</string>
+    <string name="cal_loading">"Loading upcoming events…"</string>
+    <string name="cal_no_upcoming_14d">"No upcoming events in the next 14 days.\nAdd a household event, sync your Google/Device Calendar, or paste a Google Calendar iCal (.ics) URL."</string>
+    <string name="cal_source_device">"Google / Device Calendar"</string>
+    <string name="cal_source_local">"Local Event"</string>
+    <string name="cal_sync_google">"Sync Google / Device Calendar"</string>
+    <string name="cal_synced_toast">"Calendar synced."</string>
+    <string name="cal_today">"Today"</string>
+    <string name="cal_tomorrow_short">"Tmrw"</string>
+    <string name="notes_add_item_hint">"Add shopping item, task or reminder…"</string>
+    <string name="notes_all_done">"All done"</string>
+    <string name="notes_clear_done">"Clear Done"</string>
+    <string name="notes_empty_card">"Tap to add a shopping list, reminder or shared note…"</string>
+    <string name="notes_memo_header">"QUICK NOTE / MEMO"</string>
+    <string name="notes_memo_hint">"Write a shared household note here…"</string>
+    <string name="notes_no_items">"No checklist items yet. Type above and click Add."</string>
+    <string name="notes_remaining_count">"%1$d left"</string>
+    <string name="notes_save_and_close">"Save &amp; Close"</string>
+    <string name="notes_widget_title_dialog">"Notes Widget Title"</string>
+    <string name="scene_dock_full">"Dock is full (max %1$d apps for current dock size). Remove an app or change dock size."</string>
+    <string name="scene_move_dock_arrows">"Move %1$s  ·  Arrows, OK when done"</string>
+    <string name="scene_move_to_row">"Move to Row %1$d"</string>
+    <string name="search_app_shortcut">"App Search Shortcut"</string>
+    <string name="search_empty_hint">"Press OK on the search box to open the keyboard, or use the mic to search."</string>
+    <string name="search_hint_click_to_type">"Click to type — search apps, movies, YouTube…"</string>
+    <string name="search_keep_typing_all">"Keep typing to search apps, YouTube, movies and shows"</string>
+    <string name="search_no_results_in_app">"No results in this app"</string>
+    <string name="search_no_searchable_apps_tv">"No searchable apps found on this TV."</string>
+    <string name="search_open_full_search_in_app">"Open full search in %1$s"</string>
+    <string name="search_open_in_other_apps">"Open Search in Other Apps"</string>
+    <string name="search_open_search_in_app">"Open search in %1$s"</string>
+    <string name="search_reset_defaults">"Reset Defaults"</string>
+    <string name="search_sources_subtitle">"Choose which apps can appear in Search tabs &amp; app search."</string>
+    <string name="search_sources_title">"Searchable Apps"</string>
+    <string name="search_tab_all">"All"</string>
+    <string name="settings_adb_mode_persistent_port">"Persistent ADB Mode — Keep Network ADB Open (Port 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"ADB WiFi Mode — Wireless Debugging Pairing (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"App Search"</string>
+    <string name="settings_calendar_ical_url">"Calendar iCal (.ics) URL…"</string>
+    <string name="settings_configured_check">"Configured ✓"</string>
+    <string name="settings_dock_larger_sub">"Larger dock — extra apps move to Other apps"</string>
+    <string name="settings_dock_max_apps">"Max %1$d apps on dock"</string>
+    <string name="settings_dock_size_set_max">"Dock size set to %1$d%% (max %2$d apps)."</string>
+    <string name="settings_in_app_tab_api">"In-App Tab API"</string>
+    <string name="settings_installed_searchable_apps">"INSTALLED SEARCHABLE APPS"</string>
+    <string name="settings_no_searchable_apps">"No searchable apps found on this device."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"Paired · Pair again or enter Connect Port (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"Pair with 6-digit code &amp; step-by-step instructions (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"Pair ADB WiFi (Wireless Debugging)…"</string>
+    <string name="settings_reset_searchable_apps">"Reset searchable apps to defaults"</string>
+    <string name="settings_reset_searchable_apps_done">"Searchable apps reset to defaults."</string>
+    <string name="settings_searchable_apps_heading">"Searchable apps"</string>
+    <string name="settings_searchable_apps_info">"Toggle which installed apps can appear in Search tabs and app search. Apps like Google Play Store, MX Player, Calendar, and App Manager are disabled by default."</string>
+    <string name="settings_searchable_apps_sub">"Choose which apps appear in Search tabs &amp; results ›"</string>
+    <string name="settings_searchable_apps_title">"Searchable apps…"</string>
+    <string name="settings_show_greeting_line">"Show greeting line"</string>
+    <string name="setup_adb_mode_wifi_desc">"Uses Wireless Debugging with 6-digit pairing code — works when port 5555 is disabled on Android 14"</string>
+    <string name="setup_adb_mode_wifi_title">"Mode: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"Calendar"</string>
+    <string name="text_dash_notes">"Shared Notes"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"ADB authorization is required or was revoked. Re-pair ADB in Settings → Advanced → Local ADB, or install manually below."</string>
+    <string name="update_adb_fail_blocked">"The TV blocked automatic ADB installation (%1$s)."</string>
+    <string name="update_adb_fail_generic">"Automatic ADB installation could not complete (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"ADB port is not reachable on this TV."</string>
+    <string name="update_adb_fail_wifi_unavailable">"Wireless Debugging is turned off or disconnected. Turn it on in Developer Options, or install manually below."</string>
+    <string name="update_adb_failed_title">"ADB Auto-Update Failed — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"Allow Unknown Apps"</string>
+    <string name="update_manual_btn_alt_installer">"Alternate Installer"</string>
+    <string name="update_manual_btn_install">"Install Manually"</string>
+    <string name="update_manual_file_hint">"If your TV blocks in-app installers, open the saved APK above using any File Manager app."</string>
+    <string name="update_manual_installer_failed">"Installer error: %1$s"</string>
+    <string name="update_manual_perm_needed">"Enable \'Install unknown apps\' for tvOS Launcher, then return here to install."</string>
+    <string name="update_manual_saved_apk">"The update APK is already downloaded and ready to install:\n%1$s"</string>
+    <string name="update_manual_title">"Manual Install — v%1$s"</string>
+
+    <!-- RAM Cleanup Home Widget -->
+    <string name="widget_cleanup_cleaning">"Cleaning…"</string>
+    <string name="widget_cleanup_free_short">"%1$s free"</string>
+    <string name="widget_cleanup_freed_mb">"Freed %1$d MB"</string>
+    <string name="widget_cleanup_optimized">"Memory optimized"</string>
+    <string name="widget_cleanup_tap_clean">"Press OK to clean memory"</string>
+    <string name="widget_cleanup_title">"Memory Cleanup"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
 </resources>

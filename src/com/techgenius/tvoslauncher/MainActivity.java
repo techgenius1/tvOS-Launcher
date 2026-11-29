@@ -200,7 +200,7 @@ public class MainActivity extends Activity {
     final LiquidGlass.Backdrop glassSource = () -> glassBg;
     View dockRow;
     boolean returningFromSettings;
-    final java.util.concurrent.ExecutorService io = java.util.concurrent.Executors.newSingleThreadExecutor();
+    final java.util.concurrent.ExecutorService io = Ui.newIdlePool(1, 20L, "home-io");
     final Runnable heroAdvance = () -> {
         if (this.search != null) scheduleAdvance();  // nothing to see under search; keep the slot
         else heroStep(1, false);
@@ -418,6 +418,7 @@ public class MainActivity extends Activity {
         HomeDashboard.dismissActiveDialog();
         RecentAppsOverlay.dismiss();
         ControlPanelOverlay.dismiss();
+        AdbWifi.dismissPairingOverlay();
         // Home always lands on the first app in the dock: close any overlay first
         // (Control Center, profiles, Inputs, weather forecast, menus, move mode, folder).
         if (pickerLayer != null) {
@@ -528,6 +529,8 @@ public class MainActivity extends Activity {
                 }
                 if (wasReturningFromSettings || sceneHome.dockTiles.isEmpty()) {
                     sceneHome.rebuildDock();
+                } else {
+                    sceneHome.updateShelfAndDashboardTopMargin();
                 }
                 if (pickerLayer == null && menuLayer == null && !sceneHome.isSheetOpen()) {
                     sceneHome.focusDock(sceneHome.focusedDockIdx);
@@ -537,6 +540,7 @@ public class MainActivity extends Activity {
             scenesSyncedOnCreate = false;
             loadHero();
             if (wasReturningFromSettings) refreshClassicDashboard();
+            else HomeDashboard.notifyMemoryCleaned();
             if (pickerLayer == null && menuLayer == null && (sceneHome == null || !sceneHome.isSheetOpen())
                     && !statusFocused() && !shelfView.hasFocus()
                     && !classicDashboardCards.contains(getCurrentFocus())
@@ -591,7 +595,8 @@ public class MainActivity extends Activity {
             if (checkSelfPermission("android.permission.READ_TV_LISTINGS") == PackageManager.PERMISSION_GRANTED) {
                 return;
             }
-            if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT) {
+            if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT
+                    || LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_WIFI) {
                 LocalAdb.grantVolumeLongPressPermissionIfNeeded(this, () -> {
                     if (sceneHome != null && Scenes.isScenesLook(this)) {
                         sceneHome.refreshKeepWatching();
@@ -1030,7 +1035,8 @@ public class MainActivity extends Activity {
             searchButton.setVisibility(SceneHome.isSearchShortcutEnabled(this) ? View.VISIBLE : View.GONE);
         }
         if (weatherCard != null) {
-            boolean showCard = !bigClock && Weather.enabled(this) && Weather.cached(this) != null;
+            boolean showCard = !bigClock && SceneHome.isWeatherShortcutEnabled(this)
+                    && Weather.enabled(this) && Weather.cached(this) != null;
             if (!showCard && weatherCard.isFocused()) focusTop();
             weatherCard.setVisibility(showCard ? View.VISIBLE : View.GONE);
         }
@@ -2355,7 +2361,7 @@ public class MainActivity extends Activity {
             switcher.requestFocus();
         } else if (!folderMode && classicDashboardBox != null && classicDashboardBox.getVisibility() == View.VISIBLE
                 && !classicDashboardCards.isEmpty()) {
-            classicDashboardCards.get(0).requestFocus();
+            focusRememberedClassicDashboardCard();
         } else if (!folderMode && classicCwBox != null && classicCwBox.getVisibility() == View.VISIBLE
                 && !classicCwCards.isEmpty()) {
             classicCwCards.get(0).requestFocus();
@@ -2674,6 +2680,7 @@ public class MainActivity extends Activity {
     final List<View> classicCwCards = new ArrayList<>();
     FrameLayout classicDashboardBox;
     final List<View> classicDashboardCards = new ArrayList<>();
+    int focusedClassicDashboardIdx = 0;
     String activeClassicCwPkg = null;
     int classicCwLoadGen = 0;
     int pendingClassicCwFocusSlot = -1;
@@ -2737,6 +2744,18 @@ public class MainActivity extends Activity {
         }
         classicDashboardBox = HomeDashboard.buildRow(
                 this, unit, screenW, side, classicDashboardCards, glassSource);
+        for (int i = 0; i < classicDashboardCards.size(); i++) {
+            final int cardIdx = i;
+            final View card = classicDashboardCards.get(i);
+            final View.OnFocusChangeListener prev = card.getOnFocusChangeListener();
+            card.setOnFocusChangeListener((v, has) -> {
+                if (has) focusedClassicDashboardIdx = cardIdx;
+                if (prev != null) prev.onFocusChange(v, has);
+            });
+        }
+        if (focusedClassicDashboardIdx >= classicDashboardCards.size()) {
+            focusedClassicDashboardIdx = Math.max(0, classicDashboardCards.size() - 1);
+        }
         classicDashboardBox.setVisibility(View.GONE);
         classicDashboardBox.setAlpha(0f);
         FrameLayout.LayoutParams dlp = new FrameLayout.LayoutParams(
@@ -2744,6 +2763,24 @@ public class MainActivity extends Activity {
                 Gravity.BOTTOM | Gravity.START);
         dlp.bottomMargin = dp(16);
         shelf.addView(classicDashboardBox, dlp);
+    }
+
+    void focusRememberedClassicDashboardCard() {
+        if (classicDashboardCards.isEmpty()) return;
+        int idx = Math.max(0, Math.min(focusedClassicDashboardIdx, classicDashboardCards.size() - 1));
+        focusedClassicDashboardIdx = idx;
+        View target = classicDashboardCards.get(idx);
+        if (idx == 0) {
+            android.view.ViewParent p = target.getParent();
+            while (p instanceof View) {
+                if (p instanceof android.widget.HorizontalScrollView) {
+                    ((android.widget.HorizontalScrollView) p).smoothScrollTo(0, 0);
+                    break;
+                }
+                p = p.getParent();
+            }
+        }
+        target.requestFocus();
     }
 
     void refreshClassicDashboard() {
@@ -3117,8 +3154,13 @@ public class MainActivity extends Activity {
             if (k == KeyEvent.KEYCODE_DPAD_LEFT) {
                 if (down) {
                     if (f == avatarView) ccButton.requestFocus();
-                    else if (f == ccButton) searchButton.requestFocus();
-                    else if (f == searchButton) refreshButton.requestFocus();
+                    else if (f == ccButton) {
+                        if (searchButton != null && searchButton.getVisibility() == View.VISIBLE) {
+                            searchButton.requestFocus();
+                        } else {
+                            refreshButton.requestFocus();
+                        }
+                    } else if (f == searchButton) refreshButton.requestFocus();
                     else if (f == refreshButton && classicWeatherButton != null && classicWeatherButton.getVisibility() == View.VISIBLE) {
                         classicWeatherButton.requestFocus();
                     } else if (switcher.getVisibility() == View.VISIBLE) switcher.requestFocus();
@@ -3129,8 +3171,13 @@ public class MainActivity extends Activity {
             if (k == KeyEvent.KEYCODE_DPAD_RIGHT) {
                 if (down) {
                     if (f == classicWeatherButton) refreshButton.requestFocus();
-                    else if (f == refreshButton) searchButton.requestFocus();
-                    else if (f == searchButton) ccButton.requestFocus();
+                    else if (f == refreshButton) {
+                        if (searchButton != null && searchButton.getVisibility() == View.VISIBLE) {
+                            searchButton.requestFocus();
+                        } else {
+                            ccButton.requestFocus();
+                        }
+                    } else if (f == searchButton) ccButton.requestFocus();
                     else if (f == ccButton && avatarView != null && avatarView.getVisibility() == View.VISIBLE) avatarView.requestFocus();
                 }
                 return true;
@@ -3234,7 +3281,7 @@ public class MainActivity extends Activity {
                     if (i < cols) {
                         if (!folderMode && classicDashboardBox != null && classicDashboardBox.getVisibility() == View.VISIBLE
                                 && !classicDashboardCards.isEmpty()) {
-                            classicDashboardCards.get(0).requestFocus();
+                            focusRememberedClassicDashboardCard();
                         } else if (!folderMode && classicCwBox != null && classicCwBox.getVisibility() == View.VISIBLE
                                 && !classicCwCards.isEmpty()) {
                             classicCwCards.get(0).requestFocus();
@@ -4691,9 +4738,10 @@ public class MainActivity extends Activity {
             }
         }
         Runnable done = () -> {
-            getSharedPreferences("clean", MODE_PRIVATE).edit().remove("recent").apply();
+            RecentAppsOverlay.markPackagesCleaned(this, apps, null);
             long freed = Math.max(0, availMem(am) - before) / (1024 * 1024);
             updateMemoryBar();
+            HomeDashboard.notifyMemoryCleaned();
             toast(I18n.resourceQuantityString(this, freed > 0
                     ? R.plurals.message_closed_apps_freed : R.plurals.message_closed_apps,
                     apps.size(), apps.size(), freed));
@@ -4879,6 +4927,7 @@ public class MainActivity extends Activity {
                 // keep full bars
             }
         }
+        boolean wasOffline = netState == 0;
         boolean back = netState == 0 || netState == 1;
         if (state == netState && eth == netEthernet && bars == netBars) return;
         netState = state;
@@ -4887,11 +4936,25 @@ public class MainActivity extends Activity {
         netIcon.setImageBitmap(netGlyph(state, eth, bars, dp(20)));
         netIcon.setContentDescription(I18n.resourceString(this, state == 2 ? R.string.network_online
                 : state == 1 ? R.string.network_no_internet : R.string.network_offline));
-        // Back online: refresh what needs the internet.
+        // Back online: refresh what needs the internet (including Live News & Home Dashboard widgets!).
         if (state == 2) AirPlayGuard.check(this, back);
         if (state == 2 && back) {
             Weather.refresh(this, true, this::updateWeather);
             loadHero();
+            if (sceneHome != null) {
+                sceneHome.refreshDashboardInPlace();
+            }
+            if (!classicDashboardCards.isEmpty()) {
+                HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+            }
+        } else if (state == 1 && wasOffline && HomeDashboard.needsNewsRefresh(this)) {
+            // Wi-Fi associated right after boot: kick off Live News immediately without waiting for captive-portal validation.
+            if (sceneHome != null) {
+                sceneHome.refreshDashboardInPlace();
+            }
+            if (!classicDashboardCards.isEmpty()) {
+                HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+            }
         }
     }
 
@@ -5306,7 +5369,8 @@ public class MainActivity extends Activity {
             boolean showShortcut = bigClock && SceneHome.isWeatherShortcutEnabled(this) && Weather.enabled(this);
             classicWeatherButton.setVisibility(showShortcut ? View.VISIBLE : View.GONE);
         }
-        boolean show = d != null && !Scenes.isScenesLook(this) && !bigClock;
+        boolean show = d != null && !Scenes.isScenesLook(this) && !bigClock
+                && SceneHome.isWeatherShortcutEnabled(this);
         if (!show && weatherCard.isFocused()) focusTop();
         weatherCard.setVisibility(show ? View.VISIBLE : View.GONE);
         weatherCard.setData(d);
@@ -5529,8 +5593,10 @@ public class MainActivity extends Activity {
         if (Scenes.isScenesLook(this) && sceneHome != null && sceneHome.searchBtn != null
                 && sceneHome.searchBtn.getVisibility() == View.VISIBLE) {
             popoverReturn = sceneHome.searchBtn;
-        } else {
+        } else if (!Scenes.isScenesLook(this) && searchButton != null && searchButton.getVisibility() == View.VISIBLE) {
             popoverReturn = searchButton;
+        } else {
+            popoverReturn = Scenes.isScenesLook(this) && sceneHome != null ? sceneHome.moonBtn : ccButton;
         }
         search = new SearchPanel(this);
         pickerLayer = search.layer;
@@ -5653,12 +5719,35 @@ public class MainActivity extends Activity {
         search = null;
     }
 
+    static void releaseOverlayTreeResources(View v) {
+        if (v == null) return;
+        try {
+            Drawable bg = v.getBackground();
+            if (bg instanceof LiquidGlass) {
+                ((LiquidGlass) bg).releaseBake();
+            }
+            if (v instanceof ImageView) {
+                ((ImageView) v).setImageDrawable(null);
+            }
+            if (v instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) v;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    releaseOverlayTreeResources(vg.getChildAt(i));
+                }
+            }
+        } catch (Throwable ignored) { }
+    }
+
     /** Removes whichever overlay is open (stopping search's work if it was search). */
     void dropPicker() {
         restoreUnderOverlay();
+        pickerCells.clear();
         if (pickerLayer == null) return;
-        if (search != null && pickerLayer == search.layer) releaseSearch();
-        root.removeView(pickerLayer);
+        FrameLayout old = pickerLayer;
+        pickerLayer = null;
+        if (search != null && old == search.layer) releaseSearch();
+        root.removeView(old);
+        releaseOverlayTreeResources(old);
     }
 
     @Override
@@ -5673,6 +5762,11 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(req, perms, results);
         if (req == SearchPanel.REQ_MIC && search != null) {
             search.onMicPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
+        } else if (req == NotesCalendarWidgets.REQ_CALENDAR_PERM) {
+            HomeDashboard.refreshHostDashboardAndFocus(this, HomeDashboard.WIDGET_CALENDAR);
+            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                NotesCalendarWidgets.showCalendarModal(this);
+            }
         } else if (req == 901) {
             if (sceneHome != null && Scenes.isScenesLook(this)) {
                 sceneHome.refreshKeepWatching();
@@ -5811,10 +5905,14 @@ public class MainActivity extends Activity {
 
     void closeProfilePicker() {
         restoreUnderOverlay();
+        pickerCells.clear();
         if (pickerLayer == null) return;
         FrameLayout l = pickerLayer;
         pickerLayer = null;
-        l.animate().alpha(0f).setDuration(220).withEndAction(() -> root.removeView(l)).start();
+        l.animate().alpha(0f).setDuration(220).withEndAction(() -> {
+            root.removeView(l);
+            releaseOverlayTreeResources(l);
+        }).start();
         weatherOpen = false;
         weatherCard.animate().alpha(weatherAlpha()).setDuration(220).start();
         if (popoverReturn != null && popoverReturn.isAttachedToWindow()) popoverReturn.requestFocus();

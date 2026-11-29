@@ -36,6 +36,7 @@ public final class ButtonMapper {
     public static final String TARGET_CONTROL_PANEL = "control_panel";
     public static final String TARGET_RECENT_APPS = "recent_apps";
     public static final String TARGET_INPUTS_OVERLAY = "inputs_overlay";
+    public static final String TARGET_SEARCH_OVERLAY = "search_overlay";
     public static final String TARGET_AMBIENT = "ambient";
     public static final String TARGET_LOCK_SCREEN = "lock_screen";
     public static final String TARGET_STANDBY = "standby";
@@ -165,8 +166,12 @@ public final class ButtonMapper {
     }
 
     public static String getVolumeHoldFixModeLabel(Context c) {
-        if (getVolumeHoldFixMode(c) == VOLUME_FIX_MODE_2) {
+        int m = getVolumeHoldFixMode(c);
+        if (m == VOLUME_FIX_MODE_2) {
             return I18n.resourceString(c, R.string.text_mode_2_hy320_projector);
+        }
+        if (m == VOLUME_FIX_MODE_3) {
+            return I18n.resourceString(c, R.string.bm_vol_fix_mode_3);
         }
         return I18n.resourceString(c, R.string.text_mode_1_standard_default);
     }
@@ -218,6 +223,7 @@ public final class ButtonMapper {
         try {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
         } catch (Throwable ignored) { }
         try {
             Intent home = new Intent(c, MainActivity.class)
@@ -427,7 +433,6 @@ public final class ButtonMapper {
     static String removedMappingMessage(Context c, String keyName) {
         String label = String.valueOf(keyName);
         if (label.isEmpty()) return I18n.resourceString(c, R.string.button_remap_removed_empty);
-        if (I18n.LANG_HE.equals(I18n.getLang(c))) label = I18nHe.translate(c, label);
         return I18n.resourceString(c, R.string.button_remap_removed, label);
     }
 
@@ -501,6 +506,9 @@ public final class ButtonMapper {
         }
         if (TARGET_INPUTS_OVERLAY.equals(target)) {
             return I18n.resourceString(c, R.string.text_bm_inputs_overlay);
+        }
+        if (TARGET_SEARCH_OVERLAY.equals(target)) {
+            return I18n.resourceString(c, R.string.bm_search_overlay);
         }
         if (TARGET_AMBIENT.equals(target) || TARGET_STANDBY.equals(target)) {
             return I18n.resourceString(c, R.string.text_ambient_mode_standby);
@@ -698,24 +706,32 @@ public final class ButtonMapper {
         }
         if (TARGET_INPUTS_OVERLAY.equals(target)) {
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             ControlPanelOverlay.toggleInputsOverlay(c);
+            return;
+        }
+        if (TARGET_SEARCH_OVERLAY.equals(target)) {
+            ControlPanelOverlay.toggleSearchOverlay(c);
             return;
         }
         if (TARGET_AMBIENT.equals(target) || TARGET_STANDBY.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             ControlPanelOverlay.startAmbientMode(c);
             return;
         }
         if (TARGET_LOCK_SCREEN.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             MainActivity.triggerLockScreen(c);
             return;
         }
         if (TARGET_POWER_OFF.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             SleepReceiver.sleepNow(c);
             return;
         }
@@ -729,6 +745,7 @@ public final class ButtonMapper {
         if (target.startsWith(TARGET_APP_PREFIX)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             String pkg = target.substring(TARGET_APP_PREFIX.length());
             RecentAppsOverlay.recordAppUsed(c, pkg);
             PackageManager pm = c.getPackageManager();
@@ -865,6 +882,10 @@ public final class ButtonMapper {
         // 2b. Inputs Panel (Overlay)
         labels.add("📺  " + I18n.resourceString(a, R.string.text_bm_inputs_overlay));
         targets.add(TARGET_INPUTS_OVERLAY);
+
+        // 2c. Search (Overlay)
+        labels.add("🔍  " + I18n.resourceString(a, R.string.bm_search_overlay));
+        targets.add(TARGET_SEARCH_OVERLAY);
 
         // 3. Ambient Mode / StandBy
         labels.add("🌙  " + I18n.resourceString(a, R.string.text_ambient_mode_standby));
@@ -1083,10 +1104,7 @@ public final class ButtonMapper {
                         } else if (keyCode == KeyEvent.KEYCODE_TV_INPUT) {
                             ControlPanelOverlay.openInputs(appCtx, null);
                         } else if (keyCode == KeyEvent.KEYCODE_SEARCH) {
-                            Intent s = new Intent(appCtx, MainActivity.class)
-                                    .putExtra("panel", "search")
-                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                            appCtx.startActivity(s);
+                            ControlPanelOverlay.showSearchOverlay(appCtx);
                         }
                     } catch (Throwable ignored) { }
                 });

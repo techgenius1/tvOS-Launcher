@@ -51,6 +51,8 @@ import java.util.Set;
  */
 public class SettingsActivity extends Activity {
 
+    static volatile boolean sIsForeground = false;
+
     static final String ROOT = "root",
             LANGUAGE = "Language",
             LOCATION = "Location",
@@ -96,7 +98,7 @@ public class SettingsActivity extends Activity {
     private final List<Runnable> refreshers = new ArrayList<>();
     private static final Map<String, Bitmap> SCENE_THUMB_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
     private static final java.util.concurrent.ExecutorService THUMB_EXEC =
-            java.util.concurrent.Executors.newFixedThreadPool(2);
+            Ui.newIdlePool(2, 15L, "settings-thumb");
     private static volatile Bitmap sCachedBackdropBmp = null;
     private static volatile String sCachedBackdropKey = null;
     private static volatile Bitmap sPlaceholderThumb = null;
@@ -220,10 +222,19 @@ public class SettingsActivity extends Activity {
         }
         String pg = intent.getStringExtra("page");
         if (pg != null && !pg.isEmpty()) {
-            activeSubMenu = null;
-            subMenuStack.clear();
-            subMenuParentFocusIdx.clear();
-            selectSection(resolvePageExtra(pg), false, 0);
+            String resolved = resolvePageExtra(pg);
+            boolean keepIfSame = intent.getBooleanExtra("keep_if_same", false);
+            if (keepIfSame && resolved.equals(currentSection) && activeSubMenu == null) {
+                refreshAll();
+                if (ADVANCED.equals(currentSection)) {
+                    loadAdvancedSummariesAsync();
+                }
+            } else {
+                activeSubMenu = null;
+                subMenuStack.clear();
+                subMenuParentFocusIdx.clear();
+                selectSection(resolved, false, 0);
+            }
         }
         String sub = intent.getStringExtra("submenu");
         if (sub != null && !sub.isEmpty()) {
@@ -1025,6 +1036,12 @@ public class SettingsActivity extends Activity {
                         Scenes.setSmallClockEnabled(this, !Scenes.isSmallClockEnabled(this));
                         refreshAll();
                     });
+            row(I18n.resourceString(SettingsActivity.this, R.string.settings_show_greeting_line),
+                    () -> Scenes.isShowGreetingEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                    () -> {
+                        Scenes.setShowGreetingEnabled(this, !Scenes.isShowGreetingEnabled(this));
+                        refreshAll();
+                    });
             row(I18n.resourceString(SettingsActivity.this, R.string.text_clock),
                     () -> Scenes.isClock24h(this) ? I18n.resourceString(SettingsActivity.this, R.string.text_24_hour) : I18n.resourceString(SettingsActivity.this, R.string.text_12_hour),
                     () -> {
@@ -1093,6 +1110,12 @@ public class SettingsActivity extends Activity {
                         rebuildMainRows();
                     });
             if (bigClock) {
+                row(I18n.resourceString(SettingsActivity.this, R.string.settings_show_greeting_line),
+                        () -> Scenes.isShowGreetingEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                        () -> {
+                            Scenes.setShowGreetingEnabled(this, !Scenes.isShowGreetingEnabled(this));
+                            refreshAll();
+                        });
                 row(I18n.resourceString(SettingsActivity.this, R.string.text_clock_alignment),
                         () -> Scenes.classicClockPosLabel(this),
                         () -> {
@@ -1128,6 +1151,18 @@ public class SettingsActivity extends Activity {
                         () -> Scenes.isClock24h(this) ? I18n.resourceString(SettingsActivity.this, R.string.text_24_hour) : I18n.resourceString(SettingsActivity.this, R.string.text_12_hour),
                         () -> {
                             Scenes.setClock24h(this, !Scenes.isClock24h(this));
+                            refreshAll();
+                        });
+                row(I18n.resourceString(SettingsActivity.this, R.string.text_home_screen_weather_shortcut),
+                        () -> SceneHome.isWeatherShortcutEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                        () -> {
+                            SceneHome.setWeatherShortcutEnabled(this, !SceneHome.isWeatherShortcutEnabled(this));
+                            refreshAll();
+                        });
+                row(I18n.resourceString(SettingsActivity.this, R.string.text_home_screen_search_shortcut),
+                        () -> SceneHome.isSearchShortcutEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                        () -> {
+                            SceneHome.setSearchShortcutEnabled(this, !SceneHome.isSearchShortcutEnabled(this));
                             refreshAll();
                         });
             }
@@ -1213,6 +1248,9 @@ public class SettingsActivity extends Activity {
                     SceneHome.setSearchShortcutEnabled(this, next);
                     refreshAll();
                 });
+        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.settings_searchable_apps_title),
+                () -> I18n.resourceString(SettingsActivity.this, R.string.settings_searchable_apps_sub),
+                () -> openSubMenu("search_apps"));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_clear_continue_watching_history),
                 () -> "",
                 () -> {
@@ -1801,6 +1839,13 @@ public class SettingsActivity extends Activity {
         row(I18n.resourceString(SettingsActivity.this, R.string.text_pair_repair_adb_connection),
                 () -> LocalAdb.isPaired(this) ? I18n.resourceString(SettingsActivity.this, R.string.text_repair) : I18n.resourceString(SettingsActivity.this, R.string.text_pair_now),
                 this::pairOrRepairAdb);
+        if (AdbWifi.isSupported()) {
+            twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.settings_pair_adb_wifi_title),
+                    () -> AdbWifi.isWifiPaired(this)
+                            ? I18n.resourceString(SettingsActivity.this, R.string.settings_pair_adb_wifi_sub_paired)
+                            : I18n.resourceString(SettingsActivity.this, R.string.settings_pair_adb_wifi_sub_unpaired),
+                    () -> AdbWifi.showPairingDialog(this, this::refreshAll));
+        }
         row(I18n.resourceString(SettingsActivity.this, R.string.text_turn_on_off_adb),
                 () -> (LocalAdb.isAdbSettingEnabled(this) || LocalAdb.portReachable)
                         ? I18n.resourceString(SettingsActivity.this, R.string.status_on)
@@ -1921,7 +1966,8 @@ public class SettingsActivity extends Activity {
         // Expensive PackageManager scans (launchers, debloat status) run off the UI thread so the
         // page's first frames aren't blocked; rows show "…" until the values arrive.
         loadAdvancedSummariesAsync();
-        if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT) {
+        if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT
+                || LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_WIFI) {
             LocalAdb.probePortAsync(getApplicationContext(), () -> runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed() && ADVANCED.equals(currentSection) && activeSubMenu == null) {
                     refreshAll();
@@ -2171,17 +2217,32 @@ public class SettingsActivity extends Activity {
 
     private void showAdbModeSelectorDialog() {
         int curMode = LocalAdb.getAdbMode(this);
-        String[] opts = {
-            (curMode == LocalAdb.ADB_MODE_SECURE_CLOSE ? "✓ " : "   ")
-                    + I18n.resourceString(SettingsActivity.this, R.string.text_secure_mode_grant_write_secure_settings),
-            (curMode == LocalAdb.ADB_MODE_PERSISTENT ? "✓ " : "   ")
-                    + I18n.resourceString(SettingsActivity.this, R.string.text_persistent_adb_mode_keep_network_adb_ope)
-        };
+        boolean wifiSupported = AdbWifi.isSupported();
+        List<String> optList = new ArrayList<>();
+        optList.add((curMode == LocalAdb.ADB_MODE_SECURE_CLOSE ? "✓ " : "   ")
+                + I18n.resourceString(SettingsActivity.this, R.string.text_secure_mode_grant_write_secure_settings));
+        optList.add((curMode == LocalAdb.ADB_MODE_PERSISTENT ? "✓ " : "   ")
+                + I18n.resourceString(SettingsActivity.this, R.string.settings_adb_mode_persistent_port));
+        if (wifiSupported) {
+            optList.add((curMode == LocalAdb.ADB_MODE_WIFI ? "✓ " : "   ")
+                    + I18n.resourceString(SettingsActivity.this, R.string.settings_adb_mode_wifi_opt));
+        }
+        String[] opts = optList.toArray(new String[0]);
         dialog(I18n.resourceString(SettingsActivity.this, R.string.text_adb_operating_mode_1c02d4))
                 .setItems(opts, (d, which) -> {
+                    if (wifiSupported && which == 2) {
+                        LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_WIFI);
+                        refreshAll();
+                        LocalAdb.probePortAsync(this, () -> runOnUiThread(this::refreshAll));
+                        AdbWifi.showPairingDialog(this, () -> {
+                            LocalAdb.probePortAsync(this, () -> runOnUiThread(this::refreshAll));
+                            refreshAll();
+                        });
+                        return;
+                    }
                     int nextMode = (which == 1) ? LocalAdb.ADB_MODE_PERSISTENT : LocalAdb.ADB_MODE_SECURE_CLOSE;
                     if (nextMode == LocalAdb.ADB_MODE_PERSISTENT
-                            && !LocalAdb.isAdbSettingEnabled(this) && !LocalAdb.portReachable) {
+                            && !LocalAdb.isUsbAdbSettingEnabled(this)) {
                         dialog(I18n.resourceString(SettingsActivity.this, R.string.text_enable_adb_for_persistent_mode))
                                 .setMessage(I18n.resourceString(SettingsActivity.this, R.string.text_adb_debugging_is_currently_turned_off_pe))
                                 .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_enable_adb_switch), (d2, w2) -> {
@@ -2190,6 +2251,7 @@ public class SettingsActivity extends Activity {
                                             .setCancelable(false)
                                             .create();
                                     progress.show();
+                                    LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_PERSISTENT);
                                     LocalAdb.enableAdbPort(this, (success, msg) -> runOnUiThread(() -> {
                                         if (isFinishing()) return;
                                         try {
@@ -2198,6 +2260,7 @@ public class SettingsActivity extends Activity {
                                         }
                                         LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_PERSISTENT);
                                         refreshAll();
+                                        LocalAdb.probePortAsync(this, () -> runOnUiThread(this::refreshAll));
                                         if (list != null) {
                                             list.postDelayed(this::refreshAll, 500);
                                         }
@@ -2226,6 +2289,9 @@ public class SettingsActivity extends Activity {
                     }
                     LocalAdb.setAdbMode(this, nextMode);
                     refreshAll();
+                    if (nextMode == LocalAdb.ADB_MODE_PERSISTENT) {
+                        LocalAdb.probePortAsync(this, () -> runOnUiThread(this::refreshAll));
+                    }
                     if (nextMode == LocalAdb.ADB_MODE_SECURE_CLOSE) {
                         showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_secure_mode_selected_adb_will_grant_writ));
                     } else {
@@ -2333,6 +2399,10 @@ public class SettingsActivity extends Activity {
     }
 
     private void pairOrRepairAdb() {
+        if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_WIFI) {
+            AdbWifi.showPairingDialog(this, this::refreshAll);
+            return;
+        }
         AlertDialog progress = dialog(I18n.resourceString(SettingsActivity.this, R.string.text_pair_repair_adb))
                 .setMessage(I18n.resourceString(SettingsActivity.this, R.string.text_connecting_to_local_adb_on_port_5555_and))
                 .setCancelable(false)
@@ -2483,6 +2553,8 @@ public class SettingsActivity extends Activity {
             subMenuPrayerLocation();
         } else if ("cp_inputs_mgr".equals(subId)) {
             subMenuControlPanelInputs();
+        } else if ("search_apps".equals(subId)) {
+            subMenuSearchApps();
         } else if (subId.startsWith("custom_wall:")) {
             subMenuCustomWallpaper(subId.substring("custom_wall:".length()));
         } else if ("ambient_themes".equals(subId)) {
@@ -2607,10 +2679,12 @@ public class SettingsActivity extends Activity {
         backSubMenuRow();
         section(I18n.resourceString(SettingsActivity.this, R.string.text_dock_scale_50_to_50));
         int curPct = Scenes.getDockScalePercent(this);
+        int curRows = Scenes.getDockRows(this);
         int[] steps = {50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150};
         for (int i = 0; i < steps.length; i++) {
             final int pct = steps[i];
             int diff = pct - 100;
+            int maxApps = SceneHome.computeDockMaxApps(this, pct, curRows, true);
             String label;
             if (diff == 0) {
                 label = "100% (" + I18n.resourceString(SettingsActivity.this, R.string.text_default) + ")";
@@ -2619,16 +2693,51 @@ public class SettingsActivity extends Activity {
             } else {
                 label = pct + "% (" + diff + "%)";
             }
-            String sub = diff > 0
-                    ? I18n.resourceString(SettingsActivity.this, R.string.text_larger_dock_extra_apps_automatically_mov)
+            String capNote = I18n.resourceString(this, R.string.settings_dock_max_apps, maxApps);
+            String sub = capNote + " · " + (diff > 0
+                    ? I18n.resourceString(SettingsActivity.this, R.string.settings_dock_larger_sub)
                     : (diff < 0 ? I18n.resourceString(SettingsActivity.this, R.string.text_smaller_more_compact_dock)
-                                : I18n.resourceString(SettingsActivity.this, R.string.text_standard_apple_tvos_dock_size));
+                                : I18n.resourceString(SettingsActivity.this, R.string.text_standard_apple_tvos_dock_size)));
             choiceRow(label, sub, curPct == pct, () -> {
                 Scenes.setDockScalePercent(this, pct);
                 rebuildMainRows();
-                showStatusMsg(I18n.resourceString(this, R.string.dock_size_changed, pct));
+                showStatusMsg(I18n.resourceString(this, R.string.settings_dock_size_set_max, pct, maxApps));
             });
         }
+    }
+
+    private void subMenuSearchApps() {
+        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.settings_searchable_apps_heading));
+        backSubMenuRow();
+        infoNote(I18n.resourceString(SettingsActivity.this, R.string.settings_searchable_apps_info));
+        section(I18n.resourceString(SettingsActivity.this, R.string.settings_installed_searchable_apps));
+        List<Search.AppSearchEntry> apps = Search.discoverAllSearchableApps(this);
+        if (apps.isEmpty()) {
+            infoNote(I18n.resourceString(SettingsActivity.this, R.string.settings_no_searchable_apps));
+        } else {
+            for (final Search.AppSearchEntry entry : apps) {
+                String tag = entry.hasApi
+                        ? I18n.resourceString(SettingsActivity.this, R.string.settings_in_app_tab_api)
+                        : I18n.resourceString(SettingsActivity.this, R.string.settings_app_search);
+                row(entry.label + "  (" + tag + ")",
+                        () -> Search.isSearchAppEnabled(this, entry.pkg)
+                                ? I18n.resourceString(SettingsActivity.this, R.string.status_on)
+                                : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                        () -> {
+                            boolean next = !Search.isSearchAppEnabled(this, entry.pkg);
+                            Search.setSearchAppEnabled(this, entry.pkg, next);
+                            refreshAll();
+                        });
+            }
+        }
+        section(I18n.resourceString(SettingsActivity.this, R.string.text_reset_043c3c));
+        row(I18n.resourceString(SettingsActivity.this, R.string.settings_reset_searchable_apps),
+                () -> "",
+                () -> {
+                    Search.resetSearchAppPreferences(this);
+                    rebuildMainRows();
+                    showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.settings_reset_searchable_apps_done));
+                });
     }
 
     private void subMenuHomeDashboard() {
@@ -2677,6 +2786,11 @@ public class SettingsActivity extends Activity {
         row(I18n.resourceString(SettingsActivity.this, R.string.text_add_favorite_football_team_0ba5b6),
                 () -> "＋",
                 this::promptAddFavoriteTeamDialog);
+        row("📅  " + I18n.resourceString(SettingsActivity.this, R.string.settings_calendar_ical_url),
+                () -> NotesCalendarWidgets.getIcalUrl(this).isEmpty()
+                        ? I18n.resourceString(SettingsActivity.this, R.string.text_not_set)
+                        : I18n.resourceString(SettingsActivity.this, R.string.settings_configured_check),
+                () -> NotesCalendarWidgets.promptIcalUrlDialog(this, this::refreshAll));
         infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_displayed_when_no_app_is_focused_when_fo));
     }
 
@@ -6014,11 +6128,22 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        sIsForeground = true;
+        AdbWifi.dismissPairingOverlayIfReturned();
         if (BUTTON_MAPPER.equals(currentSection)) {
             rebuildMainRows();
         } else {
             refreshAll();
+            if (ADVANCED.equals(currentSection) && activeSubMenu == null) {
+                loadAdvancedSummariesAsync();
+            }
         }
+    }
+
+    @Override
+    protected void onPause() {
+        sIsForeground = false;
+        super.onPause();
     }
 
     @Override
@@ -6050,7 +6175,7 @@ public class SettingsActivity extends Activity {
         try {
             return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Exception e) {
-            return "2.2.5";
+            return "2.3.0";
         }
     }
 

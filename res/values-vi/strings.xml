@@ -62,7 +62,6 @@
     <string name="cyt_summary_done" formatted="false">"Hoàn tất (đã vô hiệu hóa %1$s ứng dụng)"</string>
     <string name="cyt_summary_not_done" formatted="false">"Chưa hoàn tất (đã vô hiệu hóa %1$s/%2$s)"</string>
     <string name="dock_move_tooltip" formatted="false">"Di chuyển %1$s  ·  Trái/Phải, nhấn OK khi xong"</string>
-    <string name="dock_size_changed" formatted="false">"Đã đặt kích thước Dock thành %1$s%%."</string>
     <string name="folder_no_image_files" formatted="false">"Không có file ảnh (%1$s) trong thư mục này"</string>
     <string name="folder_select_shuffle_count" formatted="false">"Chọn thư mục này và phát ngẫu nhiên (%1$s ảnh)"</string>
     <string name="folder_shuffle_enabled" formatted="false">"Đã bật hình nền ngẫu nhiên từ thư mục: %1$s"</string>
@@ -90,179 +89,7 @@
     <string name="launcher_desc_tcl_oem_tv_home_launcher" formatted="false">"Launcher màn hình chính TV của OEM TCL"</string>
     <string name="launcher_desc_xiaomi_oem_tv_home_screen" formatted="false">"Màn hình chính TV của OEM Xiaomi"</string>
     <string name="launcher_desc_zeasn_oem_tv_home_screen" formatted="false">"Màn hình chính TV của OEM Zeasn"</string>
-    <string name="legacy_error_a_small_weather_display_on_home_wit_19aaf9e964" formatted="false">"Ô thời tiết nhỏ trên Màn hình chính, kèm dự báo 5 ngày."</string>
-    <string name="legacy_error_accessories_b08648dbd6" formatted="false">"Phụ kiện"</string>
-    <string name="legacy_error_adb_permissions_451adb98f2" formatted="false">"ADB &amp; QUYỀN"</string>
-    <string name="legacy_error_add_a_person_309e22dac5" formatted="false">"+ Thêm người dùng"</string>
-    <string name="legacy_error_add_new_button_to_remap_bbc1125205" formatted="false">"+ Thêm nút mới để gán lại"</string>
-    <string name="legacy_error_applications_fa3dec2685" formatted="false">"ỨNG DỤNG"</string>
-    <string name="legacy_error_automatic_d461a493a3" formatted="false">"Tự động"</string>
-    <string name="legacy_error_automatic_setup_d8ce96413f" formatted="false">"Thiết lập tự động"</string>
-    <string name="legacy_error_avatar_color_7c73323031" formatted="false">"Màu ảnh đại diện"</string>
-    <string name="legacy_error_avatar_color_87f835ea14" formatted="false">"Màu ảnh đại diện…"</string>
-    <string name="legacy_error_back_to_storage_folders_a393f054ee" formatted="false">"⬅  Quay lại thư mục lưu trữ"</string>
-    <string name="legacy_error_blurry_current_content_blur_4a1054836b" formatted="false">"Làm mờ (nội dung hiện tại)"</string>
-    <string name="legacy_error_button_mapper_service_516a7641b3" formatted="false">"Dịch vụ Gán nút"</string>
-    <string name="legacy_error_change_what_this_button_opens_0c7956f2f7" formatted="false">"Đổi nội dung nút này mở…"</string>
-    <string name="legacy_error_check_permissions_4f4ffcde63" formatted="false">"Kiểm tra quyền"</string>
-    <string name="legacy_error_checking_for_updates_3bbfc1bb9d" formatted="false">"Đang kiểm tra cập nhật"</string>
-    <string name="legacy_error_checking_github_releases_for_the_la_70ea1523c9" formatted="false">"Đang kiểm tra bản phát hành GitHub để tìm phiên bản mới nhất…"</string>
-    <string name="legacy_error_choose_a_look_b0197fc035" formatted="false">"Chọn giao diện"</string>
-    <string name="legacy_error_choose_how_to_grant_permissions_bce1ef190d" formatted="false">"Chọn cách cấp quyền"</string>
-    <string name="legacy_error_choose_icon_for_8ffffe2f45" formatted="false">"Chọn biểu tượng cho "</string>
-    <string name="legacy_error_choose_new_icon_file_51b8d338e7" formatted="false">"Chọn tệp biểu tượng mới…"</string>
-    <string name="legacy_error_choose_new_image_4e083a8186" formatted="false">"Chọn ảnh mới…"</string>
-    <string name="legacy_error_classic_background_e6c62ea46d" formatted="false">"Nền cổ điển"</string>
-    <string name="legacy_error_classic_top_shelf_content_d32fd61430" formatted="false">"Nội dung Kệ trên cổ điển"</string>
-    <string name="legacy_error_clean_5137c8760c" formatted="false">"Dọn dẹp"</string>
-    <string name="legacy_error_cleaned_b8fa1c69b2" formatted="false">"Đã dọn · "</string>
-    <string name="legacy_error_cleanyourtv_beta_runs_the_cleanyour_36754ded33" formatted="false">"CleanYourTV (Beta) chạy các cấu hình dọn ứng dụng rác CleanYourTV trực tiếp trên TV qua ADB cục bộ mà không cần máy tính. Chọn mẫu TV (hoặc quét theo các gói ứng dụng hệ thống đã cài), chọn ứng dụng rác và ứng dụng thu thập dữ liệu cần vô hiệu hóa, rồi khôi phục bất cứ lúc nào chỉ bằng một lần nhấn."</string>
-    <string name="legacy_error_clear_all_button_mappings_05b5f94a5b" formatted="false">"Xóa tất cả cấu hình gán nút"</string>
-    <string name="legacy_error_clock_style_2020700db5" formatted="false">"Kiểu đồng hồ"</string>
-    <string name="legacy_error_connected_paired_port_5555_open_96f4110956" formatted="false">"Đã kết nối &amp; ghép nối (Cổng 5555 đang mở)"</string>
-    <string name="legacy_error_control_panel_background_4e3133c08f" formatted="false">"Nền Bảng điều khiển"</string>
-    <string name="legacy_error_could_not_decode_image_file_9aeb05d774" formatted="false">"Không thể giải mã tệp ảnh"</string>
-    <string name="legacy_error_could_not_reach_github_releases_ple_f56e67ee43" formatted="false">"Không thể truy cập GitHub Releases. Hãy kiểm tra kết nối internet."</string>
-    <string name="legacy_error_current_version_v_b7f8adcdff" formatted="false">"Phiên bản hiện tại: v"</string>
-    <string name="legacy_error_custom_2_6270e7f85a" formatted="false">"Tùy chỉnh 2"</string>
-    <string name="legacy_error_custom_3_e4222ac6d8" formatted="false">"Tùy chỉnh 3"</string>
-    <string name="legacy_error_custom_4_b20dec98ad" formatted="false">"Tùy chỉnh 4"</string>
-    <string name="legacy_error_custom_5_6db5ba8e39" formatted="false">"Tùy chỉnh 5"</string>
-    <string name="legacy_error_default_icon_restored_4651574a02" formatted="false">"Đã khôi phục biểu tượng mặc định"</string>
-    <string name="legacy_error_delete_profile_47311af432" formatted="false">"Xóa hồ sơ"</string>
-    <string name="legacy_error_download_install_680ffe96e7" formatted="false">"Tải xuống &amp; Cài đặt"</string>
-    <string name="legacy_error_downloading_latest_apk_from_github_9a141b483e" formatted="false">"Đang tải APK mới nhất từ GitHub…"</string>
-    <string name="legacy_error_dynamic_b6ee7b3e8d" formatted="false">"Động"</string>
-    <string name="legacy_error_each_person_gets_their_own_pinned_a_350015e5c6" formatted="false">"Mỗi người có các ứng dụng đã ghim và danh sách Tiếp tục xem riêng."</string>
-    <string name="legacy_error_each_tv_brand_uses_different_packag_ec560b3b62" formatted="false">"Mỗi hãng TV dùng tên gói và activity khác nhau cho Wi-Fi, Bluetooth, Âm thanh và Đầu vào. Chọn ứng dụng rồi chọn đúng activity để mở từ Bảng điều khiển (và từ ứng dụng Đầu vào trên Dock)."</string>
-    <string name="legacy_error_easy_setup_automatic_via_adb_3f7a6b2155" formatted="false">"Thiết lập dễ dàng (Tự động qua ADB)"</string>
-    <string name="legacy_error_enable_tvos_launcher_in_android_tv__63d54093cc" formatted="false">"Bật tvOS Launcher trong cài đặt Trợ năng của Android TV để các nút điều khiển được gán lại và lớp phủ Bảng điều khiển hoạt động trên mọi ứng dụng."</string>
-    <string name="legacy_error_fewer_apps_cfd46af9c4" formatted="false">"Ít ứng dụng hơn"</string>
-    <string name="legacy_error_free_ccebf23d24" formatted="false">" trống"</string>
-    <string name="legacy_error_glass_82c268188c" formatted="false">"Kính"</string>
-    <string name="legacy_error_grant_19c1380d8a" formatted="false">"Cấp quyền ›"</string>
-    <string name="legacy_error_grant_all_via_adb_320e08a9da" formatted="false">"Cấp mọi quyền qua ADB"</string>
-    <string name="legacy_error_grant_permissions_now_859526e49d" formatted="false">"Cấp quyền ngay"</string>
-    <string name="legacy_error_grant_permissions_one_by_one_manual_b5cbe865ab" formatted="false">"Cấp thủ công từng quyền"</string>
-    <string name="legacy_error_grant_storage_permission_76e254101d" formatted="false">"Cấp quyền bộ nhớ"</string>
-    <string name="legacy_error_grants_all_required_permissions_aut_811773c2f1" formatted="false">"Tự động cấp toàn bộ quyền cần thiết cùng lúc"</string>
-    <string name="legacy_error_heavy_snow_0e40289d61" formatted="false">"Tuyết rơi dày"</string>
-    <string name="legacy_error_hidden_from_dock_press_ok_to_show_1290340827" formatted="false">"Đã ẩn khỏi Dock · nhấn OK để hiện"</string>
-    <string name="legacy_error_hide_from_all_apps_f82d9040ea" formatted="false">"Ẩn khỏi Tất cả ứng dụng"</string>
-    <string name="legacy_error_home_dashboard_5531ff6113" formatted="false">"BẢNG THÔNG TIN CHÍNH"</string>
-    <string name="legacy_error_home_dashboard_d1e758408c" formatted="false">"Bảng thông tin chính"</string>
-    <string name="legacy_error_home_dashboard_widgets_1149c5b41e" formatted="false">"Tiện ích bảng thông tin chính…"</string>
-    <string name="legacy_error_home_settings_343f965e26" formatted="false">"Cài đặt màn hình chính"</string>
-    <string name="legacy_error_home_system_7ed5ca2145" formatted="false">"Màn hình chính &amp; hệ thống"</string>
-    <string name="legacy_error_installing_update_29e74e90ba" formatted="false">"Đang cài bản cập nhật…"</string>
-    <string name="legacy_error_keep_alive_194eed9348" formatted="false">"DUY TRÌ HOẠT ĐỘNG"</string>
-    <string name="legacy_error_keep_alive_auto_repair_permissions_64dec5b4f2" formatted="false">"Duy trì hoạt động (tự khôi phục quyền)"</string>
-    <string name="legacy_error_keep_watching_b741424299" formatted="false">"Xem tiếp"</string>
-    <string name="legacy_error_keep_watching_fea850b766" formatted="false">"Xem tiếp"</string>
-    <string name="legacy_error_latest_github_version_v_81c9e53520" formatted="false">"Phiên bản GitHub mới nhất: v"</string>
-    <string name="legacy_error_listen_for_a_remote_key_press_b07b1c60a5" formatted="false">"Chờ nhấn phím trên điều khiển"</string>
-    <string name="legacy_error_loading_matches_ad34faae05" formatted="false">"Đang tải các trận đấu…"</string>
-    <string name="legacy_error_loading_titles_be1d486f11" formatted="false">"Đang tải phim và chương trình…"</string>
-    <string name="legacy_error_look_and_scenes_d899765a88" formatted="false">"Giao diện và cảnh"</string>
-    <string name="legacy_error_manual_permissions_bbed716e43" formatted="false">"Cấp quyền thủ công"</string>
-    <string name="legacy_error_minute_e00000d893" formatted="false">" phút"</string>
-    <string name="legacy_error_modern_eef6c7f6dd" formatted="false">"Hiện đại"</string>
-    <string name="legacy_error_more_apps_2216905b85" formatted="false">"Thêm ứng dụng"</string>
-    <string name="legacy_error_more_apps_ea224e3aeb" formatted="false">"Thêm ứng dụng"</string>
-    <string name="legacy_error_most_watched_68c54c41e7" formatted="false">"Được xem nhiều nhất"</string>
-    <string name="legacy_error_move_left_in_dock_d545778104" formatted="false">"Chuyển sang trái trên Dock"</string>
-    <string name="legacy_error_move_right_in_dock_b44019a1fc" formatted="false">"Chuyển sang phải trên Dock"</string>
-    <string name="legacy_error_next_wallpaper_324bb3e2c2" formatted="false">"Hình nền tiếp theo"</string>
-    <string name="legacy_error_no_recent_apps_6337834ebc" formatted="false">"Không có ứng dụng gần đây"</string>
-    <string name="legacy_error_not_paired_adb_off_0b378808e9" formatted="false">"Chưa ghép nối (ADB tắt)"</string>
-    <string name="legacy_error_now_ed5eb9a37e" formatted="false">"Bây giờ"</string>
-    <string name="legacy_error_output_b2439bcb8d" formatted="false">"Đầu ra"</string>
-    <string name="legacy_error_paired_ready_2379bb9b76" formatted="false">"Đã ghép nối &amp; sẵn sàng"</string>
-    <string name="legacy_error_parent_folder_27421160e5" formatted="false">"⬅  .. (Thư mục cha)"</string>
-    <string name="legacy_error_pin_to_home_db029e6fe7" formatted="false">"Ghim lên màn hình chính"</string>
-    <string name="legacy_error_port_5555_open_ready_to_pair_59e62f7f6c" formatted="false">"Cổng 5555 đang mở · Sẵn sàng ghép nối"</string>
-    <string name="legacy_error_port_5555_open_tap_to_pair_3b338792bb" formatted="false">"Cổng 5555 đang mở (nhấn để ghép nối)"</string>
-    <string name="legacy_error_power_off_sleep_timer_permission_ddd313295f" formatted="false">"Quyền tắt màn hình &amp; hẹn giờ ngủ"</string>
-    <string name="legacy_error_presentation_classic_shelf_9e32077c30" formatted="false">"TRÌNH CHIẾU &amp; KỆ CỔ ĐIỂN"</string>
-    <string name="legacy_error_press_ok_on_an_app_to_show_or_hide__924fe7b892" formatted="false">"Nhấn OK trên ứng dụng để hiện hoặc ẩn ứng dụng khỏi Dock màn hình chính."</string>
-    <string name="legacy_error_profiles_3e77bfe515" formatted="false">"HỒ SƠ"</string>
-    <string name="legacy_error_profiles_535e52e4a2" formatted="false">"Hồ sơ"</string>
-    <string name="legacy_error_quick_buttons_c1ecfd327d" formatted="false">"Nút thao tác nhanh"</string>
-    <string name="legacy_error_re_download_cleanyourtv_512abbde4f" formatted="false">"Tải lại CleanYourTV"</string>
-    <string name="legacy_error_refresh_weather_now_995b85be8d" formatted="false">"Làm mới thời tiết ngay"</string>
-    <string name="legacy_error_remapped_buttons_c7ad2f6241" formatted="false">"NÚT ĐÃ GÁN LẠI"</string>
-    <string name="legacy_error_remote_fixes_dbaca856c6" formatted="false">"SỬA LỖI ĐIỀU KHIỂN"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Xóa khỏi Dock"</string>
-    <string name="legacy_error_rounded_0a62cd800f" formatted="false">"Bo tròn"</string>
-    <string name="legacy_error_select_your_language_to_begin_2878d6f6a0" formatted="false">"Chọn ngôn ngữ để bắt đầu"</string>
-    <string name="legacy_error_serif_1b5e747e50" formatted="false">"Có chân"</string>
-    <string name="legacy_error_settings_c239b59a77" formatted="false">"Cài đặt ›"</string>
-    <string name="legacy_error_settings_reset_to_defaults_f10770eb1d" formatted="false">"Đã đặt lại cài đặt về mặc định."</string>
-    <string name="legacy_error_setup_complete_5983596601" formatted="false">"Thiết lập hoàn tất"</string>
-    <string name="legacy_error_show_in_dock_press_ok_to_hide_c6db8a2352" formatted="false">"Hiện trên Dock · nhấn OK để ẩn"</string>
-    <string name="legacy_error_showers_b77eaa0a3f" formatted="false">"Mưa rào"</string>
-    <string name="legacy_error_sleep_d466bcf52e" formatted="false">"Ngủ"</string>
-    <string name="legacy_error_sleep_timer_2310f8fd86" formatted="false">"Hẹn giờ ngủ"</string>
-    <string name="legacy_error_some_tvs_disable_accessibility_or_o_6fb4d5d368" formatted="false">"Một số TV tự động tắt quyền Trợ năng hoặc các quyền khác ở chế độ nền. Khi bật Duy trì hoạt động, tvOS Launcher kiểm tra nhẹ trạng thái quyền trong nền mà không tăng tải RAM hay CPU, đồng thời tự động khôi phục các quyền bị tắt qua ADB."</string>
-    <string name="legacy_error_stencil_0d2302c761" formatted="false">"Khuôn chữ"</string>
-    <string name="legacy_error_storage_folders_65d3d1d26d" formatted="false">"Thư mục lưu trữ"</string>
-    <string name="legacy_error_switch_39921a740b" formatted="false">"Chuyển"</string>
-    <string name="legacy_error_system_file_picker_c706f36550" formatted="false">"Trình chọn tệp hệ thống…"</string>
-    <string name="legacy_error_transparent_aac7e89fcd" formatted="false">"Trong suốt"</string>
-    <string name="legacy_error_unpin_from_home_df00f5de07" formatted="false">"Bỏ ghim khỏi màn hình chính"</string>
-    <string name="legacy_error_up_to_date_105c24d6fc" formatted="false">"Đã cập nhật mới nhất"</string>
-    <string name="legacy_error_update_check_failed_2983d175b8" formatted="false">"Kiểm tra cập nhật thất bại"</string>
-    <string name="legacy_error_update_failed_5da8e751a4" formatted="false">"Cập nhật thất bại"</string>
-    <string name="legacy_error_updated_3a5ecca188" formatted="false">"Đã cập nhật"</string>
-    <string name="legacy_error_updating_dfe40efe92" formatted="false">"Đang cập nhật…"</string>
-    <string name="legacy_error_updating_tvos_launcher_56b2074873" formatted="false">"Đang cập nhật tvOS Launcher"</string>
-    <string name="legacy_error_wallpaper_f7d9acadfd" formatted="false">"HÌNH NỀN"</string>
-    <string name="legacy_error_you_are_running_the_latest_version_e9af7e897b" formatted="false">"Bạn đang dùng phiên bản mới nhất."</string>
-    <string name="legacy_he_all_341_c5540847a4" formatted="false">"Tất cả (341)"</string>
-    <string name="legacy_he_all_341_tv_models_ccd1e9f493" formatted="false">"Tất cả 341 mẫu TV"</string>
-    <string name="legacy_he_browse_search_all_341_tv_models_638ce40f94" formatted="false">"📋 Duyệt / Tìm trong tất cả 341 mẫu TV"</string>
-    <string name="legacy_he_classic_top_shelf_suggestions_e94f17dee4" formatted="false">"Đề xuất Kệ trên cổ điển"</string>
-    <string name="legacy_he_dashboard_widgets_4_horizontal_tile_3979f14004" formatted="false">"TIỆN ÍCH BẢNG TỔNG QUAN (4 Ô NẰM NGANG)"</string>
-    <string name="legacy_he_dynamic_09aabeb4c03e" formatted="false">"Đã tìm thấy và tự động chọn đúng mẫu TV:\n\n• %1$s"</string>
-    <string name="legacy_he_dynamic_15b45c924e73" formatted="false">"Đã thêm hình nền tùy chỉnh #%1$s."</string>
-    <string name="legacy_he_dynamic_5b540d791476" formatted="false">"%1$s ngày trước"</string>
-    <string name="legacy_he_dynamic_5cacc9d910db" formatted="false">"Tìm thấy dữ liệu ứng dụng bị vô hiệu hóa đã lưu (%1$s gói).\n\nBật lại toàn bộ %2$s gói đã lưu qua ADB?"</string>
-    <string name="legacy_he_dynamic_699b3b53a882" formatted="false">"Đã dùng %1$s%% · %2$s"</string>
-    <string name="legacy_he_dynamic_703dfc96737f" formatted="false">"Đã dùng %1$s%% · %2$s"</string>
-    <string name="legacy_he_dynamic_82314871b94c" formatted="false">"Đã vô hiệu hóa tất cả (%1$s)"</string>
-    <string name="legacy_he_dynamic_92ea28b4da86" formatted="false">"RAM: đã dùng %1$s / %2$s"</string>
-    <string name="legacy_he_dynamic_b61dee1514f6" formatted="false">"Hàng Tiếp tục xem trên Dock sẽ không còn hiển thị nội dung %1$s của bạn. Ứng dụng %2$s vẫn đăng nhập."</string>
-    <string name="legacy_he_dynamic_edecd490aeae" formatted="false">"LAUNCHER HỆ THỐNG ĐÃ CÀI TRÊN TV NÀY (%1$s)"</string>
-    <string name="legacy_he_dynamic_f6e850b4f2e6" formatted="false">"Không thể ghi vào Download/%1$s%2$s\n\nHãy cho phép truy cập bộ nhớ và thử lại."</string>
-    <string name="legacy_he_dynamic_f9b11dd83db2" formatted="false">"%1$s đang bật / tìm thấy %2$s ›"</string>
-    <string name="legacy_he_on_prefix" formatted="false">"Có trên "</string>
-    <string name="legacy_he_persistent_adb_mode_keep_port_5555__6898113324" formatted="false">"Chế độ ADB thường trực (giữ cổng 5555 mở)"</string>
-    <string name="legacy_he_scanning_installed_system_packages__c89e27386e" formatted="false">"Đang quét các gói hệ thống đã cài qua ADB và đối chiếu với 341 mẫu TV…"</string>
-    <string name="legacy_he_text_e3b0c44298" formatted="false">""</string>
-    <string name="legacy_he_this_tv_has_no_inputs_062f3f25f4" formatted="false">"TV này không có đầu vào"</string>
-    <string name="legacy_vi_027e3446b98e" formatted="false">"Quốc gia cho tin tức trực tiếp"</string>
-    <string name="legacy_vi_084280e81b1f" formatted="false">"Quốc gia cho nội dung được xem nhiều nhất"</string>
-    <string name="legacy_vi_1c4e144578a4" formatted="false">"Làm mờ (Nội dung hiện tại)"</string>
-    <string name="legacy_vi_2de18324b3b6" formatted="false">"Tự động (Đồng bộ theo ngôn ngữ giao diện)"</string>
-    <string name="legacy_vi_59e70c08817e" formatted="false">"Đội yêu thích"</string>
-    <string name="legacy_vi_61bf0afd5fc3" formatted="false">"Đang tải danh sách phim…"</string>
-    <string name="legacy_vi_637196bc38c6" formatted="false">"Tự động (Đồng bộ theo ngôn ngữ giao diện)"</string>
-    <string name="legacy_vi_917eab39d3f9" formatted="false">"Caffeine ngăn chế độ nhàn rỗi của Android và ngăn Chế độ môi trường xung quanh tự động bật trên Android TV, giữ TV luôn thức và không chuyển sang chế độ ngủ."</string>
-    <string name="legacy_vi_97541b4ca8cd" formatted="false">"Caffeine (Ngăn ngủ và Chế độ môi trường xung quanh)"</string>
-    <string name="legacy_vi_9d31ebe8fcbf" formatted="false">"Đang tải trận đấu…"</string>
-    <string name="legacy_vi_b7414242996e" formatted="false">"Tiếp tục xem"</string>
-    <string name="legacy_vi_bafd151a86f9" formatted="false">"ngày mai"</string>
-    <string name="legacy_vi_c8c92083da15" formatted="false">"Trận đấu bóng đá"</string>
-    <string name="legacy_vi_cde0fb0dec14" formatted="false">"cài đặt"</string>
-    <string name="legacy_vi_d5225746a06c" formatted="false">"Linh hoạt"</string>
-    <string name="legacy_vi_dynamic_hours" formatted="false">"%1$s giờ"</string>
-    <string name="legacy_vi_dynamic_minutes" formatted="false">"%1$s phút"</string>
-    <string name="legacy_vi_dynamic_move" formatted="false">"Di chuyển %1$s"</string>
-    <string name="legacy_vi_dynamic_seconds" formatted="false">"%1$s giây"</string>
-    <string name="legacy_vi_e5e72beb4e3c" formatted="false">"thời tiết"</string>
-    <string name="legacy_vi_ed5eb9a37e2d" formatted="false">"bây giờ"</string>
-    <string name="legacy_vi_f25043a95472" formatted="false">"Tin tức trực tiếp"</string>
-    <string name="legacy_vi_f4a4b8372325" formatted="false">"Hiện không có trận đấu nào được lên lịch"</string>
     <string name="lock_folder_shuffle_enabled" formatted="false">"Đã bật hình nền màn hình khóa ngẫu nhiên từ thư mục: %1$s"</string>
     <string name="message_app_back_home" formatted="false">"%1$s đã trở lại màn hình chính"</string>
     <string name="message_app_hidden" formatted="false">"Đã ẩn %1$s (Cài đặt &gt; Ứng dụng &gt; Ứng dụng đã ẩn)"</string>
@@ -610,7 +437,6 @@
     <string name="text_clear_aeec76" formatted="false">"Xóa"</string>
     <string name="text_clear_all_remapped_buttons" formatted="false">"Xóa tất cả nút đã gán lại"</string>
     <string name="text_clear_continue_watching_history" formatted="false">"Xóa lịch sử Tiếp tục xem"</string>
-    <string name="text_clear_d47414" formatted="false">"xóa"</string>
     <string name="text_clear_filter" formatted="false">"Xóa bộ lọc"</string>
     <string name="text_clear_filter_show_all" formatted="false">"Xóa bộ lọc (Hiện tất cả)"</string>
     <string name="text_clock" formatted="false">"Đồng hồ"</string>
@@ -859,7 +685,6 @@
     <string name="text_i_understand_open_manual_debloat" formatted="false">"Tôi đã hiểu — Mở dọn ứng dụng thủ công"</string>
     <string name="text_images" formatted="false">"ảnh"</string>
     <string name="text_images_videos_and_webpages_sent_from_any" formatted="false">"Ảnh, video và trang web được gửi từ bất kỳ điện thoại hoặc máy tính nào trên cùng mạng Wi-Fi. Dành cho mọi người dùng TV này."</string>
-    <string name="text_in_app_results" formatted="false">"Kết quả trong ứng dụng"</string>
     <string name="text_in_control_center_needs_location_access" formatted="false">"Trong Trung tâm điều khiển (cần quyền truy cập vị trí)"</string>
     <string name="text_included_in_rotation" formatted="false">"Có trong vòng luân phiên"</string>
     <string name="text_indigo" formatted="false">"Chàm"</string>
@@ -880,13 +705,11 @@
     <string name="text_keep_alive_disabled" formatted="false">"Đã tắt duy trì hoạt động."</string>
     <string name="text_keep_alive_enabled" formatted="false">"Đã bật duy trì hoạt động."</string>
     <string name="text_keep_screen_awake" formatted="false">"Giữ màn hình luôn bật"</string>
-    <string name="text_keep_typing_to_search_movies_and_shows" formatted="false">"Tiếp tục nhập để tìm phim và chương trình"</string>
     <string name="text_keeps_network_adb_enabled_for_cleanyourt" formatted="false">"Giữ ADB qua mạng bật để CleanYourTV dọn ứng dụng (Lưu ý: cổng 5555 vẫn mở trên mạng LAN)"</string>
     <string name="text_key" formatted="false">"Phím: "</string>
     <string name="text_l" formatted="false">"T:"</string>
     <string name="text_language" formatted="false">"Ngôn ngữ"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Ngôn ngữ, thời tiết, cảnh, ứng dụng và người dùng"</string>
-    <string name="text_larger_dock_extra_apps_automatically_mov" formatted="false">"Dock lớn hơn — ứng dụng dư tự chuyển vào Ứng dụng khác nếu cần"</string>
     <string name="text_last_channel" formatted="false">"Quay lại kênh vừa xem"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Tự mở khi hệ thống khởi động"</string>
     <string name="text_left" formatted="false">"Trái"</string>
@@ -1060,7 +883,6 @@
     <string name="text_people_c31d4d" formatted="false">"NGƯỜI DÙNG"</string>
     <string name="text_permission_status" formatted="false">"TRẠNG THÁI QUYỀN"</string>
     <string name="text_permissions_granted_adb_closed" formatted="false">"Đã cấp quyền &amp; đóng ADB"</string>
-    <string name="text_persistent_adb_mode_keep_network_adb_ope" formatted="false">"Chế độ ADB thường trực — Giữ ADB qua mạng mở (tùy chọn)"</string>
     <string name="text_persistent_adb_mode_required" formatted="false">"Cần Chế độ ADB thường trực"</string>
     <string name="text_persistent_adb_mode_selected_port_5555_s" formatted="false">"Đã chọn Chế độ ADB thường trực — Cổng 5555 vẫn mở cho CleanYourTV &amp; công cụ ADB."</string>
     <string name="text_persistent_adb_setup" formatted="false">"Thiết lập ADB thường trực"</string>
@@ -1218,7 +1040,6 @@
     <string name="text_screensaver" formatted="false">"Trình bảo vệ màn hình"</string>
     <string name="text_scroll_for_more" formatted="false">"Cuộn để xem thêm ›"</string>
     <string name="text_search_946f53" formatted="false">"Tìm kiếm"</string>
-    <string name="text_search_apps_movies_and_shows" formatted="false">"Tìm ứng dụng, phim và chương trình"</string>
     <string name="text_search_button" formatted="false">"Nút tìm kiếm"</string>
     <string name="text_search_by_name" formatted="false">"Tìm theo tên"</string>
     <string name="text_search_city_or_country_65bcc6" formatted="false">"Tìm thành phố hoặc quốc gia"</string>
@@ -1228,7 +1049,6 @@
     <string name="text_search_failed_check_internet_connection" formatted="false">"Tìm kiếm thất bại. Hãy kiểm tra kết nối internet."</string>
     <string name="text_search_filter_by_brand_or_model" formatted="false">"🔍 Tìm / Lọc theo thương hiệu hoặc mẫu TV…"</string>
     <string name="text_search_for_a_city_or_town" formatted="false">"Tìm thành phố hoặc thị trấn…"</string>
-    <string name="text_search_in_apps" formatted="false">"Tìm trong ứng dụng"</string>
     <string name="text_search_tv_model_or_brand" formatted="false">"Tìm mẫu TV hoặc thương hiệu"</string>
     <string name="text_searching" formatted="false">"Đang tìm kiếm…"</string>
     <string name="text_seconds_344f8a" formatted="false">"giây"</string>
@@ -1304,7 +1124,6 @@
     <string name="text_smaller_more_compact_dock" formatted="false">"Dock nhỏ gọn hơn"</string>
     <string name="text_sound" formatted="false">"Âm thanh"</string>
     <string name="text_sources_input_602_scan_757" formatted="false">"Nguồn / Đầu vào (#602 · Mã quét 757)"</string>
-    <string name="text_space" formatted="false">"dấu cách"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"Kích thước Dock chuẩn Apple tvOS"</string>
     <string name="text_start" formatted="false">"Bắt đầu ›"</string>
     <string name="text_start_with_the_tv" formatted="false">"Khởi động cùng TV"</string>
@@ -1382,7 +1201,6 @@
     <string name="text_tv_speakers" formatted="false">"Loa TV"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher sẽ mở ngay khi hệ thống khởi động."</string>
     <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"tvOS Launcher hoạt động tốt nhất khi làm màn hình chính. Hãy cấp các quyền này một lần; mục nào TV không hỗ trợ sẽ được bỏ qua."</string>
-    <string name="text_type_to_search_your_apps_settings_movies" formatted="false">"Nhập để tìm ứng dụng, cài đặt, phim và chương trình"</string>
     <string name="text_unexpected_server_error" formatted="false">"Lỗi máy chủ không mong đợi"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"Gỡ cài đặt"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"GỠ CÀI ĐẶT"</string>
@@ -1503,4 +1321,361 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s ngày trước"</item>
     </plurals>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — Gỡ lỗi không dây (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — Gỡ lỗi không dây (Cổng %1$d)"</string>
+    <string name="adb_status_wifi_connected">"Đã kết nối ADB WiFi (Cổng %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi chưa ghép nối · Nhấn để ghép nối bằng mã"</string>
+    <string name="adb_status_wifi_paired_off">"Đã ghép nối ADB WiFi (Bật Gỡ lỗi không dây khi cần)"</string>
+    <string name="adb_status_wifi_paired_on">"Đã ghép nối ADB WiFi · Đang bật Gỡ lỗi không dây"</string>
+    <string name="adb_wifi_autopair_title">"Tự động ghép nối ADB WiFi"</string>
+    <string name="adb_wifi_autopairing">"Đang tự động ghép nối với Gỡ lỗi không dây…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 Nhấn “Bắt đầu lớp phủ tự ghép nối” để ghép nối ngay trên Tùy chọn nhà phát triển"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ Sẵn sàng tự ghép nối rảnh tay (tự đọc Cổng &amp; Mã 6 chữ số trên màn hình)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ Sẵn sàng lớp phủ luôn hiện trên cùng (tự phát hiện Cổng + hiện bàn phím số)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"Hiển thị trên ứng dụng khác"</string>
+    <string name="adb_wifi_btn_grant_manual">"Cấp quyền / Ghép nối thủ công"</string>
+    <string name="adb_wifi_btn_open_a11y">"Mở cài đặt Trợ năng"</string>
+    <string name="adb_wifi_btn_pair">"Ghép nối"</string>
+    <string name="adb_wifi_btn_pair_manual">"Ghép nối thủ công"</string>
+    <string name="adb_wifi_btn_start_overlay">"Bắt đầu lớp phủ tự ghép nối →"</string>
+    <string name="adb_wifi_btn_try_again">"Thử lại"</string>
+    <string name="adb_wifi_connect_port_found">"✓ Gỡ lỗi không dây BẬT (Cổng kết nối: %1$d) — mở Ghép nối bằng mã"</string>
+    <string name="adb_wifi_connected_granting_msg">"Ghép nối thành công! Đang tìm cổng Gỡ lỗi không dây và cấp quyền…"</string>
+    <string name="adb_wifi_connected_returning_settings">"Đã kết nối qua cổng %1$d — đang quay lại Cài đặt…"</string>
+    <string name="adb_wifi_connected_returning_setup">"Đã kết nối qua cổng %1$d — đang quay lại Thiết lập…"</string>
+    <string name="adb_wifi_connected_title">"Đã kết nối ADB WiFi"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ Đã tự động phát hiện Cổng ghép nối: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (Gỡ lỗi không dây)"</string>
+    <string name="adb_wifi_enter_6_digits">"Nhập đủ 6 chữ số hiển thị trên màn hình."</string>
+    <string name="adb_wifi_enter_port_and_code">"Nhập Cổng ghép nối &amp; Mã 6 chữ số, hoặc dùng Bắt đầu lớp phủ tự ghép nối."</string>
+    <string name="adb_wifi_hint_code">"Mã 6 chữ số (nhập thủ công)"</string>
+    <string name="adb_wifi_hint_connect_port">"Cổng kết nối (tự phát hiện)"</string>
+    <string name="adb_wifi_hint_ip">"Địa chỉ IP (mặc định: 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"Cổng ghép nối (nhập thủ công)"</string>
+    <string name="adb_wifi_instructions">"Cách hoạt động của Tự động ghép nối ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Bật Tùy chọn nhà phát triển (Cài đặt → Hệ thống → Giới thiệu → nhấn 7 lần vào Bản dựng hệ điều hành).\n2. Nhấn “Bắt đầu lớp phủ tự ghép nối →” bên dưới (mở Tùy chọn nhà phát triển cùng cửa sổ hỗ trợ nổi ở trên).\n3. BẬT Gỡ lỗi không dây → mở “Ghép nối thiết bị bằng mã ghép nối”.\n4. Giữ nguyên màn hình đó! tvOS Launcher tự phát hiện Cổng ghép nối, đọc Mã 6 chữ số ngay trên màn hình và tự động ghép nối."</string>
+    <string name="adb_wifi_invalid_pair_port">"Số cổng ghép nối không hợp lệ."</string>
+    <string name="adb_wifi_keypad_prompt">"Nhập mã 6 chữ số hiển thị bên phải (Nhấn Quay lại để ẩn bàn phím):"</string>
+    <string name="adb_wifi_listening">"🔍 Đang dò dịch vụ ghép nối Gỡ lỗi không dây…"</string>
+    <string name="adb_wifi_overlay_failed">"Không thể hiển thị lớp phủ. Vui lòng bật Trợ năng hoặc Hiển thị trên ứng dụng khác."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"Mở Gỡ lỗi không dây → “Ghép nối thiết bị bằng mã ghép nối”. Cổng và mã sẽ được tự động đọc."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"Mở Gỡ lỗi không dây → “Ghép nối thiết bị bằng mã ghép nối”. Cổng sẽ tự điền và bàn phím sẽ hiện ra."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Vì Android TV đóng mã ghép nối Gỡ lỗi không dây ngay khi bạn rời Cài đặt, tvOS Launcher cần hiển thị nổi phía trên màn hình ghép nối.\n\n• Bật Dịch vụ trợ năng tvOS Launcher (Khuyên dùng): tự động đọc cổng ghép nối &amp; mã 6 chữ số mà không cần nhập.\n• Hoặc cho phép “Hiển thị trên ứng dụng khác”: phát hiện cổng ghép nối qua mDNS và hiện bàn phím nhanh ngay trên màn hình mã ghép nối."</string>
+    <string name="adb_wifi_overlay_perm_title">"Cần quyền lớp phủ để ghép nối ADB WiFi"</string>
+    <string name="adb_wifi_pair_failed_banner">"Ghép nối thất bại — hãy giữ mở “Ghép nối bằng mã” hoặc thử lại."</string>
+    <string name="adb_wifi_pair_failed_msg">"Không thể ghép nối với Gỡ lỗi không dây (%1$s).\n\nHãy dùng “Bắt đầu lớp phủ tự ghép nối →” để mã ghép nối vẫn mở trên màn hình trong khi ghép nối."</string>
+    <string name="adb_wifi_pair_failed_title">"Ghép nối ADB WiFi thất bại"</string>
+    <string name="adb_wifi_pair_service_found">"✓ Đã tìm thấy dịch vụ ghép nối (Cổng %1$d) — đang đọc mã…"</string>
+    <string name="adb_wifi_paired_granting">"✓ Đã ghép nối! Đang kết nối và cấp quyền…"</string>
+    <string name="adb_wifi_paired_short">"✓ Đã ghép nối qua ADB WiFi!"</string>
+    <string name="adb_wifi_paired_success_sub">"Đã ghép nối Gỡ lỗi không dây thành công"</string>
+    <string name="adb_wifi_pairing_progress_msg">"Đang hoàn tất ghép nối Gỡ lỗi không dây TLS / SPAKE2…"</string>
+    <string name="adb_wifi_pairing_progress_title">"Đang ghép nối ADB WiFi…"</string>
+    <string name="adb_wifi_port_code_detail">"Cổng: %1$d  ·  Mã: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi đã sẵn sàng! Đã cấp mọi quyền."</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi yêu cầu Android 11 trở lên."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ ADB WiFi yêu cầu Android 11+ (thiết bị này đang chạy Android %1$s)."</string>
+    <string name="adb_wifi_returning_settings">"Đang quay lại Cài đặt…"</string>
+    <string name="adb_wifi_returning_setup">"Đang quay lại Thiết lập…"</string>
+    <string name="adb_wifi_toast_paired_granted">"Đã ghép nối ADB WiFi và cấp mọi quyền!"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"Đã ghép nối! Giữ Gỡ lỗi không dây BẬT và nhập Cổng kết nối nếu quyền chưa được cấp."</string>
+    <string name="adb_wifi_waiting_mdns">"Đang chờ cổng ghép nối qua mDNS…"</string>
+    <string name="bm_search_overlay">"Tìm kiếm (Lớp phủ)"</string>
+    <string name="bm_vol_fix_mode_3">"Chế độ 3 (Onn TV Box / Không vượt mức)"</string>
+    <string name="cal_add_event">"Thêm sự kiện"</string>
+    <string name="cal_add_event_dialog_title">"Thêm sự kiện lịch"</string>
+    <string name="cal_all_day">"Cả ngày"</string>
+    <string name="cal_badge_today">"%1$d hôm nay"</string>
+    <string name="cal_badge_upcoming">"%1$d sắp tới"</string>
+    <string name="cal_empty_card">"Không có sự kiện sắp tới · Nhấn để thêm hoặc đồng bộ"</string>
+    <string name="cal_event_time_hint">"Giờ HH:MM (tùy chọn, để trống = Cả ngày)"</string>
+    <string name="cal_event_title_hint">"Tên sự kiện (vd: Khám răng, Ăn tối)"</string>
+    <string name="cal_google_synced">"Đã đồng bộ Google / Thiết bị ✓"</string>
+    <string name="cal_header_today">"HÔM NAY"</string>
+    <string name="cal_header_tomorrow">"NGÀY MAI"</string>
+    <string name="cal_ical_dialog_msg">"Dán URL iCal (.ics) riêng tư của bạn từ Google Lịch, Apple iCloud hoặc Nextcloud (để trống để xóa)."</string>
+    <string name="cal_ical_dialog_title">"URL iCal (.ics) của Lịch"</string>
+    <string name="cal_ical_synced">"Đã đồng bộ iCal ✓"</string>
+    <string name="cal_ical_url_btn">"URL iCal (.ics)"</string>
+    <string name="cal_loading">"Đang tải sự kiện sắp tới…"</string>
+    <string name="cal_no_upcoming_14d">"Không có sự kiện nào trong 14 ngày tới.\nThêm sự kiện gia đình, đồng bộ Lịch Google / Thiết bị hoặc dán URL iCal (.ics) của Google Lịch."</string>
+    <string name="cal_source_device">"Lịch Google / Thiết bị"</string>
+    <string name="cal_source_local">"Sự kiện cục bộ"</string>
+    <string name="cal_sync_google">"Đồng bộ Lịch Google / Thiết bị"</string>
+    <string name="cal_synced_toast">"Đã đồng bộ lịch."</string>
+    <string name="cal_today">"Hôm nay"</string>
+    <string name="cal_tomorrow_short">"Mai"</string>
+    <string name="notes_add_item_hint">"Thêm mục mua sắm, việc cần làm hoặc lời nhắc…"</string>
+    <string name="notes_all_done">"Đã xong hết"</string>
+    <string name="notes_clear_done">"Xóa mục đã xong"</string>
+    <string name="notes_empty_card">"Nhấn để thêm danh sách mua sắm, lời nhắc hoặc ghi chú chung…"</string>
+    <string name="notes_memo_header">"GHI CHÚ NHANH"</string>
+    <string name="notes_memo_hint">"Viết ghi chú chung cho gia đình tại đây…"</string>
+    <string name="notes_no_items">"Chưa có mục nào. Nhập ở trên rồi nhấn Thêm."</string>
+    <string name="notes_remaining_count">"Còn %1$d"</string>
+    <string name="notes_save_and_close">"Lưu &amp; Đóng"</string>
+    <string name="notes_widget_title_dialog">"Tiêu đề tiện ích Ghi chú"</string>
+    <string name="scene_dock_full">"Dock đã đầy (tối đa %1$d ứng dụng cho kích thước Dock hiện tại). Hãy gỡ bớt ứng dụng hoặc đổi kích thước Dock."</string>
+    <string name="scene_move_dock_arrows">"Di chuyển %1$s  ·  Phím mũi tên, nhấn OK khi xong"</string>
+    <string name="scene_move_to_row">"Chuyển đến hàng %1$d"</string>
+    <string name="search_app_shortcut">"Lối tắt tìm kiếm ứng dụng"</string>
+    <string name="search_empty_hint">"Nhấn OK vào ô tìm kiếm để mở bàn phím, hoặc dùng micrô để tìm."</string>
+    <string name="search_hint_click_to_type">"Nhấn để nhập — tìm ứng dụng, phim, YouTube…"</string>
+    <string name="search_keep_typing_all">"Tiếp tục nhập để tìm ứng dụng, YouTube, phim và chương trình"</string>
+    <string name="search_no_results_in_app">"Không có kết quả trong ứng dụng này"</string>
+    <string name="search_no_searchable_apps_tv">"Không tìm thấy ứng dụng hỗ trợ tìm kiếm trên TV này."</string>
+    <string name="search_open_full_search_in_app">"Mở tìm kiếm đầy đủ trong %1$s"</string>
+    <string name="search_open_in_other_apps">"Mở tìm kiếm trong Ứng dụng khác"</string>
+    <string name="search_open_search_in_app">"Mở tìm kiếm trong %1$s"</string>
+    <string name="search_reset_defaults">"Khôi phục mặc định"</string>
+    <string name="search_sources_subtitle">"Chọn ứng dụng được phép xuất hiện trong các thẻ Tìm kiếm và tìm kiếm ứng dụng."</string>
+    <string name="search_sources_title">"Ứng dụng có thể tìm kiếm"</string>
+    <string name="search_tab_all">"Tất cả"</string>
+    <string name="settings_adb_mode_persistent_port">"Chế độ ADB thường trực — Giữ ADB qua mạng mở (Cổng 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"Chế độ ADB WiFi — Ghép nối Gỡ lỗi không dây (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"Tìm kiếm ứng dụng"</string>
+    <string name="settings_calendar_ical_url">"URL iCal (.ics) của Lịch…"</string>
+    <string name="settings_configured_check">"Đã cấu hình ✓"</string>
+    <string name="settings_dock_larger_sub">"Dock lớn hơn — ứng dụng dư sẽ chuyển sang Ứng dụng khác"</string>
+    <string name="settings_dock_max_apps">"Tối đa %1$d ứng dụng trên Dock"</string>
+    <string name="settings_dock_size_set_max">"Đã đặt kích thước Dock thành %1$d%% (tối đa %2$d ứng dụng)."</string>
+    <string name="settings_in_app_tab_api">"API thẻ trong ứng dụng"</string>
+    <string name="settings_installed_searchable_apps">"ỨNG DỤNG CÓ THỂ TÌM KIẾM ĐÃ CÀI"</string>
+    <string name="settings_no_searchable_apps">"Không tìm thấy ứng dụng hỗ trợ tìm kiếm trên thiết bị này."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"Đã ghép nối · Ghép nối lại hoặc nhập Cổng kết nối (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"Ghép nối bằng mã 6 chữ số &amp; hướng dẫn từng bước (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"Ghép nối ADB WiFi (Gỡ lỗi không dây)…"</string>
+    <string name="settings_reset_searchable_apps">"Đặt lại ứng dụng có thể tìm kiếm về mặc định"</string>
+    <string name="settings_reset_searchable_apps_done">"Đã đặt lại ứng dụng có thể tìm kiếm về mặc định."</string>
+    <string name="settings_searchable_apps_heading">"Ứng dụng có thể tìm kiếm"</string>
+    <string name="settings_searchable_apps_info">"Bật/tắt các ứng dụng đã cài có thể xuất hiện trong thẻ Tìm kiếm và tìm kiếm ứng dụng. Các ứng dụng như Google Play Store, MX Player, Lịch và App Manager mặc định bị tắt."</string>
+    <string name="settings_searchable_apps_sub">"Chọn ứng dụng xuất hiện trong thẻ &amp; kết quả Tìm kiếm ›"</string>
+    <string name="settings_searchable_apps_title">"Ứng dụng có thể tìm kiếm…"</string>
+    <string name="settings_show_greeting_line">"Hiện dòng lời chào"</string>
+    <string name="setup_adb_mode_wifi_desc">"Dùng Gỡ lỗi không dây với mã ghép nối 6 chữ số — hoạt động khi cổng 5555 bị tắt trên Android 14"</string>
+    <string name="setup_adb_mode_wifi_title">"Chế độ: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"Lịch"</string>
+    <string name="text_dash_notes">"Ghi chú chung"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"Cần cấp quyền ADB hoặc quyền đã bị thu hồi. Hãy ghép nối lại trong Cài đặt → Nâng cao → ADB cục bộ hoặc cài đặt thủ công bên dưới."</string>
+    <string name="update_adb_fail_blocked">"TV đã chặn cài đặt tự động qua ADB (%1$s)."</string>
+    <string name="update_adb_fail_generic">"Không thể hoàn tất cài đặt tự động qua ADB (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"Không thể kết nối tới cổng ADB trên TV này."</string>
+    <string name="update_adb_fail_wifi_unavailable">"Gỡ lỗi không dây đang tắt hoặc bị ngắt kết nối. Hãy bật trong Tùy chọn nhà phát triển hoặc cài đặt thủ công bên dưới."</string>
+    <string name="update_adb_failed_title">"Cập nhật tự động ADB thất bại — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"Cho phép nguồn lạ"</string>
+    <string name="update_manual_btn_alt_installer">"Trình cài đặt khác"</string>
+    <string name="update_manual_btn_install">"Cài đặt thủ công"</string>
+    <string name="update_manual_file_hint">"Nếu TV chặn trình cài đặt trong ứng dụng, hãy mở tệp APK đã lưu ở trên bằng bất kỳ ứng dụng Quản lý tệp nào."</string>
+    <string name="update_manual_installer_failed">"Lỗi trình cài đặt: %1$s"</string>
+    <string name="update_manual_perm_needed">"Bật \'Cài đặt ứng dụng không rõ nguồn gốc\' cho tvOS Launcher, sau đó quay lại đây để cài đặt."</string>
+    <string name="update_manual_saved_apk">"Tệp APK cập nhật đã được tải xuống và sẵn sàng cài đặt:\n%1$s"</string>
+    <string name="update_manual_title">"Cài đặt thủ công — v%1$s"</string>
+
+    <!-- Full 100% locale coverage strings -->
+    <string name="button_remap_removed_empty">"Đã gỡ gán nút cho ."</string>
+    <string name="cyt_checking_model_empty">"Đang kiểm tra các gói đã cài qua ADB cho …"</string>
+    <string name="cyt_checking_model_wifi_empty">"Đang kiểm tra các gói đã cài và trạng thái Wi-Fi qua ADB cho …"</string>
+    <string name="cyt_core_package_warning_hebrew_fallback">"%1$s (%2$s) là gói hệ thống cốt lõi.\\n\\nViệc tắt gói này có thể làm hỏng cài đặt hệ thống, ngõ vào TV hoặc gây mất ổn định. Vẫn tắt chứ?"</string>
+    <string name="cyt_critical_service_warning_hebrew_fallback">"%1$s (%2$s) là dịch vụ hệ thống thiết yếu cho điều khiển TV và kết nối Bluetooth.\\n\\nKhông thể tắt dịch vụ này trong mọi trường hợp."</string>
+    <string name="cyt_disabled_for_model_empty">"Đã tắt thành công %1$s gói cho .\\n\\n• Đã lưu danh sách ứng dụng đã tắt (%3$s ứng dụng) để Khôi phục một chạm.\\n• Đã đồng bộ trạng thái gói xuống bộ nhớ (sync)."</string>
+    <string name="cyt_no_direct_model_empty">"Không có tên mẫu nào khớp trực tiếp với . Hãy dùng mục Quét ứng dụng hệ thống đã cài qua ADB ở trên để tìm cấu hình TV gần nhất."</string>
+    <string name="cyt_no_model_packages_empty">"Không có gói nào được liệt kê trong  được cài trên TV này."</string>
+    <string name="cyt_no_model_packages_scan_hebrew_fallback">"Không có gói nào được liệt kê trong %1$s (%2$s) được cài trên TV này.\\n\\nBạn có muốn quét các ứng dụng đã cài trên TV qua ADB để tìm mẫu TV khớp nhất không?"</string>
+    <string name="cyt_reenable_model_packages_empty">"Bật lại tất cả gói trong "</string>
+    <string name="cyt_restore_model_confirmation_empty">"Không tìm thấy danh sách ứng dụng đã tắt nào đã lưu.\\n\\nTính năng Khôi phục sẽ dùng mẫu TV đã chọn () và bật lại %2$s gói của mẫu đó qua ADB."</string>
+    <string name="cyt_restore_selected_model_empty">"Khôi phục cấu hình mẫu đã chọn ( — %2$s gói)"</string>
+    <string name="cyt_select_apps_for_model_empty">"Chọn ứng dụng cần tắt —  (tìm thấy %2$s)"</string>
+    <string name="cyt_selected_model_empty">"Mẫu đã chọn: "</string>
+    <string name="dock_move_tooltip_empty">"Di chuyển   ·  Trái/Phải, nhấn OK khi xong"</string>
+    <string name="folder_shuffle_enabled_empty">"Đã bật phát ngẫu nhiên thư mục: "</string>
+    <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some">"Màn hình chính Amlogic OEM TV Box — Lưu ý: tắt có thể gây lặp khởi động trên một số thiết bị; hãy thử Đặt làm mặc định + Khởi chạy khi mở máy trước"</string>
+    <string name="lock_folder_shuffle_enabled_empty">"Đã bật phát ngẫu nhiên thư mục Màn hình khóa: "</string>
+    <string name="message_all_1_s_tv_models">"Tất cả %1$s mẫu TV"</string>
+    <string name="message_browse_search_all_1_s_tv_models">"📋 Duyệt / Tìm tất cả %1$s mẫu TV"</string>
+    <string name="message_could_not_download_cleanyourtv_from_github_1_s">"Không thể tải CleanYourTV từ GitHub.\\n\\n%1$s"</string>
+    <string name="message_deleting_unnecessary_model_files_1_s_2_s">"Đang xóa các tệp mẫu không cần thiết… (%1$s / %2$s)"</string>
+    <string name="message_downloading_to_download_folder_1_s">"Đang tải vào thư mục Download… (%1$s)"</string>
+    <string name="message_exact_tv_model_found_and_selected_automatically">"Đã tìm thấy và tự động chọn đúng mẫu TV:\\n\\n• %1$s (%2$s)\\n%3$s"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and">"Đang quét các gói hệ thống đã cài qua ADB và so sánh với %1$s mẫu TV…"</string>
+    <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"Mẫu TV đã chọn:\\n%1$s\\n\\nBạn có muốn xóa các tệp mẫu CleanYourTV không cần thiết khác để giải phóng dung lượng lưu trữ không?"</string>
+    <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"Đang giải nén các mẫu TV trong thư mục Download… (%1$s tệp)"</string>
+    <string name="message_update_signature_mismatch">"Bản cập nhật đã tải (v%1$s) được ký bằng khóa khác với ứng dụng đang cài.\\n\\nAndroid yêu cầu gỡ cài đặt bản hiện có trước khi đổi chữ ký. Để cài đặt, vui lòng sao lưu cài đặt trong Cài đặt -&gt; Sao lưu &amp; Khôi phục, sau đó cài lại."</string>
+    <string name="presentation_web_5_seconds_less_bccb7d2e">"Giảm 5 giây"</string>
+    <string name="presentation_web_5_seconds_more_0ff54420">"Thêm 5 giây"</string>
+    <string name="presentation_web_add_from_library_e9a0efb1">"Thêm từ Thư viện"</string>
+    <string name="presentation_web_add_images_or_videos_from_your_library_or_a_w_78c8f641">"Thêm ảnh hoặc video từ Thư viện, hoặc một trang web. Các trang chiếu phát theo thứ tự và lặp lại."</string>
+    <string name="presentation_web_add_slide_51dd24ab">"Thêm trang chiếu"</string>
+    <string name="presentation_web_add_slides_in_playlist_then_save_to_tv_34d9de3a">"Thêm trang chiếu trong Danh sách phát, rồi Lưu vào TV."</string>
+    <string name="presentation_web_add_to_playlist_f659f573">"Thêm vào Danh sách phát"</string>
+    <string name="presentation_web_add_webpage_fff7d0f1">"Thêm trang web"</string>
+    <string name="presentation_web_all_a52ace42">"Tất cả"</string>
+    <string name="presentation_web_auto_scroll_30fb5ec8">"Tự động cuộn"</string>
+    <string name="presentation_web_base_n_video_scroll_109344e2">"{base} + {n} video/cuộn"</string>
+    <string name="presentation_web_can_t_see_the_code_on_the_tv_open_presentatio_8ebb1347">"Không thấy mã? Trên TV, mở Trình chiếu và nhấn ▲ trên điều khiển."</string>
+    <string name="presentation_web_choose_another_file_for_this_slide_9084e548">"Chọn tệp khác cho trang chiếu này."</string>
+    <string name="presentation_web_choose_files_70deb128">"chọn tệp"</string>
+    <string name="presentation_web_connecting_72021eb7">"Đang kết nối…"</string>
+    <string name="presentation_web_contain_e534a2c2">"Vừa khung"</string>
+    <string name="presentation_web_cover_fa8d8456">"Phủ kín"</string>
+    <string name="presentation_web_delete_name_3cf8146e">"Xóa {name}"</string>
+    <string name="presentation_web_delete_name_8e13216a">"Xóa “{name}”?"</string>
+    <string name="presentation_web_deleted_b48ff39c">"Đã xóa"</string>
+    <string name="presentation_web_digit_1_ae93e575">"Chữ số 1"</string>
+    <string name="presentation_web_digit_2_beadac2c">"Chữ số 2"</string>
+    <string name="presentation_web_digit_3_f8b74e73">"Chữ số 3"</string>
+    <string name="presentation_web_digit_4_c36fd656">"Chữ số 4"</string>
+    <string name="presentation_web_digit_5_9d7fe2d6">"Chữ số 5"</string>
+    <string name="presentation_web_digit_6_a4865e85">"Chữ số 6"</string>
+    <string name="presentation_web_drag_to_reorder_ef86a0ed">"Kéo để sắp xếp lại"</string>
+    <string name="presentation_web_drop_images_or_videos_here_02e76e67">"Thả ảnh hoặc video vào đây"</string>
+    <string name="presentation_web_earlier_e10ae990">"Trước đó"</string>
+    <string name="presentation_web_empty_c6c094bc">"Trống"</string>
+    <string name="presentation_web_enter_the_6_digit_code_shown_on_the_tv_5bdd16e7">"Nhập mã 6 chữ số hiển thị trên TV."</string>
+    <string name="presentation_web_file_50009ce1">"Tệp"</string>
+    <string name="presentation_web_fill_033955d4">"Lấp đầy"</string>
+    <string name="presentation_web_fill_the_screen_cropping_edges_3c4d2350">"Lấp đầy màn hình, cắt bớt viền"</string>
+    <string name="presentation_web_fit_9f872ed4">"Vừa vặn"</string>
+    <string name="presentation_web_forget_this_browser_94e93346">"Quên trình duyệt này"</string>
+    <string name="presentation_web_from_library_b5e37739">"Từ Thư viện…"</string>
+    <string name="presentation_web_hidden_7e6fefff">"Đã ẩn"</string>
+    <string name="presentation_web_image_1aa4cb0b">"Ảnh"</string>
+    <string name="presentation_web_image_d_a95fd646">"Ảnh · {d}"</string>
+    <string name="presentation_web_images_be7e2f20">"Ảnh"</string>
+    <string name="presentation_web_it_will_be_removed_from_the_tv_along_with_any_f1383104">"Tệp sẽ bị xóa khỏi TV, cùng với mọi trang chiếu đang sử dụng tệp đó."</string>
+    <string name="presentation_web_label_slide_n_of_count_4197ebe9">"{label} · Trang chiếu {n} / {count}"</string>
+    <string name="presentation_web_later_73b6e48a">"Sau"</string>
+    <string name="presentation_web_library_dc20b3d5">"Thư viện"</string>
+    <string name="presentation_web_loop_d_af1a13c7">"Lặp {d}"</string>
+    <string name="presentation_web_m_m_79989309">"{m}p"</string>
+    <string name="presentation_web_m_m_s_s_53e20375">"{m}p {s}g"</string>
+    <string name="presentation_web_missing_file_693f5909">"Thiếu tệp"</string>
+    <string name="presentation_web_n_files_uploaded_862e4840">"Đã tải lên {n} tệp"</string>
+    <string name="presentation_web_n_of_count_03e1f091">"{n} / {count}"</string>
+    <string name="presentation_web_n_px_s_e1159729">"{n} px/s"</string>
+    <string name="presentation_web_n_s_8e6df4a0">"{n} giây"</string>
+    <string name="presentation_web_n_uploads_failed_54a17745">"{n} lượt tải lên thất bại"</string>
+    <string name="presentation_web_name_uploaded_2ba2624a">"Đã tải lên {name}"</string>
+    <string name="presentation_web_next_slide_cdc93d1c">"Trang chiếu tiếp theo"</string>
+    <string name="presentation_web_no_address_yet_7a908fce">"Chưa có địa chỉ"</string>
+    <string name="presentation_web_no_files_yet_drop_images_or_videos_above_3bfd937b">"Chưa có tệp nào. Hãy thả ảnh hoặc video vào phía trên."</string>
+    <string name="presentation_web_no_images_yet_c397a5b4">"Chưa có ảnh nào."</string>
+    <string name="presentation_web_no_slides_yet_b0e09084">"Chưa có trang chiếu nào"</string>
+    <string name="presentation_web_no_videos_yet_1151b358">"Chưa có video nào."</string>
+    <string name="presentation_web_not_on_screen_797f0f00">"Không hiển thị"</string>
+    <string name="presentation_web_nothing_playing_05aed12e">"Chưa phát gì"</string>
+    <string name="presentation_web_now_playing_on_tv_abe04c28">"Đang phát trên TV"</string>
+    <string name="presentation_web_ok_uploaded_failed_failed_f434f81f">"Đã tải lên {ok}, thất bại {failed}"</string>
+    <string name="presentation_web_on_tv_7001d394">"Trên TV"</string>
+    <string name="presentation_web_on_tv_now_4b481d71">"Đang trên TV"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_slides_11e3db96">"Chỉ ảnh và video mới có thể làm trang chiếu"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_uploaded_7cf8003d">"Chỉ có thể tải lên ảnh và video"</string>
+    <string name="presentation_web_open_presentation_on_the_tv_or_turn_on_start_09099f48">"Mở Trình chiếu trên TV, hoặc bật “Khởi chạy khi mở máy” trong Cài đặt."</string>
+    <string name="presentation_web_or_link_uploads_go_straight_to_the_tv_80b3ef38">"hoặc {link} · tệp tải lên sẽ gửi thẳng tới TV"</string>
+    <string name="presentation_web_pair_989da04b">"Ghép nối"</string>
+    <string name="presentation_web_pair_this_browser_again_with_the_code_on_the_36a7b9e9">"Ghép nối lại trình duyệt này bằng mã trên TV."</string>
+    <string name="presentation_web_pair_with_your_tv_72e248d6">"Ghép nối với TV"</string>
+    <string name="presentation_web_paired_with_the_tv_2a24e68a">"Đã ghép nối với TV"</string>
+    <string name="presentation_web_pairing_code_1c5ea2f7">"Mã ghép nối"</string>
+    <string name="presentation_web_pause_on_each_screen_d6a984d0">"Tạm dừng ở mỗi màn hình"</string>
+    <string name="presentation_web_pct_of_size_7b41a303" formatted="false">"{pct}% của {size}"</string>
+    <string name="presentation_web_play_sound_017e4fd8">"Phát âm thanh"</string>
+    <string name="presentation_web_playback_2db1db07">"Phát lại"</string>
+    <string name="presentation_web_playlist_7af36c50">"Danh sách phát"</string>
+    <string name="presentation_web_plays_to_the_end_194589fa">"Phát đến hết"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Trình chiếu · tvOS Launcher"</string>
+    <string name="presentation_web_previous_slide_bfb54922">"Trang chiếu trước"</string>
+    <string name="presentation_web_remove_slide_913ae394">"Gỡ trang chiếu"</string>
+    <string name="presentation_web_request_failed_status_d5f9abf9">"Yêu cầu thất bại ({status})"</string>
+    <string name="presentation_web_revert_0026c505">"Hoàn tác"</string>
+    <string name="presentation_web_s_043a7187">"giây"</string>
+    <string name="presentation_web_s_s_07f67a15">"{s} giây"</string>
+    <string name="presentation_web_save_to_tv_46bc0108">"Lưu vào TV"</string>
+    <string name="presentation_web_saved_now_playing_on_the_tv_53e2afb1">"Đã lưu — đang phát trên TV"</string>
+    <string name="presentation_web_saving_23e39291">"Đang lưu…"</string>
+    <string name="presentation_web_scroll_291873e3">"Cuộn"</string>
+    <string name="presentation_web_scroll_speed_2632882d">"Tốc độ cuộn"</string>
+    <string name="presentation_web_seconds_381a8e96">"Giây"</string>
+    <string name="presentation_web_sections_9bae918a">"Phần"</string>
+    <string name="presentation_web_show_all_of_it_8b61252d">"Hiển thị toàn bộ"</string>
+    <string name="presentation_web_show_code_on_tv_4bb6f289">"Hiện mã trên TV"</string>
+    <string name="presentation_web_show_the_address_and_code_on_the_tv_120c6380">"Hiển thị địa chỉ và mã trên TV"</string>
+    <string name="presentation_web_show_this_slide_47e42125">"Hiện trang chiếu này"</string>
+    <string name="presentation_web_showing_the_address_and_code_on_the_tv_7b38bbb2">"Đang hiển thị địa chỉ và mã trên TV"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_84248c8b">"Hiển thị trên TV dưới dạng trang rộng 1920 px"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_scroll_71ebcb30">"Hiển thị trên TV dưới dạng trang rộng 1920 px, cuộn xuống"</string>
+    <string name="presentation_web_skipping_dc5420d3">"Đang bỏ qua"</string>
+    <string name="presentation_web_slide_added_save_to_tv_when_ready_ac4d8f72">"Đã thêm trang chiếu — Lưu vào TV khi sẵn sàng"</string>
+    <string name="presentation_web_slide_n_choose_a_file_ce3b2b2e">"Trang chiếu {n}: hãy chọn một tệp."</string>
+    <string name="presentation_web_slide_n_pause_must_be_between_0_and_300_secon_ee5928bf">"Trang chiếu {n}: thời gian tạm dừng phải từ 0 đến 300 giây."</string>
+    <string name="presentation_web_slide_n_scroll_speed_must_be_between_5_and_10_7bf1f5cf">"Trang chiếu {n}: tốc độ cuộn phải từ 5 đến 1000."</string>
+    <string name="presentation_web_slide_n_time_on_screen_must_be_at_least_1_sec_33e688bf">"Trang chiếu {n}: thời gian hiển thị phải ít nhất 1 giây."</string>
+    <string name="presentation_web_slide_n_title_beab46ed">"Trang chiếu {n}: {title}"</string>
+    <string name="presentation_web_slide_n_uses_a_deleted_file_59410ac6">"Trang chiếu {n}: sử dụng tệp đã bị xóa."</string>
+    <string name="presentation_web_slide_n_webpage_address_must_start_with_http_c20d1c1c">"Trang chiếu {n}: địa chỉ trang web phải bắt đầu bằng http:// hoặc https://."</string>
+    <string name="presentation_web_slide_settings_430bbbc9">"Cài đặt trang chiếu"</string>
+    <string name="presentation_web_slides_a0ffe381">"Trang chiếu"</string>
+    <string name="presentation_web_something_went_wrong_ab827e3f">"Đã xảy ra sự cố"</string>
+    <string name="presentation_web_start_over_5eed7e9f">"Bắt đầu lại"</string>
+    <string name="presentation_web_starting_aeed4d26">"Đang bắt đầu"</string>
+    <string name="presentation_web_stretch_to_the_screen_0e4fa364">"Kéo giãn vừa màn hình"</string>
+    <string name="presentation_web_the_page_opens_full_screen_on_the_tv_and_scro_cd0e902c">"Trang sẽ mở toàn màn hình trên TV và tự động cuộn xuống chậm. Bạn có thể thay đổi cài đặt cuộn trong phần cài đặt của trang chiếu."</string>
+    <string name="presentation_web_time_on_screen_9fa05c65">"Thời gian hiển thị"</string>
+    <string name="presentation_web_unpair_10be2fd8">"Hủy ghép nối"</string>
+    <string name="presentation_web_unsaved_changes_a710c2b9">"Thay đổi chưa lưu"</string>
+    <string name="presentation_web_until_it_reaches_the_bottom_f3c94373">"Cho đến khi cuộn hết trang"</string>
+    <string name="presentation_web_upload_failed_6efc5d27">"Tải lên thất bại"</string>
+    <string name="presentation_web_upload_failed_check_the_tv_is_on_and_on_the_s_5574c47b">"Tải lên thất bại. Hãy kiểm tra xem TV có đang bật và dùng cùng mạng không."</string>
+    <string name="presentation_web_upload_failed_status_08b501ad">"Tải lên thất bại ({status})"</string>
+    <string name="presentation_web_uploaded_3cc3767e">"Đã tải lên"</string>
+    <string name="presentation_web_video_d534be82">"Video"</string>
+    <string name="presentation_web_video_plays_to_the_end_d1317306">"Video · phát đến hết"</string>
+    <string name="presentation_web_videos_c9a96394">"Video"</string>
+    <string name="presentation_web_waiting_612ffc5c">"Đang chờ…"</string>
+    <string name="presentation_web_webpage_address_c02cb87f">"Địa chỉ trang web"</string>
+    <string name="presentation_web_webpage_address_must_start_with_http_or_https_10e086d4">"Địa chỉ trang web phải bắt đầu bằng http:// hoặc https://"</string>
+    <string name="presentation_web_webpage_auto_scroll_7b4685ed">"Trang web · tự động cuộn"</string>
+    <string name="presentation_web_webpage_b1c356d7">"Trang web…"</string>
+    <string name="presentation_web_webpage_d_5742e375">"Trang web · {d}"</string>
+    <string name="presentation_web_webpage_dccfc4ad">"Trang web"</string>
+    <string name="presentation_web_you_have_unsaved_playlist_changes_leave_anywa_794f9b62">"Bạn có thay đổi chưa lưu trong danh sách phát. Vẫn rời đi chứ?"</string>
+    <string name="presentation_web_your_library_is_empty_upload_images_or_videos_1b1e7e11">"Thư viện của bạn đang trống. Hãy tải ảnh hoặc video lên trước."</string>
+    <string name="profile_switch_to_empty">"Chuyển sang "</string>
+    <string name="scene_gradient_aurora">"@string/wallpaper_aurora"</string>
+    <string name="scene_photo_tessellated">"@string/wallpaper_tessellated_pavement"</string>
+    <string name="search_available_on">"Trên %1$s"</string>
+    <string name="text_all_disabled_s" formatted="false">"Đã tắt tất cả (%s)"</string>
+    <string name="text_clean_up_space">"Dọn dẹp dung lượng?"</string>
+    <string name="text_cleaning_up_files">"Đang dọn dẹp tệp…"</string>
+    <string name="text_cleanyourtv_files_missing">"⚠️ Thiếu tệp CleanYourTV"</string>
+    <string name="text_download_all_tv_models_again">"Tải lại tất cả mẫu TV?"</string>
+    <string name="text_download_cleanyourtv_first">"Tải CleanYourTV trước"</string>
+    <string name="text_download_cleanyourtv_now">"Tải CleanYourTV ngay"</string>
+    <string name="text_download_cleanyourtv_required">"Cần tải CleanYourTV"</string>
+    <string name="text_download_failed">"Tải xuống thất bại"</string>
+    <string name="text_downloading_cleanyourtv">"Đang tải CleanYourTV…"</string>
+    <string name="text_downloading_to_download_folder">"Đang tải vào thư mục Download…"</string>
+    <string name="text_loading_tv_models">"Đang tải các mẫu TV…"</string>
+    <string name="text_no_keep_all">"Không, giữ tất cả"</string>
+    <string name="text_not_downloaded_tap_to_download">"Chưa tải xuống · Nhấn để tải ›"</string>
+    <string name="text_only_your_currently_selected_tv_model_is">"Chỉ có mẫu TV bạn đang chọn được giữ lại trong thư mục Download.\\n\\nBạn có muốn tải lại tất cả các mẫu CleanYourTV để chọn mẫu TV khác không?"</string>
+    <string name="text_please_download_cleanyourtv_first_it_wil">"Vui lòng tải CleanYourTV trước. Ứng dụng sẽ tải bản phát hành mới nhất vào thư mục Download và giải nén các cấu hình TV."</string>
+    <string name="text_preparing_download_folder">"Đang chuẩn bị thư mục Download…"</string>
+    <string name="text_preparing_to_clean_up_unnecessary_files">"Đang chuẩn bị dọn dẹp các tệp không cần thiết…"</string>
+    <string name="text_retry">"Thử lại"</string>
+    <string name="text_s_active_s_found" formatted="false">"%s đang bật / tìm thấy %s ›"</string>
+    <string name="text_yes_delete_unnecessary_files">"Có, xóa tệp không cần thiết"</string>
+    <string name="text_your_selected_tv_model_s_files_in_the_do">"Các tệp của mẫu TV bạn đã chọn trong thư mục Download đã bị xóa.\\n\\nBạn có muốn tải lại CleanYourTV để tiếp tục không?"</string>
+    <string name="uninstall_restore_permissions_explanation">"Trước khi gỡ cài đặt tvOS Launcher:\\n\\n1. Tải lại / bật lại các ứng dụng đã gỡ bỏ và trình khởi chạy hệ thống đã tắt để TV có màn hình chính gốc hoạt động bình thường.\\n2. Tự động thu hồi tất cả quyền đặc biệt của tvOS Launcher (Trợ năng, Duy trì hoạt động, Màn hình chính mặc định) để Android có thể gỡ cài đặt hoàn toàn.\\n3. Mở màn hình gỡ cài đặt ứng dụng Android cho tvOS Launcher.\\n\\nBạn muốn tiếp tục như thế nào?"</string>
+    <string name="unit_row_one">"hàng"</string>
+    <string name="unit_row_other">"hàng"</string>
+    <string name="widget_cleanup_cleaning">"Đang dọn…"</string>
+    <string name="widget_cleanup_free_short">"Còn trống %1$s"</string>
+    <string name="widget_cleanup_freed_mb">"Đã giải phóng %1$d MB"</string>
+    <string name="widget_cleanup_optimized">"Đã tối ưu bộ nhớ"</string>
+    <string name="widget_cleanup_tap_clean">"Nhấn OK để dọn dẹp bộ nhớ"</string>
+    <string name="widget_cleanup_title">"Dọn dẹp bộ nhớ"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
 </resources>

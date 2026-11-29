@@ -29,6 +29,7 @@ public final class I18n {
     public static final String LANG_DE = "de";
     public static final String LANG_IT = "it";
     public static final String LANG_RU = "ru";
+    public static final String LANG_UK = "uk";
     public static final String LANG_PL = "pl";
     public static final String LANG_PT = "pt";
     public static final String LANG_PT_BR = "pt-BR";
@@ -39,17 +40,17 @@ public final class I18n {
     public static final String LANG_HE = "he";
     public static final String LANG_VI = "vi";
 
+    // Pinned at top: English & Turkish; remaining languages sorted alphabetically.
     private static final String[] LANGUAGE_CODES = {
-        LANG_EN, LANG_TR, LANG_AZ, LANG_SV, LANG_HI, LANG_ES, LANG_FR, LANG_DE, LANG_IT,
-        LANG_RU, LANG_PT, LANG_PT_BR, LANG_PL, LANG_AR, LANG_JA, LANG_ZH, LANG_KO, LANG_HE, LANG_VI
+        LANG_EN, LANG_TR,
+        LANG_AZ, LANG_DE, LANG_ES, LANG_FR, LANG_IT, LANG_PL, LANG_PT_BR, LANG_PT,
+        LANG_SV, LANG_VI, LANG_RU, LANG_UK, LANG_HE, LANG_AR, LANG_HI, LANG_ZH, LANG_JA, LANG_KO
     };
 
     private static final Set<String> SUPPORTED = new HashSet<>(Arrays.asList(LANGUAGE_CODES));
 
     private static String cachedLang;
     private static final Map<Context, LocalizedResources> RESOURCE_CACHE = new WeakHashMap<>();
-    private static Map<String, Integer> legacyErrorIds;
-    private static Set<String> legacyTurkishErrorKeys;
 
     private I18n() { }
 
@@ -148,6 +149,7 @@ public final class I18n {
             case LANG_DE: return Locale.forLanguageTag("de-DE");
             case LANG_IT: return Locale.forLanguageTag("it-IT");
             case LANG_RU: return Locale.forLanguageTag("ru-RU");
+            case LANG_UK: return Locale.forLanguageTag("uk-UA");
             case LANG_PT: return Locale.forLanguageTag("pt-PT");
             case LANG_PT_BR: return Locale.forLanguageTag("pt-BR");
             case LANG_PL: return Locale.forLanguageTag("pl-PL");
@@ -241,129 +243,6 @@ public final class I18n {
         return String.format(locale(c), localized, args);
     }
 
-    static Map<String, Integer> loadLegacyIndex(Context c, int keysId, int valuesId) {
-        String[] keys = c.getResources().getStringArray(keysId);
-        android.content.res.TypedArray values = c.getResources().obtainTypedArray(valuesId);
-        try {
-            if (keys.length != values.length()) throw new IllegalStateException("Legacy translation index is inconsistent");
-            Map<String, Integer> ids = new HashMap<>();
-            for (int i = 0; i < keys.length; i++) {
-                int id = values.getResourceId(i, 0);
-                if (id == 0 || ids.put(keys[i], id) != null)
-                    throw new IllegalStateException("Invalid legacy translation index entry: " + keys[i]);
-            }
-            return ids;
-        } finally {
-            values.recycle();
-        }
-    }
-
-    private static synchronized int legacyErrorId(Context c, String key) {
-        if (legacyErrorIds == null) {
-            Map<String, Integer> ids = loadLegacyIndex(c, R.array.legacy_error_keys, R.array.legacy_error_values);
-            Set<String> turkishKeys = new HashSet<>();
-            for (String turkishKey : c.getResources().getStringArray(R.array.legacy_error_turkish_keys)) {
-                if (!ids.containsKey(turkishKey) || !turkishKeys.add(turkishKey))
-                    throw new IllegalStateException("Invalid Turkish legacy translation key: " + turkishKey);
-            }
-            legacyTurkishErrorKeys = turkishKeys;
-            legacyErrorIds = ids;
-        }
-        Integer id = legacyErrorIds.get(key);
-        return id != null ? id : 0;
-    }
-
-    private static String englishResourceString(Context c, int id) {
-        android.content.res.Configuration config =
-                new android.content.res.Configuration(c.getResources().getConfiguration());
-        config.setLocale(Locale.US);
-        return c.createConfigurationContext(config).getString(id);
-    }
-
-    private static String legacyErrorValue(Context c, String lang, String key, int id) {
-        if (LANG_TR.equals(lang) && !legacyTurkishErrorKeys.contains(key))
-            return englishResourceString(c, id);
-        return resourceString(c, id);
-    }
-
-    /** Translates arbitrary legacy error messages using the active language. */
-    public static String t(Context c, String enKey) {
-        if (enKey == null) return "";
-        String lang = getLang(c);
-        if (LANG_VI.equals(lang)) {
-            String direct = I18nVi.dictionaryString(c, enKey);
-            if (direct != null) return direct;
-        }
-        if (LANG_HE.equals(lang)) {
-            String direct = translateOther(c, lang, enKey);
-            if (!direct.equals(enKey)) return direct;
-            int id = legacyErrorId(c, enKey);
-            if (id != 0) {
-                String mappedEn = englishResourceString(c, id);
-                if (!mappedEn.equals(enKey)) return translateOther(c, lang, mappedEn);
-            }
-            return enKey;
-        }
-        int id = legacyErrorId(c, enKey);
-        if (id != 0) return legacyErrorValue(c, lang, enKey, id);
-        if (LANG_EN.equals(lang) || LANG_TR.equals(lang)) return enKey;
-        return translateOther(c, lang, enKey);
-    }
-
-    private static String translateOther(Context c, String lang, String en) {
-        if (LANG_HE.equals(lang)) {
-            String direct = I18nHe.dictionaryString(c, en);
-            if (direct != null) return direct;
-            String dyn = I18nHe.dynamic(c, en);
-            if (dyn != null) return dyn;
-        }
-        if (LANG_VI.equals(lang)) {
-            String dyn = I18nVi.dynamic(c, en);
-            if (dyn != null) return dyn;
-        }
-        // Dynamic pattern translations
-        if (en.endsWith("% used · Recent Apps")) {
-            String num = en.substring(0, en.length() - "% used · Recent Apps".length());
-            return num + "% · " + legacyDynamicValue(c, lang, "Recent Apps");
-        }
-        if (en.endsWith("% used · Clean")) {
-            String num = en.substring(0, en.length() - "% used · Clean".length());
-            return num + "% · " + legacyDynamicValue(c, lang, "Clean");
-        }
-        if (en.endsWith(" min left")) {
-            String num = en.substring(0, en.length() - " min left".length());
-            return num + " min";
-        }
-        if (en.startsWith("Move ")) {
-            String rest = en.substring("Move ".length());
-            if (!rest.equals("left in dock") && !rest.equals("right in dock")) {
-                return legacyDynamicValue(c, lang, "Move") + " " + rest;
-            }
-        }
-        if (en.startsWith("Switch to ")) {
-            String rest = en.substring("Switch to ".length());
-            return legacyDynamicValue(c, lang, "Switch") + ": " + rest;
-        }
-        if (en.startsWith("Done (") && en.endsWith(" apps disabled)")) {
-            String num = en.substring("Done (".length(), en.length() - " apps disabled)".length());
-            return legacyDynamicValue(c, lang, "Done") + " (" + num + " " + legacyDynamicValue(c, lang, "apps") + ")";
-        }
-        if (en.startsWith("Not done (") && en.endsWith(" disabled)")) {
-            String ratio = en.substring("Not done (".length(), en.length() - " disabled)".length());
-            return legacyDynamicValue(c, lang, "Not done") + " (" + ratio + ")";
-        }
-        return en;
-    }
-
-    private static String legacyDynamicValue(Context c, String lang, String key) {
-        if (LANG_HE.equals(lang)) {
-            String value = I18nHe.dictionaryString(c, key);
-            return value != null ? value : key;
-        }
-        int id = legacyErrorId(c, key);
-        return id != 0 ? legacyErrorValue(c, lang, key, id) : key;
-    }
-
     /** Formats the date line above the scene clock according to the active language. */
     public static String formatSceneDate(Context c, Date date) {
         String lang = getLang(c);
@@ -392,6 +271,7 @@ public final class I18n {
             case LANG_PT:
             case LANG_PL:
             case LANG_RU:
+            case LANG_UK:
             case LANG_HI:
             case LANG_AR:
                 return new SimpleDateFormat("EEEE d MMMM", loc).format(date);
@@ -487,6 +367,13 @@ public final class I18n {
             if (name.equals("Default") || name.equals("Varsayılan")) return resourceString(c, R.string.profile_name_default);
             if (name.startsWith("Person ")) return resourceString(c, R.string.profile_name_person, name.substring("Person ".length()));
             if (name.equals("Kids")) return resourceString(c, R.string.profile_name_kids);
+        } else if (LANG_RU.equals(lang) || LANG_UK.equals(lang)) {
+            if (name.equals("Default") || name.equals("Varsayılan")) return resourceString(c, R.string.profile_name_default);
+            if (name.equals("Kids") || name.equals("Çocuklar")) return resourceString(c, R.string.profile_name_kids);
+            if (name.startsWith("Person ")) return resourceString(c, R.string.profile_name_person, name.substring("Person ".length()));
+            if (name.startsWith("Kişi ")) return resourceString(c, R.string.profile_name_person, name.substring("Kişi ".length()));
+            if (name.startsWith("Profile ")) return resourceString(c, R.string.profile_name_profile, name.substring("Profile ".length()));
+            if (name.startsWith("Profil ")) return resourceString(c, R.string.profile_name_profile, name.substring("Profil ".length()));
         } else {
             if (name.equals("Varsayılan")) return resourceString(c, R.string.profile_name_default);
             if (name.startsWith("Kişi ")) return resourceString(c, R.string.profile_name_person, name.substring("Kişi ".length()));

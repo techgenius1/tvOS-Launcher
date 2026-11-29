@@ -195,7 +195,6 @@ public final class CleanYourTv {
 
     static String packageMatchReason(Context c, int matched, int total, String detail) {
         String label = String.valueOf(detail);
-        if (I18n.LANG_HE.equals(I18n.getLang(c))) label = I18nHe.translate(c, label);
         return I18n.resourceString(c, R.string.cyt_package_match_reason, matched, total, label);
     }
 

@@ -26,6 +26,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -79,6 +80,9 @@ public final class HomeDashboard {
     private static final String KEY_W_NEWS = "widget_news";
     private static final String KEY_W_TOP_MEDIA = "widget_top_media";
     private static final String KEY_W_CINEMAS = "widget_now_in_cinemas";
+    private static final String KEY_W_NOTES = "widget_notes";
+    private static final String KEY_W_CALENDAR = "widget_calendar";
+    private static final String KEY_W_CLEANUP = "widget_cleanup";
     private static final String KEY_WIDGET_ORDER = "widget_order";
     private static final String KEY_ALL_DEFAULT_V2 = "widgets_all_default_v2";
 
@@ -90,13 +94,34 @@ public final class HomeDashboard {
     public static final String WIDGET_NEWS = "news";
     public static final String WIDGET_TOP_MEDIA = "top_media";
     public static final String WIDGET_CINEMAS = "now_in_cinemas";
+    public static final String WIDGET_NOTES = "notes";
+    public static final String WIDGET_CALENDAR = "calendar";
+    public static final String WIDGET_CLEANUP = "cleanup";
 
     public static final String[] DEFAULT_WIDGET_IDS = {
         WIDGET_PRAYER, WIDGET_FOOTBALL, WIDGET_RELEASES, WIDGET_WEATHER,
-        WIDGET_CRICKET, WIDGET_NEWS, WIDGET_TOP_MEDIA, WIDGET_CINEMAS
+        WIDGET_CRICKET, WIDGET_NEWS, WIDGET_TOP_MEDIA, WIDGET_CINEMAS,
+        WIDGET_NOTES, WIDGET_CALENDAR, WIDGET_CLEANUP
     };
 
     private static volatile String sMovingWidgetId = null;
+    private static final java.util.WeakHashMap<View, Runnable> sCleanupWidgetRefreshers =
+            new java.util.WeakHashMap<View, Runnable>();
+
+    public static void notifyMemoryCleaned() {
+        MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                for (Runnable r : new ArrayList<Runnable>(sCleanupWidgetRefreshers.values())) {
+                    if (r != null) {
+                        try {
+                            r.run();
+                        } catch (Throwable ignored) { }
+                    }
+                }
+            }
+        });
+    }
 
     private static final String KEY_PRAYER_METHOD = "prayer_method"; // Default 13 (Diyanet / Turkey & region)
     private static final String KEY_PRAYER_LOC_AUTO = "prayer_loc_auto";
@@ -142,6 +167,8 @@ public final class HomeDashboard {
     private static final String KEY_RELEASES_CACHE_SIG = "releases_cache_sig";
     private static final String KEY_RELEASES_CACHE_TS = "releases_cache_ts";
     private static final String KEY_NEWS_COUNTRY = "news_country";
+    private static final String KEY_NEWS_CACHE_JSON = "news_cache_json";
+    private static final String KEY_NEWS_CACHE_SIG = "news_cache_sig";
 
     /**
      * Supported countries for Latest Releases widget: { ISO-3166 alpha-2 code, Display Name, UI language code }.
@@ -158,6 +185,7 @@ public final class HomeDashboard {
         {"PT", "Portugal", "pt"},
         {"BR", "Brasil (Brazil)", "pt"},
         {"RU", "Россия (Russia)", "ru"},
+        {"UA", "Україна (Ukraine)", "uk"},
         {"SA", "السعودية (Saudi Arabia)", "ar"},
         {"EG", "مصر (Egypt)", "ar"},
         {"IN", "India", "en"},
@@ -182,6 +210,7 @@ public final class HomeDashboard {
         {"MX", "\uD83C\uDDF2\uD83C\uDDFD  México (Mexico)", "es-419", "MX:es-419"},
         {"IT", "\uD83C\uDDEE\uD83C\uDDF9  Italia (Italy)", "it", "IT:it"},
         {"RU", "\uD83C\uDDF7\uD83C\uDDFA  Россия (Russia)", "ru", "RU:ru"},
+        {"UA", "\uD83C\uDDFA\uD83C\uDDE6  Україна (Ukraine)", "uk", "UA:uk"},
         {"PL", "\uD83C\uDDF5\uD83C\uDDF1  Polska (Poland)", "pl", "PL:pl"},
         {"SE", "\uD83C\uDDF8\uD83C\uDDEA  Sverige (Sweden)", "sv", "SE:sv"},
         {"IN", "\uD83C\uDDEE\uD83C\uDDF3  India", "en-IN", "IN:en"},
@@ -195,7 +224,8 @@ public final class HomeDashboard {
         {"CN", "\uD83C\uDDE8\uD83C\uDDF3  中国 (China)", "zh-CN", "CN:zh-Hans"}
     };
 
-    private static final ExecutorService EXEC = Executors.newFixedThreadPool(3);
+    private static final ExecutorService EXEC = Ui.newIdlePool(3, 20L, "dash-io");
+    private static final ExecutorService NEWS_EXEC = Ui.newIdlePool(1, 20L, "dash-news");
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private HomeDashboard() {}
@@ -293,6 +323,30 @@ public final class HomeDashboard {
         prefs(c).edit().putBoolean(KEY_W_CINEMAS, en).apply();
     }
 
+    public static boolean isWidgetNotesEnabled(Context c) {
+        return prefs(c).getBoolean(KEY_W_NOTES, true);
+    }
+
+    public static void setWidgetNotesEnabled(Context c, boolean en) {
+        prefs(c).edit().putBoolean(KEY_W_NOTES, en).apply();
+    }
+
+    public static boolean isWidgetCalendarEnabled(Context c) {
+        return prefs(c).getBoolean(KEY_W_CALENDAR, true);
+    }
+
+    public static void setWidgetCalendarEnabled(Context c, boolean en) {
+        prefs(c).edit().putBoolean(KEY_W_CALENDAR, en).apply();
+    }
+
+    public static boolean isWidgetCleanupEnabled(Context c) {
+        return prefs(c).getBoolean(KEY_W_CLEANUP, true);
+    }
+
+    public static void setWidgetCleanupEnabled(Context c, boolean en) {
+        prefs(c).edit().putBoolean(KEY_W_CLEANUP, en).apply();
+    }
+
     public static List<String> getWidgetOrder(Context c) {
         String raw = prefs(c).getString(KEY_WIDGET_ORDER, "");
         List<String> out = new ArrayList<String>();
@@ -341,6 +395,9 @@ public final class HomeDashboard {
         if (WIDGET_NEWS.equals(id)) return isWidgetNewsEnabled(c);
         if (WIDGET_TOP_MEDIA.equals(id)) return isWidgetTopMediaEnabled(c);
         if (WIDGET_CINEMAS.equals(id)) return isWidgetCinemasEnabled(c);
+        if (WIDGET_NOTES.equals(id)) return isWidgetNotesEnabled(c);
+        if (WIDGET_CALENDAR.equals(id)) return isWidgetCalendarEnabled(c);
+        if (WIDGET_CLEANUP.equals(id)) return isWidgetCleanupEnabled(c);
         return false;
     }
 
@@ -353,6 +410,9 @@ public final class HomeDashboard {
         else if (WIDGET_NEWS.equals(id)) setWidgetNewsEnabled(c, en);
         else if (WIDGET_TOP_MEDIA.equals(id)) setWidgetTopMediaEnabled(c, en);
         else if (WIDGET_CINEMAS.equals(id)) setWidgetCinemasEnabled(c, en);
+        else if (WIDGET_NOTES.equals(id)) setWidgetNotesEnabled(c, en);
+        else if (WIDGET_CALENDAR.equals(id)) setWidgetCalendarEnabled(c, en);
+        else if (WIDGET_CLEANUP.equals(id)) setWidgetCleanupEnabled(c, en);
     }
 
     public static String getWidgetTitleById(Context c, String id) {
@@ -364,6 +424,9 @@ public final class HomeDashboard {
         if (WIDGET_NEWS.equals(id)) return I18n.resourceString(c, R.string.text_dash_news);
         if (WIDGET_TOP_MEDIA.equals(id)) return I18n.resourceString(c, R.string.text_dash_top_media);
         if (WIDGET_CINEMAS.equals(id)) return I18n.resourceString(c, R.string.text_dash_now_in_cinemas);
+        if (WIDGET_NOTES.equals(id)) return I18n.resourceString(c, R.string.text_dash_notes);
+        if (WIDGET_CALENDAR.equals(id)) return I18n.resourceString(c, R.string.text_dash_calendar);
+        if (WIDGET_CLEANUP.equals(id)) return I18n.resourceString(c, R.string.widget_cleanup_title);
         return id;
     }
 
@@ -376,6 +439,9 @@ public final class HomeDashboard {
         if (WIDGET_NEWS.equals(id)) return "📰  ";
         if (WIDGET_TOP_MEDIA.equals(id)) return "🎥  ";
         if (WIDGET_CINEMAS.equals(id)) return "\uD83C\uDF9F\uFE0F  ";
+        if (WIDGET_NOTES.equals(id)) return "\uD83D\uDCDD  ";
+        if (WIDGET_CALENDAR.equals(id)) return "\uD83D\uDCC5  ";
+        if (WIDGET_CLEANUP.equals(id)) return "\uD83E\uDDF9  ";
         return "";
     }
 
@@ -451,7 +517,10 @@ public final class HomeDashboard {
                 || isWidgetCricketEnabled(c)
                 || isWidgetNewsEnabled(c)
                 || isWidgetTopMediaEnabled(c)
-                || isWidgetCinemasEnabled(c));
+                || isWidgetCinemasEnabled(c)
+                || isWidgetNotesEnabled(c)
+                || isWidgetCalendarEnabled(c)
+                || isWidgetCleanupEnabled(c));
     }
 
     public static boolean isAnyEnabled(Context c) {
@@ -473,6 +542,7 @@ public final class HomeDashboard {
         if ("pt-BR".equals(lang)) return "BR";
         if ("pt".equals(lang)) return "PT";
         if ("ru".equals(lang)) return "RU";
+        if ("uk".equals(lang)) return "UA";
         if ("pl".equals(lang)) return "PL";
         if ("sv".equals(lang)) return "SE";
         if ("hi".equals(lang)) return "IN";
@@ -947,7 +1017,14 @@ public final class HomeDashboard {
         public long startEpochMs = 0L;
     }
 
-    private static final android.util.LruCache<String, Bitmap> sLogoCache = new android.util.LruCache<String, Bitmap>(96);
+    private static final android.util.LruCache<String, Bitmap> sLogoCache =
+            new android.util.LruCache<String, Bitmap>(3 * 1024) {
+                @Override
+                protected int sizeOf(String key, Bitmap value) {
+                    if (value == null || value.isRecycled()) return 1;
+                    return Math.max(1, value.getAllocationByteCount() / 1024);
+                }
+            };
     private static final java.util.WeakHashMap<View, Runnable> sCardRefreshers = new java.util.WeakHashMap<View, Runnable>();
 
     public static void refreshCardsInPlace(List<View> cards) {
@@ -990,8 +1067,27 @@ public final class HomeDashboard {
                 conn.setReadTimeout(5000);
                 conn.setRequestProperty("User-Agent", "tvOSLauncher/2.2");
                 InputStream in = conn.getInputStream();
-                Bitmap raw = BitmapFactory.decodeStream(in);
+                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                int totalBytes = 0;
+                while ((n = in.read(buf)) > 0 && totalBytes < 512 * 1024) {
+                    baos.write(buf, 0, n);
+                    totalBytes += n;
+                }
                 in.close();
+                byte[] imgBytes = baos.toByteArray();
+                BitmapFactory.Options bounds = new BitmapFactory.Options();
+                bounds.inJustDecodeBounds = true;
+                BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.length, bounds);
+                int sample = 1;
+                int req = Math.max(16, sizePx);
+                while (bounds.outWidth / (sample * 2) >= req && bounds.outHeight / (sample * 2) >= req) {
+                    sample *= 2;
+                }
+                BitmapFactory.Options opts = new BitmapFactory.Options();
+                opts.inSampleSize = sample;
+                Bitmap raw = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.length, opts);
                 if (raw != null) {
                     final Bitmap scaled = Bitmap.createScaledBitmap(raw, sizePx, sizePx, true);
                     if (scaled != raw && !raw.isRecycled()) raw.recycle();
@@ -1552,6 +1648,9 @@ public final class HomeDashboard {
         else if (WIDGET_NEWS.equals(id)) card = createNewsWidgetCard(host);
         else if (WIDGET_TOP_MEDIA.equals(id)) card = createTopMediaWidgetCard(host);
         else if (WIDGET_CINEMAS.equals(id)) card = createCinemasWidgetCard(host);
+        else if (WIDGET_NOTES.equals(id)) card = NotesCalendarWidgets.createNotesWidgetCard(host);
+        else if (WIDGET_CALENDAR.equals(id)) card = NotesCalendarWidgets.createCalendarWidgetCard(host);
+        else if (WIDGET_CLEANUP.equals(id)) card = createCleanupWidgetCard(host);
         return card;
     }
 
@@ -1576,7 +1675,7 @@ public final class HomeDashboard {
         host.showMenu(anchorCard, getWidgetTitleById(host, widgetId), labels, actions, 1);
     }
 
-    private static FrameLayout createBaseGlassCard(final MainActivity host, final int accentColor) {
+    static FrameLayout createBaseGlassCard(final MainActivity host, final int accentColor) {
         final FrameLayout card = new FrameLayout(host) {
             @Override
             public boolean hasOverlappingRendering() {
@@ -1630,7 +1729,7 @@ public final class HomeDashboard {
         return card;
     }
 
-    private static void styleUnifiedWidgetHeader(MainActivity host, View dot, TextView headerTitle, String text) {
+    static void styleUnifiedWidgetHeader(MainActivity host, View dot, TextView headerTitle, String text) {
         if (dot != null) {
             dot.setVisibility(View.GONE);
         }
@@ -1831,7 +1930,8 @@ public final class HomeDashboard {
                     matchRows.removeAllViews();
                     badgeTv.setText("");
                     TextView empty = new TextView(host);
-                    empty.setText(I18n.t(host, fetchedOnce[0] ? "football_no_matches" : "football_loading"));
+                    empty.setText(I18n.resourceString(host,
+                            fetchedOnce[0] ? R.string.text_football_no_matches : R.string.text_football_loading));
                     empty.setTextColor(0x99FFFFFF);
                     empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
                     matchRows.addView(empty);
@@ -2497,10 +2597,68 @@ public final class HomeDashboard {
         public String pubDate = "";
     }
 
-    private static List<NewsHeadline> sMemNews = new ArrayList<NewsHeadline>();
-    private static long sNewsLastTs = 0L;
-    private static String sNewsSig = "";
+    private static volatile List<NewsHeadline> sMemNews = new ArrayList<NewsHeadline>();
+    private static volatile long sNewsLastTs = 0L;
+    private static volatile String sNewsSig = "";
     private static int sNewsIdx = 0;
+    private static final Object NEWS_LOCK = new Object();
+    private static boolean sNewsFetchInFlight = false;
+    private static final List<Runnable> sNewsPendingCallbacks = new ArrayList<Runnable>();
+    private static int sNewsRetryAttempt = 0;
+    private static Runnable sNewsRetryTask = null;
+    private static final long[] NEWS_BOOT_RETRY_MS = {2000L, 3500L, 5000L, 8000L, 12000L};
+
+    public static boolean needsNewsRefresh(Context c) {
+        if (c == null) return false;
+        String sig = I18n.getLang(c) + ":" + getEffectiveNewsCountry(c);
+        return sNewsLastTs == 0L || sMemNews.isEmpty() || !sig.equals(sNewsSig);
+    }
+
+    private static void loadCachedNewsIfNeeded(Context c) {
+        if (c == null || !sMemNews.isEmpty()) return;
+        try {
+            SharedPreferences sp = prefs(c);
+            String sig = I18n.getLang(c) + ":" + getEffectiveNewsCountry(c);
+            String savedSig = sp.getString(KEY_NEWS_CACHE_SIG, "");
+            String raw = sp.getString(KEY_NEWS_CACHE_JSON, null);
+            if (!sig.equals(savedSig) || raw == null || raw.isEmpty()) return;
+            JSONArray arr = new JSONArray(raw);
+            List<NewsHeadline> restored = new ArrayList<NewsHeadline>();
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.optJSONObject(i);
+                if (o == null) continue;
+                String title = o.optString("t", "");
+                if (title.isEmpty()) continue;
+                NewsHeadline nh = new NewsHeadline();
+                nh.title = title;
+                nh.source = o.optString("s", "LIVE");
+                restored.add(nh);
+            }
+            if (!restored.isEmpty() && sMemNews.isEmpty()) {
+                sMemNews = restored;
+                sNewsSig = sig;
+                // Keep sNewsLastTs = 0L so cold boot ALWAYS fetches fresh updated headlines immediately!
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    private static void saveCachedNews(Context c, String sig, List<NewsHeadline> list) {
+        if (c == null || list == null || list.isEmpty()) return;
+        try {
+            JSONArray arr = new JSONArray();
+            for (int i = 0; i < Math.min(15, list.size()); i++) {
+                NewsHeadline nh = list.get(i);
+                JSONObject o = new JSONObject();
+                o.put("t", nh.title != null ? nh.title : "");
+                o.put("s", nh.source != null ? nh.source : "LIVE");
+                arr.put(o);
+            }
+            prefs(c).edit()
+                    .putString(KEY_NEWS_CACHE_JSON, arr.toString())
+                    .putString(KEY_NEWS_CACHE_SIG, sig)
+                    .apply();
+        } catch (Throwable ignored) { }
+    }
 
     public static boolean isNewsCountryAuto(Context c) {
         String saved = prefs(c).getString(KEY_NEWS_COUNTRY, "auto");
@@ -2528,11 +2686,16 @@ public final class HomeDashboard {
         String val = (countryCode == null || countryCode.trim().isEmpty() || "auto".equalsIgnoreCase(countryCode.trim()))
                 ? "auto"
                 : countryCode.trim().toUpperCase(Locale.US);
-        prefs(c).edit().putString(KEY_NEWS_COUNTRY, val).apply();
+        prefs(c).edit()
+                .putString(KEY_NEWS_COUNTRY, val)
+                .remove(KEY_NEWS_CACHE_JSON)
+                .remove(KEY_NEWS_CACHE_SIG)
+                .apply();
         sMemNews = new ArrayList<NewsHeadline>();
         sNewsLastTs = 0L;
         sNewsSig = "";
         sNewsIdx = 0;
+        sNewsRetryAttempt = 0;
     }
 
     public static String getNewsCountrySummary(Context c) {
@@ -2559,17 +2722,34 @@ public final class HomeDashboard {
     }
 
     public static void fetchLiveNews(final Context c, final boolean force, final Runnable onDone) {
+        if (c == null) return;
+        final Context appCtx = c.getApplicationContext();
         final long now = System.currentTimeMillis();
-        final String sig = I18n.getLang(c) + ":" + getEffectiveNewsCountry(c);
-        if (!force && !sMemNews.isEmpty() && sig.equals(sNewsSig) && (now - sNewsLastTs < 15 * 60_000L)) {
-            if (onDone != null) onDone.run();
+        final String sig = I18n.getLang(appCtx) + ":" + getEffectiveNewsCountry(appCtx);
+        if (!force && sNewsLastTs > 0L && !sMemNews.isEmpty() && sig.equals(sNewsSig) && (now - sNewsLastTs < 15 * 60_000L)) {
+            if (onDone != null) MAIN.post(onDone);
             return;
         }
-        EXEC.execute(() -> {
+        synchronized (NEWS_LOCK) {
+            if (sNewsRetryTask != null) {
+                MAIN.removeCallbacks(sNewsRetryTask);
+                sNewsRetryTask = null;
+            }
+            if (onDone != null && !sNewsPendingCallbacks.contains(onDone)) {
+                sNewsPendingCallbacks.add(onDone);
+            }
+            if (sNewsFetchInFlight) {
+                return;
+            }
+            sNewsFetchInFlight = true;
+        }
+        // Dedicated single-thread executor ensures Live News starts immediately on boot without
+        // waiting behind Football (multiple ESPN calls), Cinemas, or logo downloads on EXEC.
+        NEWS_EXEC.execute(() -> {
             List<NewsHeadline> list = new ArrayList<NewsHeadline>();
             try {
-                String rssUrl = buildNewsRssUrl(c);
-                String xml = httpGet(rssUrl);
+                String rssUrl = buildNewsRssUrl(appCtx);
+                String xml = httpGetRss(rssUrl);
                 int pos = 0;
                 while (list.size() < 15) {
                     int itemStart = xml.indexOf("<item>", pos);
@@ -2595,14 +2775,41 @@ public final class HomeDashboard {
                     }
                 }
             } catch (Throwable ignored) {}
-            if (!list.isEmpty()) {
+            final boolean fetchedOk = !list.isEmpty();
+            if (fetchedOk) {
                 sMemNews = list;
                 sNewsLastTs = System.currentTimeMillis();
                 sNewsSig = sig;
                 sNewsIdx = 0;
+                saveCachedNews(appCtx, sig, list);
             }
-            if (onDone != null) {
-                MAIN.post(onDone);
+            final List<Runnable> cbs;
+            synchronized (NEWS_LOCK) {
+                sNewsFetchInFlight = false;
+                cbs = new ArrayList<Runnable>(sNewsPendingCallbacks);
+                sNewsPendingCallbacks.clear();
+                if (fetchedOk) {
+                    sNewsRetryAttempt = 0;
+                } else if (sNewsRetryAttempt < NEWS_BOOT_RETRY_MS.length) {
+                    // Network/DNS may still be initializing right after Android TV bootup:
+                    // schedule a quick automatic retry until live headlines succeed.
+                    long delay = NEWS_BOOT_RETRY_MS[sNewsRetryAttempt++];
+                    final Runnable retryCb = cbs.isEmpty() ? onDone : cbs.get(cbs.size() - 1);
+                    sNewsRetryTask = () -> {
+                        synchronized (NEWS_LOCK) {
+                            sNewsRetryTask = null;
+                        }
+                        fetchLiveNews(appCtx, true, retryCb);
+                    };
+                    MAIN.postDelayed(sNewsRetryTask, delay);
+                }
+            }
+            if (!cbs.isEmpty()) {
+                MAIN.post(() -> {
+                    for (Runnable r : cbs) {
+                        try { r.run(); } catch (Throwable ignored) { }
+                    }
+                });
             }
         });
     }
@@ -2713,6 +2920,7 @@ public final class HomeDashboard {
             }
         };
 
+        loadCachedNewsIfNeeded(host);
         bindNews.run();
         fetchLiveNews(host, false, bindNews);
         sCardRefreshers.put(card, () -> fetchLiveNews(host, false, bindNews));
@@ -3042,6 +3250,8 @@ public final class HomeDashboard {
         LinearLayout searchRow = new LinearLayout(host);
         searchRow.setOrientation(LinearLayout.HORIZONTAL);
         searchRow.setGravity(Gravity.CENTER_VERTICAL);
+        searchRow.setClipChildren(false);
+        searchRow.setClipToPadding(false);
         LinearLayout.LayoutParams srlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         srlp.topMargin = dp(host, 12);
@@ -3051,6 +3261,7 @@ public final class HomeDashboard {
         input.setHintTextColor(0x88FFFFFF);
         input.setTextColor(Color.WHITE);
         input.setSingleLine(true);
+        input.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         input.setPadding(dp(host, 14), dp(host, 10), dp(host, 14), dp(host, 10));
         GradientDrawable inBg = new GradientDrawable();
         inBg.setCornerRadius(dp(host, 12));
@@ -3066,14 +3277,9 @@ public final class HomeDashboard {
         searchRow.addView(searchBtn, sblp);
         panel.addView(searchRow, srlp);
 
-        final ScrollView sv = new ScrollView(host);
         final LinearLayout listCol = new LinearLayout(host);
         listCol.setOrientation(LinearLayout.VERTICAL);
-        sv.addView(listCol);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, 270));
-        svlp.topMargin = dp(host, 12);
-        panel.addView(sv, svlp);
+        addModalScrollList(host, panel, listCol, 270, 10);
 
         final Runnable populateDefaults = new Runnable() {
             @Override
@@ -3189,6 +3395,8 @@ public final class HomeDashboard {
         LinearLayout headerRow = new LinearLayout(host);
         headerRow.setOrientation(LinearLayout.HORIZONTAL);
         headerRow.setGravity(Gravity.CENTER_VERTICAL);
+        headerRow.setClipChildren(false);
+        headerRow.setClipToPadding(false);
         TextView title = new TextView(host);
         title.setText(I18n.resourceString(host, R.string.text_dash_football));
         title.setTextColor(Color.WHITE);
@@ -3216,6 +3424,8 @@ public final class HomeDashboard {
         // Top actions row: [All / ★ Favorites filter] + [Competition picker] + [★ Favorite Teams]
         LinearLayout actions = new LinearLayout(host);
         actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setClipChildren(false);
+        actions.setClipToPadding(false);
         LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         alp.topMargin = dp(host, 10);
@@ -3280,7 +3490,6 @@ public final class HomeDashboard {
         actions.addView(favBtn, fblp);
         panel.addView(actions, alp);
 
-        ScrollView sv = new ScrollView(host);
         LinearLayout listCol = new LinearLayout(host);
         listCol.setOrientation(LinearLayout.VERTICAL);
 
@@ -3396,11 +3605,7 @@ public final class HomeDashboard {
             }
         }
 
-        sv.addView(listCol);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, 300));
-        svlp.topMargin = dp(host, 12);
-        panel.addView(sv, svlp);
+        addModalScrollList(host, panel, listCol, 300, 10);
 
         presentNativeGlassDialog(host, d, panel);
         filterBtn.requestFocus();
@@ -3422,6 +3627,8 @@ public final class HomeDashboard {
         LinearLayout customRow = new LinearLayout(host);
         customRow.setOrientation(LinearLayout.HORIZONTAL);
         customRow.setGravity(Gravity.CENTER_VERTICAL);
+        customRow.setClipChildren(false);
+        customRow.setClipToPadding(false);
         LinearLayout.LayoutParams crlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         crlp.topMargin = dp(host, 10);
@@ -3432,6 +3639,7 @@ public final class HomeDashboard {
         input.setTextColor(Color.WHITE);
         input.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         input.setSingleLine(true);
+        input.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         input.setPadding(dp(host, 12), dp(host, 9), dp(host, 12), dp(host, 9));
         GradientDrawable inBg = new GradientDrawable();
         inBg.setCornerRadius(dp(host, 10));
@@ -3464,7 +3672,6 @@ public final class HomeDashboard {
         customRow.addView(addBtn, ablp);
         panel.addView(customRow, crlp);
 
-        ScrollView sv = new ScrollView(host);
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
 
@@ -3502,11 +3709,7 @@ public final class HomeDashboard {
             col.addView(row, rlp);
         }
 
-        sv.addView(col);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, 270));
-        svlp.topMargin = dp(host, 12);
-        panel.addView(sv, svlp);
+        addModalScrollList(host, panel, col, 270, 10);
 
         presentNativeGlassDialog(host, d, panel);
     }
@@ -3522,7 +3725,6 @@ public final class HomeDashboard {
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
-        ScrollView sv = new ScrollView(host);
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
 
@@ -3540,11 +3742,7 @@ public final class HomeDashboard {
             col.addView(row, rlp);
         }
 
-        sv.addView(col);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, 290));
-        svlp.topMargin = dp(host, 12);
-        panel.addView(sv, svlp);
+        addModalScrollList(host, panel, col, 290, 10);
 
         TextView refreshBtn = createActionPill(host, "↻ " + I18n.resourceString(host, R.string.text_refresh_scores));
         LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(
@@ -3580,7 +3778,6 @@ public final class HomeDashboard {
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
-        ScrollView sv = new ScrollView(host);
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
 
@@ -3602,13 +3799,13 @@ public final class HomeDashboard {
             col.addView(row, rlp);
         }
 
-        sv.addView(col);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, 310));
-        svlp.topMargin = dp(host, 12);
-        panel.addView(sv, svlp);
+        addModalScrollList(host, panel, col, 310, 10);
 
         presentNativeGlassDialog(host, d, panel);
+        if (col.getChildCount() > 0) {
+            final View firstRow = col.getChildAt(0);
+            firstRow.post(firstRow::requestFocus);
+        }
     }
 
     private static void showTopMediaDialog(final MainActivity host, final Runnable onCycle) {
@@ -3622,7 +3819,6 @@ public final class HomeDashboard {
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
-        ScrollView sv = new ScrollView(host);
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
 
@@ -3650,13 +3846,13 @@ public final class HomeDashboard {
             col.addView(row, rlp);
         }
 
-        sv.addView(col);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, 310));
-        svlp.topMargin = dp(host, 12);
-        panel.addView(sv, svlp);
+        addModalScrollList(host, panel, col, 310, 10);
 
         presentNativeGlassDialog(host, d, panel);
+        if (col.getChildCount() > 0) {
+            final View firstRow = col.getChildAt(0);
+            firstRow.post(firstRow::requestFocus);
+        }
     }
 
     private static void showReleasesDialog(final MainActivity host, final List<Suggestions.Item> items, final Runnable onCycle) {
@@ -3671,7 +3867,6 @@ public final class HomeDashboard {
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
-        ScrollView sv = new ScrollView(host);
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
 
@@ -3695,13 +3890,13 @@ public final class HomeDashboard {
             col.addView(row, rlp);
         }
 
-        sv.addView(col);
-        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, 310));
-        svlp.topMargin = dp(host, 12);
-        panel.addView(sv, svlp);
+        addModalScrollList(host, panel, col, 310, 10);
 
         presentNativeGlassDialog(host, d, panel);
+        if (col.getChildCount() > 0) {
+            final View firstRow = col.getChildAt(0);
+            firstRow.post(firstRow::requestFocus);
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -3989,20 +4184,34 @@ public final class HomeDashboard {
                                           boolean answered, boolean failed, final CinemasCallback onFilms) {
         final Dialog d = createNativeGlassDialog(host);
         LinearLayout panel = createModalContainer(host, dp(host, 580));
+        // Keep horizontal breathing room inside the ScrollView so 1.02x focused rows never crop their rounded corners.
+        panel.setPadding(dp(host, 14), dp(host, 22), dp(host, 14), dp(host, 22));
 
         TextView title = new TextView(host);
         title.setText(I18n.resourceString(host, R.string.text_dash_now_in_cinemas));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setPadding(dp(host, 10), 0, dp(host, 10), 0);
         panel.addView(title);
 
-        String src = films.isEmpty() ? "" : (NowInCinemas.SRC_ALLOCINE.equals(films.get(0).source)
-                ? Uri.parse(films.get(0).page).getHost().replace("www.", "") : "JustWatch");
+        String allocineHost = "";
+        boolean hasJw = false;
+        for (NowInCinemas.Film fl : films) {
+            if (NowInCinemas.SRC_ALLOCINE.equals(fl.source) && allocineHost.isEmpty() && !fl.page.isEmpty()) {
+                String h = Uri.parse(fl.page).getHost();
+                if (h != null) allocineHost = h.replace("www.", "");
+            } else if (NowInCinemas.SRC_JUSTWATCH.equals(fl.source)) {
+                hasJw = true;
+            }
+        }
+        String src = !allocineHost.isEmpty() && hasJw ? (allocineHost + " + JustWatch")
+                : (!allocineHost.isEmpty() ? allocineHost : (hasJw ? "JustWatch" : ""));
         TextView sub = new TextView(host);
         sub.setText(NowInCinemas.country(host) + (src.isEmpty() ? "" : "  \u2022  " + src));
         sub.setTextColor(0x99FFFFFF);
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        sub.setPadding(dp(host, 10), 0, dp(host, 10), 0);
         panel.addView(sub);
 
         if (films.isEmpty()) {
@@ -4012,6 +4221,7 @@ public final class HomeDashboard {
             body.setText(msg[0] + (msg[1].isEmpty() ? "" : "\n" + msg[1]));
             body.setTextColor(0xE6FFFFFF);
             body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            body.setPadding(dp(host, 10), 0, dp(host, 10), 0);
             LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             blp.topMargin = dp(host, 12);
@@ -4020,6 +4230,7 @@ public final class HomeDashboard {
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             rlp.topMargin = dp(host, 14);
+            rlp.leftMargin = dp(host, 10);
             refresh.setOnClickListener(v -> {
                 d.dismiss();
                 fetchNowInCinemas(host, true, onFilms);
@@ -4031,9 +4242,13 @@ public final class HomeDashboard {
         }
 
         ScrollView sv = new ScrollView(host);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(host, 4), 0, dp(host, 4), dp(host, 4));
+        col.setClipChildren(false);
+        col.setClipToPadding(false);
+        col.setPadding(dp(host, 10), dp(host, 4), dp(host, 10), dp(host, 10));
         View first = null;
         for (int i = 0; i < films.size(); i++) {
             final NowInCinemas.Film f = films.get(i);
@@ -4077,10 +4292,11 @@ public final class HomeDashboard {
         });
     }
 
-    private static LinearLayout createModalContainer(MainActivity host, int widthPx) {
+    static LinearLayout createModalContainer(MainActivity host, int widthPx) {
         LinearLayout panel = new LinearLayout(host);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(host, 24), dp(host, 22), dp(host, 24), dp(host, 22));
+        panel.setClipToPadding(false);
         panel.setClickable(true);
         MainActivity.LiquidGlass glass = new MainActivity.LiquidGlass(
                 dp(host, 24), 0xB8181A22, host.glassSource, host.screenW, host.screenH, host.unit);
@@ -4095,6 +4311,35 @@ public final class HomeDashboard {
         return panel;
     }
 
+    /**
+     * Adds a vertical scrollable list inside a glass modal with extra horizontal & vertical
+     * breathing room so focused rows scaling to 1.02x never clip their rounded corners,
+     * while strictly clipping scrolled content to the ScrollView viewport.
+     */
+    static ScrollView addModalScrollList(MainActivity host, LinearLayout panel, LinearLayout col,
+                                         int heightDp, int topMarginDp) {
+        ScrollView sv = new ScrollView(host);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        sv.setClipChildren(true);
+        sv.setClipToPadding(true);
+        sv.setOutlineProvider(android.view.ViewOutlineProvider.BOUNDS);
+        sv.setClipToOutline(true);
+        col.setClipChildren(false);
+        col.setClipToPadding(false);
+        int hPad = dp(host, 10);
+        col.setPadding(hPad, dp(host, 6), hPad, dp(host, 12));
+        sv.addView(col, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(host, heightDp));
+        svlp.topMargin = dp(host, topMarginDp);
+        svlp.leftMargin = -hPad;
+        svlp.rightMargin = -hPad;
+        panel.addView(sv, svlp);
+        return sv;
+    }
+
     private static Dialog sActiveDialog;
 
     public static void dismissActiveDialog() {
@@ -4107,18 +4352,25 @@ public final class HomeDashboard {
         }
     }
 
-    private static Dialog createNativeGlassDialog(MainActivity host) {
+    static void clearActiveDialogRef(Dialog d) {
+        if (sActiveDialog == d) sActiveDialog = null;
+    }
+
+    static Dialog createNativeGlassDialog(MainActivity host) {
         Dialog d = new Dialog(host, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         if (d.getWindow() != null) {
             d.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             d.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             d.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            d.getWindow().setSoftInputMode(
+                    android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+                            | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_UNCHANGED);
         }
         return d;
     }
 
-    private static void presentNativeGlassDialog(final MainActivity host, final Dialog d, final LinearLayout panel) {
+    static void presentNativeGlassDialog(final MainActivity host, final Dialog d, final LinearLayout panel) {
         dismissActiveDialog();
         sActiveDialog = d;
         d.setOnDismissListener(dialog -> {
@@ -4159,7 +4411,7 @@ public final class HomeDashboard {
         panel.animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(MainActivity.LIFT).start();
     }
 
-    private static TextView createActionPill(final Context c, String text) {
+    static TextView createActionPill(final Context c, String text) {
         final TextView tv = new TextView(c);
         tv.setText(text);
         tv.setTextColor(0xFFF4F4F6);
@@ -4183,6 +4435,321 @@ public final class HomeDashboard {
             }
         });
         return tv;
+    }
+
+    private static String httpGetRss(String urlStr) throws Exception {
+        HttpURLConnection conn = null;
+        try {
+            URL u = new URL(urlStr);
+            conn = (HttpURLConnection) u.openConnection();
+            conn.setInstanceFollowRedirects(true);
+            conn.setConnectTimeout(5000);
+            conn.setReadTimeout(5000);
+            conn.setRequestProperty("User-Agent", "tvOSLauncher/2.2 (Android TV)");
+            conn.setRequestProperty("Accept", "application/rss+xml, application/xml, text/xml, */*");
+            InputStream in = conn.getInputStream();
+            BufferedReader br = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = br.readLine()) != null) {
+                sb.append(line);
+            }
+            br.close();
+            return sb.toString();
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // WIDGET 11: RAM CLEANUP & USAGE CARD
+    // -------------------------------------------------------------------------
+    private static final class RamRingView extends View {
+        private final android.graphics.Paint trackPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint arcPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint textPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.RectF arcRect = new android.graphics.RectF();
+        private float progress = 0f; // 0..1
+        private android.animation.ValueAnimator anim;
+
+        RamRingView(Context c) {
+            super(c);
+            float stroke = dp(c, 5);
+            trackPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            trackPaint.setStrokeWidth(stroke);
+            trackPaint.setColor(0x30FFFFFF);
+
+            arcPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            arcPaint.setStrokeWidth(stroke);
+            arcPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            arcPaint.setColor(0xFF34D399);
+
+            textPaint.setColor(Color.WHITE);
+            textPaint.setTextAlign(android.graphics.Paint.Align.CENTER);
+            textPaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            textPaint.setTextSize(TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_SP, 11.5f, c.getResources().getDisplayMetrics()));
+        }
+
+        void setProgress(float target, boolean animate) {
+            final float clamped = Math.max(0f, Math.min(1f, target));
+            if (Math.abs(clamped - progress) < 0.005f) {
+                return;
+            }
+            if (anim != null) {
+                anim.cancel();
+                anim = null;
+            }
+            if (!animate) {
+                progress = clamped;
+                updateArcColor();
+                invalidate();
+                return;
+            }
+            anim = android.animation.ValueAnimator.ofFloat(progress, clamped);
+            anim.setDuration(420L);
+            anim.addUpdateListener(a -> {
+                progress = (Float) a.getAnimatedValue();
+                updateArcColor();
+                invalidate();
+            });
+            anim.start();
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (anim != null) {
+                anim.cancel();
+                anim = null;
+            }
+        }
+
+        private void updateArcColor() {
+            if (progress > 0.85f) {
+                arcPaint.setColor(0xFFF87171);
+            } else if (progress > 0.70f) {
+                arcPaint.setColor(0xFFFBBF24);
+            } else {
+                arcPaint.setColor(0xFF34D399);
+            }
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas canvas) {
+            super.onDraw(canvas);
+            int w = getWidth();
+            int h = getHeight();
+            if (w <= 0 || h <= 0) return;
+            float pad = trackPaint.getStrokeWidth() * 0.65f + 1f;
+            float size = Math.min(w, h) - pad * 2f;
+            float left = (w - size) * 0.5f;
+            float top = (h - size) * 0.5f;
+            arcRect.set(left, top, left + size, top + size);
+            canvas.drawOval(arcRect, trackPaint);
+            canvas.drawArc(arcRect, -90f, Math.max(6f, 360f * progress), false, arcPaint);
+            String pct = Math.round(progress * 100f) + "%";
+            android.graphics.Paint.FontMetrics fm = textPaint.getFontMetrics();
+            float textY = h * 0.5f - (fm.ascent + fm.descent) * 0.5f;
+            canvas.drawText(pct, w * 0.5f, textY, textPaint);
+        }
+    }
+
+    private static String formatRamBytes(long bytes) {
+        if (bytes < 0L) bytes = 0L;
+        if (bytes >= 1024L * 1024L * 1024L) {
+            return String.format(Locale.US, "%.1f GB", bytes / 1073741824.0);
+        }
+        return (bytes / (1024L * 1024L)) + " MB";
+    }
+
+    private static View createCleanupWidgetCard(final MainActivity host) {
+        final FrameLayout card = createBaseGlassCard(host, 0xFF2DD4BF);
+
+        LinearLayout col = new LinearLayout(host);
+        col.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout head = new LinearLayout(host);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+
+        View dot = new View(host);
+        head.addView(dot, new LinearLayout.LayoutParams(dp(host, 6), dp(host, 6)));
+
+        TextView headerTitle = new TextView(host);
+        styleUnifiedWidgetHeader(host, dot, headerTitle,
+                I18n.resourceString(host, R.string.widget_cleanup_title));
+        LinearLayout.LayoutParams htlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        head.addView(headerTitle, htlp);
+
+        final TextView freeBadgeTv = new TextView(host);
+        freeBadgeTv.setTextColor(0x99FFFFFF);
+        freeBadgeTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
+        freeBadgeTv.setSingleLine(true);
+        freeBadgeTv.setEllipsize(TextUtils.TruncateAt.END);
+        head.addView(freeBadgeTv);
+
+        col.addView(head, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout mid = new LinearLayout(host);
+        mid.setOrientation(LinearLayout.HORIZONTAL);
+        mid.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        mlp.topMargin = dp(host, 4);
+
+        final RamRingView ring = new RamRingView(host);
+        int ringSize = dp(host, 46);
+        mid.addView(ring, new LinearLayout.LayoutParams(ringSize, ringSize));
+
+        LinearLayout infoCol = new LinearLayout(host);
+        infoCol.setOrientation(LinearLayout.VERTICAL);
+        infoCol.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams iclp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        iclp.leftMargin = dp(host, 10);
+
+        final TextView usageTv = new TextView(host);
+        usageTv.setTextColor(Color.WHITE);
+        usageTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        usageTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        usageTv.setSingleLine(true);
+        usageTv.setEllipsize(TextUtils.TruncateAt.END);
+        infoCol.addView(usageTv);
+
+        final TextView statusTv = new TextView(host);
+        statusTv.setTextColor(0xBBFFFFFF);
+        statusTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
+        statusTv.setMaxLines(2);
+        statusTv.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams stlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        stlp.topMargin = dp(host, 2);
+        infoCol.addView(statusTv, stlp);
+
+        mid.addView(infoCol, iclp);
+        col.addView(mid, mlp);
+
+        card.addView(col, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        final boolean[] isCleaning = { false };
+        final long[] statusOverrideUntilMs = { 0L };
+
+        final boolean[] animateNextBind = { false };
+        final Runnable bindRam = new Runnable() {
+            @Override
+            public void run() {
+                boolean doAnim = animateNextBind[0];
+                animateNextBind[0] = false;
+                try {
+                    android.app.ActivityManager am = host.getSystemService(android.app.ActivityManager.class);
+                    if (am == null) return;
+                    android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                    am.getMemoryInfo(mi);
+                    long total = Math.max(1L, mi.totalMem);
+                    long avail = Math.max(0L, Math.min(total, mi.availMem));
+                    long used = Math.max(0L, total - avail);
+                    float frac = (float) used / (float) total;
+                    ring.setProgress(frac, doAnim);
+                    String usageStr = I18n.resourceString(host, R.string.widget_cleanup_used_of,
+                            formatRamBytes(used), formatRamBytes(total));
+                    if (!usageStr.equals(usageTv.getText().toString())) {
+                        usageTv.setText(usageStr);
+                    }
+                    String freeStr = I18n.resourceString(host, R.string.widget_cleanup_free_short,
+                            formatRamBytes(avail));
+                    if (!freeStr.equals(freeBadgeTv.getText().toString())) {
+                        freeBadgeTv.setText(freeStr);
+                    }
+                    if (!isCleaning[0] && System.currentTimeMillis() >= statusOverrideUntilMs[0]) {
+                        statusTv.setTextColor(0xBBFFFFFF);
+                        String hintStr = I18n.resourceString(host, R.string.widget_cleanup_tap_clean);
+                        if (!hintStr.equals(statusTv.getText().toString())) {
+                            statusTv.setText(hintStr);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        };
+
+        // Initial non-animated bind so card draws crisp immediately
+        try {
+            android.app.ActivityManager am = host.getSystemService(android.app.ActivityManager.class);
+            if (am != null) {
+                android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                am.getMemoryInfo(mi);
+                long total = Math.max(1L, mi.totalMem);
+                long avail = Math.max(0L, Math.min(total, mi.availMem));
+                long used = Math.max(0L, total - avail);
+                ring.setProgress((float) used / (float) total, false);
+                usageTv.setText(I18n.resourceString(host, R.string.widget_cleanup_used_of,
+                        formatRamBytes(used), formatRamBytes(total)));
+                freeBadgeTv.setText(I18n.resourceString(host, R.string.widget_cleanup_free_short,
+                        formatRamBytes(avail)));
+                statusTv.setText(I18n.resourceString(host, R.string.widget_cleanup_tap_clean));
+            }
+        } catch (Throwable ignored) {
+        }
+
+        sCardRefreshers.put(card, bindRam);
+        sCleanupWidgetRefreshers.put(card, bindRam);
+
+        final Runnable periodicTick = new Runnable() {
+            @Override
+            public void run() {
+                if (!card.isAttachedToWindow()) return;
+                if (!isCleaning[0] && MainActivity.activeInstance != null && MainActivity.activeInstance.resumed) {
+                    bindRam.run();
+                }
+                MAIN.postDelayed(this, 10000L);
+            }
+        };
+        card.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View v) {
+                sCleanupWidgetRefreshers.put(card, bindRam);
+                MAIN.removeCallbacks(periodicTick);
+                MAIN.postDelayed(periodicTick, 10000L);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View v) {
+                sCleanupWidgetRefreshers.remove(card);
+                MAIN.removeCallbacks(periodicTick);
+            }
+        });
+
+        card.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (isCleaning[0]) return;
+                isCleaning[0] = true;
+                Clicks.select(host);
+                statusTv.setTextColor(0xFF5EEAD4);
+                statusTv.setText(I18n.resourceString(host, R.string.widget_cleanup_cleaning));
+
+                ControlPanelOverlay.cleanMemoryWithCallback(host, false, new ControlPanelOverlay.CleanCallback() {
+                    @Override
+                    public void onCleaned(long freedMb) {
+                        isCleaning[0] = false;
+                        String msg = freedMb > 0L
+                                ? I18n.resourceString(host, R.string.widget_cleanup_freed_mb, (int) freedMb)
+                                : I18n.resourceString(host, R.string.widget_cleanup_optimized);
+                        statusOverrideUntilMs[0] = System.currentTimeMillis() + 4500L;
+                        statusTv.setTextColor(0xFF34D399);
+                        statusTv.setText(msg);
+                        animateNextBind[0] = true;
+                        bindRam.run();
+                        android.widget.Toast.makeText(host, msg, android.widget.Toast.LENGTH_SHORT).show();
+                        MAIN.postDelayed(bindRam, 4600L);
+                    }
+                });
+            }
+        });
+
+        return card;
     }
 
     private static String httpGet(String urlStr) throws Exception {

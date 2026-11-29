@@ -402,7 +402,6 @@
     <string name="text_scenes" formatted="false">"SCENY"</string>
     <string name="text_screensaver" formatted="false">"Wygaszacz ekranu"</string>
     <string name="text_search_946f53" formatted="false">"Szukaj"</string>
-    <string name="text_search_apps_movies_and_shows" formatted="false">"Szukaj aplikacji, filmów i programów"</string>
     <string name="text_search_by_name" formatted="false">"Szukaj według nazwy"</string>
     <string name="text_search_for_a_city_or_town" formatted="false">"Wyszukaj miasto lub miejscowość..."</string>
     <string name="text_seconds_ee379b" formatted="false">" sekund"</string>
@@ -460,7 +459,6 @@
     <string name="text_tv_settings_95b137" formatted="false">"Ustawienia TV"</string>
     <string name="text_tv_speakers" formatted="false">"Głośniki TV"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher uruchomi się natychmiast po starcie systemu"</string>
-    <string name="text_type_to_search_your_apps_settings_movies" formatted="false">"Wpisz, aby wyszukać aplikacje, ustawienia, filmy i programy"</string>
     <string name="text_universal_shortcut_actions" formatted="false">"UNIWERSALNE AKCJE SKRÓTÓW"</string>
     <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"Góra i dół, aby przeglądać, OK, aby zmienić, Wstecz, aby zamknąć"</string>
     <string name="text_update_every" formatted="false">"Aktualizuj co"</string>
@@ -526,50 +524,6 @@
     <string name="profile_switch_to" formatted="false">"Switch: %1$s"</string>
     <string name="profile_switch_to_empty" formatted="false">"Switch: "</string>
     <string name="profile_switch_to_manual_setup" formatted="false">"Switch: Manual Setup"</string>
-    <string name="legacy_error_choose_action_403e2eb1f6" formatted="false">"- Wybierz akcję"</string>
-    <string name="legacy_error_active_2a222bd79b" formatted="false">" aktywne"</string>
-    <string name="legacy_error_found_710b0411e0" formatted="false">" znaleziono"</string>
-    <string name="legacy_error_d_pad_navigation_ok_and_back_are_ke_64801f9ee7" formatted="false">"(Nawigacja D-padem, OK i Wstecz są zachowane dla normalnej nawigacji.)"</string>
-    <string name="legacy_error_a_small_weather_display_on_home_wit_19aaf9e964" formatted="false">"Mały wyświetlacz pogody na ekranie głównym, z prognozą na 5 dni."</string>
-    <string name="legacy_error_build_in_actions_e2a57ada34" formatted="false">"WBUDOWANE AKCJE"</string>
-    <string name="legacy_error_city_name_e_g_instanbul_f4d0c7eac7" formatted="false">"Nazwa miasta, np. Instanbul"</string>
-    <string name="legacy_error_city_name_e_g_instanbul_8632013492" formatted="false">"Nazwa miasta, np. Instanbul..."</string>
-    <string name="legacy_error_connected_paired_port_5555_open_96f4110956" formatted="false">"Połączono i sparowano (Port 5555 otwarty)"</string>
-    <string name="legacy_error_disable_stock_tv_launcher_tcl_phili_b3988da24a" formatted="false">"Wyłącz domyślny launcher TV (TCL / Philips / Google TV)"</string>
-    <string name="legacy_error_dynamic_b6ee7b3e8d" formatted="false">"Dynamiczny"</string>
-    <string name="legacy_error_fewer_apps_cfd46af9c4" formatted="false">"Mniej aplikacji"</string>
-    <string name="legacy_error_home_dashboard_5531ff6113" formatted="false">"PANEL EKRANU GŁÓWNEGO"</string>
-    <string name="legacy_error_heavy_snow_0e40289d61" formatted="false">"Obfity śnieg"</string>
-    <string name="legacy_error_home_system_7ed5ca2145" formatted="false">"Ekran główny i system"</string>
-    <string name="legacy_error_home_dashboard_d1e758408c" formatted="false">"Panel ekranu głównego"</string>
-    <string name="legacy_error_home_dashboard_widgets_1149c5b41e" formatted="false">"Widżety panelu ekranu głównego…"</string>
-    <string name="legacy_error_humidity_46819ccb5e" formatted="false">"Wilgotność"</string>
-    <string name="legacy_error_keep_watching_fea850b766" formatted="false">"Kontynuuj oglądanie"</string>
-    <string name="legacy_error_look_and_scenes_d899765a88" formatted="false">"Wygląd i sceny"</string>
-    <string name="legacy_error_mode_2_hy320_projector_ef5ee01ce9" formatted="false">"Tryb 2 (Hy320 / Projektor)"</string>
-    <string name="legacy_error_mode_2_hy320_projector_audioservice_60a1cd7cd6" formatted="false">"Tryb 2 - HY320 / Projektor (tryb AudioService i impulsu IR)"</string>
-    <string name="legacy_error_mode_persistent_adb_setup_keep_adb__df15d3c67c" formatted="false">"Tryb: Utrzymanie konfiguracji ADB (trzymaj ADB otwarte)"</string>
-    <string name="legacy_error_more_apps_2216905b85" formatted="false">"Więcej Aplikacji"</string>
-    <string name="legacy_error_more_apps_ea224e3aeb" formatted="false">"Więcej aplikacji"</string>
-    <string name="legacy_error_most_watched_68c54c41e7" formatted="false">"Najczęściej oglądane"</string>
-    <string name="legacy_error_no_screensaver_or_skleep_while_pres_f11df8428e" formatted="false">"Brak wygaszacza ekranu ani uśpienia podczas prezentacji"</string>
-    <string name="legacy_error_port_5555_open_ready_to_pair_59e62f7f6c" formatted="false">"Port 5555 otwarty · Gotowe do sparowania"</string>
-    <string name="legacy_error_press_the_button_on_your_remote_tha_31115834c8" formatted="false">"Naciśnij przycisk na pilocie, który chcesz zmapować..."</string>
-    <string name="legacy_error_profile_d696a35bdd" formatted="false">"Profil"</string>
-    <string name="legacy_error_restore_a76e13b983" formatted="false">"Przywróć"</string>
-    <string name="legacy_error_screen_off_d658cfab35" formatted="false">"Ekran wyłączony"</string>
-    <string name="legacy_error_send_any_android_keyevent_keycode_w_971fee0a57" formatted="false">"Wyślij dowolny kod klawisza Android KeyEvent bez aplikacji firm trzecich"</string>
-    <string name="legacy_error_set_default_via_local_adb_067b44d9c3" formatted="false">"Ustaw jako domyślny za pomocą lokalnego ADB"</string>
-    <string name="legacy_error_showers_b77eaa0a3f" formatted="false">"Przelotne opady"</string>
-    <string name="legacy_error_switch_7156dbe932" formatted="false">"Przełącz: "</string>
-    <string name="legacy_error_tv_input_shortcut_04ee12cd52" formatted="false">"Skrót wejścia TV"</string>
-    <string name="legacy_error_updated_3a5ecca188" formatted="false">"Zaktualizowano"</string>
-    <string name="legacy_error_wind_d151346fe7" formatted="false">"Wiatr"</string>
-    <string name="legacy_error_home_settings_343f965e26" formatted="false">"Ustawienia ekranu głównego"</string>
-    <string name="legacy_error_keep_watching_b741424299" formatted="false">"Kontynuuj oglądanie"</string>
-    <string name="legacy_error_now_ed5eb9a37e" formatted="false">"Teraz"</string>
-    <string name="legacy_error_sleep_timer_2310f8fd86" formatted="false">"Timer uśpienia"</string>
-    <string name="legacy_error_c_celsius_0532f5b86c" formatted="false">"°C (Celsjusz)"</string>
     <string name="language_option_title" formatted="false">"Polski"</string>
     <string name="language_option_description" formatted="false">"Użyj tvOS Launcher w języku polskim"</string>
     <string name="power_service_desc">"Pozwala aplikacji tvOS Launcher by techgenius mapować przyciski pilota, otwierać panel sterowania nad dowolną aplikacją, usypiać telewizor (wyłączanie, wyłącznik czasowy) oraz zamykać aplikacje działające w tle."</string>
@@ -745,7 +699,6 @@
     <string name="text_cleanyourtv_beta" formatted="false">"CLEANYOURTV (BETA)"</string>
     <string name="text_cleanyourtv_downloaded_to_download_folde" formatted="false">"CleanYourTV pobrano do folderu Pobrane."</string>
     <string name="text_clear_all_remapped_buttons" formatted="false">"Wyczyść wszystkie przypisane przyciski"</string>
-    <string name="text_clear_d47414" formatted="false">"wyczyść"</string>
     <string name="text_clear_filter_show_all" formatted="false">"Wyczyść filtr (Pokaż wszystko)"</string>
     <string name="text_clock_position" formatted="false">"Położenie zegara"</string>
     <string name="text_close" formatted="false">"Zamknij"</string>
@@ -995,7 +948,6 @@
     <string name="text_how_to_watch" formatted="false">"JAK OGLĄDAĆ"</string>
     <string name="text_i_understand_open_manual_debloat" formatted="false">"Rozumiem — otwórz ręczne oczyszczanie"</string>
     <string name="text_images" formatted="false">"obrazy"</string>
-    <string name="text_in_app_results" formatted="false">"Wyniki w aplikacji"</string>
     <string name="text_in_control_center_needs_location_access" formatted="false">"W centrum sterowania (wymaga dostępu do lokalizacji)"</string>
     <string name="text_indigo" formatted="false">"Indygo"</string>
     <string name="text_info_button" formatted="false">"Przycisk informacji"</string>
@@ -1009,10 +961,8 @@
     <string name="text_just_your_background_for_now" formatted="false">"Na razie tylko Twoje tło"</string>
     <string name="text_keep_alive_disabled" formatted="false">"Podtrzymywanie działania wyłączone."</string>
     <string name="text_keep_alive_enabled" formatted="false">"Podtrzymywanie działania włączone."</string>
-    <string name="text_keep_typing_to_search_movies_and_shows" formatted="false">"Pisz dalej, aby wyszukać filmy i seriale"</string>
     <string name="text_key" formatted="false">"Klawisz: "</string>
     <string name="text_l" formatted="false">"Min:"</string>
-    <string name="text_larger_dock_extra_apps_automatically_mov" formatted="false">"Większy dok — w razie potrzeby dodatkowe aplikacje są automatycznie przenoszone do innych aplikacji"</string>
     <string name="text_last_channel" formatted="false">"Ostatni kanał"</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Połącz odmiany Nuvio (np. Nuvio Native Legacy), które logują się na to samo konto Nuvio. Ich kafelki w doku będą pokazywać listę kontynuowania oglądania Nuvio, a wyszukiwarka będzie w nich otwierać tytuły."</string>
     <string name="text_listening" formatted="false">"Nasłuchiwanie…"</string>
@@ -1092,7 +1042,6 @@
     <string name="text_ok_to_change_hold_ok_to_move_back_to_go" formatted="false">"OK — zmień, przytrzymaj OK — przesuń, Wstecz — wróć"</string>
     <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OK — otwórz · Przytrzymaj OK — przywróć"</string>
     <string name="text_ok_to_switch_or_edit" formatted="false">"OK — przełącz lub edytuj"</string>
-    <string name="legacy_he_on_prefix" formatted="false">"W "</string>
     <string name="text_on_default" formatted="false">"Wł. (domyślnie)"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"Jeśli wyłączysz setupwraith na Google TV, upewnij się, że ponownie dodano sieć Wi-Fi w ustawieniach Wi-Fi."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g" formatted="false">"Na ekranie blokady nad wybranym tłem wyświetlane są tylko zegar, data i powitanie. Naciśnięcie dowolnego przycisku pilota przywraca poprzedni ekran."</string>
@@ -1120,7 +1069,6 @@
     <string name="text_pairing_code_216a41" formatted="false">"KOD PAROWANIA"</string>
     <string name="text_permission_status" formatted="false">"STAN UPRAWNIEŃ"</string>
     <string name="text_permissions_granted_adb_closed" formatted="false">"Uprawnienia przyznane, ADB zamknięte"</string>
-    <string name="text_persistent_adb_mode_keep_network_adb_ope" formatted="false">"Stały tryb ADB — pozostaw sieciowe ADB otwarte (opcjonalnie)"</string>
     <string name="text_persistent_adb_mode_required" formatted="false">"Wymagany stały tryb ADB"</string>
     <string name="text_persistent_adb_mode_selected_port_5555_s" formatted="false">"Wybrano stały tryb ADB — port 5555 pozostanie otwarty dla CleanYourTV i narzędzi ADB."</string>
     <string name="text_persistent_adb_setup" formatted="false">"Stała konfiguracja ADB"</string>
@@ -1227,7 +1175,6 @@
     <string name="text_search_def46e" formatted="false">"🔍 Szukaj…"</string>
     <string name="text_search_failed_check_internet_connection" formatted="false">"Wyszukiwanie nie powiodło się. Sprawdź połączenie z internetem."</string>
     <string name="text_search_filter_by_brand_or_model" formatted="false">"🔍 Szukaj / filtruj według marki lub modelu…"</string>
-    <string name="text_search_in_apps" formatted="false">"Szukaj w aplikacjach"</string>
     <string name="text_search_tv_model_or_brand" formatted="false">"Wyszukaj model lub markę TV"</string>
     <string name="text_searching" formatted="false">"Wyszukiwanie…"</string>
     <string name="text_seconds_344f8a" formatted="false">"sekund"</string>
@@ -1278,7 +1225,6 @@
     <string name="text_small_clock" formatted="false">"Mały zegar"</string>
     <string name="text_smaller_more_compact_dock" formatted="false">"Mniejszy, bardziej zwarty dok"</string>
     <string name="text_sources_input_602_scan_757" formatted="false">"Źródła / wejście (#602 · Scan 757)"</string>
-    <string name="text_space" formatted="false">"spacja"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"Standardowy rozmiar doku Apple tvOS"</string>
     <string name="text_start" formatted="false">"Rozpocznij ›"</string>
     <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"Krok 1 zakończony: domyślny launcher ekranu głównego ustawiono przez ADB!"</string>
@@ -1531,7 +1477,6 @@
     <string name="settings_restore_from_download" formatted="false">"Przywróć z Download/%1$s"</string>
     <string name="settings_restore_from_folder" formatted="false">"Przywróć z tego folderu (%1$s)"</string>
     <string name="uninstall_restore_permissions_explanation" formatted="false">"Przed odinstalowaniem tvOS Launcher:\n\n1. Przywróć / ponownie włącz wyłączone aplikacje i launchery systemowe, aby telewizor miał działający domyślny ekran główny.\n2. Automatycznie cofnij wszystkie specjalne uprawnienia tvOS Launcher (ułatwienia dostępu, podtrzymywanie działania, rola domyślnego ekranu głównego), aby Android mógł poprawnie odinstalować aplikację.\n3. Otwórz ekran odinstalowania aplikacji tvOS Launcher w Androidzie.\n\nJak chcesz kontynuować?"</string>
-    <string name="dock_size_changed" formatted="false">"Ustawiono rozmiar doku na %1$s%%."</string>
     <string name="cyt_restore_saved_confirmation" formatted="false">"Znaleziono zapisane dane wyłączonych aplikacji (pakiety: %1$s).\n\nPonownie włączyć wszystkie zapisane pakiety (%1$s) przez ADB?"</string>
     <string name="folder_shuffle_enabled" formatted="false">"Włączono losowanie z folderu: %1$s"</string>
     <string name="folder_shuffle_enabled_empty" formatted="false">"Włączono losowanie z folderu: "</string>
@@ -1580,138 +1525,167 @@
     <string name="profile_name_kids" formatted="false">"Dzieci"</string>
     <string name="profile_name_person" formatted="false">"Osoba %1$s"</string>
     <string name="profile_name_profile" formatted="false">"Profil %1$s"</string>
-    <string name="legacy_error_free_ccebf23d24" formatted="false">" wolne"</string>
-    <string name="legacy_error_minute_e00000d893" formatted="false">" min"</string>
-    <string name="legacy_error_add_a_person_309e22dac5" formatted="false">"+ Dodaj osobę"</string>
-    <string name="legacy_error_add_new_button_to_remap_bbc1125205" formatted="false">"+ Dodaj przycisk do ponownego przypisania"</string>
-    <string name="legacy_error_adb_permissions_451adb98f2" formatted="false">"ADB I UPRAWNIENIA"</string>
-    <string name="legacy_error_applications_fa3dec2685" formatted="false">"APLIKACJE"</string>
-    <string name="legacy_error_accessories_b08648dbd6" formatted="false">"Akcesoria"</string>
-    <string name="legacy_error_automatic_d461a493a3" formatted="false">"Automatycznie"</string>
-    <string name="legacy_error_automatic_setup_d8ce96413f" formatted="false">"Konfiguracja automatyczna"</string>
-    <string name="legacy_error_avatar_color_7c73323031" formatted="false">"Kolor awatara"</string>
-    <string name="legacy_error_avatar_color_87f835ea14" formatted="false">"Kolor awatara…"</string>
-    <string name="legacy_error_blurry_current_content_blur_4a1054836b" formatted="false">"Rozmycie (bieżąca zawartość)"</string>
-    <string name="legacy_error_button_mapper_service_516a7641b3" formatted="false">"Usługa mapowania przycisków"</string>
-    <string name="legacy_error_change_what_this_button_opens_0c7956f2f7" formatted="false">"Zmień, co otwiera ten przycisk…"</string>
-    <string name="legacy_error_check_permissions_4f4ffcde63" formatted="false">"Sprawdź uprawnienia"</string>
-    <string name="legacy_error_checking_github_releases_for_the_la_70ea1523c9" formatted="false">"Sprawdzanie najnowszej wersji w GitHub Releases…"</string>
-    <string name="legacy_error_checking_for_updates_3bbfc1bb9d" formatted="false">"Sprawdzanie aktualizacji"</string>
-    <string name="legacy_error_choose_a_look_b0197fc035" formatted="false">"Wybierz wygląd"</string>
-    <string name="legacy_error_choose_how_to_grant_permissions_bce1ef190d" formatted="false">"Wybierz sposób przyznania uprawnień"</string>
-    <string name="legacy_error_choose_icon_for_8ffffe2f45" formatted="false">"Wybierz ikonę dla "</string>
-    <string name="legacy_error_choose_new_icon_file_51b8d338e7" formatted="false">"Wybierz nowy plik ikony…"</string>
-    <string name="legacy_error_choose_new_image_4e083a8186" formatted="false">"Wybierz nowy obraz…"</string>
-    <string name="legacy_error_classic_top_shelf_content_d32fd61430" formatted="false">"Zawartość klasycznej górnej półki"</string>
-    <string name="legacy_error_classic_background_e6c62ea46d" formatted="false">"Klasyczne tło"</string>
-    <string name="legacy_error_clean_5137c8760c" formatted="false">"Wyczyść"</string>
-    <string name="legacy_error_cleanyourtv_beta_runs_the_cleanyour_36754ded33" formatted="false">"CleanYourTV (beta) uruchamia profile oczyszczania CleanYourTV bezpośrednio na telewizorze przez lokalne ADB, bez komputera. Wybierz model TV (lub wyszukaj go według zainstalowanych pakietów systemowych), wybierz zbędne aplikacje i aplikacje telemetryczne do wyłączenia, a w dowolnej chwili przywróć je jednym naciśnięciem."</string>
-    <string name="legacy_error_cleaned_b8fa1c69b2" formatted="false">"Wyczyszczono · "</string>
-    <string name="legacy_error_clear_all_button_mappings_05b5f94a5b" formatted="false">"Wyczyść wszystkie przypisania przycisków"</string>
-    <string name="legacy_error_clock_style_2020700db5" formatted="false">"Styl zegara"</string>
-    <string name="legacy_error_control_panel_background_4e3133c08f" formatted="false">"Tło panelu sterowania"</string>
-    <string name="legacy_error_could_not_decode_image_file_9aeb05d774" formatted="false">"Nie można odczytać pliku obrazu"</string>
-    <string name="legacy_error_could_not_reach_github_releases_ple_f56e67ee43" formatted="false">"Nie można połączyć się z GitHub Releases. Sprawdź połączenie z internetem."</string>
-    <string name="legacy_error_current_version_v_b7f8adcdff" formatted="false">"Obecna wersja: v"</string>
-    <string name="legacy_error_custom_2_6270e7f85a" formatted="false">"Własna 2"</string>
-    <string name="legacy_error_custom_3_e4222ac6d8" formatted="false">"Własna 3"</string>
-    <string name="legacy_error_custom_4_b20dec98ad" formatted="false">"Własna 4"</string>
-    <string name="legacy_error_custom_5_6db5ba8e39" formatted="false">"Własna 5"</string>
-    <string name="legacy_error_default_icon_restored_4651574a02" formatted="false">"Przywrócono domyślną ikonę"</string>
-    <string name="legacy_error_delete_profile_47311af432" formatted="false">"Usuń profil"</string>
-    <string name="legacy_error_download_install_680ffe96e7" formatted="false">"Pobierz i zainstaluj"</string>
-    <string name="legacy_error_downloading_latest_apk_from_github_9a141b483e" formatted="false">"Pobieranie najnowszego APK z GitHub…"</string>
-    <string name="legacy_error_each_tv_brand_uses_different_packag_ec560b3b62" formatted="false">"Każda marka telewizora używa innych nazw pakietów i aktywności dla Wi-Fi, Bluetooth, dźwięku i wejść. Wybierz aplikację, a następnie konkretną aktywność uruchamianą z panelu sterowania (oraz z aplikacji Wejścia w doku)."</string>
-    <string name="legacy_error_each_person_gets_their_own_pinned_a_350015e5c6" formatted="false">"Każda osoba ma własne przypięte aplikacje i listę kontynuowania oglądania."</string>
-    <string name="legacy_error_easy_setup_automatic_via_adb_3f7a6b2155" formatted="false">"Prosta konfiguracja (automatycznie przez ADB)"</string>
-    <string name="legacy_error_enable_5342e09f27" formatted="false">"Włącz"</string>
-    <string name="legacy_error_enable_tvos_launcher_in_android_tv__63d54093cc" formatted="false">"Włącz tvOS Launcher w ustawieniach ułatwień dostępu Android TV, aby ponownie przypisane przyciski pilota i nakładka panelu sterowania działały w każdej aplikacji."</string>
-    <string name="legacy_error_enabled_92c1cdfdf4" formatted="false">"Włączone"</string>
-    <string name="legacy_error_glass_82c268188c" formatted="false">"Szkło"</string>
-    <string name="legacy_error_grant_all_via_adb_320e08a9da" formatted="false">"Przyznaj wszystkie przez ADB"</string>
-    <string name="legacy_error_grant_permissions_now_859526e49d" formatted="false">"Przyznaj uprawnienia teraz"</string>
-    <string name="legacy_error_grant_permissions_one_by_one_manual_b5cbe865ab" formatted="false">"Przyznaj uprawnienia ręcznie, jedno po drugim"</string>
-    <string name="legacy_error_grant_storage_permission_76e254101d" formatted="false">"Przyznaj dostęp do pamięci"</string>
-    <string name="legacy_error_grant_19c1380d8a" formatted="false">"Przyznaj ›"</string>
-    <string name="legacy_error_grants_all_required_permissions_aut_811773c2f1" formatted="false">"Automatycznie przyznaje wszystkie wymagane uprawnienia naraz"</string>
-    <string name="legacy_error_hidden_from_dock_press_ok_to_show_1290340827" formatted="false">"Ukryto w doku · naciśnij OK, aby pokazać"</string>
-    <string name="legacy_error_hide_from_all_apps_f82d9040ea" formatted="false">"Ukryj na liście wszystkich aplikacji"</string>
-    <string name="legacy_error_home_screen_a9bd313674" formatted="false">"Ekran główny"</string>
-    <string name="legacy_error_installing_update_29e74e90ba" formatted="false">"Instalowanie aktualizacji…"</string>
-    <string name="legacy_error_keep_alive_194eed9348" formatted="false">"PODTRZYMYWANIE DZIAŁANIA"</string>
-    <string name="legacy_error_keep_alive_auto_repair_permissions_64dec5b4f2" formatted="false">"Podtrzymywanie działania (automatyczna naprawa uprawnień)"</string>
-    <string name="legacy_error_latest_github_version_v_81c9e53520" formatted="false">"Najnowsza wersja na GitHub: v"</string>
-    <string name="legacy_error_listen_for_a_remote_key_press_b07b1c60a5" formatted="false">"Oczekuj na naciśnięcie przycisku pilota"</string>
-    <string name="legacy_error_loading_matches_ad34faae05" formatted="false">"Wczytywanie meczów…"</string>
-    <string name="legacy_error_loading_titles_be1d486f11" formatted="false">"Wczytywanie tytułów…"</string>
-    <string name="legacy_error_manual_permissions_bbed716e43" formatted="false">"Ręczne przyznawanie uprawnień"</string>
-    <string name="legacy_error_modern_eef6c7f6dd" formatted="false">"Nowoczesny"</string>
-    <string name="legacy_error_move_left_in_dock_d545778104" formatted="false">"Przesuń w lewo w doku"</string>
-    <string name="legacy_error_move_right_in_dock_b44019a1fc" formatted="false">"Przesuń w prawo w doku"</string>
-    <string name="legacy_error_next_wallpaper_324bb3e2c2" formatted="false">"Następna tapeta"</string>
-    <string name="legacy_error_no_recent_apps_6337834ebc" formatted="false">"Brak ostatnich aplikacji"</string>
-    <string name="legacy_error_not_paired_adb_off_0b378808e9" formatted="false">"Nie sparowano (ADB wyłączone)"</string>
-    <string name="legacy_error_output_b2439bcb8d" formatted="false">"Wyjście"</string>
-    <string name="legacy_error_presentation_classic_shelf_9e32077c30" formatted="false">"PREZENTACJA I KLASYCZNA PÓŁKA"</string>
-    <string name="legacy_error_profiles_3e77bfe515" formatted="false">"PROFILE"</string>
-    <string name="legacy_error_paired_ready_2379bb9b76" formatted="false">"Sparowano i gotowe"</string>
-    <string name="legacy_error_pin_to_home_db029e6fe7" formatted="false">"Przypnij do ekranu głównego"</string>
-    <string name="legacy_error_port_5555_open_tap_to_pair_3b338792bb" formatted="false">"Port 5555 otwarty (naciśnij, aby sparować)"</string>
-    <string name="legacy_error_power_off_sleep_timer_permission_ddd313295f" formatted="false">"Uprawnienie do wyłączania i wyłącznika czasowego"</string>
-    <string name="legacy_error_press_ok_on_an_app_to_show_or_hide__924fe7b892" formatted="false">"Naciśnij OK na aplikacji, aby pokazać ją w doku ekranu głównego lub ukryć."</string>
-    <string name="legacy_error_profiles_535e52e4a2" formatted="false">"Profile"</string>
-    <string name="legacy_error_quick_buttons_c1ecfd327d" formatted="false">"Szybkie przyciski"</string>
-    <string name="legacy_error_remapped_buttons_c7ad2f6241" formatted="false">"PRZYPISANE PRZYCISKI"</string>
-    <string name="legacy_error_remote_fixes_dbaca856c6" formatted="false">"POPRAWKI PILOTA"</string>
-    <string name="legacy_error_re_download_cleanyourtv_512abbde4f" formatted="false">"Pobierz ponownie CleanYourTV"</string>
-    <string name="legacy_error_refresh_weather_now_995b85be8d" formatted="false">"Odśwież pogodę teraz"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Usuń z doku"</string>
-    <string name="legacy_error_rounded_0a62cd800f" formatted="false">"Zaokrąglony"</string>
-    <string name="legacy_error_screen_6e56137e21" formatted="false">"Ekran"</string>
-    <string name="legacy_error_select_your_language_to_begin_2878d6f6a0" formatted="false">"Wybierz język, aby rozpocząć"</string>
-    <string name="legacy_error_serif_1b5e747e50" formatted="false">"Szeryfowy"</string>
-    <string name="legacy_error_settings_reset_to_defaults_f10770eb1d" formatted="false">"Przywrócono domyślne ustawienia."</string>
-    <string name="legacy_error_settings_c239b59a77" formatted="false">"Ustawienia ›"</string>
-    <string name="legacy_error_setup_complete_5983596601" formatted="false">"Konfiguracja zakończona"</string>
-    <string name="legacy_error_show_in_dock_press_ok_to_hide_c6db8a2352" formatted="false">"Pokaż w doku · naciśnij OK, aby ukryć"</string>
-    <string name="legacy_error_sleep_d466bcf52e" formatted="false">"Uśpienie"</string>
-    <string name="legacy_error_some_tvs_disable_accessibility_or_o_6fb4d5d368" formatted="false">"Niektóre telewizory automatycznie wyłączają w tle ułatwienia dostępu lub inne uprawnienia. Gdy podtrzymywanie działania jest włączone, tvOS Launcher lekko sprawdza stan uprawnień w tle, bez dodatkowego obciążenia pamięci RAM ani procesora, i automatycznie przywraca wyłączone uprawnienia przez ADB."</string>
-    <string name="legacy_error_stencil_0d2302c761" formatted="false">"Szablon"</string>
-    <string name="legacy_error_storage_folders_65d3d1d26d" formatted="false">"Foldery pamięci"</string>
-    <string name="legacy_error_switch_39921a740b" formatted="false">"Przełącz"</string>
-    <string name="legacy_error_system_file_picker_c706f36550" formatted="false">"Systemowy wybór plików…"</string>
-    <string name="legacy_error_transparent_aac7e89fcd" formatted="false">"Przezroczysty"</string>
-    <string name="legacy_error_unpin_from_home_df00f5de07" formatted="false">"Odepnij od ekranu głównego"</string>
-    <string name="legacy_error_up_to_date_105c24d6fc" formatted="false">"Aktualne"</string>
-    <string name="legacy_error_update_check_failed_2983d175b8" formatted="false">"Nie udało się sprawdzić aktualizacji"</string>
-    <string name="legacy_error_update_failed_5da8e751a4" formatted="false">"Aktualizacja nie powiodła się"</string>
-    <string name="legacy_error_updating_tvos_launcher_56b2074873" formatted="false">"Aktualizowanie tvOS Launcher"</string>
-    <string name="legacy_error_updating_dfe40efe92" formatted="false">"Aktualizowanie…"</string>
-    <string name="legacy_error_wallpaper_f7d9acadfd" formatted="false">"TAPETA"</string>
-    <string name="legacy_error_you_are_running_the_latest_version_e9af7e897b" formatted="false">"Używasz najnowszej wersji."</string>
-    <string name="legacy_error_f_fahrenheit_28bf499373" formatted="false">"°F (Fahrenheit)"</string>
-    <string name="legacy_error_parent_folder_27421160e5" formatted="false">"⬅  .. (Folder nadrzędny)"</string>
-    <string name="legacy_error_back_to_storage_folders_a393f054ee" formatted="false">"⬅  Wróć do folderów pamięci"</string>
-    <string name="legacy_he_text_e3b0c44298" formatted="false">""</string>
-    <string name="legacy_he_all_341_c5540847a4" formatted="false">"Wszystkie (341)"</string>
-    <string name="legacy_he_all_341_tv_models_ccd1e9f493" formatted="false">"Wszystkie 341 modeli TV"</string>
-    <string name="legacy_he_classic_top_shelf_suggestions_e94f17dee4" formatted="false">"Sugestie klasycznej górnej półki"</string>
-    <string name="legacy_he_dashboard_widgets_4_horizontal_tile_3979f14004" formatted="false">"WIDŻETY PANELU (4 POZIOME KAFELKI)"</string>
-    <string name="legacy_he_persistent_adb_mode_keep_port_5555__6898113324" formatted="false">"Stały tryb ADB (pozostaw port 5555 otwarty)"</string>
-    <string name="legacy_he_scanning_installed_system_packages__c89e27386e" formatted="false">"Skanowanie zainstalowanych pakietów systemowych przez ADB i porównywanie 341 modeli TV…"</string>
-    <string name="legacy_he_this_tv_has_no_inputs_062f3f25f4" formatted="false">"Ten telewizor nie ma wejść"</string>
-    <string name="legacy_he_browse_search_all_341_tv_models_638ce40f94" formatted="false">"📋 Przeglądaj / wyszukaj wszystkie 341 modeli TV"</string>
-    <string name="legacy_he_dynamic_09aabeb4c03e" formatted="false">"Znaleziono i automatycznie wybrano dokładny model TV:\n\n• %1$s"</string>
-    <string name="legacy_he_dynamic_82314871b94c" formatted="false">"Wyłączono wszystkie (%1$s)"</string>
-    <string name="legacy_he_dynamic_f9b11dd83db2" formatted="false">"Aktywne: %1$s / znaleziono: %2$s ›"</string>
-    <string name="legacy_he_dynamic_5cacc9d910db" formatted="false">"Znaleziono zapisane dane wyłączonych aplikacji (pakiety: %1$s).\n\nPonownie włączyć wszystkie zapisane pakiety (%2$s) przez ADB?"</string>
-    <string name="legacy_he_dynamic_15b45c924e73" formatted="false">"Dodano własną tapetę #%1$s."</string>
-    <string name="legacy_he_dynamic_f6e850b4f2e6" formatted="false">"Nie można zapisać do Download/%1$s%2$s\n\nZezwól na dostęp do pamięci i spróbuj ponownie."</string>
-    <string name="legacy_he_dynamic_5b540d791476" formatted="false">"%1$s dni temu"</string>
-    <string name="legacy_he_dynamic_703dfc96737f" formatted="false">"%1$s%% zajęte · Ostatnie aplikacje"</string>
-    <string name="legacy_he_dynamic_699b3b53a882" formatted="false">"%1$s%% zajęte · Wyczyść"</string>
-    <string name="legacy_he_dynamic_92ea28b4da86" formatted="false">"RAM: zajęte %1$s z %2$s"</string>
-    <string name="legacy_he_dynamic_b61dee1514f6" formatted="false">"Sekcja kontynuowania oglądania w doku przestanie pokazywać materiały z %1$s. W samej aplikacji %2$s pozostaniesz zalogowany."</string>
-    <string name="legacy_he_dynamic_edecd490aeae" formatted="false">"ZAINSTALOWANE LAUNCHERY SYSTEMOWE NA TYM TELEWIZORZE (%1$s)"</string>
     <string name="search_available_on">"W %1$s"</string>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — Debugowanie bezprzewodowe (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — Debugowanie bezprzewodowe (Port %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi połączone (Port %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi niesparowane · Wybierz, aby sparować kodem"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi sparowane (włącz Debugowanie bezprzewodowe w razie potrzeby)"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi sparowane · Debugowanie bezprzewodowe włączone"</string>
+    <string name="adb_wifi_autopair_title">"Auto-parowanie ADB WiFi"</string>
+    <string name="adb_wifi_autopairing">"Automatyczne parowanie z Debugowaniem bezprzewodowym…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 Kliknij „Uruchom nakładkę auto-parowania”, aby sparować nad Opcjami programisty"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ Automatyczne parowanie gotowe (automatycznie odczytuje port i 6-cyfrowy kod z ekranu)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ Nakładka zawsze na wierzchu gotowa (wykrywa port + pokazuje klawiaturę ekranową)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"Wyświetlaj nad innymi aplikacjami"</string>
+    <string name="adb_wifi_btn_grant_manual">"Przyznaj / Paruj ręcznie"</string>
+    <string name="adb_wifi_btn_open_a11y">"Otwórz ustawienia ułatwień dostępu"</string>
+    <string name="adb_wifi_btn_pair">"Sparuj"</string>
+    <string name="adb_wifi_btn_pair_manual">"Sparuj ręcznie"</string>
+    <string name="adb_wifi_btn_start_overlay">"Uruchom nakładkę auto-parowania →"</string>
+    <string name="adb_wifi_btn_try_again">"Spróbuj ponownie"</string>
+    <string name="adb_wifi_connect_port_found">"✓ Debugowanie bezprzewodowe WŁ. (Port połączenia: %1$d) — otwórz Parowanie kodem"</string>
+    <string name="adb_wifi_connected_granting_msg">"Parowanie powiodło się! Wykrywanie portu Debugowania bezprzewodowego i przyznawanie uprawnień…"</string>
+    <string name="adb_wifi_connected_returning_settings">"Połączono na porcie %1$d — powrót do Ustawień…"</string>
+    <string name="adb_wifi_connected_returning_setup">"Połączono na porcie %1$d — powrót do Konfiguracji…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi połączone"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ Wykryto port parowania: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (Debugowanie bezprzewodowe)"</string>
+    <string name="adb_wifi_enter_6_digits">"Wpisz wszystkie 6 cyfr widocznych na ekranie."</string>
+    <string name="adb_wifi_enter_port_and_code">"Wpisz port parowania i 6-cyfrowy kod albo użyj opcji Uruchom nakładkę auto-parowania."</string>
+    <string name="adb_wifi_hint_code">"6-cyfrowy kod (tryb ręczny)"</string>
+    <string name="adb_wifi_hint_connect_port">"Port połączenia (wykrywany automatycznie)"</string>
+    <string name="adb_wifi_hint_ip">"Adres IP (domyślnie: 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"Port parowania (tryb ręczny)"</string>
+    <string name="adb_wifi_instructions">"Jak działa auto-parowanie ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Włącz Opcje programisty (Ustawienia → System → Informacje → kliknij Kompilacja systemu 7 razy).\n2. Kliknij „Uruchom nakładkę auto-parowania →” poniżej (otworzy Opcje programisty z pływającym pomocnikiem).\n3. Włącz Debugowanie bezprzewodowe → otwórz „Sparuj urządzenie za pomocą kodu parowania”.\n4. Pozostań na tym ekranie! tvOS Launcher automatycznie wykryje port parowania, odczyta 6-cyfrowy kod z ekranu i przeprowadzi parowanie."</string>
+    <string name="adb_wifi_invalid_pair_port">"Nieprawidłowy numer portu parowania."</string>
+    <string name="adb_wifi_keypad_prompt">"Wpisz 6-cyfrowy kod widoczny po prawej (Wstecz, aby ukryć klawiaturę):"</string>
+    <string name="adb_wifi_listening">"🔍 Nasłuchiwanie usługi parowania Debugowania bezprzewodowego…"</string>
+    <string name="adb_wifi_overlay_failed">"Nie udało się wyświetlić nakładki. Włącz Ułatwienia dostępu lub Wyświetlaj nad innymi aplikacjami."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"Otwórz Debugowanie bezprzewodowe → „Sparuj urządzenie za pomocą kodu parowania”. Port i kod zostaną odczytane automatycznie."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"Otwórz Debugowanie bezprzewodowe → „Sparuj urządzenie za pomocą kodu parowania”. Port uzupełni się automatycznie i pojawi się klawiatura."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Ponieważ Android TV zamyka kod parowania Debugowania bezprzewodowego zaraz po wyjściu z Ustawień, tvOS Launcher musi wyświetlać się nad ekranem parowania.\n\n• Włącz Usługę ułatwień dostępu tvOS Launcher (zalecane): automatycznie odczytuje port parowania i 6-cyfrowy kod bez wpisywania.\n• Albo zezwól na „Wyświetlaj nad innymi aplikacjami”: wykrywa port parowania przez mDNS i pokazuje szybką klawiaturę bezpośrednio nad kodem."</string>
+    <string name="adb_wifi_overlay_perm_title">"Wymagana nakładka do parowania ADB WiFi"</string>
+    <string name="adb_wifi_pair_failed_banner">"Parowanie nie powiodło się — pozostaw ekran „Sparuj kodem” otwarty lub spróbuj ponownie."</string>
+    <string name="adb_wifi_pair_failed_msg">"Nie udało się sparować z Debugowaniem bezprzewodowym (%1$s).\n\nUżyj „Uruchom nakładkę auto-parowania →”, aby kod parowania pozostał otwarty na ekranie podczas parowania."</string>
+    <string name="adb_wifi_pair_failed_title">"Parowanie ADB WiFi nie powiodło się"</string>
+    <string name="adb_wifi_pair_service_found">"✓ Znaleziono usługę parowania (Port %1$d) — odczyt kodu…"</string>
+    <string name="adb_wifi_paired_granting">"✓ Sparowano! Łączenie i przyznawanie uprawnień…"</string>
+    <string name="adb_wifi_paired_short">"✓ Sparowano przez ADB WiFi!"</string>
+    <string name="adb_wifi_paired_success_sub">"Debugowanie bezprzewodowe zostało pomyślnie sparowane"</string>
+    <string name="adb_wifi_pairing_progress_msg">"Kończenie parowania Debugowania bezprzewodowego TLS / SPAKE2…"</string>
+    <string name="adb_wifi_pairing_progress_title">"Parowanie ADB WiFi…"</string>
+    <string name="adb_wifi_port_code_detail">"Port: %1$d  ·  Kod: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi gotowe! Wszystkie uprawnienia zostały przyznane."</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi wymaga systemu Android 11 lub nowszego."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ ADB WiFi wymaga systemu Android 11+ (to urządzenie ma Android %1$s)."</string>
+    <string name="adb_wifi_returning_settings">"Powrót do Ustawień…"</string>
+    <string name="adb_wifi_returning_setup">"Powrót do Konfiguracji…"</string>
+    <string name="adb_wifi_toast_paired_granted">"ADB WiFi sparowane i wszystkie uprawnienia przyznane!"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"Sparowano! Pozostaw Debugowanie bezprzewodowe WŁĄCZONE i wpisz port połączenia, jeśli uprawnienia nie zostały jeszcze przyznane."</string>
+    <string name="adb_wifi_waiting_mdns">"Oczekiwanie na port parowania przez mDNS…"</string>
+    <string name="bm_search_overlay">"Wyszukiwanie (Nakładka)"</string>
+    <string name="bm_vol_fix_mode_3">"Tryb 3 (Onn TV Box / bez przeskoku)"</string>
+    <string name="cal_add_event">"Dodaj wydarzenie"</string>
+    <string name="cal_add_event_dialog_title">"Dodaj wydarzenie w kalendarzu"</string>
+    <string name="cal_all_day">"Cały dzień"</string>
+    <string name="cal_badge_today">"%1$d dzisiaj"</string>
+    <string name="cal_badge_upcoming">"Nadchodzące: %1$d"</string>
+    <string name="cal_empty_card">"Brak nadchodzących wydarzeń · Kliknij, aby dodać lub zsynchronizować"</string>
+    <string name="cal_event_time_hint">"Godzina GG:MM (opcjonalnie, puste = Cały dzień)"</string>
+    <string name="cal_event_title_hint">"Tytuł wydarzenia (np. Dentysta, Kolacja)"</string>
+    <string name="cal_google_synced">"Synchronizacja Google / urządzenia ✓"</string>
+    <string name="cal_header_today">"DZISIAJ"</string>
+    <string name="cal_header_tomorrow">"JUTRO"</string>
+    <string name="cal_ical_dialog_msg">"Wklej swój prywatny adres URL iCal (.ics) z Kalendarza Google, Apple iCloud lub Nextcloud (pozostaw puste, aby wyczyścić)."</string>
+    <string name="cal_ical_dialog_title">"Adres URL iCal (.ics) kalendarza"</string>
+    <string name="cal_ical_synced">"iCal zsynchronizowany ✓"</string>
+    <string name="cal_ical_url_btn">"Adres URL iCal (.ics)"</string>
+    <string name="cal_loading">"Ładowanie nadchodzących wydarzeń…"</string>
+    <string name="cal_no_upcoming_14d">"Brak nadchodzących wydarzeń w ciągu najbliższych 14 dni.\nDodaj wydarzenie domowe, zsynchronizuj Kalendarz Google/urządzenia lub wklej adres URL iCal (.ics) z Kalendarza Google."</string>
+    <string name="cal_source_device">"Kalendarz Google / urządzenia"</string>
+    <string name="cal_source_local">"Wydarzenie lokalne"</string>
+    <string name="cal_sync_google">"Synchronizuj Kalendarz Google / urządzenia"</string>
+    <string name="cal_synced_toast">"Kalendarz zsynchronizowany."</string>
+    <string name="cal_today">"Dzisiaj"</string>
+    <string name="cal_tomorrow_short">"Jutro"</string>
+    <string name="notes_add_item_hint">"Dodaj produkt, zadanie lub przypomnienie…"</string>
+    <string name="notes_all_done">"Wszystko gotowe"</string>
+    <string name="notes_clear_done">"Wyczyść ukończone"</string>
+    <string name="notes_empty_card">"Kliknij, aby dodać listę zakupów, przypomnienie lub wspólną notatkę…"</string>
+    <string name="notes_memo_header">"SZYBKA NOTATKA / WIADOMOŚĆ"</string>
+    <string name="notes_memo_hint">"Wpisz tutaj wspólną notatkę domową…"</string>
+    <string name="notes_no_items">"Brak pozycji na liście. Wpisz powyżej i kliknij Dodaj."</string>
+    <string name="notes_remaining_count">"Pozostało: %1$d"</string>
+    <string name="notes_save_and_close">"Zapisz i zamknij"</string>
+    <string name="notes_widget_title_dialog">"Tytuł widżetu Notatki"</string>
+    <string name="scene_dock_full">"Dock jest pełny (maks. %1$d aplikacji dla bieżącego rozmiaru). Usuń aplikację lub zmień rozmiar docka."</string>
+    <string name="scene_move_dock_arrows">"Przesuń %1$s  ·  Strzałki, OK gdy gotowe"</string>
+    <string name="scene_move_to_row">"Przenieś do wiersza %1$d"</string>
+    <string name="search_app_shortcut">"Skrót wyszukiwania w aplikacji"</string>
+    <string name="search_empty_hint">"Naciśnij OK na polu wyszukiwania, aby otworzyć klawiaturę, lub użyj mikrofonu."</string>
+    <string name="search_hint_click_to_type">"Kliknij, aby pisać — szukaj aplikacji, filmów, YouTube…"</string>
+    <string name="search_keep_typing_all">"Pisz dalej, aby wyszukać aplikacje, YouTube, filmy i seriale"</string>
+    <string name="search_no_results_in_app">"Brak wyników w tej aplikacji"</string>
+    <string name="search_no_searchable_apps_tv">"Nie znaleziono aplikacji z wyszukiwaniem na tym TV."</string>
+    <string name="search_open_full_search_in_app">"Otwórz pełne wyszukiwanie w %1$s"</string>
+    <string name="search_open_in_other_apps">"Otwórz wyszukiwanie w innych aplikacjach"</string>
+    <string name="search_open_search_in_app">"Otwórz wyszukiwanie w %1$s"</string>
+    <string name="search_reset_defaults">"Przywróć domyślne"</string>
+    <string name="search_sources_subtitle">"Wybierz, które aplikacje mogą pojawiać się na kartach wyszukiwania i w wyszukiwaniu w aplikacjach."</string>
+    <string name="search_sources_title">"Aplikacje do przeszukiwania"</string>
+    <string name="search_tab_all">"Wszystkie"</string>
+    <string name="settings_adb_mode_persistent_port">"Tryb stałego ADB — utrzymuj sieciowe ADB otwarte (Port 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"Tryb ADB WiFi — Parowanie Debugowania bezprzewodowego (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"Wyszukiwanie w aplikacjach"</string>
+    <string name="settings_calendar_ical_url">"Adres URL iCal (.ics) kalendarza…"</string>
+    <string name="settings_configured_check">"Skonfigurowano ✓"</string>
+    <string name="settings_dock_larger_sub">"Większy dock — nadmiarowe aplikacje trafią do Innych aplikacji"</string>
+    <string name="settings_dock_max_apps">"Maks. %1$d aplikacji w docku"</string>
+    <string name="settings_dock_size_set_max">"Rozmiar docka ustawiono na %1$d%% (maks. %2$d aplikacji)."</string>
+    <string name="settings_in_app_tab_api">"API kart w aplikacji"</string>
+    <string name="settings_installed_searchable_apps">"ZAINSTALOWANE APLIKACJE Z WYSZUKIWANIEM"</string>
+    <string name="settings_no_searchable_apps">"Nie znaleziono aplikacji z wyszukiwaniem na tym urządzeniu."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"Sparowano · Sparuj ponownie lub wpisz port połączenia (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"Sparuj 6-cyfrowym kodem z instrukcją krok po kroku (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"Sparuj ADB WiFi (Debugowanie bezprzewodowe)…"</string>
+    <string name="settings_reset_searchable_apps">"Przywróć domyślne aplikacje do przeszukiwania"</string>
+    <string name="settings_reset_searchable_apps_done">"Przywrócono domyślne aplikacje do przeszukiwania."</string>
+    <string name="settings_searchable_apps_heading">"Aplikacje do przeszukiwania"</string>
+    <string name="settings_searchable_apps_info">"Wybierz, które zainstalowane aplikacje mogą pojawiać się na kartach wyszukiwania i w wyszukiwaniu w aplikacjach. Aplikacje takie jak Google Play Store, MX Player, Kalendarz i App Manager są domyślnie wyłączone."</string>
+    <string name="settings_searchable_apps_sub">"Wybierz, które aplikacje pojawiają się na kartach i w wynikach wyszukiwania ›"</string>
+    <string name="settings_searchable_apps_title">"Aplikacje do przeszukiwania…"</string>
+    <string name="settings_show_greeting_line">"Pokaż wiersz powitania"</string>
+    <string name="setup_adb_mode_wifi_desc">"Używa Debugowania bezprzewodowego z 6-cyfrowym kodem parowania — działa, gdy port 5555 jest wyłączony w Android 14"</string>
+    <string name="setup_adb_mode_wifi_title">"Tryb: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"Kalendarz"</string>
+    <string name="text_dash_notes">"Wspólne notatki"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"Wymagana jest autoryzacja ADB lub została cofnięta. Sparuj ponownie w Ustawienia → Zaawansowane → Lokalny ADB lub zainstaluj ręcznie poniżej."</string>
+    <string name="update_adb_fail_blocked">"Telewizor zablokował automatyczną instalację przez ADB (%1$s)."</string>
+    <string name="update_adb_fail_generic">"Nie udało się ukończyć automatycznej instalacji ADB (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"Port ADB jest nieosiągalny na tym telewizorze."</string>
+    <string name="update_adb_fail_wifi_unavailable">"Debugowanie bezprzewodowe jest wyłączone lub rozłączone. Włącz je w Opcjach programisty lub zainstaluj ręcznie poniżej."</string>
+    <string name="update_adb_failed_title">"Automatyczna aktualizacja ADB nie powiodła się — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"Zezwól na nieznane aplikacje"</string>
+    <string name="update_manual_btn_alt_installer">"Alternatywny instalator"</string>
+    <string name="update_manual_btn_install">"Zainstaluj ręcznie"</string>
+    <string name="update_manual_file_hint">"Jeśli telewizor blokuje instalatory w aplikacji, otwórz zapisany powyżej plik APK w dowolnym menedżerze plików."</string>
+    <string name="update_manual_installer_failed">"Błąd instalatora: %1$s"</string>
+    <string name="update_manual_perm_needed">"Włącz „Instalowanie nieznanych aplikacji” dla tvOS Launcher, a następnie wróć tutaj, aby zainstalować."</string>
+    <string name="update_manual_saved_apk">"Plik APK aktualizacji został już pobrany i jest gotowy do instalacji:\n%1$s"</string>
+    <string name="update_manual_title">"Instalacja ręczna — v%1$s"</string>
+
+    <!-- Full 100% locale coverage strings -->
+    <string name="widget_cleanup_cleaning">"Czyszczenie…"</string>
+    <string name="widget_cleanup_free_short">"%1$s wolne"</string>
+    <string name="widget_cleanup_freed_mb">"Zwolniono %1$d MB"</string>
+    <string name="widget_cleanup_optimized">"Pamięć zoptymalizowana"</string>
+    <string name="widget_cleanup_tap_clean">"Naciśnij OK, aby wyczyścić pamięć"</string>
+    <string name="widget_cleanup_title">"Czyszczenie pamięci"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
 </resources>

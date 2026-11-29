@@ -256,7 +256,6 @@
     <string name="text_clear_aeec76" formatted="false">"Temizle"</string>
     <string name="text_clear_all_remapped_buttons" formatted="false">"Tüm eşlenmiş düğmeleri temizle"</string>
     <string name="text_clear_continue_watching_history" formatted="false">"İzlemeye Devam Et geçmişini temizle"</string>
-    <string name="text_clear_d47414" formatted="false">"temizle"</string>
     <string name="text_clear_filter" formatted="false">"Filtreyi temizle"</string>
     <string name="text_clear_filter_show_all" formatted="false">"Filtreyi temizle (Tümünü göster)"</string>
     <string name="text_clock_alignment" formatted="false">"Saat hizalaması"</string>
@@ -505,7 +504,6 @@
     <string name="text_i_understand_open_manual_debloat" formatted="false">"Anladım — Manuel Debloat'u Aç"</string>
     <string name="text_images" formatted="false">"görsel"</string>
     <string name="text_images_videos_and_webpages_sent_from_any" formatted="false">"Aynı Wi-Fi ağındaki herhangi bir telefon veya bilgisayardan gönderilen görseller, videolar ve web sayfaları."</string>
-    <string name="text_in_app_results" formatted="false">"Uygulama İçi Sonuçlar"</string>
     <string name="text_in_control_center_needs_location_access" formatted="false">"Denetim Merkezi'nde (konum izni gerekir)"</string>
     <string name="text_included_in_rotation" formatted="false">"Döngüye dahil"</string>
     <string name="text_indigo" formatted="false">"Çivit"</string>
@@ -523,13 +521,11 @@
     <string name="text_keep_alive_disabled" formatted="false">"Keep Alive devre dışı bırakıldı."</string>
     <string name="text_keep_alive_enabled" formatted="false">"Keep Alive etkinleştirildi."</string>
     <string name="text_keep_screen_awake" formatted="false">"Ekranı Açık Tut"</string>
-    <string name="text_keep_typing_to_search_movies_and_shows" formatted="false">"Film ve dizileri aramak için yazmaya devam edin"</string>
     <string name="text_keeps_network_adb_enabled_for_cleanyourt" formatted="false">"CleanYourTV debloat özellikleri için ağ ADB'sini açık tutar (Not: yerel ağda port 5555 açık kalır)"</string>
     <string name="text_key" formatted="false">"Tuş: "</string>
     <string name="text_l" formatted="false">"D:"</string>
     <string name="text_language" formatted="false">"Dil"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Dil, hava durumu, sahneler, uygulamalar ve kişiler"</string>
-    <string name="text_larger_dock_extra_apps_automatically_mov" formatted="false">"Daha büyük dock — ekrana sığmayan fazla uygulamalar otomatik olarak Diğer uygulamalar'a taşınır"</string>
     <string name="text_last_channel" formatted="false">"Son Kanal"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Sistem açılışında otomatik başlat"</string>
     <string name="text_left" formatted="false">"Sol"</string>
@@ -656,7 +652,6 @@
     <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"Açmak için OK  ·  Geri yüklemek için OK'e basılı tutun"</string>
     <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"Açmak için OK  ·  Geri yüklemek için OK'e basılı tutun  ·  Dönmek için Geri"</string>
     <string name="text_ok_to_switch_or_edit" formatted="false">"Geçiş yapmak veya düzenlemek için OK"</string>
-    <string name="legacy_he_on_prefix" formatted="false">""</string>
     <string name="text_on_default" formatted="false">"Açık (Varsayılan)"</string>
     <string name="status_on" formatted="false">"Açık"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"Google TV'de setupwraith'i devre dışı bırakacaksanız Wi-Fi ağınızı Wi-Fi Ayarları'ndan yeniden eklediğinizden emin olun."</string>
@@ -702,7 +697,6 @@
     <string name="text_people_c31d4d" formatted="false">"KİŞİLER"</string>
     <string name="text_permission_status" formatted="false">"İZİN DURUMU"</string>
     <string name="text_permissions_granted_adb_closed" formatted="false">"İzinler Verildi ve ADB Kapatıldı"</string>
-    <string name="text_persistent_adb_mode_keep_network_adb_ope" formatted="false">"Kalıcı ADB Modu — Ağ ADB'sini Açık Tut (İsteğe Bağlı)"</string>
     <string name="text_persistent_adb_mode_required" formatted="false">"Kalıcı ADB Modu Gerekli"</string>
     <string name="text_persistent_adb_mode_selected_port_5555_s" formatted="false">"Kalıcı ADB Modu seçildi — Port 5555 CleanYourTV ve ADB araçları için açık kalır."</string>
     <string name="text_persistent_adb_setup" formatted="false">"Kalıcı ADB Kurulumu"</string>
@@ -856,7 +850,6 @@
     <string name="text_screensaver" formatted="false">"Ekran Koruyucu"</string>
     <string name="text_scroll_for_more" formatted="false">"Daha fazlası için kaydır ›"</string>
     <string name="text_search_946f53" formatted="false">"Ara"</string>
-    <string name="text_search_apps_movies_and_shows" formatted="false">"Uygulama, film ve dizi ara"</string>
     <string name="text_search_button" formatted="false">"Arama Tuşu"</string>
     <string name="text_search_by_name" formatted="false">"İsme göre ara"</string>
     <string name="text_search_city_or_country_65bcc6" formatted="false">"Şehir veya Ülke Ara"</string>
@@ -866,7 +859,6 @@
     <string name="text_search_failed_check_internet_connection" formatted="false">"Arama başarısız. İnternet bağlantısını kontrol edin."</string>
     <string name="text_search_filter_by_brand_or_model" formatted="false">"🔍 Marka veya modele göre ara / filtrele…"</string>
     <string name="text_search_for_a_city_or_town" formatted="false">"Şehir veya ilçe ara…"</string>
-    <string name="text_search_in_apps" formatted="false">"Uygulamalarda Ara"</string>
     <string name="text_search_tv_model_or_brand" formatted="false">"TV Modeli veya Markası Ara"</string>
     <string name="text_searching" formatted="false">"Aranıyor…"</string>
     <string name="text_seconds_344f8a" formatted="false">"saniye"</string>
@@ -939,7 +931,6 @@
     <string name="text_smaller_more_compact_dock" formatted="false">"Daha küçük, kompakt dock"</string>
     <string name="text_sound" formatted="false">"Ses"</string>
     <string name="text_sources_input_602_scan_757" formatted="false">"Kaynaklar / Giriş (#602 · Scan 757)"</string>
-    <string name="text_space" formatted="false">"boşluk"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"Standart Apple tvOS dock boyutu"</string>
     <string name="text_start" formatted="false">"Başlat ›"</string>
     <string name="text_start_with_the_tv" formatted="false">"TV ile Başlat"</string>
@@ -1013,7 +1004,6 @@
     <string name="text_tv_speakers" formatted="false">"TV Hoparlörü"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher sistem açılışında anında otomatik başlatılacak."</string>
     <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"tvOS Launcher en iyi ana ekran olarak çalışır. Bunlara bir kez izin verin; bu TV'nin desteklemediği özellikler atlanır."</string>
-    <string name="text_type_to_search_your_apps_settings_movies" formatted="false">"Uygulamalarınızı, ayarlarınızı, filmleri ve dizileri aramak için yazın"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"Kaldır"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"KALDIRMA"</string>
     <string name="text_uninstall_tvos_launcher" formatted="false">"tvOS Launcher'ı Kaldır"</string>
@@ -1195,7 +1185,6 @@
     <string name="settings_restore_from_download" formatted="false">"Download/%1$s dosyasından geri yükle"</string>
     <string name="settings_restore_from_folder" formatted="false">"Bu klasörden geri yükle (%1$s)"</string>
     <string name="uninstall_restore_permissions_explanation" formatted="false">"tvOS Launcher'ı kaldırmadan önce:\n\n1. TV'nizde çalışan bir stok ana ekran kalması için debloat edilen uygulamaları ve devre dışı bırakılan sistem başlatıcılarını geri yükleyin.\n2. Kaldırma sırasında sorun yaşanmaması için tvOS Launcher'ın tüm özel izinlerini (Erişilebilirlik, Keep Alive, Varsayılan Ana Ekran) otomatik olarak geri alın.\n3. Android uygulama kaldırma ekranına yönlendirilin.\n\nNasıl devam etmekistersiniz?"</string>
-    <string name="dock_size_changed" formatted="false">"Dock boyutu %%%1$s olarak ayarlandı."</string>
     <string name="cyt_restore_saved_confirmation" formatted="false">"Kaydedilmiş devre dışı uygulama verisi bulundu (%1$s paket).\n\nKaydedilen %1$s paketin tamamı ADB üzerinden yeniden etkinleştirilsin mi?"</string>
     <string name="folder_shuffle_enabled" formatted="false">"Klasör karıştırma etkinleştirildi: %1$s"</string>
     <string name="folder_shuffle_enabled_empty" formatted="false">"Klasör karıştırma etkinleştirildi: "</string>
@@ -1245,16 +1234,6 @@
     <string name="profile_name_default" formatted="false">"Varsayılan"</string>
     <string name="profile_name_kids" formatted="false">"Çocuklar"</string>
     <string name="profile_name_person" formatted="false">"Kişi %1$s"</string>
-    <string name="legacy_error_fewer_apps_cfd46af9c4" formatted="false">"Daha az uygulama"</string>
-    <string name="legacy_error_heavy_snow_0e40289d61" formatted="false">"Yoğun Karlı"</string>
-    <string name="legacy_error_keep_watching_fea850b766" formatted="false">"İzlemeye devam et"</string>
-    <string name="legacy_error_look_and_scenes_d899765a88" formatted="false">"Görünüm ve sahneler"</string>
-    <string name="legacy_error_more_apps_ea224e3aeb" formatted="false">"Diğer uygulamalar"</string>
-    <string name="legacy_error_showers_b77eaa0a3f" formatted="false">"Sağanak"</string>
-    <string name="legacy_error_home_settings_343f965e26" formatted="false">"Ana Ekran Ayarları"</string>
-    <string name="legacy_error_keep_watching_b741424299" formatted="false">"İzlemeye devam et"</string>
-    <string name="legacy_error_now_ed5eb9a37e" formatted="false">"Şimdi"</string>
-    <string name="legacy_error_sleep_timer_2310f8fd86" formatted="false">"Uyku Zamanlayıcısı"</string>
     <string name="language_option_title" formatted="false">"Türkçe"</string>
     <string name="language_option_description" formatted="false">"tvOS Launcher'ı Türkçe kullanın"</string>
     <string name="search_keywords_input" formatted="false">"giriş kaynak"</string>
@@ -1274,4 +1253,429 @@
     <string name="search_keywords_storage" formatted="false">"depolama alan bellek"</string>
     <string name="search_keywords_tv_settings" formatted="false">"ayarlar sistem cihaz"</string>
     <string name="search_available_on">"%1$s üzerinde"</string>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — Kablosuz Hata Ayıklama (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — Kablosuz Hata Ayıklama (Port %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi Bağlı (Port %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi Eşleşmedi · Kod ile Eşleştirin"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi Eşleşti (Gerektiğinde Kablosuz Hata Ayıklamayı Açın)"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi Eşleşti · Kablosuz Hata Ayıklama Açık"</string>
+    <string name="adb_wifi_autopair_title">"ADB WiFi Otomatik Eşleştirme"</string>
+    <string name="adb_wifi_autopairing">"Kablosuz Hata Ayıklama ile otomatik eşleştiriliyor…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 Geliştirici Seçenekleri üzerinde eşleştirmek için “Otomatik Eşleştirme”ye basın"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ Otomatik Eşleştirme Hazır (Ekrandaki Port ve 6 haneli Kodu otomatik okur)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ Ekran Üstü Arayüz Hazır (Portu otomatik algılar + ekranda tuş takımı açar)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"Diğer Uygulamaların Üzerinde Göster"</string>
+    <string name="adb_wifi_btn_grant_manual">"İzin Ver / Manuel"</string>
+    <string name="adb_wifi_btn_open_a11y">"Erişilebilirlik Ayarlarını Aç"</string>
+    <string name="adb_wifi_btn_pair">"Eşleştir"</string>
+    <string name="adb_wifi_btn_pair_manual">"Manuel Eşleştir"</string>
+    <string name="adb_wifi_btn_start_overlay">"Otomatik Eşleştirme →"</string>
+    <string name="adb_wifi_btn_try_again">"Tekrar Dene"</string>
+    <string name="adb_wifi_connect_port_found">"✓ Kablosuz Hata Ayıklama AÇIK (Port: %1$d) — Eşleme kodu ile eşle\'yi açın"</string>
+    <string name="adb_wifi_connected_granting_msg">"Eşleştirme başarılı! Kablosuz Hata Ayıklama portu algılanıyor ve izinler veriliyor…"</string>
+    <string name="adb_wifi_connected_returning_settings">"Port %1$d üzerinden bağlandı — Ayarlar\'a dönülüyor…"</string>
+    <string name="adb_wifi_connected_returning_setup">"Port %1$d üzerinden bağlandı — Kurulum\'a dönülüyor…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi Bağlandı"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ Eşleştirme Portu algılandı: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (Kablosuz Hata Ayıklama)"</string>
+    <string name="adb_wifi_enter_6_digits">"Ekranda görünen 6 hanenin tamamını girin."</string>
+    <string name="adb_wifi_enter_port_and_code">"Eşleştirme Portu ve 6 haneli Kodu girin veya Otomatik Eşleştirme\'yi kullanın."</string>
+    <string name="adb_wifi_hint_code">"6 haneli Kod (manuel)"</string>
+    <string name="adb_wifi_hint_connect_port">"Bağlantı Portu (otomatik)"</string>
+    <string name="adb_wifi_hint_ip">"IP Adresi (varsayılan: 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"Eşleştirme Portu (manuel)"</string>
+    <string name="adb_wifi_instructions">"ADB WiFi Otomatik Eşleştirme (Chromecast Google TV Android 14 / Android 11+):\n1. Geliştirici Seçeneklerini açın (Ayarlar → Sistem → Hakkında → Yapı numarasına 7 kez basın).\n2. Aşağıdan “Otomatik Eşleştirme →” butonuna basın (Geliştirici Seçenekleri üzerinde kayan pencere açılır).\n3. Kablosuz hata ayıklamayı AÇIN → “Eşleme kodu ile cihaz eşle” bölümünü açın.\n4. O ekranda kalın! tvOS Launcher Eşleştirme Portunu ve 6 haneli Kodu ekrandan otomatik okuyup eşleştirir."</string>
+    <string name="adb_wifi_invalid_pair_port">"Geçersiz eşleştirme portu."</string>
+    <string name="adb_wifi_keypad_prompt">"Sağda görünen 6 haneli kodu girin (Gizlemek için Geri):"</string>
+    <string name="adb_wifi_listening">"🔍 Kablosuz Hata Ayıklama eşleştirme servisi dinleniyor…"</string>
+    <string name="adb_wifi_overlay_failed">"Ekran üstü pencere açılamadı. Lütfen Erişilebilirlik veya Diğer uygulamaların üzerinde göster iznini açın."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"Kablosuz hata ayıklama → “Eşleme kodu ile cihaz eşle” açın. Port ve kod otomatik okunacaktır."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"Kablosuz hata ayıklama → “Eşleme kodu ile cihaz eşle” açın. Port algılanıp tuş takımı açılacaktır."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Android TV, Ayarlar\'dan çıktığınız anda Kablosuz Hata Ayıklama eşleştirme kodunu kapattığı için tvOS Launcher\'ın eşleştirme ekranının üzerinde görünmesi gerekir.\n\n• tvOS Launcher Erişilebilirlik Servisi\'ni açın (Önerilen): Eşleştirme portunu ve 6 haneli kodu ekrandan otomatik okur.\n• Veya “Diğer uygulamaların üzerinde göster” iznini verin: Portu mDNS ile algılayıp ekranda hızlı tuş takımı gösterir."</string>
+    <string name="adb_wifi_overlay_perm_title">"ADB WiFi Eşleştirme İçin Ekran Üstü İzni Gerekli"</string>
+    <string name="adb_wifi_pair_failed_banner">"Eşleştirme başarısız — “Eşleme kodu ile eşle” ekranını açık tutup tekrar deneyin."</string>
+    <string name="adb_wifi_pair_failed_msg">"Kablosuz Hata Ayıklama ile eşleştirilemedi (%1$s).\n\nEşleştirme kodu ekrandan kaybolmadan eşleştirmek için “Otomatik Eşleştirme →” seçeneğini kullanın."</string>
+    <string name="adb_wifi_pair_failed_title">"ADB WiFi Eşleştirme Başarısız"</string>
+    <string name="adb_wifi_pair_service_found">"✓ Eşleştirme servisi bulundu (Port %1$d) — kod okunuyor…"</string>
+    <string name="adb_wifi_paired_granting">"✓ Eşleştirildi! Bağlanıyor ve izinler veriliyor…"</string>
+    <string name="adb_wifi_paired_short">"✓ ADB WiFi ile eşleştirildi!"</string>
+    <string name="adb_wifi_paired_success_sub">"Kablosuz Hata Ayıklama başarıyla eşleştirildi"</string>
+    <string name="adb_wifi_pairing_progress_msg">"TLS / SPAKE2 Kablosuz Hata Ayıklama eşleştirmesi yapılıyor…"</string>
+    <string name="adb_wifi_pairing_progress_title">"ADB WiFi Eşleştiriliyor…"</string>
+    <string name="adb_wifi_port_code_detail">"Port: %1$d  ·  Kod: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi Hazır! Tüm izinler verildi."</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi için Android 11+ gereklidir."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ ADB WiFi için Android 11+ gereklidir (bu cihaz Android %1$s)."</string>
+    <string name="adb_wifi_returning_settings">"Ayarlar\'a dönülüyor…"</string>
+    <string name="adb_wifi_returning_setup">"Kurulum\'a dönülüyor…"</string>
+    <string name="adb_wifi_toast_paired_granted">"ADB WiFi eşleştirildi ve tüm izinler verildi!"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"Eşleştirildi! İzinler henüz verilmediyse Kablosuz Hata Ayıklamayı AÇIK tutup Bağlantı Portunu girin."</string>
+    <string name="adb_wifi_waiting_mdns">"Eşleştirme portu mDNS ile bekleniyor…"</string>
+    <string name="bm_search_overlay">"Arama (Ekran Üstü)"</string>
+    <string name="bm_vol_fix_mode_3">"Mod 3 (Onn TV Box / Sıfır Aşım)"</string>
+    <string name="cal_add_event">"Etkinlik Ekle"</string>
+    <string name="cal_add_event_dialog_title">"Takvim Etkinliği Ekle"</string>
+    <string name="cal_all_day">"Tüm gün"</string>
+    <string name="cal_badge_today">"%1$d bugün"</string>
+    <string name="cal_badge_upcoming">"%1$d yaklaşan"</string>
+    <string name="cal_empty_card">"Yaklaşan etkinlik yok · Eklemek veya eşitlemek için tıklayın"</string>
+    <string name="cal_event_time_hint">"Saat SS:DD (isteğe bağlı, boş = Tüm gün)"</string>
+    <string name="cal_event_title_hint">"Etkinlik başlığı (örn. Dişçi, Akşam yemeği)"</string>
+    <string name="cal_google_synced">"Google / Cihaz Eşitli ✓"</string>
+    <string name="cal_header_today">"BUGÜN"</string>
+    <string name="cal_header_tomorrow">"YARIN"</string>
+    <string name="cal_ical_dialog_msg">"Google Takvim, Apple iCloud veya Nextcloud\'dan özel iCal (.ics) bağlantınızı yapıştırın (temizlemek için boş bırakın)."</string>
+    <string name="cal_ical_dialog_title">"Takvim iCal (.ics) Bağlantısı"</string>
+    <string name="cal_ical_synced">"iCal Bağlı ✓"</string>
+    <string name="cal_ical_url_btn">"iCal (.ics) Bağlantısı"</string>
+    <string name="cal_loading">"Yaklaşan etkinlikler yükleniyor…"</string>
+    <string name="cal_no_upcoming_14d">"Önümüzdeki 14 gün için etkinlik yok.\nEv etkinliği ekleyin, Google/Cihaz Takvimini eşitleyin veya bir Google Takvim iCal (.ics) bağlantısı yapıştırın."</string>
+    <string name="cal_source_device">"Google / Cihaz Takvimi"</string>
+    <string name="cal_source_local">"Yerel Etkinlik"</string>
+    <string name="cal_sync_google">"Google / Cihaz Takvimini Eşitle"</string>
+    <string name="cal_synced_toast">"Takvim eşitlendi."</string>
+    <string name="cal_today">"Bugün"</string>
+    <string name="cal_tomorrow_short">"Yarın"</string>
+    <string name="notes_add_item_hint">"Alışveriş öğesi, görev veya hatırlatıcı ekle…"</string>
+    <string name="notes_all_done">"Tamamlandı"</string>
+    <string name="notes_clear_done">"Bitenleri Sil"</string>
+    <string name="notes_empty_card">"Alışveriş listesi, hatırlatıcı veya ortak not eklemek için tıklayın…"</string>
+    <string name="notes_memo_header">"HIZLI NOT / MESAJ"</string>
+    <string name="notes_memo_hint">"Ortak ev notunuzu buraya yazın…"</string>
+    <string name="notes_no_items">"Henüz liste öğesi yok. Yukarıya yazıp Ekle\'ye tıklayın."</string>
+    <string name="notes_remaining_count">"%1$d kaldı"</string>
+    <string name="notes_save_and_close">"Kaydet ve Kapat"</string>
+    <string name="notes_widget_title_dialog">"Notlar Widget Başlığı"</string>
+    <string name="scene_dock_full">"Dock dolu (mevcut dock boyutu için en fazla %1$d uygulama). Bir uygulamayı kaldırın veya dock boyutunu değiştirin."</string>
+    <string name="scene_move_dock_arrows">"%1$s taşınıyor  ·  Yön tuşları, bitince OK"</string>
+    <string name="scene_move_to_row">"%1$d. satıra taşı"</string>
+    <string name="search_app_shortcut">"Uygulama Arama Kısayolu"</string>
+    <string name="search_empty_hint">"Klavyeyi açmak için arama kutusuna OK ile tıklayın veya sesli arama kullanın."</string>
+    <string name="search_hint_click_to_type">"Yazmak için tıklayın — uygulama, film, YouTube ara…"</string>
+    <string name="search_keep_typing_all">"Uygulama, YouTube, film ve dizileri aramak için yazmaya devam edin"</string>
+    <string name="search_no_results_in_app">"Bu uygulamada sonuç bulunamadı"</string>
+    <string name="search_no_searchable_apps_tv">"Bu TV\'de aranabilir uygulama bulunamadı."</string>
+    <string name="search_open_full_search_in_app">"%1$s uygulamasında tüm sonuçları aç"</string>
+    <string name="search_open_in_other_apps">"Diğer Uygulamalarda Ara"</string>
+    <string name="search_open_search_in_app">"%1$s içinde ara"</string>
+    <string name="search_reset_defaults">"Varsayılana Sıfırla"</string>
+    <string name="search_sources_subtitle">"Arama sekmelerinde ve uygulama içi aramada görünecek uygulamaları seçin."</string>
+    <string name="search_sources_title">"Aranabilir Uygulamalar"</string>
+    <string name="search_tab_all">"Tümü"</string>
+    <string name="settings_adb_mode_persistent_port">"Kalıcı ADB Modu — Ağ ADB\'sini Açık Tut (Port 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"ADB WiFi Modu — Kablosuz Hata Ayıklama Eşleştirme (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"Uygulama Araması"</string>
+    <string name="settings_calendar_ical_url">"Takvim iCal (.ics) bağlantısı…"</string>
+    <string name="settings_configured_check">"Ayarlandı ✓"</string>
+    <string name="settings_dock_larger_sub">"Daha büyük dock — fazla uygulamalar Diğer uygulamalar\'a taşınır"</string>
+    <string name="settings_dock_max_apps">"Dock\'ta en fazla %1$d uygulama"</string>
+    <string name="settings_dock_size_set_max">"Dock boyutu %%%1$d olarak ayarlandı (en fazla %2$d uygulama)."</string>
+    <string name="settings_in_app_tab_api">"Uygulama İçi Sekme API"</string>
+    <string name="settings_installed_searchable_apps">"YÜKLÜ ARANABİLİR UYGULAMALAR"</string>
+    <string name="settings_no_searchable_apps">"Bu cihazda aranabilir uygulama bulunamadı."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"Eşleşti · Yeniden eşleştirin veya Bağlantı Portu girin (Android 11+) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"6 haneli kod ve adım adım talimatlarla eşleştirin (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"ADB WiFi Eşleştir (Kablosuz Hata Ayıklama)…"</string>
+    <string name="settings_reset_searchable_apps">"Aranabilir uygulamaları varsayılana sıfırla"</string>
+    <string name="settings_reset_searchable_apps_done">"Aranabilir uygulamalar varsayılana sıfırlandı."</string>
+    <string name="settings_searchable_apps_heading">"Aranabilir uygulamalar"</string>
+    <string name="settings_searchable_apps_info">"Arama sekmelerinde ve uygulama içi aramada hangi yüklü uygulamaların görüneceğini seçin. Google Play Store, MX Player, Takvim ve App Manager gibi uygulamalar varsayılan olarak kapalıdır."</string>
+    <string name="settings_searchable_apps_sub">"Arama sekmelerinde ve sonuçlarında görünecek uygulamaları seçin ›"</string>
+    <string name="settings_searchable_apps_title">"Aranabilir uygulamalar…"</string>
+    <string name="settings_show_greeting_line">"Karşılama satırını göster"</string>
+    <string name="setup_adb_mode_wifi_desc">"6 haneli eşleştirme koduyla Kablosuz Hata Ayıklama kullanır — Android 14\'te port 5555 kapalıyken çalışır"</string>
+    <string name="setup_adb_mode_wifi_title">"Mod: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"Takvim"</string>
+    <string name="text_dash_notes">"Ortak Notlar"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"ADB yetkilendirmesi gerekli veya iptal edilmiş. Ayarlar → Gelişmiş → Yerel ADB bölümünden yeniden eşleştirin veya aşağıdan manuel kurun."</string>
+    <string name="update_adb_fail_blocked">"TV otomatik ADB kurulumunu engelledi (%1$s)."</string>
+    <string name="update_adb_fail_generic">"Otomatik ADB kurulumu tamamlanamadı (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"Bu TV\'de ADB bağlantı noktasına ulaşılamıyor."</string>
+    <string name="update_adb_fail_wifi_unavailable">"Kablosuz Hata Ayıklama kapalı veya bağlantısı kesildi. Geliştirici Seçenekleri\'nden açın veya aşağıdan manuel kurun."</string>
+    <string name="update_adb_failed_title">"ADB Otomatik Güncelleme Başarısız — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"Bilinmeyen Uygulamalara İzin Ver"</string>
+    <string name="update_manual_btn_alt_installer">"Alternatif Yükleyici"</string>
+    <string name="update_manual_btn_install">"Manuel Kur"</string>
+    <string name="update_manual_file_hint">"TV\'niz uygulama içi yükleyicileri engelliyorsa yukarıdaki kayıtlı APK dosyasını herhangi bir Dosya Yöneticisi ile açabilirsiniz."</string>
+    <string name="update_manual_installer_failed">"Yükleyici hatası: %1$s"</string>
+    <string name="update_manual_perm_needed">"tvOS Launcher için \'Bilinmeyen uygulamaları yükle\' iznini açın, ardından kurmak için buraya dönün."</string>
+    <string name="update_manual_saved_apk">"Güncelleme APK dosyası indirildi ve kuruluma hazır:\n%1$s"</string>
+    <string name="update_manual_title">"Manuel Kurulum — v%1$s"</string>
+
+    <!-- Full 100% locale coverage strings -->
+    <string name="cyt_core_package_warning_hebrew_fallback">"%1$s (%2$s) temel bir sistem paketidir.\n\nDevre dışı bırakılması sistem ayarlarını, TV girişlerini bozabilir veya kararsızlığa yol açabilir. Yine de devre dışı bırakılsın mı?"</string>
+    <string name="cyt_critical_service_warning_hebrew_fallback">"%1$s (%2$s), TV kumandanız ve Bluetooth bağlantınız için gerekli kritik bir sistem hizmetidir.\n\nHiçbir koşulda devre dışı bırakılamaz."</string>
+    <string name="cyt_no_model_packages_scan_hebrew_fallback">"%1$s (%2$s) içinde listelenen paketlerin hiçbiri bu TV\'de yüklü değil.\n\nEn yakın eşleşen TV modelini bulmak için TV\'nizde yüklü uygulamalar ADB üzerinden taransın mı?"</string>
+    <string name="launcher_desc_amazon_fire_os_home_button_interceptor">"Amazon Fire OS Ana Ekran tuşu yakalayıcısı"</string>
+    <string name="launcher_desc_amazon_oem_tv_home_screen">"Amazon OEM TV Ana ekranı"</string>
+    <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some">"Amlogic OEM TV Box Ana Ekranı — Dikkat: devre dışı bırakmak bazı cihazlarda açılış döngüsüne neden olabilir; önce Varsayılan Yap + Açılışta Başlat\'ı deneyin"</string>
+    <string name="launcher_desc_coocaa_oem_tv_home_screen">"Coocaa OEM TV Ana ekranı"</string>
+    <string name="launcher_desc_ffalcon_oem_home_launcher">"FFALCON OEM Ana ekran başlatıcısı"</string>
+    <string name="launcher_desc_google_tv_launcher_watchdog_disable_together_with_launcherx">"Google TV başlatıcı gözetimcisi (LauncherX ile birlikte devre dışı bırakın)"</string>
+    <string name="launcher_desc_haier_oem_tv_home_screen">"Haier OEM TV Ana ekranı"</string>
+    <string name="launcher_desc_hisense_oem_tv_home_screen">"Hisense OEM TV Ana ekranı"</string>
+    <string name="launcher_desc_philips_oem_home_launcher">"Philips OEM Ana ekran başlatıcısı"</string>
+    <string name="launcher_desc_philips_oem_home_screen">"Philips OEM Ana ekranı"</string>
+    <string name="launcher_desc_sdmc_oem_tv_home_screen">"SDMC OEM TV Ana ekranı"</string>
+    <string name="launcher_desc_skyworth_oem_tv_home_screen">"Skyworth OEM TV Ana ekranı"</string>
+    <string name="launcher_desc_sony_oem_tv_home_menu">"Sony OEM TV Ana menüsü"</string>
+    <string name="launcher_desc_stock_android_tv_home_screen">"Stok Android TV Ana ekranı"</string>
+    <string name="launcher_desc_stock_android_tv_leanback_launcher">"Stok Android TV Leanback başlatıcısı"</string>
+    <string name="launcher_desc_stock_google_tv_home_screen_banner_ads">"Stok Google TV Ana ekranı ve afiş reklamlar"</string>
+    <string name="launcher_desc_tcl_iffalcon_oem_home_launcher">"TCL / iFFALCON OEM Ana ekran başlatıcısı"</string>
+    <string name="launcher_desc_tcl_oem_home_launcher">"TCL OEM Ana ekran başlatıcısı"</string>
+    <string name="launcher_desc_tcl_oem_home_screen">"TCL OEM Ana ekranı"</string>
+    <string name="launcher_desc_tcl_oem_tv_home_launcher">"TCL OEM TV Ana ekran başlatıcısı"</string>
+    <string name="launcher_desc_xiaomi_oem_tv_home_screen">"Xiaomi OEM TV Ana ekranı"</string>
+    <string name="launcher_desc_zeasn_oem_tv_home_screen">"Zeasn OEM TV Ana ekranı"</string>
+    <string name="legacy_error_remove_from_dock_b27d77465c">"Dock\'tan kaldır"</string>
+    <string name="message_model_1_s">"Model: %1$s"</string>
+    <string name="network_no_internet">"İnternet yok"</string>
+    <string name="network_offline">"Çevrimdışı"</string>
+    <string name="network_online">"Çevrimiçi"</string>
+    <string name="presentation_duplicate_id">"Slayt %1$d yinelenen bir kimliğe sahip"</string>
+    <string name="presentation_image_missing_media">"Görsel slaytında medya eksik"</string>
+    <string name="presentation_invalid_duration">"Slayt %1$d süresi 1 saniye ile 24 saat arasında olmalıdır"</string>
+    <string name="presentation_invalid_scroll_speed">"Slayt %1$d web sayfası kaydırma hızı saniyede 5 ile 1000 piksel arasında olmalıdır"</string>
+    <string name="presentation_invalid_url">"Slayt %1$d web sayfası URL\'si http:// veya https:// ile başlamalıdır"</string>
+    <string name="presentation_invalid_wait">"Slayt %1$d web sayfası bekleme süresi 0 ile 300 saniye arasında olmalıdır"</string>
+    <string name="presentation_media_required">"Slayt %1$d için bir medya öğesi gereklidir"</string>
+    <string name="presentation_name_required">"Oynatma listesi adı gereklidir"</string>
+    <string name="presentation_name_too_long">"Oynatma listesi adı en fazla 80 karakter olmalıdır"</string>
+    <string name="presentation_negative_order">"Slayt %1$d sırası negatif olmamalıdır"</string>
+    <string name="presentation_type_required">"Slayt türü gereklidir"</string>
+    <string name="presentation_video_missing_media">"Video slaytında medya eksik"</string>
+    <string name="presentation_web_5_seconds_less_bccb7d2e">"5 saniye azalt"</string>
+    <string name="presentation_web_5_seconds_more_0ff54420">"5 saniye artır"</string>
+    <string name="presentation_web_add_from_library_e9a0efb1">"Kitaplıktan Ekle"</string>
+    <string name="presentation_web_add_images_or_videos_from_your_library_or_a_w_78c8f641">"Kitaplığınızdan görseller veya videolar ya da bir web sayfası ekleyin. Slaytlar sırayla ve döngüde oynatılır."</string>
+    <string name="presentation_web_add_slide_51dd24ab">"Slayt Ekle"</string>
+    <string name="presentation_web_add_slides_in_playlist_then_save_to_tv_34d9de3a">"Oynatma Listesi\'ne slayt ekleyin, ardından TV\'ye Kaydet\'e basın."</string>
+    <string name="presentation_web_add_to_playlist_f659f573">"Oynatma Listesine Ekle"</string>
+    <string name="presentation_web_add_webpage_fff7d0f1">"Web Sayfası Ekle"</string>
+    <string name="presentation_web_all_a52ace42">"Tümü"</string>
+    <string name="presentation_web_auto_scroll_30fb5ec8">"Otomatik kaydır"</string>
+    <string name="presentation_web_base_n_video_scroll_109344e2">"{base} + {n} video/kaydırma"</string>
+    <string name="presentation_web_can_t_see_the_code_on_the_tv_open_presentatio_8ebb1347">"Kodu TV\'de göremiyor musunuz? TV\'de Sunum\'u açın ve kumandada ▲ tuşuna basın."</string>
+    <string name="presentation_web_choose_another_file_for_this_slide_9084e548">"Bu slayt için başka bir dosya seçin."</string>
+    <string name="presentation_web_choose_files_70deb128">"dosya seçin"</string>
+    <string name="presentation_web_connecting_72021eb7">"Bağlanıyor…"</string>
+    <string name="presentation_web_contain_e534a2c2">"İçine Sığdır"</string>
+    <string name="presentation_web_cover_fa8d8456">"Kapla"</string>
+    <string name="presentation_web_delete_name_3cf8146e">"{name} öğesini sil"</string>
+    <string name="presentation_web_delete_name_8e13216a">"“{name}” silinsin mi?"</string>
+    <string name="presentation_web_deleted_b48ff39c">"Silindi"</string>
+    <string name="presentation_web_digit_1_ae93e575">"1. hane"</string>
+    <string name="presentation_web_digit_2_beadac2c">"2. hane"</string>
+    <string name="presentation_web_digit_3_f8b74e73">"3. hane"</string>
+    <string name="presentation_web_digit_4_c36fd656">"4. hane"</string>
+    <string name="presentation_web_digit_5_9d7fe2d6">"5. hane"</string>
+    <string name="presentation_web_digit_6_a4865e85">"6. hane"</string>
+    <string name="presentation_web_drag_to_reorder_ef86a0ed">"Sıralamak için sürükleyin"</string>
+    <string name="presentation_web_drop_images_or_videos_here_02e76e67">"Görselleri veya videoları buraya bırakın"</string>
+    <string name="presentation_web_earlier_e10ae990">"Daha önce"</string>
+    <string name="presentation_web_empty_c6c094bc">"Boş"</string>
+    <string name="presentation_web_enter_the_6_digit_code_shown_on_the_tv_5bdd16e7">"TV\'de gösterilen 6 haneli kodu girin."</string>
+    <string name="presentation_web_file_50009ce1">"Dosya"</string>
+    <string name="presentation_web_fill_033955d4">"Doldur"</string>
+    <string name="presentation_web_fill_the_screen_cropping_edges_3c4d2350">"Kenarları kırparak ekranı doldur"</string>
+    <string name="presentation_web_fit_9f872ed4">"Sığdır"</string>
+    <string name="presentation_web_forget_this_browser_94e93346">"Bu tarayıcıyı unut"</string>
+    <string name="presentation_web_from_library_b5e37739">"Kitaplıktan…"</string>
+    <string name="presentation_web_hidden_7e6fefff">"Gizli"</string>
+    <string name="presentation_web_image_1aa4cb0b">"Görsel"</string>
+    <string name="presentation_web_image_d_a95fd646">"Görsel · {d}"</string>
+    <string name="presentation_web_images_be7e2f20">"Görseller"</string>
+    <string name="presentation_web_it_will_be_removed_from_the_tv_along_with_any_f1383104">"Bunu kullanan tüm slaytlarla birlikte TV\'den kaldırılacaktır."</string>
+    <string name="presentation_web_label_slide_n_of_count_4197ebe9">"{label} · Slayt {n} / {count}"</string>
+    <string name="presentation_web_later_73b6e48a">"Daha sonra"</string>
+    <string name="presentation_web_library_dc20b3d5">"Kitaplık"</string>
+    <string name="presentation_web_loop_d_af1a13c7">"Döngü {d}"</string>
+    <string name="presentation_web_m_m_79989309">"{m} dk"</string>
+    <string name="presentation_web_m_m_s_s_53e20375">"{m} dk {s} sn"</string>
+    <string name="presentation_web_missing_file_693f5909">"Eksik dosya"</string>
+    <string name="presentation_web_n_files_uploaded_862e4840">"{n} dosya yüklendi"</string>
+    <string name="presentation_web_n_of_count_03e1f091">"{n} / {count}"</string>
+    <string name="presentation_web_n_px_s_e1159729">"{n} px/sn"</string>
+    <string name="presentation_web_n_s_8e6df4a0">"{n} sn"</string>
+    <string name="presentation_web_n_uploads_failed_54a17745">"{n} yükleme başarısız"</string>
+    <string name="presentation_web_name_uploaded_2ba2624a">"{name} yüklendi"</string>
+    <string name="presentation_web_next_slide_cdc93d1c">"Sonraki slayt"</string>
+    <string name="presentation_web_no_address_yet_7a908fce">"Henüz adres yok"</string>
+    <string name="presentation_web_no_files_yet_drop_images_or_videos_above_3bfd937b">"Henüz dosya yok. Yukarıya görsel veya video bırakın."</string>
+    <string name="presentation_web_no_images_yet_c397a5b4">"Henüz görsel yok."</string>
+    <string name="presentation_web_no_slides_yet_b0e09084">"Henüz slayt yok"</string>
+    <string name="presentation_web_no_videos_yet_1151b358">"Henüz video yok."</string>
+    <string name="presentation_web_not_on_screen_797f0f00">"Ekranda değil"</string>
+    <string name="presentation_web_nothing_playing_05aed12e">"Hiçbir şey oynatılmıyor"</string>
+    <string name="presentation_web_now_playing_on_tv_abe04c28">"Şimdi TV\'de oynatılıyor"</string>
+    <string name="presentation_web_ok_uploaded_failed_failed_f434f81f">"{ok} yüklendi, {failed} başarısız"</string>
+    <string name="presentation_web_on_tv_7001d394">"TV\'de"</string>
+    <string name="presentation_web_on_tv_now_4b481d71">"Şu an TV\'de"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_slides_11e3db96">"Yalnızca görseller ve videolar slayt olabilir"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_uploaded_7cf8003d">"Yalnızca görseller ve videolar yüklenebilir"</string>
+    <string name="presentation_web_open_presentation_on_the_tv_or_turn_on_start_09099f48">"TV\'de Sunum\'u açın veya Ayarlar\'da “Açılışta başlat” seçeneğini etkinleştirin."</string>
+    <string name="presentation_web_or_link_uploads_go_straight_to_the_tv_80b3ef38">"veya {link} · yüklemeler doğrudan TV\'ye gider"</string>
+    <string name="presentation_web_pair_989da04b">"Eşleştir"</string>
+    <string name="presentation_web_pair_this_browser_again_with_the_code_on_the_36a7b9e9">"TV\'deki kodla bu tarayıcıyı yeniden eşleştirin."</string>
+    <string name="presentation_web_pair_with_your_tv_72e248d6">"TV\'nizle eşleştirin"</string>
+    <string name="presentation_web_paired_with_the_tv_2a24e68a">"TV ile eşleştirildi"</string>
+    <string name="presentation_web_pairing_code_1c5ea2f7">"Eşleştirme kodu"</string>
+    <string name="presentation_web_pause_on_each_screen_d6a984d0">"Her ekranda duraklat"</string>
+    <string name="presentation_web_pct_of_size_7b41a303" formatted="false">"%{pct} / {size}"</string>
+    <string name="presentation_web_play_sound_017e4fd8">"Sesi oynat"</string>
+    <string name="presentation_web_playback_2db1db07">"Oynatma"</string>
+    <string name="presentation_web_playlist_7af36c50">"Oynatma Listesi"</string>
+    <string name="presentation_web_plays_to_the_end_194589fa">"Sonuna kadar oynatılır"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Sunum · tvOS Launcher"</string>
+    <string name="presentation_web_previous_slide_bfb54922">"Önceki slayt"</string>
+    <string name="presentation_web_remove_slide_913ae394">"Slaytı Kaldır"</string>
+    <string name="presentation_web_request_failed_status_d5f9abf9">"İstek başarısız ({status})"</string>
+    <string name="presentation_web_revert_0026c505">"Geri Al"</string>
+    <string name="presentation_web_s_043a7187">"sn"</string>
+    <string name="presentation_web_s_s_07f67a15">"{s} sn"</string>
+    <string name="presentation_web_save_to_tv_46bc0108">"TV\'ye Kaydet"</string>
+    <string name="presentation_web_saved_now_playing_on_the_tv_53e2afb1">"Kaydedildi — şimdi TV\'de oynatılıyor"</string>
+    <string name="presentation_web_saving_23e39291">"Kaydediliyor…"</string>
+    <string name="presentation_web_scroll_291873e3">"Kaydırma"</string>
+    <string name="presentation_web_scroll_speed_2632882d">"Kaydırma hızı"</string>
+    <string name="presentation_web_seconds_381a8e96">"Saniye"</string>
+    <string name="presentation_web_sections_9bae918a">"Bölümler"</string>
+    <string name="presentation_web_show_all_of_it_8b61252d">"Tamamını göster"</string>
+    <string name="presentation_web_show_code_on_tv_4bb6f289">"Kodu TV\'de göster"</string>
+    <string name="presentation_web_show_the_address_and_code_on_the_tv_120c6380">"Adresi ve kodu TV\'de göster"</string>
+    <string name="presentation_web_show_this_slide_47e42125">"Bu slaytı göster"</string>
+    <string name="presentation_web_showing_the_address_and_code_on_the_tv_7b38bbb2">"Adres ve kod TV\'de gösteriliyor"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_84248c8b">"TV\'de 1920 px genişliğinde sayfa olarak gösterilir"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_scroll_71ebcb30">"TV\'de 1920 px genişliğinde sayfa olarak gösterilir, aşağı kayar"</string>
+    <string name="presentation_web_skipping_dc5420d3">"Atlanıyor"</string>
+    <string name="presentation_web_slide_added_save_to_tv_when_ready_ac4d8f72">"Slayt eklendi — hazır olduğunda TV\'ye Kaydet\'e basın"</string>
+    <string name="presentation_web_slide_n_choose_a_file_ce3b2b2e">"Slayt {n}: bir dosya seçin."</string>
+    <string name="presentation_web_slide_n_pause_must_be_between_0_and_300_secon_ee5928bf">"Slayt {n}: duraklatma 0 ile 300 saniye arasında olmalıdır."</string>
+    <string name="presentation_web_slide_n_scroll_speed_must_be_between_5_and_10_7bf1f5cf">"Slayt {n}: kaydırma hızı 5 ile 1000 arasında olmalıdır."</string>
+    <string name="presentation_web_slide_n_time_on_screen_must_be_at_least_1_sec_33e688bf">"Slayt {n}: ekranda kalma süresi en az 1 saniye olmalıdır."</string>
+    <string name="presentation_web_slide_n_title_beab46ed">"Slayt {n}: {title}"</string>
+    <string name="presentation_web_slide_n_uses_a_deleted_file_59410ac6">"Slayt {n}: silinmiş bir dosya kullanıyor."</string>
+    <string name="presentation_web_slide_n_webpage_address_must_start_with_http_c20d1c1c">"Slayt {n}: web sayfası adresi http:// veya https:// ile başlamalıdır."</string>
+    <string name="presentation_web_slide_settings_430bbbc9">"Slayt ayarları"</string>
+    <string name="presentation_web_slides_a0ffe381">"Slaytlar"</string>
+    <string name="presentation_web_something_went_wrong_ab827e3f">"Bir sorun oluştu"</string>
+    <string name="presentation_web_start_over_5eed7e9f">"Baştan başla"</string>
+    <string name="presentation_web_starting_aeed4d26">"Başlatılıyor"</string>
+    <string name="presentation_web_stretch_to_the_screen_0e4fa364">"Ekrana uzat"</string>
+    <string name="presentation_web_the_page_opens_full_screen_on_the_tv_and_scro_cd0e902c">"Sayfa TV\'de tam ekran açılır ve yavaşça aşağı kayar. Kaydırmayı slayt ayarlarından değiştirebilirsiniz."</string>
+    <string name="presentation_web_time_on_screen_9fa05c65">"Ekranda kalma süresi"</string>
+    <string name="presentation_web_unpair_10be2fd8">"Eşleşmeyi kaldır"</string>
+    <string name="presentation_web_unsaved_changes_a710c2b9">"Kaydedilmemiş değişiklikler"</string>
+    <string name="presentation_web_until_it_reaches_the_bottom_f3c94373">"En alta ulaşana kadar"</string>
+    <string name="presentation_web_upload_failed_6efc5d27">"Yükleme başarısız"</string>
+    <string name="presentation_web_upload_failed_check_the_tv_is_on_and_on_the_s_5574c47b">"Yükleme başarısız. TV\'nin açık ve aynı ağda olduğunu kontrol edin."</string>
+    <string name="presentation_web_upload_failed_status_08b501ad">"Yükleme başarısız ({status})"</string>
+    <string name="presentation_web_uploaded_3cc3767e">"Yüklendi"</string>
+    <string name="presentation_web_video_d534be82">"Video"</string>
+    <string name="presentation_web_video_plays_to_the_end_d1317306">"Video · sonuna kadar oynatılır"</string>
+    <string name="presentation_web_videos_c9a96394">"Videolar"</string>
+    <string name="presentation_web_waiting_612ffc5c">"Bekleniyor…"</string>
+    <string name="presentation_web_webpage_address_c02cb87f">"Web sayfası adresi"</string>
+    <string name="presentation_web_webpage_address_must_start_with_http_or_https_10e086d4">"Web sayfası adresi http:// veya https:// ile başlamalıdır"</string>
+    <string name="presentation_web_webpage_auto_scroll_7b4685ed">"Web sayfası · otomatik kaydır"</string>
+    <string name="presentation_web_webpage_b1c356d7">"Web sayfası…"</string>
+    <string name="presentation_web_webpage_d_5742e375">"Web sayfası · {d}"</string>
+    <string name="presentation_web_webpage_dccfc4ad">"Web sayfası"</string>
+    <string name="presentation_web_you_have_unsaved_playlist_changes_leave_anywa_794f9b62">"Kaydedilmemiş oynatma listesi değişiklikleriniz var. Yine de çıkılsın mı?"</string>
+    <string name="presentation_web_your_library_is_empty_upload_images_or_videos_1b1e7e11">"Kitaplığınız boş. Önce görsel veya video yükleyin."</string>
+    <string name="profile_color_lavender">"Lavanta"</string>
+    <string name="profile_color_lemon">"Limon"</string>
+    <string name="profile_color_mint">"Nane"</string>
+    <string name="profile_color_peach">"Şeftali"</string>
+    <string name="profile_color_pink">"Pembe"</string>
+    <string name="profile_color_silver">"Gümüş"</string>
+    <string name="profile_color_sky">"Gökyüzü"</string>
+    <string name="profile_emoji_alien">"Uzaylı"</string>
+    <string name="profile_emoji_bear">"Ayı"</string>
+    <string name="profile_emoji_bunny">"Tavşan"</string>
+    <string name="profile_emoji_cat">"Kedi"</string>
+    <string name="profile_emoji_cool">"Havalı"</string>
+    <string name="profile_emoji_cowboy">"Kovboy"</string>
+    <string name="profile_emoji_dog">"Köpek"</string>
+    <string name="profile_emoji_fox">"Tilki"</string>
+    <string name="profile_emoji_frog">"Kurbağa"</string>
+    <string name="profile_emoji_ghost">"Hayalet"</string>
+    <string name="profile_emoji_grin">"Sırıtış"</string>
+    <string name="profile_emoji_koala">"Koala"</string>
+    <string name="profile_emoji_lion">"Aslan"</string>
+    <string name="profile_emoji_monkey">"Maymun"</string>
+    <string name="profile_emoji_panda">"Panda"</string>
+    <string name="profile_emoji_party">"Parti"</string>
+    <string name="profile_emoji_pumpkin">"Balkabağı"</string>
+    <string name="profile_emoji_robot">"Robot"</string>
+    <string name="profile_emoji_tiger">"Kaplan"</string>
+    <string name="profile_emoji_unicorn">"Tek boynuzlu at"</string>
+    <string name="profile_name_profile">"Profil %1$s"</string>
+    <string name="remaining_hours_minutes">"%1$s sa %2$s dk kaldı"</string>
+    <string name="remaining_minutes">"%1$s dk kaldı"</string>
+    <string name="search_offer_addons">"Eklentiler"</string>
+    <string name="search_offer_buy">"Satın al"</string>
+    <string name="search_offer_free">"Ücretsiz"</string>
+    <string name="search_offer_free_with_ads">"Reklamlı ücretsiz"</string>
+    <string name="search_offer_rent">"Kirala"</string>
+    <string name="search_offer_subscription">"Abonelik"</string>
+    <string name="text_add_images_videos_or_webpages_from_a_pho">"Aynı Wi-Fi ağındaki bir telefon veya bilgisayardan resim, video ya da web sayfası ekleyin."</string>
+    <string name="text_bluetooth">"Bluetooth"</string>
+    <string name="text_cleanyourtv_beta">"CLEANYOURTV (BETA)"</string>
+    <string name="text_continue_watching_isn_t_available_on_thi">"İzlemeye Devam Et bu TV\'de kullanılamıyor (Android, düşük bellekli TV\'lerde bunu sınırlar)."</string>
+    <string name="text_default_playlist_cannot_be_deleted">"Varsayılan oynatma listesi silinemez"</string>
+    <string name="text_dock">"DOCK"</string>
+    <string name="text_download">"İndir"</string>
+    <string name="text_emoji">"Emoji"</string>
+    <string name="text_endpoint_not_found">"Uç nokta bulunamadı"</string>
+    <string name="text_get">"Al"</string>
+    <string name="text_input">"Giriş"</string>
+    <string name="text_internal_storage">"Dahili Depolama"</string>
+    <string name="text_iphone_duo">"iPhone Duo"</string>
+    <string name="text_media_file_is_missing_for_slide">"Slayt için medya dosyası eksik"</string>
+    <string name="text_media_item_not_found">"Medya öğesi bulunamadı"</string>
+    <string name="text_no_enabled_slides_in_the_active_playlist">"Aktif oynatma listesinde etkin slayt yok"</string>
+    <string name="text_nothing_to_present_yet">"Henüz sunulacak bir şey yok"</string>
+    <string name="text_open_55abf9">"Aç"</string>
+    <string name="text_pair_with_the_tv_pin_first">"Önce TV PIN\'i ile eşleştirin"</string>
+    <string name="text_pairing_code_216a41">"EŞLEŞTİRME KODU"</string>
+    <string name="text_paused">"Duraklatıldı"</string>
+    <string name="text_pictures">"Resimler"</string>
+    <string name="text_playing">"Oynatılıyor"</string>
+    <string name="text_presentation_isn_t_on_screen">"Sunum ekranda değil"</string>
+    <string name="text_presentation_isn_t_on_screen_start_it_fr">"Sunum ekranda değil. TV\'den başlatın veya “Açılışta başlat” seçeneğini açın."</string>
+    <string name="text_press_back_again_to_exit">"Çıkmak için Geri tuşuna tekrar basın"</string>
+    <string name="text_remove_8d75c6">"Kaldır"</string>
+    <string name="text_remove_from_continue_watching">"İzlemeye Devam Et\'ten kaldır"</string>
+    <string name="text_resume_06852b">"Devam Et"</string>
+    <string name="text_scan_the_code_or_open_this_address_on_a">"Aynı Wi-Fi ağındaki bir telefon veya bilgisayarda kodu tarayın ya da bu adresi açın."</string>
+    <string name="text_send_to_this_tv_f2720f">"Bu TV\'ye gönder"</string>
+    <string name="text_shows_and_movies_you_play_will_appear_he">"Oynattığınız dizi ve filmler burada görünür."</string>
+    <string name="text_skipping_this_slide">"Bu slayt atlanıyor"</string>
+    <string name="text_suggestions">"Öneriler"</string>
+    <string name="text_system_launchers_83a49b">"Sistem Başlatıcıları"</string>
+    <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"Bu PIN, TV\'dekiyle eşleşmiyor."</string>
+    <string name="text_to_see_what_you_watch_here_allow_it_in_s">"İzlediklerinizi burada görmek için Ayarlar → İzinler bölümünden izin verin."</string>
+    <string name="text_unexpected_server_error">"Beklenmeyen sunucu hatası"</string>
+    <string name="text_unsupported_playback_command">"Desteklenmeyen oynatma komutu"</string>
+    <string name="text_upload_form_field_named_file_is_required">"\"file\" adlı yükleme form alanı gerekli"</string>
+    <string name="text_usb_storage">"USB / Depolama"</string>
+    <string name="text_video_failed_1_s_2_s">"Video oynatılamadı: %1$s\n%2$s"</string>
+    <string name="text_video_failed_1_s_media_error_2_d_3_d">"Video oynatılamadı: %1$s\nMedya hatası %2$d (%3$d)"</string>
+    <string name="text_webpage_failed_to_load_1_s">"Web sayfası yüklenemedi: %1$s"</string>
+    <string name="text_webpage_slide_is_missing_a_url">"Web sayfası slaytında URL eksik"</string>
+    <string name="text_wi_fi">"Wi-Fi"</string>
+    <string name="wallpaper_tessellated_pavement">"Mozaik Kaldırım"</string>
+    <string name="widget_cleanup_cleaning">"Temizleniyor…"</string>
+    <string name="widget_cleanup_free_short">"%1$s boş"</string>
+    <string name="widget_cleanup_freed_mb">"%1$d MB boşaltıldı"</string>
+    <string name="widget_cleanup_optimized">"Bellek optimize edildi"</string>
+    <string name="widget_cleanup_tap_clean">"Belleği temizlemek için OK tuşuna basın"</string>
+    <string name="widget_cleanup_title">"Bellek Temizliği"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
 </resources>

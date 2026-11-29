@@ -35,12 +35,14 @@ import javax.crypto.Cipher;
 final class LocalAdb {
     private static final int A_CNXN = 0x4e584e43;
     private static final int A_AUTH = 0x48545541;
+    private static final int A_STLS = 0x534c5453;
     private static final int A_OPEN = 0x4e45504f;
     private static final int A_OKAY = 0x59414b4f;
     private static final int A_CLSE = 0x45534c43;
     private static final int A_WRTE = 0x45545257;
 
     private static final int A_VERSION = 0x01000000;
+    private static final int A_STLS_VERSION = 0x01000000;
     private static final int MAX_PAYLOAD = 4096;
 
     private static final int ADB_AUTH_TOKEN = 1;
@@ -69,6 +71,8 @@ final class LocalAdb {
     public static final int ADB_MODE_SECURE_CLOSE = 0;
     /** Mode 1: Keep network ADB enabled on port 5555 for runtime ADB features (CleanYourTV, etc.). */
     public static final int ADB_MODE_PERSISTENT = 1;
+    /** Mode 2: Android 11+ ADB WiFi (Wireless Debugging TLS/SPAKE2 pairing, for Chromecast Google TV Android 14+). */
+    public static final int ADB_MODE_WIFI = 2;
 
     static volatile boolean portReachable = false;
     static volatile boolean volWatchConnected = false;
@@ -107,15 +111,36 @@ final class LocalAdb {
     private LocalAdb() { }
 
     static int getActiveAdbPort(Context c) {
+        if (c != null && getAdbMode(c) == ADB_MODE_WIFI) {
+            int wp = AdbWifi.getSavedConnectPort(c);
+            if (wp > 0) return wp;
+        }
+        int savedWifi = c != null ? AdbWifi.getSavedConnectPort(c) : -1;
         if (c != null && activeAdbPort == 5555) {
             int saved = c.getSharedPreferences("adb_state", Context.MODE_PRIVATE).getInt("adb_port", 5555);
-            if (saved > 0) activeAdbPort = saved;
+            if (saved > 0 && saved <= 5600 && (savedWifi <= 0 || saved != savedWifi)) {
+                activeAdbPort = saved;
+            }
+        }
+        // Self-heal if an ADB WiFi high port (e.g. 34069) was ever stored in adb_port
+        if (activeAdbPort > 5600 || (savedWifi > 0 && activeAdbPort == savedWifi)) {
+            activeAdbPort = 5555;
+            if (c != null) {
+                try {
+                    c.getSharedPreferences("adb_state", Context.MODE_PRIVATE).edit().putInt("adb_port", 5555).apply();
+                } catch (Throwable ignored) {
+                }
+            }
         }
         return activeAdbPort > 0 ? activeAdbPort : 5555;
     }
 
     private static void saveActiveAdbPort(Context c, int port) {
         if (port <= 0) return;
+        // Keep ADB WiFi TLS high ports strictly separate from classic TCP ADB ports (e.g. 5555)
+        if (c != null && getAdbMode(c) == ADB_MODE_WIFI) return;
+        int savedWifi = c != null ? AdbWifi.getSavedConnectPort(c) : -1;
+        if (port > 5600 || (savedWifi > 0 && port == savedWifi)) return;
         activeAdbPort = port;
         if (c != null) {
             try {
@@ -127,13 +152,16 @@ final class LocalAdb {
 
     private static List<Integer> getCandidateAdbPorts(Context c) {
         List<Integer> ports = new ArrayList<>();
+        int savedWifi = c != null ? AdbWifi.getSavedConnectPort(c) : -1;
         int cur = getActiveAdbPort(c);
-        if (cur > 0) ports.add(cur);
+        if (cur > 0 && cur <= 5600 && (savedWifi <= 0 || cur != savedWifi)) {
+            ports.add(cur);
+        }
         // Check system properties (e.g. service.adb.tcp.port, persist.adb.tcp.port)
-        String[] propNames = {"service.adb.tcp.port", "persist.adb.tcp.port", " persist.vendor.adb.tcp.port"};
+        String[] propNames = {"service.adb.tcp.port", "persist.adb.tcp.port", "persist.vendor.adb.tcp.port"};
         for (String prop : propNames) {
             int p = readSystemPropertyInt(prop.trim());
-            if (p > 0 && p <= 65535 && !ports.contains(p)) {
+            if (p > 0 && p <= 65535 && (savedWifi <= 0 || p != savedWifi) && !ports.contains(p)) {
                 ports.add(p);
             }
         }
@@ -141,7 +169,7 @@ final class LocalAdb {
         for (int p : common) {
             if (!ports.contains(p)) ports.add(p);
         }
-        // Also scan /proc/net/tcp6 and /proc/net/tcp for listening high ports if standard ports fail
+        // Also scan /proc/net/tcp6 and /proc/net/tcp for listening standard ADB ports if needed
         for (int p : scanProcListeningPorts()) {
             if (!ports.contains(p)) ports.add(p);
         }
@@ -193,6 +221,16 @@ final class LocalAdb {
 
     static int resolveOpenPort(Context c, String host, int timeoutMs) {
         if (host == null || host.isEmpty()) return -1;
+        if (c != null && getAdbMode(c) == ADB_MODE_WIFI) {
+            AdbWifi.Endpoint ep = AdbWifi.resolveConnectEndpoint(c, timeoutMs);
+            if (ep != null && ep.port > 0) {
+                if (host.equals(ep.host) || isPortOpen(host, ep.port, timeoutMs)) {
+                    AdbWifi.saveConnectEndpoint(c, ep.host != null && !ep.host.isEmpty() ? ep.host : host, ep.port);
+                    return ep.port;
+                }
+            }
+            return -1;
+        }
         List<Integer> candidates = getCandidateAdbPorts(c);
         for (int port : candidates) {
             if (isPortOpen(host, port, timeoutMs)) {
@@ -204,7 +242,15 @@ final class LocalAdb {
     }
 
     static boolean isPaired(Context c) {
-        return c != null && c.getSharedPreferences("adb_state", Context.MODE_PRIVATE).getBoolean("paired", false);
+        if (c == null) return false;
+        if (getAdbMode(c) == ADB_MODE_WIFI) {
+            return AdbWifi.isWifiPaired(c);
+        }
+        return c.getSharedPreferences("adb_state", Context.MODE_PRIVATE).getBoolean("paired", false);
+    }
+
+    static void setPairedPublic(Context c, boolean val) {
+        setPaired(c, val);
     }
 
     private static void setPaired(Context c, boolean val) {
@@ -214,13 +260,24 @@ final class LocalAdb {
 
     static int getAdbMode(Context c) {
         if (c == null) return ADB_MODE_SECURE_CLOSE;
-        return c.getSharedPreferences("adb_state", Context.MODE_PRIVATE)
+        int m = c.getSharedPreferences("adb_state", Context.MODE_PRIVATE)
                 .getInt("adb_mode", ADB_MODE_SECURE_CLOSE);
+        if (m == ADB_MODE_WIFI && !AdbWifi.isSupported()) {
+            return ADB_MODE_SECURE_CLOSE;
+        }
+        return m;
     }
 
     static String getAdbModeLabel(Context c) {
+        int m = getAdbMode(c);
+        if (m == ADB_MODE_WIFI) {
+            int wp = AdbWifi.getSavedConnectPort(c);
+            return wp > 0
+                    ? I18n.resourceString(c, R.string.adb_mode_wifi_port, wp)
+                    : I18n.resourceString(c, R.string.adb_mode_wifi);
+        }
         int p = getActiveAdbPort(c);
-        if (getAdbMode(c) == ADB_MODE_PERSISTENT) {
+        if (m == ADB_MODE_PERSISTENT) {
             return I18n.resourceString(c, R.string.message_persistent_adb_mode_keep_port_1_s_open, p);
         }
         return I18n.resourceString(c, R.string.text_secure_mode_write_secure_settings_close);
@@ -228,13 +285,27 @@ final class LocalAdb {
 
     static void setAdbMode(Context c, int mode) {
         if (c == null) return;
+        if (mode == ADB_MODE_WIFI && !AdbWifi.isSupported()) {
+            mode = ADB_MODE_SECURE_CLOSE;
+        }
+        int prev = getAdbMode(c);
         c.getSharedPreferences("adb_state", Context.MODE_PRIVATE)
                 .edit()
                 .putInt("adb_mode", mode)
                 .apply();
-        if (mode == ADB_MODE_SECURE_CLOSE) {
+        if (mode == ADB_MODE_SECURE_CLOSE || mode != prev) {
             portReachable = false;
             volWatchConnected = false;
+        }
+        if (mode == ADB_MODE_PERSISTENT || mode == ADB_MODE_SECURE_CLOSE) {
+            int savedWifi = AdbWifi.getSavedConnectPort(c);
+            if (activeAdbPort > 5600 || (savedWifi > 0 && activeAdbPort == savedWifi)) {
+                activeAdbPort = 5555;
+                c.getSharedPreferences("adb_state", Context.MODE_PRIVATE)
+                        .edit()
+                        .putInt("adb_port", 5555)
+                        .apply();
+            }
         }
         if (PowerService.instance != null) {
             PowerService.instance.syncVolumeHoldFix();
@@ -564,18 +635,26 @@ final class LocalAdb {
                         sendPacket(out, A_CNXN, A_VERSION, MAX_PAYLOAD, banner);
 
                         Packet msg = readPacket(in);
-                        if (msg.command == A_AUTH && msg.arg0 == ADB_AUTH_TOKEN) {
-                            byte[] sig = signToken((RSAPrivateKey) kp.getPrivate(), msg.data);
-                            sendPacket(out, A_AUTH, ADB_AUTH_SIGNATURE, 0, sig);
-                            msg = readPacket(in);
-                            if (msg.command == A_AUTH) {
-                                // Do not send public key from background watcher to avoid duplicate RSA prompts
+                        javax.net.ssl.SSLSocket tlsSock = null;
+                        try {
+                            if (msg.command == A_STLS) {
+                                sendPacket(out, A_STLS, A_STLS_VERSION, 0, null);
+                                tlsSock = AdbWifi.upgradeSocketToTls(kp, s, host, port);
+                                in = new DataInputStream(tlsSock.getInputStream());
+                                out = tlsSock.getOutputStream();
+                                msg = readPacket(in);
+                            } else if (msg.command == A_AUTH && msg.arg0 == ADB_AUTH_TOKEN) {
+                                byte[] sig = signToken((RSAPrivateKey) kp.getPrivate(), msg.data);
+                                sendPacket(out, A_AUTH, ADB_AUTH_SIGNATURE, 0, sig);
+                                msg = readPacket(in);
+                                if (msg.command == A_AUTH) {
+                                    // Do not send public key from background watcher to avoid duplicate RSA prompts
+                                    continue;
+                                }
+                            }
+                            if (msg.command != A_CNXN) {
                                 continue;
                             }
-                        }
-                        if (msg.command != A_CNXN) {
-                            continue;
-                        }
                         portReachable = true;
                         setPaired(c, true);
                         connectedOnce = true;
@@ -633,6 +712,11 @@ final class LocalAdb {
                                 break;
                             } else {
                                 break;
+                            }
+                        }
+                        } finally {
+                            if (tlsSock != null) {
+                                try { tlsSock.close(); } catch (Throwable ignored) { }
                             }
                         }
                     }
@@ -724,18 +808,34 @@ final class LocalAdb {
                     break;
                 }
             }
-            portReachable = (c == null || getAdbMode(c) == ADB_MODE_PERSISTENT) && open;
+            portReachable = (c == null || getAdbMode(c) == ADB_MODE_PERSISTENT || getAdbMode(c) == ADB_MODE_WIFI) && open;
             if (onDone != null) onDone.run();
         }, "adb-probe").start();
     }
 
     static String getStatusLabel(Context c) {
         boolean secureGranted = hasWriteSecureSettings(c);
-        if (getAdbMode(c) == ADB_MODE_SECURE_CLOSE) {
+        int mode = getAdbMode(c);
+        if (mode == ADB_MODE_SECURE_CLOSE) {
             if (secureGranted) {
                 return I18n.resourceString(c, R.string.text_secure_mode_active_adb_not_used_self_rep);
             }
             return I18n.resourceString(c, R.string.text_secure_mode_needs_one_time_pair_to_grant);
+        }
+        if (mode == ADB_MODE_WIFI) {
+            int wp = AdbWifi.getSavedConnectPort(c);
+            boolean wifiPaired = AdbWifi.isWifiPaired(c);
+            boolean wifiOn = AdbWifi.isWirelessDebuggingSettingEnabled(c);
+            if (portReachable && wifiPaired) {
+                return I18n.resourceString(c, R.string.adb_status_wifi_connected, wp > 0 ? wp : getActiveAdbPort(c));
+            }
+            if (wifiPaired && wifiOn) {
+                return I18n.resourceString(c, R.string.adb_status_wifi_paired_on);
+            }
+            if (wifiPaired) {
+                return I18n.resourceString(c, R.string.adb_status_wifi_paired_off);
+            }
+            return I18n.resourceString(c, R.string.adb_status_wifi_not_paired);
         }
         int p = getActiveAdbPort(c);
         boolean adbOn = isAdbSettingEnabled(c);
@@ -755,14 +855,19 @@ final class LocalAdb {
         return I18n.resourceString(c, R.string.text_disconnected_adb_off);
     }
 
-    static boolean isAdbSettingEnabled(Context c) {
+    static boolean isUsbAdbSettingEnabled(Context c) {
         try {
-            if (Settings.Global.getInt(c.getContentResolver(), Settings.Global.ADB_ENABLED, 0) == 1) {
-                return true;
-            }
+            return Settings.Global.getInt(c.getContentResolver(), Settings.Global.ADB_ENABLED, 0) == 1;
         } catch (Exception ignored) {
+            return false;
         }
-        return false;
+    }
+
+    static boolean isAdbSettingEnabled(Context c) {
+        if (c != null && getAdbMode(c) == ADB_MODE_WIFI) {
+            return AdbWifi.isWirelessDebuggingSettingEnabled(c);
+        }
+        return isUsbAdbSettingEnabled(c);
     }
 
     static boolean isPortOpen(String host, int port, int timeoutMs) {
@@ -774,7 +879,7 @@ final class LocalAdb {
         }
     }
 
-    private static String localLanIp() {
+    static String localLanIp() {
         try {
             for (java.net.NetworkInterface ni : java.util.Collections.list(java.net.NetworkInterface.getNetworkInterfaces())) {
                 if (!ni.isUp() || ni.isLoopback()) continue;
@@ -955,6 +1060,9 @@ final class LocalAdb {
                         if (c.checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE)
                                 != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                             cmds.add("pm grant " + pkg + " android.permission.READ_EXTERNAL_STORAGE 2>/dev/null");
+                        }
+                        if (c.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                             cmds.add("pm grant " + pkg + " android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null");
                         }
                     }
@@ -1361,158 +1469,450 @@ final class LocalAdb {
         return false;
     }
 
-    /**
-     * Installs {@code apkFile} directly from {@code /storage/emulated/0/Download/tvOSLauncherUpdates}
-     * over Local ADB using a two-phase PackageInstaller shell session:
-     * 1) Synchronously {@code pm install-create} + {@code cat | pm install-write} (returns false to fall back to PackageInstaller if anything fails),
-     * 2) Detached {@code setsid}/{@code nohup} {@code pm install-commit} + permission restore + {@code am start}.
-     */
+    static final class AdbInstallResult {
+        static final String CODE_OK = "OK";
+        static final String CODE_PORT_CLOSED = "PORT_CLOSED";
+        static final String CODE_WIFI_UNAVAILABLE = "WIFI_UNAVAILABLE";
+        static final String CODE_AUTH_REQUIRED = "AUTH_REQUIRED";
+        static final String CODE_BLOCKED = "BLOCKED";
+        static final String CODE_FAILED = "FAILED";
+
+        final boolean success;
+        final String code;
+        final String detail;
+
+        private AdbInstallResult(boolean success, String code, String detail) {
+            this.success = success;
+            this.code = code;
+            this.detail = detail == null ? "" : detail;
+        }
+
+        static AdbInstallResult ok() {
+            return new AdbInstallResult(true, CODE_OK, "");
+        }
+
+        static AdbInstallResult fail(String code, String detail) {
+            return new AdbInstallResult(false, code, detail);
+        }
+    }
+
     static boolean installApkViaAdb(Context c, File apkFile) {
+        return installApkViaAdbDetailed(c, apkFile).success;
+    }
+
+    /**
+     * Installs {@code apkFile} over Local ADB (classic TCP or Android 11+ Wireless Debugging TLS)
+     * on a single authenticated socket:
+     * <ul>
+     *   <li>Never toggles {@code MANAGE_EXTERNAL_STORAGE} or {@code REQUEST_INSTALL_PACKAGES} appops
+     *       mid-update (which causes Android 11–14 StorageManagerService to {@code killUid} our process
+     *       before {@code pm install-commit} can run).</li>
+     *   <li>Uses plain {@code pm install-create -r} (and {@code cmd package install-create -r} fallback)
+     *       without {@code -d}/{@code -g} flags that fail on non-debuggable production TV builds.</li>
+     *   <li>Fails fast (&lt;1s) when ADB RSA authorization was revoked instead of hanging 70 seconds.</li>
+     *   <li>Stages via readable shell pipe first, falling back to direct Java-to-ADB {@code exec:}
+     *       streaming and finally legacy {@code pm install -r} on the same socket.</li>
+     *   <li>Uses {@code trap '' HUP} so post-commit Accessibility restore + {@code am start} still
+     *       completes even after {@code PackageManagerService} kills our process during install.</li>
+     * </ul>
+     */
+    static AdbInstallResult installApkViaAdbDetailed(Context c, File apkFile) {
         if (c == null || apkFile == null || !apkFile.exists() || apkFile.length() < 10_000) {
-            return false;
+            return AdbInstallResult.fail(AdbInstallResult.CODE_FAILED, "APK file missing or invalid");
         }
-        String pkg = c.getPackageName();
-        String apkAbsPath = apkFile.getAbsolutePath();
-        String sdcardUpdatesPath = "/storage/emulated/0/Download/tvOSLauncherUpdates/" + apkFile.getName();
-        long apkSize = apkFile.length();
+        final String pkg = c.getPackageName();
+        final long apkSize = apkFile.length();
+        final String apkAbsPath = apkFile.getAbsolutePath();
+        final String sdcardUpdatesPath = "/storage/emulated/0/Download/tvOSLauncherUpdates/" + apkFile.getName();
+        final File sdcardFile = new File(sdcardUpdatesPath);
+        final String apkPath = (sdcardFile.isFile() && sdcardFile.length() == apkSize)
+                ? sdcardUpdatesPath : apkAbsPath;
 
-        String[] hosts = {"127.0.0.1", localLanIp()};
-        for (String h : hosts) {
-            if (h == null || h.isEmpty()) continue;
-            int port = resolveOpenPort(c, h, 600);
-            if (port <= 0) continue;
-            try {
-                String apkPath = new File(sdcardUpdatesPath).exists() ? sdcardUpdatesPath : apkAbsPath;
-
-                // Phase 1: Create session & stream APK via pipe (avoids Android 14 FUSE SELinux denial and verifies success before committing)
-                String stageCmd = "appops set " + pkg + " MANAGE_EXTERNAL_STORAGE allow 2>/dev/null; "
-                        + "appops set " + pkg + " REQUEST_INSTALL_PACKAGES allow 2>/dev/null; "
-                        + "chmod 644 \"" + apkPath + "\" 2>/dev/null; "
-                        + "S=$(pm install-create -r -d -g 2>/dev/null || pm install-create -r -g 2>/dev/null || pm install-create -r 2>/dev/null); "
-                        + "SID=$(echo \"$S\" | sed -n 's/.*\\[\\([0-9]*\\)\\].*/\\1/p'); "
-                        + "if [ -z \"$SID\" ]; then echo STAGE_FAIL_CREATE; exit 1; fi; "
-                        + "W=$(cat \"" + apkPath + "\" | pm install-write -S " + apkSize + " \"$SID\" base.apk - 2>&1); "
-                        + "case \"$W\" in *Success*) echo \"STAGE_OK:$SID\" ;; *) pm install-abandon \"$SID\" 2>/dev/null; echo \"STAGE_FAIL_WRITE:$W\" ;; esac";
-                String stageOut = runShellCommandOutput(c, h, port, stageCmd);
-                if (stageOut == null || !stageOut.contains("STAGE_OK:")) {
-                    continue;
-                }
-                int idx = stageOut.indexOf("STAGE_OK:");
-                String sid = stageOut.substring(idx + "STAGE_OK:".length()).trim().replaceAll("[^0-9].*$", "");
-                if (sid.isEmpty()) {
-                    continue;
-                }
-
-                // Phase 2: Commit session synchronously (system_server receives the commit immediately;
-                // even if replacing our process closes the ADB socket, system_server completes the install)
-                String existingAcc = "";
-                try {
-                    existingAcc = Settings.Secure.getString(c.getContentResolver(), "enabled_accessibility_services");
-                } catch (Throwable ignored) {
-                }
-                String newAcc = buildCleanAccessibilityServicesList(c, existingAcc);
-
-                String commitCmd = "pm install-commit " + sid + " 2>&1; "
-                        + "appops set " + pkg + " ACCESS_RESTRICTED_SETTINGS allow 2>/dev/null; "
-                        + "settings put secure enabled_accessibility_services \"" + newAcc + "\" 2>/dev/null; "
-                        + "settings put secure accessibility_enabled 1 2>/dev/null; "
-                        + "am start -n " + pkg + "/.MainActivity -a android.intent.action.MAIN -c android.intent.category.HOME 2>/dev/null "
-                        + "|| am start -n " + pkg + "/" + MainActivity.class.getName() + " 2>/dev/null";
-
-                portReachable = true;
-                setPaired(c, true);
-                String out = runShellCommandOutput(c, h, port, commitCmd);
-                if (out == null || out.contains("Success") || out.trim().isEmpty()) {
-                    return true;
-                }
-            } catch (Throwable t) {
-                // If socket closed/reset because system_server killed our process during pm install-commit, install is succeeding!
-                if (t instanceof java.io.EOFException || t instanceof java.net.SocketException) {
-                    return true;
-                }
+        // 1. Resolve a single reachable ADB endpoint cleanly once
+        final int adbMode = getAdbMode(c);
+        String targetHost = null;
+        int targetPort = -1;
+        if (adbMode == ADB_MODE_WIFI) {
+            if (!AdbWifi.isWifiPaired(c)) {
+                return AdbInstallResult.fail(AdbInstallResult.CODE_AUTH_REQUIRED, "ADB WiFi not paired");
             }
-        }
-        return false;
-    }
-
-    private static void copyLocalFile(File src, File dst) throws Exception {
-        try (java.io.FileInputStream fis = new java.io.FileInputStream(src);
-             java.io.FileOutputStream fos = new java.io.FileOutputStream(dst)) {
-            byte[] buf = new byte[32768];
-            int r;
-            while ((r = fis.read(buf)) > 0) {
-                fos.write(buf, 0, r);
+            AdbWifi.Endpoint ep = AdbWifi.resolveConnectEndpoint(c, 800);
+            if (ep == null || ep.port <= 0) {
+                portReachable = false;
+                return AdbInstallResult.fail(AdbInstallResult.CODE_WIFI_UNAVAILABLE, "Wireless Debugging not reachable");
             }
-            fos.flush();
-        }
-    }
-
-    private static boolean streamFileOverAdbExec(Context c, String host, int port, File srcFile, String remotePath) {
-        try {
-            KeyPair kp = getOrCreateKeyPair(c);
-            try (Socket socket = new Socket()) {
-                socket.connect(new InetSocketAddress(host, port), 2500);
-                socket.setSoTimeout(20000);
-                DataInputStream in = new DataInputStream(socket.getInputStream());
-                OutputStream out = socket.getOutputStream();
-
-                byte[] banner = "host::tvoslauncher\0".getBytes(StandardCharsets.UTF_8);
-                sendPacket(out, A_CNXN, A_VERSION, MAX_PAYLOAD, banner);
-
-                boolean sentSignature = false;
-                while (true) {
-                    Packet p = readPacket(in);
-                    if (p.command == A_CNXN) {
-                        break;
-                    } else if (p.command == A_AUTH && p.arg0 == ADB_AUTH_TOKEN) {
-                        if (!sentSignature) {
-                            sentSignature = true;
-                            byte[] sig = signToken((RSAPrivateKey) kp.getPrivate(), p.data);
-                            sendPacket(out, A_AUTH, ADB_AUTH_SIGNATURE, 0, sig);
-                        } else {
-                            byte[] pubKeyPayload = encodeAndroidRsaPublicKey((RSAPublicKey) kp.getPublic());
-                            sendPacket(out, A_AUTH, ADB_AUTH_RSAPUBLICKEY, 0, pubKeyPayload);
-                        }
-                    } else {
-                        return false;
+            targetHost = ep.host;
+            targetPort = ep.port;
+        } else {
+            int p = resolveOpenPort(c, "127.0.0.1", 600);
+            if (p > 0) {
+                targetHost = "127.0.0.1";
+                targetPort = p;
+            } else {
+                String lan = localLanIp();
+                if (lan != null && !lan.isEmpty()) {
+                    p = resolveOpenPort(c, lan, 600);
+                    if (p > 0) {
+                        targetHost = lan;
+                        targetPort = p;
                     }
                 }
+            }
+            if (targetHost == null || targetPort <= 0) {
+                portReachable = false;
+                return AdbInstallResult.fail(AdbInstallResult.CODE_PORT_CLOSED, "ADB port not open");
+            }
+        }
 
-                int localId = 91;
-                byte[] openData = ("exec:sh -c 'cat > " + remotePath + "'\0").getBytes(StandardCharsets.UTF_8);
-                sendPacket(out, A_OPEN, localId, 0, openData);
+        // 2. Authenticate non-interactively and stage + commit on a single ADB socket
+        synchronized (ADB_SESSION_LOCK) {
+            boolean commitStarted = false;
+            try {
+                KeyPair kp = getOrCreateKeyPair(c);
+                try (Socket socket = new Socket()) {
+                    socket.connect(new InetSocketAddress(targetHost, targetPort), 2500);
+                    socket.setTcpNoDelay(true);
+                    socket.setSoTimeout(6000);
+                    DataInputStream in = new DataInputStream(socket.getInputStream());
+                    OutputStream out = socket.getOutputStream();
 
-                Packet resp = readPacket(in);
-                if (resp.command != A_OKAY) {
-                    return false;
-                }
-                int remoteId = resp.arg0;
+                    byte[] banner = "host::tvoslauncher\0".getBytes(StandardCharsets.UTF_8);
+                    sendPacket(out, A_CNXN, A_VERSION, MAX_PAYLOAD, banner);
 
-                try (java.io.FileInputStream fis = new java.io.FileInputStream(srcFile)) {
-                    byte[] buf = new byte[16384];
-                    int r;
-                    while ((r = fis.read(buf)) > 0) {
-                        byte[] chunk = (r == buf.length) ? buf : java.util.Arrays.copyOf(buf, r);
-                        sendPacket(out, A_WRTE, localId, remoteId, chunk);
+                    boolean sentSignature = false;
+                    int remoteMaxPayload = MAX_PAYLOAD;
+                    javax.net.ssl.SSLSocket tlsSock = null;
+                    try {
                         while (true) {
-                            Packet ack = readPacket(in);
-                            if (ack.command == A_OKAY) {
+                            Packet p = readPacket(in);
+                            if (p.command == A_CNXN) {
+                                if (p.arg1 > 0) {
+                                    remoteMaxPayload = p.arg1;
+                                }
+                                if (tlsSock == null) {
+                                    saveActiveAdbPort(c, targetPort);
+                                    setPaired(c, true);
+                                }
+                                portReachable = true;
                                 break;
-                            } else if (ack.command == A_WRTE) {
-                                sendPacket(out, A_OKAY, localId, ack.arg0, null);
-                            } else if (ack.command == A_CLSE) {
-                                return false;
+                            } else if (p.command == A_STLS) {
+                                sendPacket(out, A_STLS, A_STLS_VERSION, 0, null);
+                                tlsSock = AdbWifi.upgradeSocketToTls(kp, socket, targetHost, targetPort);
+                                tlsSock.setSoTimeout(8000);
+                                in = new DataInputStream(tlsSock.getInputStream());
+                                out = tlsSock.getOutputStream();
+                            } else if (p.command == A_AUTH && p.arg0 == ADB_AUTH_TOKEN) {
+                                if (!sentSignature) {
+                                    sentSignature = true;
+                                    byte[] sig = signToken((RSAPrivateKey) kp.getPrivate(), p.data);
+                                    sendPacket(out, A_AUTH, ADB_AUTH_SIGNATURE, 0, sig);
+                                } else {
+                                    // Never hang 35-70s waiting for an RSA prompt during auto-update;
+                                    // fail fast so the manual installer fallback opens immediately.
+                                    setPaired(c, false);
+                                    android.util.Log.w("tvOSLauncher", "ADB update auth rejected on " + targetHost + ":" + targetPort);
+                                    return AdbInstallResult.fail(AdbInstallResult.CODE_AUTH_REQUIRED, "ADB RSA authorization required");
+                                }
+                            } else {
+                                return AdbInstallResult.fail(AdbInstallResult.CODE_AUTH_REQUIRED, "Unexpected ADB handshake: " + p.command);
                             }
                         }
+
+                        if (tlsSock != null) {
+                            tlsSock.setSoTimeout(45000);
+                        } else {
+                            socket.setSoTimeout(45000);
+                        }
+
+                        int[] nextLocalId = new int[]{1};
+                        String quotedApkPath = shellSingleQuote(apkPath);
+                        String lastStageErr = "";
+
+                        // 2a. Create PackageInstaller session (plain -r works across Android 6-15 production builds)
+                        String[] createRes = createAdbInstallSession(in, out, nextLocalId);
+                        String sid = createRes[0];
+                        if (sid.isEmpty()) {
+                            lastStageErr = createRes[1];
+                        }
+
+                        // 2b. Stage Strategy 1: fast shell pipe if apkPath is readable by uid 2000
+                        boolean staged = false;
+                        if (!sid.isEmpty()) {
+                            String pipeCmd = "if [ -r " + quotedApkPath + " ]; then "
+                                    + "cat " + quotedApkPath + " | pm install-write -S " + apkSize + " " + sid + " base.apk - 2>&1; "
+                                    + "else echo STAGE_UNREADABLE; fi";
+                            String pipeOut = runSingleShellStream(in, out, nextLocalId[0]++, pipeCmd);
+                            if (pipeOut.contains("Success")) {
+                                staged = true;
+                            } else {
+                                lastStageErr = pipeOut.trim();
+                                android.util.Log.w("tvOSLauncher", "ADB stage pipe fallback on "
+                                        + targetHost + ":" + targetPort + " (" + apkPath + "): " + lastStageErr);
+                                if (!pipeOut.contains("STAGE_UNREADABLE")) {
+                                    // Abandon possibly partial session and create a clean one for exec stream
+                                    runSingleShellStream(in, out, nextLocalId[0]++, "pm install-abandon " + sid + " 2>/dev/null");
+                                    createRes = createAdbInstallSession(in, out, nextLocalId);
+                                    sid = createRes[0];
+                                    if (sid.isEmpty()) {
+                                        lastStageErr = createRes[1];
+                                    }
+                                }
+                            }
+                        }
+
+                        // 2c. Stage Strategy 2: stream APK directly from Java over ADB exec: (works even from private cache)
+                        if (!staged && !sid.isEmpty()) {
+                            int chunkCap = Math.min(MAX_PAYLOAD, Math.max(1024, remoteMaxPayload));
+                            String execCmd = "pm install-write -S " + apkSize + " " + sid + " base.apk -";
+                            String writeOut = runExecWriteStream(in, out, nextLocalId[0]++, execCmd, apkFile, chunkCap);
+                            if (writeOut.contains("Success")) {
+                                staged = true;
+                                android.util.Log.i("tvOSLauncher", "ADB exec stream staged session " + sid + " (" + apkSize + " bytes)");
+                            } else {
+                                lastStageErr = writeOut.trim();
+                                android.util.Log.w("tvOSLauncher", "ADB exec stream write failed for session " + sid + ": " + lastStageErr);
+                                runSingleShellStream(in, out, nextLocalId[0]++, "pm install-abandon " + sid + " 2>/dev/null");
+                                sid = "";
+                            }
+                        }
+
+                        String existingAcc = "";
+                        try {
+                            existingAcc = Settings.Secure.getString(c.getContentResolver(), "enabled_accessibility_services");
+                        } catch (Throwable ignored) {
+                        }
+                        String quotedNewAcc = shellSingleQuote(buildCleanAccessibilityServicesList(c, existingAcc));
+                        String postInstallSubshell = "("
+                                + "sleep 1; "
+                                + "appops set " + pkg + " ACCESS_RESTRICTED_SETTINGS allow 2>/dev/null; "
+                                + "settings put secure enabled_accessibility_services " + quotedNewAcc + " 2>/dev/null; "
+                                + "settings put secure accessibility_enabled 1 2>/dev/null; "
+                                + "am start -n " + pkg + "/.MainActivity -a android.intent.action.MAIN -c android.intent.category.HOME 2>/dev/null "
+                                + "|| am start -n " + pkg + "/" + MainActivity.class.getName() + " 2>/dev/null"
+                                + ") </dev/null >/dev/null 2>&1 &";
+
+                        // 2d. Commit staged session
+                        if (staged && !sid.isEmpty()) {
+                            String commitCmd = "trap '' HUP; "
+                                    + "OUT=$(pm install-commit " + sid + " 2>&1); "
+                                    + "echo \"COMMIT_OUT:$OUT\"; "
+                                    + "case \"$OUT\" in "
+                                    + "*Success*) " + postInstallSubshell + " ;; "
+                                    + "*) pm install-abandon " + sid + " 2>/dev/null ;; "
+                                    + "esac";
+                            commitStarted = true;
+                            String rawOut = runSingleShellStream(in, out, nextLocalId[0]++, commitCmd);
+                            String commitOut = extractCommitOutput(rawOut);
+                            if (commitOut.contains("Success") && !commitOut.contains("Failure")) {
+                                return AdbInstallResult.ok();
+                            }
+                            android.util.Log.w("tvOSLauncher", "ADB install-commit failed on "
+                                    + targetHost + ":" + targetPort + ": " + commitOut);
+                            return classifyAdbInstallFailure(commitOut.isEmpty() ? rawOut : commitOut);
+                        }
+
+                        // 2e. Stage Strategy 3: legacy direct `pm install -r` fallback (e.g. older Android 6/7 ROMs)
+                        String readableCheck = runSingleShellStream(in, out, nextLocalId[0]++,
+                                "if [ -r " + quotedApkPath + " ]; then echo READABLE; fi");
+                        if (readableCheck.contains("READABLE")) {
+                            String legacyCmd = "trap '' HUP; "
+                                    + "OUT=$(pm install -r " + quotedApkPath + " 2>&1); "
+                                    + "echo \"COMMIT_OUT:$OUT\"; "
+                                    + "case \"$OUT\" in "
+                                    + "*Success*) " + postInstallSubshell + " ;; "
+                                    + "esac";
+                            commitStarted = true;
+                            String rawOut = runSingleShellStream(in, out, nextLocalId[0]++, legacyCmd);
+                            String commitOut = extractCommitOutput(rawOut);
+                            if (commitOut.contains("Success") && !commitOut.contains("Failure")) {
+                                return AdbInstallResult.ok();
+                            }
+                            android.util.Log.w("tvOSLauncher", "ADB legacy pm install failed on "
+                                    + targetHost + ":" + targetPort + ": " + commitOut);
+                            return classifyAdbInstallFailure(commitOut.isEmpty() ? lastStageErr : commitOut);
+                        }
+
+                        return classifyAdbInstallFailure(lastStageErr.isEmpty() ? "Could not stage APK over ADB" : lastStageErr);
+                    } finally {
+                        if (tlsSock != null) {
+                            try { tlsSock.close(); } catch (Throwable ignored) { }
+                        }
                     }
                 }
-                sendPacket(out, A_CLSE, localId, remoteId, null);
+            } catch (Throwable t) {
+                // If socket closed/reset because PackageManagerService killed our process during commit, install is succeeding!
+                if (commitStarted && (t instanceof java.io.EOFException
+                        || t instanceof java.net.SocketException
+                        || t instanceof javax.net.ssl.SSLException)) {
+                    return AdbInstallResult.ok();
+                }
+                android.util.Log.w("tvOSLauncher", "ADB install failed on " + targetHost + ":" + targetPort
+                        + " (commitStarted=" + commitStarted + ")", t);
+                String msg = t.getMessage() != null && !t.getMessage().trim().isEmpty()
+                        ? t.getMessage().trim() : t.getClass().getSimpleName();
+                if (!commitStarted && adbMode == ADB_MODE_WIFI
+                        && (t instanceof javax.net.ssl.SSLException || t instanceof java.io.EOFException)) {
+                    return AdbInstallResult.fail(AdbInstallResult.CODE_AUTH_REQUIRED, msg);
+                }
+                return AdbInstallResult.fail(AdbInstallResult.CODE_FAILED, msg);
             }
-            String check = runShellCommandOutput(c, host, port, "chmod 644 " + remotePath + " 2>/dev/null; [ -s " + remotePath + " ] && echo STREAM_OK");
-            return check != null && check.contains("STREAM_OK");
-        } catch (Throwable t) {
-            return false;
         }
+    }
+
+    private static String shellSingleQuote(String s) {
+        if (s == null) return "''";
+        return "'" + s.replace("'", "'\\''") + "'";
+    }
+
+    private static String[] createAdbInstallSession(DataInputStream in, OutputStream out, int[] nextLocalId) throws Exception {
+        String out1 = runSingleShellStream(in, out, nextLocalId[0]++, "pm install-create -r 2>&1");
+        String sid = extractSessionId(out1);
+        if (!sid.isEmpty()) {
+            return new String[]{sid, out1};
+        }
+        String out2 = runSingleShellStream(in, out, nextLocalId[0]++, "cmd package install-create -r 2>&1");
+        sid = extractSessionId(out2);
+        if (!sid.isEmpty()) {
+            return new String[]{sid, out2};
+        }
+        String err = !out2.trim().isEmpty() ? out2.trim() : out1.trim();
+        return new String[]{"", err};
+    }
+
+    private static String runSingleShellStream(DataInputStream in, OutputStream out, int localId, String cmd) throws Exception {
+        sendPacket(out, A_OPEN, localId, 0, ("shell:" + cmd + "\0").getBytes(StandardCharsets.UTF_8));
+        StringBuilder sb = new StringBuilder();
+        while (true) {
+            Packet p = readPacket(in);
+            if (p.arg1 != localId) {
+                continue;
+            }
+            if (p.command == A_WRTE) {
+                sendPacket(out, A_OKAY, localId, p.arg0, null);
+                if (p.data != null && p.data.length > 0) {
+                    sb.append(new String(p.data, StandardCharsets.UTF_8));
+                }
+            } else if (p.command == A_CLSE) {
+                sendPacket(out, A_CLSE, localId, p.arg0, null);
+                break;
+            }
+        }
+        return sb.toString();
+    }
+
+    private static String runExecWriteStream(
+            DataInputStream in, OutputStream out, int localId, String execCmd, File file, int chunkCap) throws Exception {
+        sendPacket(out, A_OPEN, localId, 0, ("exec:" + execCmd + "\0").getBytes(StandardCharsets.UTF_8));
+        int remoteId = -1;
+        StringBuilder writeOut = new StringBuilder();
+        boolean closedEarly = false;
+        while (remoteId < 0) {
+            Packet resp = readPacket(in);
+            if (resp.arg1 != localId) {
+                continue;
+            }
+            if (resp.command == A_OKAY) {
+                remoteId = resp.arg0;
+            } else if (resp.command == A_CLSE) {
+                sendPacket(out, A_CLSE, localId, resp.arg0, null);
+                closedEarly = true;
+                break;
+            } else if (resp.command == A_WRTE) {
+                sendPacket(out, A_OKAY, localId, resp.arg0, null);
+                if (resp.data != null && resp.data.length > 0) {
+                    writeOut.append(new String(resp.data, StandardCharsets.UTF_8));
+                }
+            }
+        }
+        if (!closedEarly && remoteId >= 0) {
+            try (FileInputStream fis = new FileInputStream(file)) {
+                byte[] buf = new byte[chunkCap];
+                int r;
+                while (!closedEarly && (r = fis.read(buf)) > 0) {
+                    byte[] chunk = (r == buf.length) ? buf : java.util.Arrays.copyOf(buf, r);
+                    sendPacket(out, A_WRTE, localId, remoteId, chunk);
+                    while (true) {
+                        Packet ack = readPacket(in);
+                        if (ack.arg1 != localId) {
+                            continue;
+                        }
+                        if (ack.command == A_OKAY) {
+                            break;
+                        } else if (ack.command == A_WRTE) {
+                            sendPacket(out, A_OKAY, localId, ack.arg0, null);
+                            if (ack.data != null && ack.data.length > 0) {
+                                writeOut.append(new String(ack.data, StandardCharsets.UTF_8));
+                            }
+                        } else if (ack.command == A_CLSE) {
+                            sendPacket(out, A_CLSE, localId, ack.arg0, null);
+                            closedEarly = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            while (!closedEarly) {
+                Packet p = readPacket(in);
+                if (p.arg1 != localId) {
+                    continue;
+                }
+                if (p.command == A_WRTE) {
+                    sendPacket(out, A_OKAY, localId, p.arg0, null);
+                    if (p.data != null && p.data.length > 0) {
+                        writeOut.append(new String(p.data, StandardCharsets.UTF_8));
+                    }
+                } else if (p.command == A_CLSE) {
+                    sendPacket(out, A_CLSE, localId, p.arg0, null);
+                    break;
+                }
+            }
+        }
+        return writeOut.toString();
+    }
+
+    private static String extractCommitOutput(String rawOut) {
+        if (rawOut == null) return "";
+        int idx = rawOut.indexOf("COMMIT_OUT:");
+        if (idx >= 0) {
+            return rawOut.substring(idx + "COMMIT_OUT:".length()).trim();
+        }
+        return rawOut.trim();
+    }
+
+    private static AdbInstallResult classifyAdbInstallFailure(String raw) {
+        String s = raw == null ? "" : raw.replace('\r', ' ').replace('\n', ' ').trim();
+        String tag = s;
+        int bOpen = s.indexOf('[');
+        int bClose = bOpen >= 0 ? s.indexOf(']', bOpen + 1) : -1;
+        if (bOpen >= 0 && bClose > bOpen + 1) {
+            tag = s.substring(bOpen + 1, bClose).trim();
+        } else if (tag.length() > 90) {
+            tag = tag.substring(0, 90).trim() + "…";
+        }
+        String upper = s.toUpperCase(java.util.Locale.US);
+        if (upper.contains("USER_RESTRICTED")
+                || upper.contains("VERIFICATION_FAILURE")
+                || upper.contains("BLOCKED")
+                || upper.contains("SECURITYEXCEPTION")
+                || upper.contains("DISALLOWED")
+                || upper.contains("PERMISSION")) {
+            return AdbInstallResult.fail(AdbInstallResult.CODE_BLOCKED, tag.isEmpty() ? "INSTALL_FAILED_USER_RESTRICTED" : tag);
+        }
+        return AdbInstallResult.fail(AdbInstallResult.CODE_FAILED, tag.isEmpty() ? "INSTALL_FAILED" : tag);
+    }
+
+    private static String extractSessionId(String pmCreateOutput) {
+        if (pmCreateOutput == null) return "";
+        int open = pmCreateOutput.indexOf('[');
+        if (open < 0) return "";
+        int close = pmCreateOutput.indexOf(']', open + 1);
+        if (close <= open + 1) return "";
+        String candidate = pmCreateOutput.substring(open + 1, close).trim();
+        for (int i = 0; i < candidate.length(); i++) {
+            char ch = candidate.charAt(i);
+            if (ch < '0' || ch > '9') return "";
+        }
+        return candidate;
     }
 
     private static void runShellCommand(Context c, String host, int port, String shellCmd) throws Exception {
@@ -1520,16 +1920,26 @@ final class LocalAdb {
     }
 
     private static String runShellCommandOutput(Context c, String host, int port, String shellCmd) throws Exception {
-        List<String> res = runShellCommandsOnHost(c, host, port, java.util.Collections.singletonList(shellCmd), null);
+        return runShellCommandOutput(c, host, port, shellCmd, 15000);
+    }
+
+    private static String runShellCommandOutput(Context c, String host, int port, String shellCmd, int readTimeoutMs) throws Exception {
+        List<String> res = runShellCommandsOnHost(c, host, port, java.util.Collections.singletonList(shellCmd), null, readTimeoutMs);
         return res.isEmpty() ? "" : res.get(0);
     }
 
     private static List<String> runShellCommandsOnHost(
             Context c, String host, int port, List<String> commands, BatchProgressListener progress) throws Exception {
+        return runShellCommandsOnHost(c, host, port, commands, progress, 15000);
+    }
+
+    private static List<String> runShellCommandsOnHost(
+            Context c, String host, int port, List<String> commands, BatchProgressListener progress, int readTimeoutMs) throws Exception {
         synchronized (ADB_SESSION_LOCK) {
             KeyPair kp = getOrCreateKeyPair(c);
             try (Socket socket = new Socket()) {
                 socket.connect(new InetSocketAddress(host, port), 2500);
+                socket.setTcpNoDelay(true);
                 socket.setSoTimeout(35000); // Allow up to 35s for user to tap "Allow USB debugging" on TV
                 DataInputStream in = new DataInputStream(socket.getInputStream());
                 OutputStream out = socket.getOutputStream();
@@ -1538,64 +1948,82 @@ final class LocalAdb {
                 byte[] banner = "host::tvoslauncher\0".getBytes(StandardCharsets.UTF_8);
                 sendPacket(out, A_CNXN, A_VERSION, MAX_PAYLOAD, banner);
 
-                boolean sentSignature = false;
-                boolean sentPubKey = false;
-                while (true) {
-                    Packet p = readPacket(in);
-                    if (p.command == A_CNXN) {
-                        saveActiveAdbPort(c, port);
-                        setPaired(c, true);
-                        break;
-                    } else if (p.command == A_AUTH) {
-                        if (p.arg0 == ADB_AUTH_TOKEN) {
-                            if (!sentSignature) {
-                                sentSignature = true;
-                                byte[] sig = signToken((RSAPrivateKey) kp.getPrivate(), p.data);
-                                sendPacket(out, A_AUTH, ADB_AUTH_SIGNATURE, 0, sig);
-                            } else if (!sentPubKey) {
-                                sentPubKey = true;
-                                byte[] pubKeyPayload = encodeAndroidRsaPublicKey((RSAPublicKey) kp.getPublic());
-                                sendPacket(out, A_AUTH, ADB_AUTH_RSAPUBLICKEY, 0, pubKeyPayload);
-                            } else {
-                                throw new Exception("ADB_AUTH_REJECTED");
-                            }
-                        } else {
-                            throw new Exception("Unexpected AUTH arg0: " + p.arg0);
-                        }
-                    } else {
-                        throw new Exception("Unexpected ADB response: " + p.command);
-                    }
-                }
-
-                socket.setSoTimeout(15000);
-                List<String> outputs = new java.util.ArrayList<>(commands.size());
-                int total = commands.size();
-                for (int i = 0; i < total; i++) {
-                    String shellCmd = commands.get(i);
-                    int localId = i + 1;
-                    byte[] openData = ("shell:" + shellCmd + "\0").getBytes(StandardCharsets.UTF_8);
-                    sendPacket(out, A_OPEN, localId, 0, openData);
-
-                    StringBuilder sb = new StringBuilder();
+                javax.net.ssl.SSLSocket tlsSock = null;
+                try {
+                    boolean sentSignature = false;
+                    boolean sentPubKey = false;
                     while (true) {
                         Packet p = readPacket(in);
-                        if (p.command == A_WRTE) {
-                            sendPacket(out, A_OKAY, localId, p.arg0, null);
-                            if (p.data != null && p.data.length > 0) {
-                                sb.append(new String(p.data, StandardCharsets.UTF_8));
+                        if (p.command == A_CNXN) {
+                            if (tlsSock == null) {
+                                saveActiveAdbPort(c, port);
+                                setPaired(c, true);
                             }
-                        } else if (p.command == A_CLSE) {
-                            sendPacket(out, A_CLSE, localId, p.arg0, null);
                             break;
+                        } else if (p.command == A_STLS) {
+                            sendPacket(out, A_STLS, A_STLS_VERSION, 0, null);
+                            tlsSock = AdbWifi.upgradeSocketToTls(kp, socket, host, port);
+                            in = new DataInputStream(tlsSock.getInputStream());
+                            out = tlsSock.getOutputStream();
+                        } else if (p.command == A_AUTH) {
+                            if (p.arg0 == ADB_AUTH_TOKEN) {
+                                if (!sentSignature) {
+                                    sentSignature = true;
+                                    byte[] sig = signToken((RSAPrivateKey) kp.getPrivate(), p.data);
+                                    sendPacket(out, A_AUTH, ADB_AUTH_SIGNATURE, 0, sig);
+                                } else if (!sentPubKey) {
+                                    sentPubKey = true;
+                                    byte[] pubKeyPayload = encodeAndroidRsaPublicKey((RSAPublicKey) kp.getPublic());
+                                    sendPacket(out, A_AUTH, ADB_AUTH_RSAPUBLICKEY, 0, pubKeyPayload);
+                                } else {
+                                    throw new Exception("ADB_AUTH_REJECTED");
+                                }
+                            } else {
+                                throw new Exception("Unexpected AUTH arg0: " + p.arg0);
+                            }
+                        } else {
+                            throw new Exception("Unexpected ADB response: " + p.command);
                         }
                     }
-                    String outStr = sb.toString();
-                    outputs.add(outStr);
-                    if (progress != null) {
-                        progress.onStep(i + 1, total, shellCmd, outStr);
+
+                    if (tlsSock != null) {
+                        tlsSock.setSoTimeout(Math.max(15000, readTimeoutMs));
+                    } else {
+                        socket.setSoTimeout(Math.max(15000, readTimeoutMs));
+                    }
+                    List<String> outputs = new java.util.ArrayList<>(commands.size());
+                    int total = commands.size();
+                    for (int i = 0; i < total; i++) {
+                        String shellCmd = commands.get(i);
+                        int localId = i + 1;
+                        byte[] openData = ("shell:" + shellCmd + "\0").getBytes(StandardCharsets.UTF_8);
+                        sendPacket(out, A_OPEN, localId, 0, openData);
+
+                        StringBuilder sb = new StringBuilder();
+                        while (true) {
+                            Packet p = readPacket(in);
+                            if (p.command == A_WRTE) {
+                                sendPacket(out, A_OKAY, localId, p.arg0, null);
+                                if (p.data != null && p.data.length > 0) {
+                                    sb.append(new String(p.data, StandardCharsets.UTF_8));
+                                }
+                            } else if (p.command == A_CLSE) {
+                                sendPacket(out, A_CLSE, localId, p.arg0, null);
+                                break;
+                            }
+                        }
+                        String outStr = sb.toString();
+                        outputs.add(outStr);
+                        if (progress != null) {
+                            progress.onStep(i + 1, total, shellCmd, outStr);
+                        }
+                    }
+                    return outputs;
+                } finally {
+                    if (tlsSock != null) {
+                        try { tlsSock.close(); } catch (Throwable ignored) { }
                     }
                 }
-                return outputs;
             }
         }
     }
@@ -1615,17 +2043,17 @@ final class LocalAdb {
                 sum += (b & 0xFF);
             }
         }
-        ByteBuffer hdr = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN);
-        hdr.putInt(command);
-        hdr.putInt(arg0);
-        hdr.putInt(arg1);
-        hdr.putInt(len);
-        hdr.putInt(sum);
-        hdr.putInt(~command);
-        out.write(hdr.array());
+        ByteBuffer pkt = ByteBuffer.allocate(24 + len).order(ByteOrder.LITTLE_ENDIAN);
+        pkt.putInt(command);
+        pkt.putInt(arg0);
+        pkt.putInt(arg1);
+        pkt.putInt(len);
+        pkt.putInt(sum);
+        pkt.putInt(~command);
         if (len > 0) {
-            out.write(data);
+            pkt.put(data);
         }
+        out.write(pkt.array());
         out.flush();
     }
 
@@ -1661,7 +2089,7 @@ final class LocalAdb {
     /**
      * Encodes an RSAPublicKey into Android's 524-byte RSAPublicKey struct (Base64 + " tvoslauncher@tv\0").
      */
-    private static byte[] encodeAndroidRsaPublicKey(RSAPublicKey pub) {
+    static byte[] encodeAndroidRsaPublicKey(RSAPublicKey pub) {
         BigInteger n = pub.getModulus();
         BigInteger r32 = BigInteger.ONE.shiftLeft(32);
         BigInteger n0inv = r32.subtract(n.mod(r32).modInverse(r32)).mod(r32);
@@ -1692,7 +2120,7 @@ final class LocalAdb {
 
     private static volatile KeyPair cachedKeyPair;
 
-    private static synchronized KeyPair getOrCreateKeyPair(Context c) throws Exception {
+    static synchronized KeyPair getOrCreateKeyPair(Context c) throws Exception {
         if (cachedKeyPair != null) return cachedKeyPair;
         File privFile = new File(c.getFilesDir(), "adb_rsa.priv");
         File pubFile = new File(c.getFilesDir(), "adb_rsa.pub");

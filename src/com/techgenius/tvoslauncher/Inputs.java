@@ -101,8 +101,9 @@ final class Inputs {
                 {"fallback:hdmi2", "HDMI 2", String.valueOf(TvInputInfo.TYPE_HDMI)},
                 {"fallback:hdmi3", "HDMI 3", String.valueOf(TvInputInfo.TYPE_HDMI)},
                 {"fallback:hdmi4", "HDMI 4", String.valueOf(TvInputInfo.TYPE_HDMI)},
-                {"fallback:tv", "TV", String.valueOf(TvInputInfo.TYPE_TUNER)},
-                {"fallback:av", "AV", String.valueOf(TvInputInfo.TYPE_COMPOSITE)}
+                {"fallback:scart", "SCART", String.valueOf(TvInputInfo.TYPE_SCART)},
+                {"fallback:av", "AV", String.valueOf(TvInputInfo.TYPE_COMPOSITE)},
+                {"fallback:tv", "TV", String.valueOf(TvInputInfo.TYPE_TUNER)}
             };
             for (String[] fb : fallbacks) {
                 Input in = new Input();
@@ -127,6 +128,56 @@ final class Inputs {
         return all;
     }
 
+    /** Returns true for known streaming / IPTV / preview apps that register virtual TYPE_TUNER inputs. */
+    private static boolean isVirtualChannelApp(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return false;
+        String p = pkg.toLowerCase(java.util.Locale.ROOT);
+        return p.contains("google.android.videos")
+                || p.contains("google.android.youtube")
+                || p.contains("pluto")
+                || p.contains("plex")
+                || p.contains("haystack")
+                || p.contains("xumo")
+                || p.contains("mitv")
+                || p.contains("patchwall")
+                || p.contains("videolan")
+                || p.contains("vlc")
+                || p.contains("kodi")
+                || p.contains("tivimate")
+                || p.contains("iptv")
+                || p.contains("netflix")
+                || p.contains("amazon")
+                || p.contains("disney")
+                || p.contains("spotify")
+                || p.contains("twitch")
+                || p.contains("hulu")
+                || p.contains("tubi")
+                || p.contains("rakuten")
+                || p.contains("stremio")
+                || p.contains("jellyfin")
+                || p.contains("emby")
+                || p.contains("smarttube");
+    }
+
+    private static boolean isSystemTunerInput(Context c, TvInputInfo info) {
+        if (info == null) return false;
+        String id = info.getId();
+        if (id != null && id.contains("/HW")) return true;
+        try {
+            android.content.pm.ServiceInfo si = info.getServiceInfo();
+            if (si == null || si.packageName == null) return false;
+            if (isVirtualChannelApp(si.packageName)) return false;
+            android.content.pm.ApplicationInfo ai = c.getPackageManager().getApplicationInfo(si.packageName, 0);
+            int sysFlags = android.content.pm.ApplicationInfo.FLAG_SYSTEM
+                    | android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP;
+            if ((ai.flags & sysFlags) != 0) {
+                return true;
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
+    }
+
     private static List<Input> listAllRaw(Context c) {
         List<Input> out = new ArrayList<>();
         TvInputManager tm;
@@ -142,21 +193,38 @@ final class Inputs {
         } catch (Exception e) {
             return out;
         }
+        if (infos == null) return out;
+        java.util.Set<String> seenIds = new java.util.HashSet<>();
         for (TvInputInfo info : infos) {
             try {
-                if (info.isHidden(c) || info.getParentId() != null) continue;
-                if (!info.isPassthroughInput() && info.getType() != TvInputInfo.TYPE_TUNER) continue;
-                // Only the TV's own hardware (HDMI, AV, built-in tuner): their ids end in "/HW<n>".
-                // App-provided channel sources (Mi TV+, VLC previews...) are not inputs.
-                if (!info.getId().contains("/HW")) continue;
+                if (info == null || info.isHidden(c) || info.getParentId() != null) continue;
+                boolean passthrough = info.isPassthroughInput();
+                int type = info.getType();
+                if (!passthrough && type != TvInputInfo.TYPE_TUNER) continue;
+                // Hardware passthrough inputs (HDMI, SCART, AV/Composite, Component, S-Video, VGA, DVI, DP)
+                // are always physical TV ports even on Android 7 OEM TVs (e.g. AWOX, MStar, MediaTek)
+                // whose input IDs do not contain "/HW".
+                // For TYPE_TUNER, accept "/HW" inputs or built-in system TV tuners while skipping
+                // third-party streaming/IPTV channel apps (Mi TV+, Pluto, VLC, etc.).
+                if (!passthrough && !isSystemTunerInput(c, info)) continue;
+                String id = info.getId();
+                if (id == null || id.isEmpty() || !seenIds.add(id)) continue;
+
                 Input in = new Input();
-                in.id = info.getId();
-                in.type = info.getType();
-                in.passthrough = info.isPassthroughInput();
+                in.id = id;
+                in.type = type;
+                in.passthrough = passthrough;
                 CharSequence custom = info.loadCustomLabel(c), label = info.loadLabel(c);
-                in.origLabel = custom != null && custom.length() > 0 ? custom.toString() : label != null ? tidy(label.toString(), in.type) : I18n.resourceString(c, R.string.text_input);
+                String rawLabel = (custom != null && custom.length() > 0)
+                        ? custom.toString()
+                        : (label != null && label.length() > 0 ? tidy(label.toString(), in.type) : defaultLabelForType(c, in.type));
+                in.origLabel = rawLabel;
                 in.label = in.origLabel;
-                in.disconnected = tm.getInputState(in.id) == TvInputManager.INPUT_STATE_DISCONNECTED;
+                try {
+                    in.disconnected = tm.getInputState(in.id) == TvInputManager.INPUT_STATE_DISCONNECTED;
+                } catch (Exception ignored) {
+                    in.disconnected = false;
+                }
                 out.add(in);
             } catch (Exception ignored) {
                 // skip inputs that can't be read
@@ -191,15 +259,50 @@ final class Inputs {
             case TvInputInfo.TYPE_DISPLAY_PORT: return 1;
             case TvInputInfo.TYPE_COMPONENT: return 2;
             case TvInputInfo.TYPE_COMPOSITE: return 3;
+            case TvInputInfo.TYPE_SCART: return 4;
+            case TvInputInfo.TYPE_SVIDEO: return 5;
+            case TvInputInfo.TYPE_VGA:
+            case TvInputInfo.TYPE_DVI: return 6;
             case TvInputInfo.TYPE_TUNER: return 9;
-            default: return 5;
+            default: return 7;
         }
     }
 
-    /** "HDMI1" -> "HDMI 1", "AV1" -> "AV 1"; tuners read "TV". */
+    private static String defaultLabelForType(Context c, int type) {
+        switch (type) {
+            case TvInputInfo.TYPE_HDMI: return "HDMI";
+            case TvInputInfo.TYPE_SCART: return "SCART";
+            case TvInputInfo.TYPE_COMPOSITE: return "AV";
+            case TvInputInfo.TYPE_COMPONENT: return "Component";
+            case TvInputInfo.TYPE_SVIDEO: return "S-Video";
+            case TvInputInfo.TYPE_VGA: return "VGA";
+            case TvInputInfo.TYPE_DVI: return "DVI";
+            case TvInputInfo.TYPE_DISPLAY_PORT: return "DisplayPort";
+            case TvInputInfo.TYPE_TUNER: return "TV";
+            default: return I18n.resourceString(c, R.string.text_input);
+        }
+    }
+
+    /** "HDMI1" -> "HDMI 1", "AV1" -> "AV 1", "SCART1" -> "SCART 1"; generic tuners read "TV". */
     private static String tidy(String s, int type) {
-        if (type == TvInputInfo.TYPE_TUNER && (s.toUpperCase().contains("TV") || s.isEmpty())) return "TV";
-        return s.replaceAll("^([A-Za-z]+)(\\d+)$", "$1 $2");
+        String trimmed = s == null ? "" : s.trim();
+        if (type == TvInputInfo.TYPE_TUNER) {
+            if (trimmed.isEmpty()) return "TV";
+            String u = trimmed.toUpperCase(java.util.Locale.ROOT);
+            if (u.equals("TV") || u.contains("LIVE TV") || u.contains("BUILT-IN") || u.contains("TUNER")) {
+                return "TV";
+            }
+            return trimmed;
+        }
+        if (trimmed.isEmpty()) {
+            return type == TvInputInfo.TYPE_SCART ? "SCART"
+                    : type == TvInputInfo.TYPE_COMPOSITE ? "AV"
+                    : type == TvInputInfo.TYPE_COMPONENT ? "Component"
+                    : type == TvInputInfo.TYPE_SVIDEO ? "S-Video"
+                    : type == TvInputInfo.TYPE_VGA ? "VGA"
+                    : "Input";
+        }
+        return trimmed.replaceAll("^([A-Za-z]+)(\\d+)$", "$1 $2");
     }
 
     /** Glyph for an input: from its type, or its name when the type is generic (e.g. "USB", "AV"). */
@@ -253,6 +356,34 @@ final class Inputs {
                 c.startActivity(new Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 return true;
             } catch (Exception e2) {
+                // Fallback for Android 7 / OEM Live TV apps (MStar, AWOX, MediaTek) that expect
+                // Channels.CONTENT_URI or launching the TvInputInfo's host TV app with EXTRA_INPUT_ID.
+                if (!in.passthrough) {
+                    try {
+                        Intent tvIntent = new Intent(Intent.ACTION_VIEW, TvContract.Channels.CONTENT_URI)
+                                .putExtra(TvInputInfo.EXTRA_INPUT_ID, in.id)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        c.startActivity(tvIntent);
+                        return true;
+                    } catch (Exception ignored) {
+                    }
+                }
+                try {
+                    TvInputManager tm = (TvInputManager) c.getSystemService(Context.TV_INPUT_SERVICE);
+                    TvInputInfo info = tm != null ? tm.getTvInputInfo(in.id) : null;
+                    if (info != null && info.getServiceInfo() != null && info.getServiceInfo().packageName != null) {
+                        String pkg = info.getServiceInfo().packageName;
+                        Intent l = c.getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
+                        if (l == null) l = c.getPackageManager().getLaunchIntentForPackage(pkg);
+                        if (l != null) {
+                            l.putExtra(TvInputInfo.EXTRA_INPUT_ID, in.id);
+                            l.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            c.startActivity(l);
+                            return true;
+                        }
+                    }
+                } catch (Exception ignored) {
+                }
                 return false;
             }
         }

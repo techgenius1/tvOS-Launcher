@@ -474,6 +474,8 @@ final class Search {
 
     static final class AppSearchEntry {
         String pkg = "", label = "", deepLinkPrefix = "";
+        boolean hasApi;
+        boolean enabled = true;
     }
 
     static final class AppSearchTarget {
@@ -483,10 +485,85 @@ final class Search {
     static final class InAppResult {
         String pkg = "", appName = "", title = "", subtitle = "", art = "";
         String intentAction = "", intentData = "", intentExtra = "";
+        boolean landscape;
+    }
+
+    private static final String PREFS_SEARCH_APPS = "search_apps_prefs";
+
+    private static SharedPreferences searchAppsPrefs(Context c) {
+        return c.getSharedPreferences(PREFS_SEARCH_APPS, Context.MODE_PRIVATE);
+    }
+
+    static boolean isDefaultExcludedSearchApp(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return true;
+        String p = pkg.toLowerCase(Locale.ROOT);
+        // Google Play Store, MX Player / Pro, Calendar apps, App Manager / activity interceptors,
+        // file managers, browsers, and utility apps that shouldn't pollute TV media search by default.
+        return p.equals("com.android.vending")
+                || p.startsWith("com.mxtech.videoplayer")
+                || p.contains("calendar")
+                || p.contains("appmanager")
+                || p.contains("interceptor")
+                || p.contains("packageinstaller")
+                || p.contains("activitylauncher")
+                || p.contains("shortcutmaker")
+                || p.startsWith("de.szalkowski")
+                || p.startsWith("eu.darken.sdmaid")
+                || p.startsWith("com.mixplorer")
+                || p.startsWith("com.estrongs")
+                || p.startsWith("com.alphainventor.filemanager")
+                || p.startsWith("com.lonelycatgames.xplore")
+                || p.startsWith("pl.solidexplorer")
+                || p.startsWith("com.cxinventor.file")
+                || p.startsWith("com.android.documentsui")
+                || p.startsWith("com.google.android.documentsui")
+                || p.equals("nextapp.fx")
+                || p.equals("com.android.contacts")
+                || p.equals("com.google.android.contacts")
+                || p.equals("com.android.deskclock")
+                || p.equals("com.google.android.deskclock")
+                || p.contains("calculator")
+                || p.equals("com.android.chrome")
+                || p.startsWith("org.mozilla.firefox")
+                || p.startsWith("com.opera.")
+                || p.startsWith("com.brave.")
+                || p.contains("tvwebbrowser")
+                || p.contains("browser")
+                || p.contains("downloader");
+    }
+
+    static boolean isSearchAppEnabled(Context c, String pkg) {
+        if (c == null || pkg == null || pkg.isEmpty()) return false;
+        SharedPreferences sp = searchAppsPrefs(c);
+        String key = "enabled_" + pkg;
+        if (sp.contains(key)) {
+            return sp.getBoolean(key, true);
+        }
+        return !isDefaultExcludedSearchApp(pkg);
+    }
+
+    static void setSearchAppEnabled(Context c, String pkg, boolean enabled) {
+        if (c == null || pkg == null || pkg.isEmpty()) return;
+        searchAppsPrefs(c).edit().putBoolean("enabled_" + pkg, enabled).apply();
+    }
+
+    static void resetSearchAppPreferences(Context c) {
+        if (c == null) return;
+        searchAppsPrefs(c).edit().clear().apply();
+    }
+
+    static boolean isYouTubePackage(String pkg) {
+        if (pkg == null) return false;
+        return pkg.equals("com.google.android.youtube.tv")
+                || pkg.equals("com.google.android.youtube")
+                || pkg.equals("org.smarttube.stable")
+                || pkg.equals("com.liskovsoft.smarttubetv.beta")
+                || pkg.equals("com.teamsmart.videomanager.tv");
     }
 
     private static final String[][] KNOWN_SEARCH_APPS = {
         {"com.google.android.youtube.tv", "YouTube", "https://www.youtube.com/results?search_query="},
+        {"com.google.android.youtube", "YouTube", "https://www.youtube.com/results?search_query="},
         {"org.smarttube.stable", "SmartTube", "https://www.youtube.com/results?search_query="},
         {"com.liskovsoft.smarttubetv.beta", "SmartTube", "https://www.youtube.com/results?search_query="},
         {"com.teamsmart.videomanager.tv", "SmartTube", "https://www.youtube.com/results?search_query="},
@@ -505,12 +582,31 @@ final class Search {
         {"com.android.vending", "Google Play", "market://search?q="}
     };
 
-    static List<AppSearchEntry> discoverSearchableApps(Context c) {
+    /** Returns ALL installed apps that expose search (known apps, SearchManager providers, ACTION_SEARCH activities). */
+    static List<AppSearchEntry> discoverAllSearchableApps(Context c) {
         List<AppSearchEntry> out = new ArrayList<>();
         if (c == null) return out;
         PackageManager pm = c.getPackageManager();
         Set<String> seenPkgs = new HashSet<>();
+        Set<String> providerPkgs = new HashSet<>();
         String myPkg = c.getPackageName();
+
+        try {
+            SearchManager sm = (SearchManager) c.getSystemService(Context.SEARCH_SERVICE);
+            if (sm != null) {
+                List<android.app.SearchableInfo> searchables = sm.getSearchablesInGlobalSearch();
+                if (searchables != null) {
+                    for (android.app.SearchableInfo si : searchables) {
+                        if (si == null || si.getSearchActivity() == null) continue;
+                        String auth = si.getSuggestAuthority();
+                        String pkg = si.getSearchActivity().getPackageName();
+                        if (pkg != null && !pkg.isEmpty() && auth != null && !auth.isEmpty()) {
+                            providerPkgs.add(pkg);
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
 
         for (String[] row : KNOWN_SEARCH_APPS) {
             String pkg = row[0];
@@ -520,6 +616,28 @@ final class Search {
             e.pkg = pkg;
             e.label = resolveAppLabel(pm, pkg, row[1]);
             e.deepLinkPrefix = row[2];
+            e.hasApi = isYouTubePackage(pkg) || providerPkgs.contains(pkg);
+            e.enabled = isSearchAppEnabled(c, pkg);
+            out.add(e);
+        }
+
+        // Also include apps that register a global SearchManager provider even if not in KNOWN_SEARCH_APPS
+        for (String pkg : providerPkgs) {
+            if (seenPkgs.contains(pkg) || pkg.equals(myPkg)
+                    || pkg.startsWith("com.android.cts")
+                    || pkg.equals("com.google.android.gms")
+                    || pkg.equals("com.google.android.katniss")
+                    || pkg.equals("com.android.settings")
+                    || pkg.startsWith("com.android.providers")) {
+                continue;
+            }
+            seenPkgs.add(pkg);
+            AppSearchEntry e = new AppSearchEntry();
+            e.pkg = pkg;
+            e.label = resolveAppLabel(pm, pkg, pkg);
+            e.deepLinkPrefix = "";
+            e.hasApi = true;
+            e.enabled = isSearchAppEnabled(c, pkg);
             out.add(e);
         }
 
@@ -533,7 +651,8 @@ final class Search {
                             || pkg.startsWith("com.android.cts")
                             || pkg.equals("com.google.android.gms")
                             || pkg.equals("com.google.android.katniss")
-                            || pkg.equals("com.android.settings")) {
+                            || pkg.equals("com.android.settings")
+                            || pkg.startsWith("com.android.providers")) {
                         continue;
                     }
                     if (pm.getLeanbackLaunchIntentForPackage(pkg) == null
@@ -546,11 +665,23 @@ final class Search {
                     CharSequence lbl = ri.loadLabel(pm);
                     e.label = (lbl != null && lbl.length() > 0) ? lbl.toString() : resolveAppLabel(pm, pkg, pkg);
                     e.deepLinkPrefix = "";
+                    e.hasApi = isYouTubePackage(pkg) || providerPkgs.contains(pkg);
+                    e.enabled = isSearchAppEnabled(c, pkg);
                     out.add(e);
                 }
             }
         } catch (Throwable ignored) { }
 
+        return out;
+    }
+
+    /** Returns only enabled searchable apps (respecting user toggles & smart default exclusions). */
+    static List<AppSearchEntry> discoverSearchableApps(Context c) {
+        List<AppSearchEntry> all = discoverAllSearchableApps(c);
+        List<AppSearchEntry> out = new ArrayList<>();
+        for (AppSearchEntry e : all) {
+            if (e.enabled) out.add(e);
+        }
         return out;
     }
 
@@ -590,10 +721,11 @@ final class Search {
         return fallback;
     }
 
-    static boolean openAppSearch(MainActivity a, AppSearchTarget t) {
+    static boolean openAppSearch(android.app.Activity a, AppSearchTarget t) {
         if (a == null || t == null || t.pkg.isEmpty()) return false;
         remember(a, t.query);
-        a.prepareForAppLaunch();
+        if (a instanceof MainActivity) ((MainActivity) a).prepareForAppLaunch();
+        else if (MainActivity.activeInstance != null) MainActivity.activeInstance.prepareForAppLaunch();
 
         if (!t.deepLinkUrl.isEmpty()) {
             try {
@@ -628,17 +760,67 @@ final class Search {
         return false;
     }
 
+    /**
+     * Queries live in-app search results for every enabled searchable app that exposes a result API:
+     * 1) Direct YouTube / SmartTube search via YouTube's public Innertube API (returns real video cards).
+     * 2) Android SearchManager global search content providers exposed by installed TV apps (Plex, Kodi,
+     *    Jellyfin, Spotify, etc.), strictly respecting user per-app toggles.
+     */
     static List<InAppResult> queryAppSearchProviders(Context c, String q, int maxTotal) {
         List<InAppResult> out = new ArrayList<>();
         if (c == null || q == null || q.trim().isEmpty() || maxTotal <= 0) return out;
         String trimmed = q.trim();
+        PackageManager pm = c.getPackageManager();
+
+        // 1) Direct YouTube / SmartTube in-app results when any enabled YouTube/SmartTube app is installed
+        List<AppSearchEntry> ytApps = new ArrayList<>();
+        String[] ytPkgs = {
+            "com.google.android.youtube.tv",
+            "org.smarttube.stable",
+            "com.liskovsoft.smarttubetv.beta",
+            "com.teamsmart.videomanager.tv",
+            "com.google.android.youtube"
+        };
+        Set<String> seenYtLabels = new HashSet<>();
+        for (String pkg : ytPkgs) {
+            if (Suggestions.installed(c, pkg) && isSearchAppEnabled(c, pkg)) {
+                String lbl = resolveAppLabel(pm, pkg, pkg.contains("smart") ? "SmartTube" : "YouTube");
+                if (seenYtLabels.add(lbl.toLowerCase(Locale.ROOT))) {
+                    AppSearchEntry e = new AppSearchEntry();
+                    e.pkg = pkg;
+                    e.label = lbl;
+                    ytApps.add(e);
+                }
+            }
+        }
+        if (!ytApps.isEmpty()) {
+            List<InAppResult> ytRaw = fetchYouTubeInnertube(c, trimmed, 10);
+            if (!ytRaw.isEmpty()) {
+                for (AppSearchEntry app : ytApps) {
+                    for (InAppResult base : ytRaw) {
+                        if (out.size() >= maxTotal) break;
+                        InAppResult copy = new InAppResult();
+                        copy.pkg = app.pkg;
+                        copy.appName = app.label;
+                        copy.title = base.title;
+                        copy.subtitle = base.subtitle;
+                        copy.art = base.art;
+                        copy.intentAction = Intent.ACTION_VIEW;
+                        copy.intentData = base.intentData;
+                        copy.landscape = true;
+                        out.add(copy);
+                    }
+                }
+            }
+        }
+
+        // 2) Android SearchManager global search content providers (only enabled apps!)
         try {
             SearchManager sm = (SearchManager) c.getSystemService(Context.SEARCH_SERVICE);
             if (sm == null) return out;
             List<android.app.SearchableInfo> searchables = sm.getSearchablesInGlobalSearch();
             if (searchables == null || searchables.isEmpty()) return out;
 
-            PackageManager pm = c.getPackageManager();
             String myPkg = c.getPackageName();
             Set<String> seenKeys = new HashSet<>();
 
@@ -650,10 +832,19 @@ final class Search {
                 if (pkg.isEmpty() || pkg.equals(myPkg)
                         || pkg.startsWith("com.android.cts")
                         || pkg.equals("com.google.android.gms")
-                        || pkg.equals("com.android.vending")
                         || pkg.equals("com.google.android.katniss")
                         || pkg.startsWith("com.android.providers")) {
                     continue;
+                }
+                // Respect user's Searchable Apps toggle (excludes Play Store, MX Player, Calendar, App Manager by default)
+                if (!isSearchAppEnabled(c, pkg)) continue;
+                // Avoid duplicating YouTube if Innertube already returned richer YouTube results for this pkg
+                if (isYouTubePackage(pkg)) {
+                    boolean alreadyHasYt = false;
+                    for (InAppResult existing : out) {
+                        if (pkg.equals(existing.pkg)) { alreadyHasYt = true; break; }
+                    }
+                    if (alreadyHasYt) continue;
                 }
                 String appName = resolveAppLabel(pm, pkg, pkg);
                 android.database.Cursor cur = null;
@@ -673,12 +864,12 @@ final class Search {
                     } else {
                         selArgs = new String[]{trimmed};
                     }
-                    b.appendQueryParameter(SearchManager.SUGGEST_PARAMETER_LIMIT, "8");
+                    b.appendQueryParameter(SearchManager.SUGGEST_PARAMETER_LIMIT, "10");
 
                     cur = c.getContentResolver().query(b.build(), null, sel, selArgs, null);
                     if (cur != null) {
                         int count = 0;
-                        while (cur.moveToNext() && count < 8 && out.size() < maxTotal) {
+                        while (cur.moveToNext() && count < 10 && out.size() < maxTotal) {
                             String title = colStr(cur, SearchManager.SUGGEST_COLUMN_TEXT_1);
                             if (title.isEmpty()) continue;
                             String dedup = pkg + "|" + title.toLowerCase(Locale.ROOT);
@@ -706,6 +897,7 @@ final class Search {
                                 r.intentData = d;
                             }
                             r.intentExtra = colStr(cur, SearchManager.SUGGEST_COLUMN_INTENT_EXTRA_DATA);
+                            r.landscape = isYouTubePackage(pkg);
                             out.add(r);
                             count++;
                         }
@@ -721,6 +913,113 @@ final class Search {
         return out;
     }
 
+    /** Public YouTube Innertube search returning real playable video results (title, channel, duration, thumbnail). */
+    private static List<InAppResult> fetchYouTubeInnertube(Context c, String query, int maxItems) {
+        List<InAppResult> out = new ArrayList<>();
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL("https://www.youtube.com/youtubei/v1/search?prettyPrint=false");
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(4500);
+            conn.setReadTimeout(5500);
+            conn.setDoOutput(true);
+            conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
+
+            Locale loc = I18n.locale(c);
+            JSONObject client = new JSONObject();
+            client.put("clientName", "WEB");
+            client.put("clientVersion", "2.20241101.00.00");
+            client.put("hl", loc != null && loc.getLanguage() != null && !loc.getLanguage().isEmpty() ? loc.getLanguage() : "en");
+            JSONObject ctxObj = new JSONObject();
+            ctxObj.put("client", client);
+            JSONObject body = new JSONObject();
+            body.put("context", ctxObj);
+            body.put("query", query);
+
+            byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
+            try (java.io.OutputStream os = conn.getOutputStream()) {
+                os.write(payload);
+            }
+            if (conn.getResponseCode() != 200) return out;
+            StringBuilder sb = new StringBuilder();
+            try (java.io.BufferedReader br = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8), 8192)) {
+                String line;
+                while ((line = br.readLine()) != null) sb.append(line);
+            }
+            JSONObject root = new JSONObject(sb.toString());
+            JSONArray sections = root.optJSONObject("contents") != null
+                    && root.optJSONObject("contents").optJSONObject("twoColumnSearchResultsRenderer") != null
+                    && root.optJSONObject("contents").optJSONObject("twoColumnSearchResultsRenderer").optJSONObject("primaryContents") != null
+                    && root.optJSONObject("contents").optJSONObject("twoColumnSearchResultsRenderer").optJSONObject("primaryContents").optJSONObject("sectionListRenderer") != null
+                    ? root.optJSONObject("contents").optJSONObject("twoColumnSearchResultsRenderer").optJSONObject("primaryContents").optJSONObject("sectionListRenderer").optJSONArray("contents")
+                    : null;
+            if (sections == null) return out;
+            Set<String> seenIds = new HashSet<>();
+            for (int i = 0; i < sections.length() && out.size() < maxItems; i++) {
+                JSONObject sec = sections.optJSONObject(i);
+                if (sec == null) continue;
+                JSONObject isr = sec.optJSONObject("itemSectionRenderer");
+                if (isr == null) continue;
+                JSONArray items = isr.optJSONArray("contents");
+                if (items == null) continue;
+                for (int j = 0; j < items.length() && out.size() < maxItems; j++) {
+                    JSONObject item = items.optJSONObject(j);
+                    if (item == null) continue;
+                    JSONObject vr = item.optJSONObject("videoRenderer");
+                    if (vr == null) continue;
+                    String vid = vr.optString("videoId", "");
+                    if (vid.isEmpty() || !seenIds.add(vid)) continue;
+                    String title = ytText(vr.optJSONObject("title"));
+                    if (title.isEmpty()) continue;
+                    String owner = ytText(vr.optJSONObject("ownerText"));
+                    String dur = ytText(vr.optJSONObject("lengthText"));
+                    String views = ytText(vr.optJSONObject("shortViewCountText"));
+                    StringBuilder sub = new StringBuilder();
+                    if (!owner.isEmpty()) sub.append(owner);
+                    if (!dur.isEmpty()) {
+                        if (sub.length() > 0) sub.append(" · ");
+                        sub.append(dur);
+                    }
+                    if (!views.isEmpty()) {
+                        if (sub.length() > 0) sub.append(" · ");
+                        sub.append(views);
+                    }
+                    InAppResult r = new InAppResult();
+                    r.title = title;
+                    r.subtitle = sub.toString();
+                    r.art = "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg";
+                    r.intentAction = Intent.ACTION_VIEW;
+                    r.intentData = "https://www.youtube.com/watch?v=" + vid;
+                    r.landscape = true;
+                    out.add(r);
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+        return out;
+    }
+
+    private static String ytText(JSONObject obj) {
+        if (obj == null) return "";
+        String simple = obj.optString("simpleText", "");
+        if (!simple.isEmpty()) return simple.trim();
+        JSONArray runs = obj.optJSONArray("runs");
+        if (runs != null && runs.length() > 0) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < runs.length(); i++) {
+                JSONObject r = runs.optJSONObject(i);
+                if (r != null) sb.append(r.optString("text", ""));
+            }
+            return sb.toString().trim();
+        }
+        return "";
+    }
+
     private static String colStr(android.database.Cursor c, String col) {
         try {
             int idx = c.getColumnIndex(col);
@@ -732,9 +1031,10 @@ final class Search {
         return "";
     }
 
-    static boolean openInAppResult(MainActivity a, InAppResult r) {
+    static boolean openInAppResult(android.app.Activity a, InAppResult r) {
         if (a == null || r == null || r.pkg.isEmpty()) return false;
-        a.prepareForAppLaunch();
+        if (a instanceof MainActivity) ((MainActivity) a).prepareForAppLaunch();
+        else if (MainActivity.activeInstance != null) MainActivity.activeInstance.prepareForAppLaunch();
 
         try {
             String action = r.intentAction.isEmpty() ? Intent.ACTION_VIEW : r.intentAction;

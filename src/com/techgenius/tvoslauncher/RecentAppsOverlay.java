@@ -135,6 +135,7 @@ public final class RecentAppsOverlay {
             return;
         }
         ControlPanelOverlay.dismiss();
+        SearchOverlayActivity.dismissActive();
         show(c);
     }
 
@@ -143,6 +144,7 @@ public final class RecentAppsOverlay {
             dismiss();
         }
         ControlPanelOverlay.dismiss();
+        SearchOverlayActivity.dismissActive();
         PowerService svc = PowerService.instance;
         if (svc != null) {
             try {
@@ -324,6 +326,70 @@ public final class RecentAppsOverlay {
         } catch (Exception ignored) { }
 
         return new ArrayList<>(result);
+    }
+
+    /**
+     * Returns all recent launchable app packages currently tracked across recents order,
+     * clean history, and UsageStatsManager so memory cleanup stops and syncs them all.
+     */
+    static List<String> getRecentPackagesForCleanup(Context c) {
+        if (c == null) return Collections.emptyList();
+        return getRecentPackages(c, 50);
+    }
+
+    /**
+     * Synchronizes Recent Apps storage after a memory cleanup so cleaned apps immediately
+     * disappear from {@link RecentAppsOverlay}, while preserving {@code keepForegroundPkg}
+     * (when cleaning from the system-wide Control Panel overlay over another running app).
+     */
+    static void markPackagesCleaned(Context c, java.util.Collection<String> cleanedPkgs, String keepForegroundPkg) {
+        if (c == null) return;
+        long now = System.currentTimeMillis();
+        String keep = (keepForegroundPkg != null && !keepForegroundPkg.trim().isEmpty())
+                ? keepForegroundPkg.trim() : null;
+        String myPkg = c.getPackageName();
+
+        SharedPreferences recSp = c.getSharedPreferences("recents", Context.MODE_PRIVATE);
+        SharedPreferences.Editor recEd = recSp.edit();
+
+        java.util.LinkedHashSet<String> toClose = new java.util.LinkedHashSet<>();
+        if (cleanedPkgs != null) {
+            for (String p : cleanedPkgs) {
+                if (p == null) continue;
+                String trimmed = p.trim();
+                if (!trimmed.isEmpty() && !trimmed.equals(myPkg) && !trimmed.equals(keep)) {
+                    toClose.add(trimmed);
+                }
+            }
+        }
+        // Also close any residual packages currently in recents.order or clean.recent except keepForegroundPkg
+        for (String p : recSp.getString("order", "").split(",")) {
+            String trimmed = p.trim();
+            if (!trimmed.isEmpty() && !trimmed.equals(myPkg) && !trimmed.equals(keep)) {
+                toClose.add(trimmed);
+            }
+        }
+        SharedPreferences cleanSp = c.getSharedPreferences("clean", Context.MODE_PRIVATE);
+        for (String p : cleanSp.getString("recent", "").split(",")) {
+            String trimmed = p.trim();
+            if (!trimmed.isEmpty() && !trimmed.equals(myPkg) && !trimmed.equals(keep)) {
+                toClose.add(trimmed);
+            }
+        }
+
+        for (String pkg : toClose) {
+            recEd.putLong("closed_" + pkg, now);
+        }
+
+        if (keep != null && !keep.equals(myPkg) && isLaunchableApp(c, keep)) {
+            recEd.putString("order", keep);
+            recEd.remove("closed_" + keep);
+            cleanSp.edit().putString("recent", keep).apply();
+        } else {
+            recEd.putString("order", "");
+            cleanSp.edit().remove("recent").apply();
+        }
+        recEd.apply();
     }
 
     private static List<RecentAppItem> resolveRecentItems(Context c, int maxCount) {
@@ -1089,8 +1155,22 @@ public final class RecentAppsOverlay {
 
         if (killNow) {
             removeAndKillApp(c, item.pkg, true);
-            MAIN.postDelayed(() -> updateRamUsage(c), 600);
+            MAIN.postDelayed(() -> {
+                updateRamUsage(c);
+                notifyHomeMemoryViews();
+            }, 600);
         }
+    }
+
+    private static void notifyHomeMemoryViews() {
+        try {
+            if (MainActivity.activeInstance != null) {
+                MainActivity.activeInstance.updateMemoryBar();
+            }
+        } catch (Throwable ignored) { }
+        try {
+            HomeDashboard.notifyMemoryCleaned();
+        } catch (Throwable ignored) { }
     }
 
     private static void closeAllCards(Context c, int cardW, int screenH, float unit) {
@@ -1110,7 +1190,10 @@ public final class RecentAppsOverlay {
         }
         if (!allPkgs.isEmpty()) {
             LocalAdb.forceStopPackagesAsync(c, allPkgs);
-            MAIN.postDelayed(() -> updateRamUsage(c), 600);
+            MAIN.postDelayed(() -> {
+                updateRamUsage(c);
+                notifyHomeMemoryViews();
+            }, 600);
         } else {
             final Context appCtx = c.getApplicationContext();
             MAIN.postDelayed(() -> dismissAndReturnHome(appCtx), 1500L);

@@ -143,15 +143,8 @@ final class NowInCinemas {
             + " edges { node { id content(country: $country, language: $language) {"
             + " title originalReleaseYear originalReleaseDate posterUrl scoring { imdbScore } clips { externalId provider } } } } } }";
 
-    /** Trailer downloads: one low-priority thread, one file at a time. */
-    private static final ExecutorService DOWNLOADS = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(() -> {
-            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
-            r.run();
-        }, "cinema-trailers");
-        t.setPriority(Thread.MIN_PRIORITY);
-        return t;
-    });
+    /** Trailer downloads: one low-priority thread, one file at a time (exits when idle). */
+    private static final ExecutorService DOWNLOADS = Ui.newIdlePool(1, 20L, "cinema-trailers");
     private static final AtomicBoolean sSyncing = new AtomicBoolean(false);
     private static volatile long sLastSync = 0L;
 
@@ -176,7 +169,7 @@ final class NowInCinemas {
     }
 
     static String signature(Context c) {
-        return I18n.getLang(c) + ":" + country(c);
+        return "v2:" + I18n.getLang(c) + ":" + country(c);
     }
 
     // ------------------------------------------------------------------ listings
@@ -216,24 +209,88 @@ final class NowInCinemas {
         }
     }
 
-    /** Blocking fetch (call off the UI thread): the AlloCin&eacute;-network page when the country has one, else JustWatch. */
+    /**
+     * Blocking fetch (call off the UI thread):
+     * - For TR: blends Beyazperde (local Turkish cinema releases + MP4 trailers) with JustWatch's
+     *   international cinema releases localized to the UI language so Hollywood blockbusters
+     *   (Spider-Man, Odyssey, Resident Evil, etc.) appear alongside Turkish cinema releases.
+     * - For FR/ES/BR: uses the AlloCin&eacute;-network site, falling back to JustWatch.
+     * - For all other countries: uses JustWatch for that country, falling back to international
+     *   JustWatch cinema releases (localized to the UI language) when JustWatch has no local
+     *   cinema showtimes for that country.
+     */
     static Result fetch(Context c) {
         String cc = country(c);
+        String lang = shortLang(c);
         boolean anyAnswered = false;
         String[] site = siteFor(cc);
         if (site != null) {
+            List<Film> localFilms = Collections.emptyList();
             try {
-                List<Film> films = fetchAllocine(site);
+                localFilms = fetchAllocine(site);
                 anyAnswered = true;
-                if (!films.isEmpty()) return new Result(films, false);
+            } catch (Exception ignored) {
+            }
+            if ("TR".equalsIgnoreCase(cc)) {
+                List<Film> intlFilms = Collections.emptyList();
+                try {
+                    intlFilms = fetchJustWatch("US", lang);
+                    anyAnswered = true;
+                } catch (Exception ignored) {
+                }
+                List<Film> merged = mergeFilms(intlFilms, localFilms, MAX_FILMS);
+                if (!merged.isEmpty()) return new Result(merged, false);
+                return new Result(Collections.<Film>emptyList(), !anyAnswered);
+            }
+            if (!localFilms.isEmpty()) return new Result(localFilms, false);
+        }
+        try {
+            List<Film> jw = fetchJustWatch(cc, lang);
+            anyAnswered = true;
+            if (!jw.isEmpty()) return new Result(jw, false);
+        } catch (Exception ignored) {
+        }
+        if (!"US".equalsIgnoreCase(cc)) {
+            try {
+                List<Film> intl = fetchJustWatch("US", lang);
+                anyAnswered = true;
+                if (!intl.isEmpty()) return new Result(intl, false);
             } catch (Exception ignored) {
             }
         }
-        try {
-            return new Result(fetchJustWatch(cc, shortLang(c)), false);
-        } catch (Exception e) {
-            return new Result(Collections.<Film>emptyList(), !anyAnswered);
+        return new Result(Collections.<Film>emptyList(), !anyAnswered);
+    }
+
+    /** Interleaves two film lists while deduplicating by normalized title. */
+    private static List<Film> mergeFilms(List<Film> primary, List<Film> secondary, int limit) {
+        List<Film> out = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        int i = 0, j = 0;
+        while (out.size() < limit && (i < primary.size() || j < secondary.size())) {
+            if (i < primary.size()) {
+                Film f = primary.get(i++);
+                String key = normTitle(f.title);
+                if (!key.isEmpty() && seen.add(key)) out.add(f);
+            }
+            if (out.size() >= limit) break;
+            if (j < secondary.size()) {
+                Film f = secondary.get(j++);
+                String key = normTitle(f.title);
+                if (!key.isEmpty() && seen.add(key)) out.add(f);
+            }
         }
+        return out;
+    }
+
+    private static String normTitle(String title) {
+        if (title == null) return "";
+        String s = title.replace('\u0130', 'i').replace('\u0131', 'i').toLowerCase(Locale.ROOT);
+        StringBuilder sb = new StringBuilder(s.length());
+        for (int k = 0; k < s.length(); k++) {
+            char ch = s.charAt(k);
+            if (Character.isLetterOrDigit(ch)) sb.append(ch);
+        }
+        return sb.toString();
     }
 
     private static String[] siteFor(String cc) {

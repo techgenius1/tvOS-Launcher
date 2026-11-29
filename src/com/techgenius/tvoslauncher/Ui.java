@@ -17,6 +17,33 @@ import android.widget.TextView;
 public final class Ui {
     private Ui() { }
 
+    /**
+     * Background thread pool whose idle threads automatically exit after {@code keepAliveSec}
+     * seconds and run at background priority so UI / RenderThread frames are never starved.
+     */
+    static java.util.concurrent.ExecutorService newIdlePool(
+            int maxThreads, long keepAliveSec, final String namePrefix) {
+        final java.util.concurrent.atomic.AtomicInteger seq = new java.util.concurrent.atomic.AtomicInteger(1);
+        java.util.concurrent.ThreadPoolExecutor ex = new java.util.concurrent.ThreadPoolExecutor(
+                Math.max(1, maxThreads),
+                Math.max(1, maxThreads),
+                Math.max(5L, keepAliveSec),
+                java.util.concurrent.TimeUnit.SECONDS,
+                new java.util.concurrent.LinkedBlockingQueue<Runnable>(),
+                r -> {
+                    Thread t = new Thread(() -> {
+                        try {
+                            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
+                        } catch (Throwable ignored) { }
+                        r.run();
+                    }, namePrefix + "-" + seq.getAndIncrement());
+                    t.setDaemon(true);
+                    return t;
+                });
+        ex.allowCoreThreadTimeOut(true);
+        return ex;
+    }
+
     /** Display size in pixels for the window this context is shown on. */
     static Point screen(Context c) {
         Point p = new Point();

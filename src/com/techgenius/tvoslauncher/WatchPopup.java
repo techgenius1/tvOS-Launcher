@@ -53,7 +53,7 @@ final class WatchPopup {
     private final FrameLayout overlay;
     private final WatchCloud cloud;
     /** Own thread: QR polling must never queue behind the launcher's wallpaper/blur work on host.io. */
-    private final ExecutorService exec = Executors.newSingleThreadExecutor();
+    private final ExecutorService exec = Ui.newIdlePool(1, 20L, "watch-popup");
     /** contentId -> 16:9 thumbnail. */
     private final LruCache<String, Bitmap> thumbs = new LruCache<>(16);
 
@@ -231,6 +231,13 @@ final class WatchPopup {
         if (target == null) return false;
         target.requestFocus();
         return true;
+    }
+
+    /** True when focus is at the topmost navigable row of this popup (so DPAD_UP exits upwards). */
+    boolean isTopRowFocus(View f) {
+        if (!visible || f == null) return false;
+        if (profileButtons.contains(f)) return true;
+        return cards.contains(f) && profileButtons.isEmpty();
     }
 
     /** The wallpaper behind the glass changed. */

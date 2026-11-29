@@ -288,7 +288,7 @@ final class AdminServer {
 
     /** Message for the web client in the TV's in-app language. */
     private String tr(String en) {
-        return I18n.t(context, en);
+        return en == null ? "" : en;
     }
 
     // ------------------------------------------------------------------ uploads

@@ -32,6 +32,8 @@ public class SetupActivity extends Activity {
     static final String K_DONE = "setup_done";
 
     FrameLayout root;
+    static volatile boolean sIsForeground = false;
+
     ImageView backdrop;
     LinearLayout page;
     TextView skipBtn;
@@ -206,7 +208,15 @@ public class SetupActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        sIsForeground = true;
+        AdbWifi.dismissPairingOverlayIfReturned();
         if (index == 5 || index == 6 || index == 7) show(index, 0);
+    }
+
+    @Override
+    protected void onPause() {
+        sIsForeground = false;
+        super.onPause();
     }
 
     // ---------------------------------------------------------------- building blocks
@@ -855,6 +865,15 @@ public class SetupActivity extends Activity {
                         LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_PERSISTENT);
                         proceedToEasyAdbOrDirections();
                     });
+            if (AdbWifi.isSupported()) {
+                option(l, I18n.resourceString(SetupActivity.this, R.string.setup_adb_mode_wifi_title),
+                        I18n.resourceString(SetupActivity.this, R.string.setup_adb_mode_wifi_desc),
+                        false,
+                        () -> {
+                            LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_WIFI);
+                            AdbWifi.showPairingDialog(this, () -> show(5, 0));
+                        });
+            }
             option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_manual_setup_without_adb),
                     I18n.resourceString(SetupActivity.this, R.string.text_grant_permissions_one_by_one_manually_th),
                     false,

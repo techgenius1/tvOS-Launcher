@@ -400,6 +400,40 @@ public final class Scenes {
         return r + " " + I18n.resourceString(c, r == 1 ? R.string.unit_row_one : R.string.unit_row_other);
     }
 
+    private static final String PREFIX_APP_DOCK_ROW = "dock_app_row_";
+
+    public static int getAppDockRow(Context c, String appKey) {
+        if (c == null || appKey == null || appKey.isEmpty()) return 0;
+        int r = Profiles.homePrefs(c).getInt(PREFIX_APP_DOCK_ROW + appKey, 0);
+        return Math.max(0, Math.min(2, r));
+    }
+
+    public static void setAppDockRow(Context c, String appKey, int row) {
+        if (c == null || appKey == null || appKey.isEmpty()) return;
+        int clamped = Math.max(0, Math.min(2, row));
+        SharedPreferences.Editor ed = Profiles.homePrefs(c).edit();
+        if (clamped == 0) {
+            ed.remove(PREFIX_APP_DOCK_ROW + appKey);
+        } else {
+            ed.putInt(PREFIX_APP_DOCK_ROW + appKey, clamped);
+        }
+        ed.apply();
+    }
+
+    public static void clearAllAppDockRows(Context c) {
+        if (c == null) return;
+        SharedPreferences sp = Profiles.homePrefs(c);
+        SharedPreferences.Editor ed = sp.edit();
+        boolean any = false;
+        for (String k : sp.getAll().keySet()) {
+            if (k != null && k.startsWith(PREFIX_APP_DOCK_ROW)) {
+                ed.remove(k);
+                any = true;
+            }
+        }
+        if (any) ed.apply();
+    }
+
     public static boolean isSmallClockEnabled(Context c) {
         if (c == null) return false;
         return prefs(c).getBoolean("scene_small_clock", false);
@@ -412,6 +446,16 @@ public final class Scenes {
             ed.putString("default_clock_pos", CLOCK_POS_CENTER);
         }
         ed.apply();
+    }
+
+    public static boolean isShowGreetingEnabled(Context c) {
+        if (c == null) return true;
+        return prefs(c).getBoolean("show_greeting_line", true);
+    }
+
+    public static void setShowGreetingEnabled(Context c, boolean enabled) {
+        if (c == null) return;
+        prefs(c).edit().putBoolean("show_greeting_line", enabled).apply();
     }
 
     public static float getDockScaleFactor(Context c) {
@@ -940,6 +984,13 @@ public final class Scenes {
         try {
             return c.getAssets().open(assetPath);
         } catch (java.io.IOException e) {
+            if (assetPath.toLowerCase(Locale.US).endsWith(".jpg")) {
+                String webpPath = assetPath.substring(0, assetPath.length() - 4) + ".webp";
+                try {
+                    return c.getAssets().open(webpPath);
+                } catch (java.io.IOException ignored) {
+                }
+            }
             return c.getAssets().open(assetPath.replace('/', '\\'));
         }
     }
@@ -957,8 +1008,9 @@ public final class Scenes {
             }
             opts.inJustDecodeBounds = false;
             String lower = assetPath.toLowerCase(Locale.US);
-            boolean isOpaqueJpeg = lower.endsWith(".jpg") || lower.endsWith(".jpeg");
-            opts.inPreferredConfig = isOpaqueJpeg ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
+            boolean isOpaqueBg = lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+                    || (lower.endsWith(".webp") && !lower.contains("-fg."));
+            opts.inPreferredConfig = isOpaqueBg ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
             try (InputStream is = openAssetStream(c, assetPath)) {
                 return BitmapFactory.decodeStream(is, null, opts);
             }
@@ -978,7 +1030,7 @@ public final class Scenes {
         }
 
         private static final java.util.concurrent.ExecutorService SCENE_IO =
-                java.util.concurrent.Executors.newSingleThreadExecutor();
+                Ui.newIdlePool(1, 20L, "scene-io");
         private final Handler handler = new Handler(Looper.getMainLooper());
         private final Map<String, LoadedScene> cache = new HashMap<>();
         private List<String> activeIds = new ArrayList<>();
@@ -1735,6 +1787,7 @@ public final class Scenes {
                     + CustomMedia.getRedditWallpaperTimestamp(ctx, CustomMedia.SCOPE_SCENE) + "|"
                     + (classicWallBmp != null && !classicWallBmp.isRecycled() ? classicWallBmp.getGenerationId() : 0) + "|"
                     + CustomMedia.getCustomLockTimestamp(ctx) + "|"
+                    + isShowGreetingEnabled(ctx) + "|"
                     + buildGreeting(ctx) + "|" + fw + "x" + fh;
         }
 
@@ -1995,30 +2048,32 @@ public final class Scenes {
 
             // 5. Line 1 (Greeting with person name) + Line 2 (Date & Weather) above the clock
             boolean darkDt = !classicClockOnlyMode && sp.darkDate;
-            String greeting = buildGreeting(ctx);
-            greetPaint.setTextSize(greetPx);
-            greetPaint.setLetterSpacing(0.015f);
-            if (darkDt) {
-                greetPaint.setColor(Color.argb(185, 22, 32, 29));
-                greetPaint.clearShadowLayer();
-            } else {
-                greetPaint.setColor(Color.argb(215, 240, 242, 248));
-                greetPaint.setShadowLayer(7f * u, 0f, 1.5f * u, Color.argb(135, 0, 0, 0));
-            }
-            float greetW = greetPaint.measureText(greeting);
-            float greetX;
-            if (useUserClockPos || smallClockMode) {
-                if (CLOCK_POS_LEFT.equals(activeClockPos)) {
-                    greetX = 52f * u;
-                } else if (CLOCK_POS_RIGHT.equals(activeClockPos)) {
-                    greetX = w - greetW - (52f * u);
+            if (isShowGreetingEnabled(ctx)) {
+                String greeting = buildGreeting(ctx);
+                greetPaint.setTextSize(greetPx);
+                greetPaint.setLetterSpacing(0.015f);
+                if (darkDt) {
+                    greetPaint.setColor(Color.argb(185, 22, 32, 29));
+                    greetPaint.clearShadowLayer();
                 } else {
-                    greetX = (w - greetW) * 0.5f;
+                    greetPaint.setColor(Color.argb(215, 240, 242, 248));
+                    greetPaint.setShadowLayer(7f * u, 0f, 1.5f * u, Color.argb(135, 0, 0, 0));
                 }
-            } else {
-                greetX = sp.leftAlign ? (sp.dateLeftU * u) : ((w - greetW) * 0.5f);
+                float greetW = greetPaint.measureText(greeting);
+                float greetX;
+                if (useUserClockPos || smallClockMode) {
+                    if (CLOCK_POS_LEFT.equals(activeClockPos)) {
+                        greetX = 52f * u;
+                    } else if (CLOCK_POS_RIGHT.equals(activeClockPos)) {
+                        greetX = w - greetW - (52f * u);
+                    } else {
+                        greetX = (w - greetW) * 0.5f;
+                    }
+                } else {
+                    greetX = sp.leftAlign ? (sp.dateLeftU * u) : ((w - greetW) * 0.5f);
+                }
+                canvas.drawText(greeting, greetX, greetBaselineY, greetPaint);
             }
-            canvas.drawText(greeting, greetX, greetBaselineY, greetPaint);
 
             String dateStr = I18n.formatSceneDate(ctx, new Date());
             String fullHeader = dateStr;

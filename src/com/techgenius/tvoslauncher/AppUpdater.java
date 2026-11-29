@@ -48,10 +48,18 @@ public final class AppUpdater {
     private static final String KEY_LAST_CHECK = "last_check_ms";
     private static final String KEY_INCOMPATIBLE_VER = "incompatible_sig_version";
 
+    private static final String ACTION_INSTALL_STATUS =
+            "com.techgenius.tvoslauncher.ACTION_INSTALL_STATUS";
+
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static volatile boolean checking = false;
     private static volatile boolean downloading = false;
     private static volatile java.lang.ref.WeakReference<android.app.Dialog> activeUpdateDialogRef;
+    private static volatile java.lang.ref.WeakReference<android.app.Dialog> activeManualDialogRef;
+    private static volatile java.lang.ref.WeakReference<android.widget.TextView> activeManualStatusTvRef;
+    private static volatile java.lang.ref.WeakReference<Activity> activeInstallerActivityRef;
+    private static volatile File activePendingApkFile;
+    private static volatile boolean sessionFallbackTriggered = false;
 
     public interface CheckCallback {
         void onResult(boolean success, String latestVersion, String downloadUrl, boolean updateAvailable, String errorMsg);
@@ -72,7 +80,7 @@ public final class AppUpdater {
     }
 
     public static String getCurrentVersion(Context c) {
-        if (c == null) return "2.2.5";
+        if (c == null) return "2.3.0";
         try {
             PackageInfo pi = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
             if (pi != null && pi.versionName != null && !pi.versionName.isEmpty()) {
@@ -80,7 +88,7 @@ public final class AppUpdater {
             }
         } catch (Throwable ignored) {
         }
-        return "2.2.5";
+        return "2.3.0";
     }
 
     public static String getCachedLatestVersion(Context c) {
@@ -236,6 +244,19 @@ public final class AppUpdater {
             }
         } catch (Throwable ignored) {
         }
+        // Fallback before private internal cache: app external cache dir requires NO storage
+        // runtime permission on Android 6-10 and remains readable by ADB shell (uid 2000).
+        try {
+            File extCache = c.getExternalCacheDir();
+            if (extCache != null) {
+                File sub = new File(extCache, "tvOSLauncherUpdates");
+                if (!sub.exists()) sub.mkdirs();
+                if (sub.exists() && sub.isDirectory() && sub.canWrite()) {
+                    return sub;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         File fallback = new File(c.getCacheDir(), "tvOSLauncherUpdates");
         if (!fallback.exists()) fallback.mkdirs();
         return fallback;
@@ -256,9 +277,12 @@ public final class AppUpdater {
                 String lastCleanedVer = sp.getString("last_cleaned_installed_ver", "");
                 boolean versionChanged = !curVer.equals(lastCleanedVer);
 
+                File extCache = null;
+                try { extCache = appCtx.getExternalCacheDir(); } catch (Throwable ignored) {}
                 File[] dirs = new File[]{
                     new File("/storage/emulated/0/Download/tvOSLauncherUpdates"),
                     new File("/sdcard/Download/tvOSLauncherUpdates"),
+                    extCache != null ? new File(extCache, "tvOSLauncherUpdates") : null,
                     new File(appCtx.getCacheDir(), "tvOSLauncherUpdates")
                 };
                 for (File dir : dirs) {
@@ -282,6 +306,9 @@ public final class AppUpdater {
                 }
                 // Also remove legacy temporary files if present
                 try { new File(appCtx.getCacheDir(), "tvos-update.apk").delete(); } catch (Throwable ignored) {}
+                if (extCache != null) {
+                    try { new File(extCache, "tvos-update.apk").delete(); } catch (Throwable ignored) {}
+                }
                 try { new File("/storage/emulated/0/Download/tvos-update.apk").delete(); } catch (Throwable ignored) {}
 
                 if (versionChanged) {
@@ -397,7 +424,10 @@ public final class AppUpdater {
         }
 
         String cur = getCurrentVersion(activity);
-        boolean adbOn = LocalAdb.isAdbSettingEnabled(activity) || LocalAdb.portReachable;
+        int adbMode = LocalAdb.getAdbMode(activity);
+        boolean adbOn = (adbMode == LocalAdb.ADB_MODE_PERSISTENT || adbMode == LocalAdb.ADB_MODE_WIFI)
+                ? (LocalAdb.isPaired(activity) || LocalAdb.portReachable || LocalAdb.isAdbSettingEnabled(activity))
+                : (LocalAdb.isPaired(activity) && LocalAdb.portReachable);
 
         android.app.Dialog dlg = new android.app.Dialog(activity);
         dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
@@ -585,8 +615,10 @@ public final class AppUpdater {
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
 
         android.widget.FrameLayout wrapper = new android.widget.FrameLayout(activity);
+        int screenW = activity.getResources().getDisplayMetrics().widthPixels;
+        int cardW = Math.min(Math.round(640 * d), Math.max(Math.round(480 * d), screenW - Math.round(64 * d)));
         android.widget.FrameLayout.LayoutParams cardLp = new android.widget.FrameLayout.LayoutParams(
-                Math.round(580 * d),
+                cardW,
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
         cardLp.gravity = android.view.Gravity.CENTER;
         wrapper.addView(card, cardLp);
@@ -758,28 +790,36 @@ public final class AppUpdater {
                 }
                 prefs(appCtx).edit().remove(KEY_INCOMPATIBLE_VER).apply();
 
-                // 1. If Persistent ADB Mode is selected and ADB is active (or port is open), install automatically via LocalAdb
-                boolean useAdbInstall = (LocalAdb.getAdbMode(appCtx) == LocalAdb.ADB_MODE_PERSISTENT
-                        && (LocalAdb.isAdbPortCurrentlyOpen(appCtx) || LocalAdb.isAdbSettingEnabled(appCtx)))
-                        || LocalAdb.isAdbPortCurrentlyOpen(appCtx);
+                // 1. If Persistent ADB Mode or ADB WiFi Mode is selected (or classic ADB is paired & open), install automatically via LocalAdb
+                int adbMode = LocalAdb.getAdbMode(appCtx);
+                boolean adbPaired = LocalAdb.isPaired(appCtx);
+                boolean useAdbInstall = false;
+                if (adbMode == LocalAdb.ADB_MODE_PERSISTENT || adbMode == LocalAdb.ADB_MODE_WIFI) {
+                    useAdbInstall = adbPaired || LocalAdb.isAdbSettingEnabled(appCtx);
+                } else if (adbPaired) {
+                    useAdbInstall = LocalAdb.isAdbPortCurrentlyOpen(appCtx);
+                }
+
+                LocalAdb.AdbInstallResult adbFailure = null;
                 if (useAdbInstall) {
                     MAIN.post(() -> Toast.makeText(appCtx,
                             I18n.resourceString(appCtx, R.string.message_update_installing_adb, version),
                             Toast.LENGTH_LONG).show());
-                    if (LocalAdb.installApkViaAdb(appCtx, apkFile)) {
+                    LocalAdb.AdbInstallResult adbRes = LocalAdb.installApkViaAdbDetailed(appCtx, apkFile);
+                    if (adbRes.success) {
                         downloading = false;
                         if (onUiRefresh != null) MAIN.post(onUiRefresh);
                         return;
                     }
-                    MAIN.post(() -> Toast.makeText(appCtx,
-                            I18n.resourceString(appCtx, R.string.text_adb_install_failed_opening_package_insta),
-                            Toast.LENGTH_SHORT).show());
+                    adbFailure = adbRes;
                 }
 
-                // 2. If ADB is disabled (Secure Mode) or ADB install was unavailable, use system PackageInstaller
+                // 2. If ADB is disabled (Secure Mode) or ADB install failed, launch the manual install fallback flow
                 downloading = false;
                 if (onUiRefresh != null) MAIN.post(onUiRefresh);
-                MAIN.post(() -> installWithPackageInstaller(activity, apkFile));
+                final LocalAdb.AdbInstallResult finalAdbFailure = adbFailure;
+                final String displayVer = cleanVer.isEmpty() ? version : cleanVer;
+                MAIN.post(() -> startManualInstallFallback(activity, apkFile, displayVer, finalAdbFailure));
             } catch (Throwable t) {
                 downloading = false;
                 if (onUiRefresh != null) MAIN.post(onUiRefresh);
@@ -804,28 +844,409 @@ public final class AppUpdater {
         }
     }
 
-    private static void installWithPackageInstaller(Activity activity, File apkFile) {
-        if (activity == null || !apkFile.exists()) return;
+    private static boolean canRequestPackageInstallsSafe(Context c) {
+        if (c == null) return false;
+        if (Build.VERSION.SDK_INT < 26) return true;
         try {
-            if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
-                Toast.makeText(activity,
-                        I18n.resourceString(activity, R.string.text_please_allow_install_unknown_apps_for_tv),
-                        Toast.LENGTH_LONG).show();
-                try {
-                    Intent permIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                            Uri.parse("package:" + activity.getPackageName()));
-                    activity.startActivity(permIntent);
-                } catch (Throwable ignored) {
-                }
-                return;
-            }
+            return c.getPackageManager().canRequestPackageInstalls();
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
 
-            PackageInstaller pi = activity.getPackageManager().getPackageInstaller();
-            PackageInstaller.SessionParams params =
-                    new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-            params.setAppPackageName(activity.getPackageName());
-            int sessionId = pi.createSession(params);
-            try (PackageInstaller.Session session = pi.openSession(sessionId)) {
+    private static String formatFriendlyApkPath(File apkFile) {
+        if (apkFile == null) return "";
+        String p = apkFile.getAbsolutePath();
+        String extPrefix = "/storage/emulated/0/";
+        if (p.startsWith(extPrefix)) {
+            return p.substring(extPrefix.length());
+        }
+        return p;
+    }
+
+    private static String formatAdbFailureMessage(Context c, LocalAdb.AdbInstallResult fail) {
+        if (fail == null) return "";
+        if (LocalAdb.AdbInstallResult.CODE_PORT_CLOSED.equals(fail.code)) {
+            return I18n.resourceString(c, R.string.update_adb_fail_port_closed);
+        }
+        if (LocalAdb.AdbInstallResult.CODE_AUTH_REQUIRED.equals(fail.code)) {
+            return I18n.resourceString(c, R.string.update_adb_fail_auth_required);
+        }
+        if (LocalAdb.AdbInstallResult.CODE_WIFI_UNAVAILABLE.equals(fail.code)) {
+            return I18n.resourceString(c, R.string.update_adb_fail_wifi_unavailable);
+        }
+        if (LocalAdb.AdbInstallResult.CODE_BLOCKED.equals(fail.code)) {
+            return I18n.resourceString(c, R.string.update_adb_fail_blocked,
+                    fail.detail.isEmpty() ? "INSTALL_FAILED_USER_RESTRICTED" : fail.detail);
+        }
+        return I18n.resourceString(c, R.string.update_adb_fail_generic,
+                fail.detail.isEmpty() ? "ADB error" : fail.detail);
+    }
+
+    private static void startManualInstallFallback(
+            Activity activity,
+            File apkFile,
+            String version,
+            LocalAdb.AdbInstallResult adbFailure) {
+        Activity host = activity;
+        if (host == null || host.isFinishing() || host.isDestroyed()) {
+            Activity fallbackAct = MainActivity.activeInstance;
+            if (fallbackAct != null && !fallbackAct.isFinishing() && !fallbackAct.isDestroyed()) {
+                host = fallbackAct;
+            }
+        }
+        if (host == null || host.isFinishing() || apkFile == null || !apkFile.exists()) return;
+        final Activity targetActivity = host;
+        activeInstallerActivityRef = new java.lang.ref.WeakReference<>(targetActivity);
+        activePendingApkFile = apkFile;
+        sessionFallbackTriggered = false;
+
+        boolean canInstall = canRequestPackageInstallsSafe(targetActivity);
+        showManualInstallDialog(targetActivity, apkFile, version, adbFailure, canInstall);
+
+        if (canInstall) {
+            if (adbFailure != null) {
+                Toast.makeText(targetActivity,
+                        I18n.resourceString(targetActivity, R.string.text_adb_install_failed_opening_package_insta),
+                        Toast.LENGTH_SHORT).show();
+            }
+            // Auto-launch the system installer on top of the fallback dialog so zero extra clicks are needed
+            // when the TV's installer works normally, while keeping the dialog underneath if it cancels or fails.
+            MAIN.postDelayed(() -> {
+                if (!targetActivity.isFinishing() && apkFile.exists()) {
+                    launchSystemInstallerIntent(targetActivity, apkFile, true);
+                }
+            }, 220L);
+        }
+    }
+
+    private static void showManualInstallDialog(
+            Activity activity,
+            File apkFile,
+            String version,
+            LocalAdb.AdbInstallResult adbFailure,
+            boolean initialCanInstall) {
+        if (activity == null || activity.isFinishing()) return;
+        try {
+            if (activeManualDialogRef != null) {
+                android.app.Dialog prev = activeManualDialogRef.get();
+                if (prev != null && prev.isShowing()) {
+                    prev.dismiss();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+
+        android.app.Dialog dlg = new android.app.Dialog(activity);
+        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        if (dlg.getWindow() != null) {
+            dlg.getWindow().setBackgroundDrawable(
+                    new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        }
+
+        float d = activity.getResources().getDisplayMetrics().density;
+        android.widget.LinearLayout card = new android.widget.LinearLayout(activity);
+        card.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int padH = Math.round(28 * d);
+        int padV = Math.round(24 * d);
+        card.setPaddingRelative(padH, padV, padH, padV);
+        android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
+        cardBg.setColor(0xF2181A22);
+        cardBg.setCornerRadius(22f * d);
+        cardBg.setStroke(Math.max(1, Math.round(1.2f * d)), 0x38FFFFFF);
+        card.setBackground(cardBg);
+
+        android.widget.TextView titleTv = new android.widget.TextView(activity);
+        titleTv.setText(adbFailure != null
+                ? I18n.resourceString(activity, R.string.update_adb_failed_title, version)
+                : I18n.resourceString(activity, R.string.update_manual_title, version));
+        titleTv.setTextColor(0xFFFFFFFF);
+        titleTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 20);
+        titleTv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+        card.addView(titleTv);
+
+        android.widget.TextView msgTv = new android.widget.TextView(activity);
+        msgTv.setTextColor(0xCCFFFFFF);
+        msgTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
+        msgTv.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+        msgTv.setLineSpacing(0f, 1.2f);
+        android.widget.LinearLayout.LayoutParams msgLp = new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        msgLp.topMargin = Math.round(12 * d);
+        msgLp.bottomMargin = Math.round(14 * d);
+        card.addView(msgTv, msgLp);
+
+        android.widget.TextView statusTv = new android.widget.TextView(activity);
+        statusTv.setTextColor(0xFFFFD166);
+        statusTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
+        statusTv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        statusTv.setLineSpacing(0f, 1.15f);
+        statusTv.setVisibility(android.view.View.GONE);
+        android.widget.LinearLayout.LayoutParams statusLp = new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        statusLp.bottomMargin = Math.round(16 * d);
+        card.addView(statusTv, statusLp);
+        activeManualStatusTvRef = new java.lang.ref.WeakReference<>(statusTv);
+
+        android.widget.LinearLayout btnRow = new android.widget.LinearLayout(activity);
+        btnRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        btnRow.setGravity(android.view.Gravity.END);
+        card.addView(btnRow, new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final String friendlyPath = formatFriendlyApkPath(apkFile);
+        final boolean[] lastCanInstall = new boolean[]{initialCanInstall};
+
+        final Runnable refreshContent = () -> {
+            boolean canInst = canRequestPackageInstallsSafe(activity);
+            StringBuilder body = new StringBuilder();
+            if (adbFailure != null) {
+                body.append(formatAdbFailureMessage(activity, adbFailure)).append("\n\n");
+            }
+            if (!canInst) {
+                body.append(I18n.resourceString(activity, R.string.update_manual_perm_needed)).append("\n\n");
+            }
+            body.append(I18n.resourceString(activity, R.string.update_manual_saved_apk, friendlyPath))
+                    .append("\n\n")
+                    .append(I18n.resourceString(activity, R.string.update_manual_file_hint));
+            msgTv.setText(body.toString());
+
+            btnRow.removeAllViews();
+            android.widget.TextView focusTarget;
+            if (!canInst) {
+                android.widget.TextView closeBtn = createDialogActionButton(
+                        activity,
+                        I18n.resourceString(activity, R.string.text_close),
+                        false,
+                        dlg::dismiss);
+                android.widget.LinearLayout.LayoutParams cLp = new android.widget.LinearLayout.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+                cLp.setMarginEnd(Math.round(10 * d));
+                btnRow.addView(closeBtn, cLp);
+
+                android.widget.TextView tryBtn = createDialogActionButton(
+                        activity,
+                        I18n.resourceString(activity, R.string.update_manual_btn_install),
+                        false,
+                        () -> launchSystemInstallerIntent(activity, apkFile, true));
+                android.widget.LinearLayout.LayoutParams tLp = new android.widget.LinearLayout.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+                tLp.setMarginEnd(Math.round(10 * d));
+                btnRow.addView(tryBtn, tLp);
+
+                android.widget.TextView allowBtn = createDialogActionButton(
+                        activity,
+                        I18n.resourceString(activity, R.string.update_manual_btn_allow_unknown),
+                        true,
+                        () -> openUnknownAppsSettings(activity));
+                btnRow.addView(allowBtn);
+                focusTarget = allowBtn;
+            } else {
+                android.widget.TextView closeBtn = createDialogActionButton(
+                        activity,
+                        I18n.resourceString(activity, R.string.text_close),
+                        false,
+                        dlg::dismiss);
+                android.widget.LinearLayout.LayoutParams cLp = new android.widget.LinearLayout.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+                cLp.setMarginEnd(Math.round(10 * d));
+                btnRow.addView(closeBtn, cLp);
+
+                android.widget.TextView altBtn = createDialogActionButton(
+                        activity,
+                        I18n.resourceString(activity, R.string.update_manual_btn_alt_installer),
+                        false,
+                        () -> {
+                            sessionFallbackTriggered = false;
+                            launchPackageInstallerSessionAsync(activity, apkFile);
+                        });
+                android.widget.LinearLayout.LayoutParams aLp = new android.widget.LinearLayout.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+                aLp.setMarginEnd(Math.round(10 * d));
+                btnRow.addView(altBtn, aLp);
+
+                android.widget.TextView installBtn = createDialogActionButton(
+                        activity,
+                        I18n.resourceString(activity, R.string.update_manual_btn_install),
+                        true,
+                        () -> {
+                            sessionFallbackTriggered = false;
+                            launchSystemInstallerIntent(activity, apkFile, true);
+                        });
+                btnRow.addView(installBtn);
+                focusTarget = installBtn;
+            }
+            focusTarget.post(focusTarget::requestFocus);
+        };
+        refreshContent.run();
+
+        android.widget.FrameLayout wrapper = new android.widget.FrameLayout(activity);
+        int screenW = activity.getResources().getDisplayMetrics().widthPixels;
+        int cardW = Math.min(Math.round(640 * d), Math.max(Math.round(480 * d), screenW - Math.round(64 * d)));
+        android.widget.FrameLayout.LayoutParams cardLp = new android.widget.FrameLayout.LayoutParams(
+                cardW,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.gravity = android.view.Gravity.CENTER;
+        wrapper.addView(card, cardLp);
+
+        dlg.setContentView(wrapper);
+        activeManualDialogRef = new java.lang.ref.WeakReference<>(dlg);
+        dlg.setOnShowListener(di -> {
+            try {
+                android.view.View decor = dlg.getWindow() != null ? dlg.getWindow().getDecorView() : null;
+                if (decor != null) {
+                    decor.getViewTreeObserver().addOnWindowFocusChangeListener(hasFocus -> {
+                        if (!hasFocus || activity.isFinishing() || !dlg.isShowing()) return;
+                        boolean nowCanInstall = canRequestPackageInstallsSafe(activity);
+                        if (!lastCanInstall[0] && nowCanInstall) {
+                            lastCanInstall[0] = true;
+                            refreshContent.run();
+                            MAIN.postDelayed(() -> {
+                                if (!activity.isFinishing() && apkFile.exists()) {
+                                    launchSystemInstallerIntent(activity, apkFile, true);
+                                }
+                            }, 180L);
+                        }
+                    });
+                }
+            } catch (Throwable ignored) {
+            }
+        });
+        dlg.show();
+    }
+
+    private static void updateManualDialogStatus(Context c, String errorDetail) {
+        if (c == null || errorDetail == null || errorDetail.trim().isEmpty()) return;
+        final String text = I18n.resourceString(c, R.string.update_manual_installer_failed, errorDetail.trim());
+        MAIN.post(() -> {
+            android.widget.TextView tv = activeManualStatusTvRef != null ? activeManualStatusTvRef.get() : null;
+            android.app.Dialog dlg = activeManualDialogRef != null ? activeManualDialogRef.get() : null;
+            if (tv != null && dlg != null && dlg.isShowing()) {
+                tv.setText(text);
+                tv.setVisibility(android.view.View.VISIBLE);
+            } else {
+                Toast.makeText(c.getApplicationContext(), text, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private static void openUnknownAppsSettings(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        Intent[] candidates = new Intent[]{
+                Build.VERSION.SDK_INT >= 26
+                        ? new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:" + activity.getPackageName()))
+                        : null,
+                Build.VERSION.SDK_INT >= 26
+                        ? new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)
+                        : null,
+                new Intent(Settings.ACTION_SECURITY_SETTINGS),
+                new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + activity.getPackageName()))
+        };
+        for (Intent intent : candidates) {
+            if (intent == null) continue;
+            try {
+                activity.startActivity(intent);
+                return;
+            } catch (Throwable ignored) {
+            }
+        }
+        Toast.makeText(activity,
+                I18n.resourceString(activity, R.string.text_please_allow_install_unknown_apps_for_tv),
+                Toast.LENGTH_LONG).show();
+    }
+
+    /**
+     * Primary manual installer: launches the TV's system PackageInstallerActivity via a read-only
+     * {@link UpdateFileProvider} content:// URI directly from the foreground Activity (never blocked
+     * by Android 10–14 Background Activity Launch restrictions). Automatically falls back to
+     * {@link #launchPackageInstallerSessionAsync(Activity, File)} if no Activity can handle the intent.
+     */
+    private static void launchSystemInstallerIntent(Activity activity, File apkFile, boolean fallbackToSessionOnError) {
+        if (activity == null || activity.isFinishing() || apkFile == null || !apkFile.exists()) return;
+        Uri contentUri = UpdateFileProvider.getUriForApk(apkFile);
+
+        // 1. Standard ACTION_VIEW with content:// URI + APK MIME type
+        try {
+            Intent viewIntent = new Intent(Intent.ACTION_VIEW);
+            viewIntent.setDataAndType(contentUri, UpdateFileProvider.APK_MIME);
+            viewIntent.setClipData(android.content.ClipData.newRawUri(null, contentUri));
+            viewIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            activity.startActivity(viewIntent);
+            return;
+        } catch (Throwable t) {
+            android.util.Log.w("tvOSLauncher", "ACTION_VIEW APK installer failed, trying ACTION_INSTALL_PACKAGE", t);
+        }
+
+        // 2. ACTION_INSTALL_PACKAGE with content:// URI
+        try {
+            @SuppressWarnings("deprecation")
+            Intent installIntent = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+            installIntent.setData(contentUri);
+            installIntent.setClipData(android.content.ClipData.newRawUri(null, contentUri));
+            installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            installIntent.putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true);
+            activity.startActivity(installIntent);
+            return;
+        } catch (Throwable t) {
+            android.util.Log.w("tvOSLauncher", "ACTION_INSTALL_PACKAGE failed", t);
+        }
+
+        // 3. Android 6 (API 23) file:// fallback
+        if (Build.VERSION.SDK_INT < 24) {
+            try {
+                Intent legacyIntent = new Intent(Intent.ACTION_VIEW);
+                legacyIntent.setDataAndType(Uri.fromFile(apkFile), UpdateFileProvider.APK_MIME);
+                activity.startActivity(legacyIntent);
+                return;
+            } catch (Throwable ignored) {
+            }
+        }
+
+        if (fallbackToSessionOnError) {
+            sessionFallbackTriggered = true;
+            launchPackageInstallerSessionAsync(activity, apkFile);
+        } else {
+            updateManualDialogStatus(activity, I18n.resourceString(activity, R.string.text_could_not_start_installer));
+        }
+    }
+
+    /**
+     * Secondary / alternate manual installer: streams the APK into an Android {@link PackageInstaller.Session}
+     * on a background thread (never blocking UI) and commits it to {@link InstallStatusReceiver}, which
+     * launches the user confirmation prompt from the foreground Activity to bypass Android 10–14 BAL limits.
+     */
+    private static void launchPackageInstallerSessionAsync(Activity activity, File apkFile) {
+        if (activity == null || activity.isFinishing() || apkFile == null || !apkFile.exists()) return;
+        if (Build.VERSION.SDK_INT >= 26 && !canRequestPackageInstallsSafe(activity)) {
+            openUnknownAppsSettings(activity);
+            return;
+        }
+        activeInstallerActivityRef = new java.lang.ref.WeakReference<>(activity);
+        activePendingApkFile = apkFile;
+        final Context appCtx = activity.getApplicationContext();
+
+        new Thread(() -> {
+            PackageInstaller.Session session = null;
+            int sessionId = -1;
+            try {
+                PackageInstaller pi = appCtx.getPackageManager().getPackageInstaller();
+                PackageInstaller.SessionParams params =
+                        new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                params.setAppPackageName(appCtx.getPackageName());
+                if (Build.VERSION.SDK_INT >= 31) {
+                    params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_UNSPECIFIED);
+                }
+                sessionId = pi.createSession(params);
+                session = pi.openSession(sessionId);
                 try (OutputStream out = session.openWrite("tvos-update.apk", 0, apkFile.length());
                      FileInputStream in = new FileInputStream(apkFile)) {
                     byte[] buf = new byte[32768];
@@ -835,19 +1256,36 @@ public final class AppUpdater {
                     }
                     session.fsync(out);
                 }
-                Intent callbackIntent = new Intent(activity, InstallStatusReceiver.class);
+                Intent callbackIntent = new Intent(appCtx, InstallStatusReceiver.class);
+                callbackIntent.setAction(ACTION_INSTALL_STATUS);
                 int flags = PendingIntent.FLAG_UPDATE_CURRENT;
                 if (Build.VERSION.SDK_INT >= 31) {
                     flags |= PendingIntent.FLAG_MUTABLE;
                 }
-                PendingIntent piCallback = PendingIntent.getBroadcast(activity, sessionId, callbackIntent, flags);
+                PendingIntent piCallback = PendingIntent.getBroadcast(appCtx, sessionId, callbackIntent, flags);
                 session.commit(piCallback.getIntentSender());
+            } catch (Throwable t) {
+                android.util.Log.w("tvOSLauncher", "PackageInstaller session failed", t);
+                if (session != null) {
+                    try { session.abandon(); } catch (Throwable ignored) { }
+                }
+                String err = t.getMessage() != null && !t.getMessage().trim().isEmpty()
+                        ? t.getMessage().trim() : t.getClass().getSimpleName();
+                updateManualDialogStatus(appCtx, err);
+                if (!sessionFallbackTriggered) {
+                    sessionFallbackTriggered = true;
+                    MAIN.post(() -> {
+                        if (!activity.isFinishing() && apkFile.exists()) {
+                            launchSystemInstallerIntent(activity, apkFile, false);
+                        }
+                    });
+                }
+            } finally {
+                if (session != null) {
+                    try { session.close(); } catch (Throwable ignored) { }
+                }
             }
-        } catch (Throwable t) {
-            Toast.makeText(activity,
-                    I18n.resourceString(activity, R.string.text_could_not_start_installer),
-                    Toast.LENGTH_SHORT).show();
-        }
+        }, "pkg-installer-session").start();
     }
 
     /**
@@ -899,11 +1337,25 @@ public final class AppUpdater {
         return true;
     }
 
+    private static String statusNameForCode(int status) {
+        switch (status) {
+            case PackageInstaller.STATUS_FAILURE_BLOCKED: return "INSTALL_FAILED_BLOCKED";
+            case PackageInstaller.STATUS_FAILURE_CONFLICT: return "INSTALL_FAILED_CONFLICT";
+            case PackageInstaller.STATUS_FAILURE_INCOMPATIBLE: return "INSTALL_FAILED_INCOMPATIBLE";
+            case PackageInstaller.STATUS_FAILURE_INVALID: return "INSTALL_FAILED_INVALID";
+            case PackageInstaller.STATUS_FAILURE_STORAGE: return "INSTALL_FAILED_STORAGE";
+            default: return "INSTALL_FAILED (" + status + ")";
+        }
+    }
+
     /**
-     * Receives PackageInstaller status callbacks and launches the user confirmation prompt if required.
+     * Receives PackageInstaller status callbacks, launches user confirmation from the live foreground
+     * Activity when possible (avoiding Android 10–14 BAL blocks), and automatically falls back to
+     * {@link UpdateFileProvider} intent install on session failure.
      */
     public static final class InstallStatusReceiver extends BroadcastReceiver {
         @Override
+        @SuppressWarnings("deprecation")
         public void onReceive(Context context, Intent intent) {
             if (intent == null) return;
             if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
@@ -917,19 +1369,64 @@ public final class AppUpdater {
                 return;
             }
             int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -1);
+            Activity liveAct = activeInstallerActivityRef != null ? activeInstallerActivityRef.get() : null;
+            if (liveAct != null && liveAct.isFinishing()) {
+                liveAct = null;
+            }
             if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
                 Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+                boolean started = false;
                 if (confirm != null) {
-                    confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    try {
-                        context.startActivity(confirm);
-                    } catch (Throwable ignored) {
+                    // 1. Prefer starting from the live foreground Activity (bypasses Android 10-14 BAL limits)
+                    if (liveAct != null) {
+                        try {
+                            liveAct.startActivity(confirm);
+                            started = true;
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    // 2. Fallback to receiver context with NEW_TASK
+                    if (!started) {
+                        try {
+                            confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            context.startActivity(confirm);
+                            started = true;
+                        } catch (Throwable t) {
+                            android.util.Log.w("tvOSLauncher", "Failed to launch PackageInstaller confirmation", t);
+                        }
                     }
                 }
+                if (!started && liveAct != null && activePendingApkFile != null && activePendingApkFile.exists()
+                        && !sessionFallbackTriggered) {
+                    sessionFallbackTriggered = true;
+                    final Activity act = liveAct;
+                    final File apk = activePendingApkFile;
+                    MAIN.post(() -> launchSystemInstallerIntent(act, apk, false));
+                }
             } else if (status == PackageInstaller.STATUS_SUCCESS) {
-                Toast.makeText(context,
-                        I18n.resourceString(context, R.string.text_update_installed),
-                        Toast.LENGTH_SHORT).show();
+                MAIN.post(() -> {
+                    try {
+                        android.app.Dialog dlg = activeManualDialogRef != null ? activeManualDialogRef.get() : null;
+                        if (dlg != null && dlg.isShowing()) dlg.dismiss();
+                    } catch (Throwable ignored) {
+                    }
+                    Toast.makeText(context.getApplicationContext(),
+                            I18n.resourceString(context, R.string.text_update_installed),
+                            Toast.LENGTH_SHORT).show();
+                });
+            } else if (status == PackageInstaller.STATUS_FAILURE_ABORTED) {
+                // User pressed Cancel on the system install prompt; keep the fallback dialog ready underneath.
+            } else if (status != -1) {
+                String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+                String detail = (msg != null && !msg.trim().isEmpty()) ? msg.trim() : statusNameForCode(status);
+                android.util.Log.w("tvOSLauncher", "PackageInstaller session error (" + status + "): " + detail);
+                updateManualDialogStatus(context, detail);
+                if (!sessionFallbackTriggered && liveAct != null && activePendingApkFile != null && activePendingApkFile.exists()) {
+                    sessionFallbackTriggered = true;
+                    final Activity act = liveAct;
+                    final File apk = activePendingApkFile;
+                    MAIN.post(() -> launchSystemInstallerIntent(act, apk, false));
+                }
             }
         }
     }

@@ -33,9 +33,8 @@ final class Profiles {
     static String switchLabel(Context c, String name) {
         String label = String.valueOf(name);
         if (label.isEmpty()) return I18n.resourceString(c, R.string.profile_switch_to_empty);
-        // The legacy dictionary matched this complete phrase before translating profile names.
         if (label.equals("Manual Setup")) return I18n.resourceString(c, R.string.profile_switch_to_manual_setup);
-        if (I18n.LANG_HE.equals(I18n.getLang(c))) label = I18nHe.translate(c, label);
+        label = I18n.profileName(c, label);
         return I18n.resourceString(c, R.string.profile_switch_to, label);
     }
 

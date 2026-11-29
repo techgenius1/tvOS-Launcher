@@ -56,9 +56,9 @@ final class Clicks {
                         }
                     }
                 });
-                soundNavigate = loadAssetSound(app, "sounds/Navigate.wav");
-                soundClick = loadAssetSound(app, "sounds/Click.wav");
-                soundBack = loadAssetSound(app, "sounds/Back.wav");
+                soundNavigate = loadAssetSound(app, "sounds/Navigate.ogg");
+                soundClick = loadAssetSound(app, "sounds/Click.ogg");
+                soundBack = loadAssetSound(app, "sounds/Back.ogg");
             } catch (Throwable ignored) {
             }
         }

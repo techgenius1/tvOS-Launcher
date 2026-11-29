@@ -54,8 +54,10 @@ public final class ControlPanelOverlay {
     private static WindowManager activeWm;
     private static FrameLayout activeRoot;
     private static List<View> activeCells = new ArrayList<>();
-    private static View memBarFill;
-    private static android.graphics.Bitmap cachedSceneBlur;
+    private static Runnable activeMemoryRefresher;
+    private static String overlayForegroundPkg;
+    private static final java.util.concurrent.ExecutorService SCREENSHOT_EXEC =
+            Ui.newIdlePool(1, 15L, "cp-shot");
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     public interface Status {
@@ -86,6 +88,7 @@ public final class ControlPanelOverlay {
         if (isShowing()) {
             dismiss();
         }
+        SearchOverlayActivity.dismissActive();
         if (MainActivity.activeInstance != null && MainActivity.activeInstance.resumed) {
             MainActivity.activeInstance.runOnUiThread(() -> MainActivity.activeInstance.showControlCenter());
             return;
@@ -114,10 +117,12 @@ public final class ControlPanelOverlay {
             activeRoot = null;
             activeWm = null;
             activeCells.clear();
-            memBarFill = null;
+            activeMemoryRefresher = null;
+            overlayForegroundPkg = null;
             try {
                 wm.removeViewImmediate(root);
             } catch (Exception ignored) { }
+            MainActivity.releaseOverlayTreeResources(root);
         }
     }
 
@@ -164,7 +169,7 @@ public final class ControlPanelOverlay {
         try {
             svc.takeScreenshot(
                     android.view.Display.DEFAULT_DISPLAY,
-                    java.util.concurrent.Executors.newSingleThreadExecutor(),
+                    SCREENSHOT_EXEC,
                     new android.accessibilityservice.AccessibilityService.TakeScreenshotCallback() {
                         @Override
                         public void onSuccess(android.accessibilityservice.AccessibilityService.ScreenshotResult res) {
@@ -209,6 +214,15 @@ public final class ControlPanelOverlay {
     private static void showWindowOverlay(Context svcCtx) {
         WindowManager wm = (WindowManager) svcCtx.getSystemService(Context.WINDOW_SERVICE);
         if (wm == null) return;
+
+        // Snapshot the underlying foreground app BEFORE our overlay window attaches
+        String liveTop = PowerService.getTopApplicationWindowPackage(svcCtx);
+        String selfPkg = svcCtx.getPackageName();
+        if (!liveTop.isEmpty()) {
+            overlayForegroundPkg = selfPkg.equals(liveTop) ? null : liveTop;
+        } else {
+            overlayForegroundPkg = getProtectedForegroundAppFromSystem(svcCtx);
+        }
 
         Point screen = Ui.screen(svcCtx);
         int screenW = screen.x, screenH = screen.y;
@@ -301,10 +315,9 @@ public final class ControlPanelOverlay {
                     showSettingsGearPopupOverlay(svcCtx);
                 },
                 () -> {
+                    android.graphics.Bitmap blurSnap = liveBlurHolder[0];
                     dismiss();
-                    if (!startExternal(svcCtx, new Intent(Intent.ACTION_ASSIST))) {
-                        startExternal(svcCtx, new Intent("android.search.action.GLOBAL_SEARCH"));
-                    }
+                    showSearchOverlay(svcCtx, null, blurSnap);
                 });
 
         FrameLayout.LayoutParams plp = (FrameLayout.LayoutParams) panel.getLayoutParams();
@@ -355,7 +368,10 @@ public final class ControlPanelOverlay {
                 && svcCtx instanceof android.accessibilityservice.AccessibilityService) {
             MAIN.postDelayed(revealNow, 85);
             captureLiveScreenBlurAsync((android.accessibilityservice.AccessibilityService) svcCtx, screenW, screenH, blurred -> {
-                if (activeRoot != layer) return;
+                if (activeRoot != layer) {
+                    if (blurred != null && !blurred.isRecycled()) blurred.recycle();
+                    return;
+                }
                 if (blurred != null && blurBg != null && !isMostlyBlack(blurred)) {
                     liveBlurHolder[0] = blurred;
                     blurBg.setBackgroundColor(Color.TRANSPARENT);
@@ -479,10 +495,8 @@ public final class ControlPanelOverlay {
             }, false));
         }
         if (isItemEnabled(c, ITEM_MEMORY)) {
-            capsules.add(new CapsuleSpec("memory", I18n.resourceString(c, R.string.text_memory), () -> memoryState(c), v -> {
-                dismissAll(c);
-                RecentAppsOverlay.show(c);
-            }, true));
+            capsules.add(new CapsuleSpec("memory", I18n.resourceString(c, R.string.widget_cleanup_title),
+                    () -> memoryState(c), null, true));
         }
         if (isItemEnabled(c, ITEM_DND)) {
             capsules.add(new CapsuleSpec("moon", I18n.resourceString(c, R.string.text_do_not_disturb),
@@ -528,11 +542,10 @@ public final class ControlPanelOverlay {
             int rowIdx = i / 2;
             int x = pad + colIdx * (col + gap);
             int y = pad + rowIdx * (cap + gap);
-            View tile = makeTile(c, panel, x, y, col, cap, unit, screenW, screenH, glassSource,
-                    cs.glyph, cs.title, cs.status, cs.click);
-            if (cs.isMemory) {
-                attachMemoryBar(c, tile, unit);
-            }
+            View tile = cs.isMemory
+                    ? makeMemoryRingTile(c, panel, x, y, col, cap, unit, screenW, screenH, glassSource)
+                    : makeTile(c, panel, x, y, col, cap, unit, screenW, screenH, glassSource,
+                            cs.glyph, cs.title, cs.status, cs.click);
             outCells.add(tile);
         }
 
@@ -552,13 +565,22 @@ public final class ControlPanelOverlay {
             // Never allow a completely empty panel; keep Settings accessible
             enabledSmallIdx.add(2);
         }
-        for (int sIdx = 0; sIdx < enabledSmallIdx.size(); sIdx++) {
-            int i = enabledSmallIdx.get(sIdx);
-            final Runnable act = actions[i];
-            outCells.add(makeTile(c, panel, pad + sIdx * (small + gap), pad + y4, small, small, unit, screenW, screenH, glassSource,
-                    icons[i], null, null, v -> {
-                        if (act != null) act.run();
-                    }));
+        int smallCount = enabledSmallIdx.size();
+        if (smallCount > 0) {
+            int totalGaps = Math.max(0, smallCount - 1) * gap;
+            int btnW = (w - totalGaps) / smallCount;
+            int rem = (w - totalGaps) - btnW * smallCount;
+            int curX = pad;
+            for (int sIdx = 0; sIdx < smallCount; sIdx++) {
+                int i = enabledSmallIdx.get(sIdx);
+                int thisW = btnW + (sIdx < rem ? 1 : 0);
+                final Runnable act = actions[i];
+                outCells.add(makeTile(c, panel, curX, pad + y4, thisW, small, unit, screenW, screenH, glassSource,
+                        icons[i], null, null, v -> {
+                            if (act != null) act.run();
+                        }));
+                curX += thisW + gap;
+            }
         }
 
         int totalH = !enabledSmallIdx.isEmpty()
@@ -953,11 +975,6 @@ public final class ControlPanelOverlay {
             if (subRef != null) {
                 subRef.setTextColor(has ? 0xB3111114 : 0xD9FFFFFF);
             }
-            if (memBarFill != null && memBarFill.getParent() != null
-                    && v == ((View) memBarFill.getParent()).getParent().getParent()) {
-                ((GradientDrawable) ((View) memBarFill.getParent()).getBackground()).setColor(has ? 0x33111114 : 0x40FFFFFF);
-                ((GradientDrawable) memBarFill.getBackground()).setColor(has ? 0xFF111114 : (memoryUsed(c) > 0.85f ? 0xFFFF9F0A : Color.WHITE));
-            }
             v.animate().scaleX(has ? 1.05f : 1f).scaleY(has ? 1.05f : 1f)
                     .setDuration(180).setInterpolator(MainActivity.LIFT).start();
         });
@@ -1067,69 +1084,485 @@ public final class ControlPanelOverlay {
     }
 
     public static String memoryState(Context c) {
-        return Math.round(memoryUsed(c) * 100) + I18n.resourceString(c, R.string.text_used_recent_apps);
+        ActivityManager am = c.getSystemService(ActivityManager.class);
+        if (am == null) return "";
+        ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+        am.getMemoryInfo(mi);
+        long total = Math.max(1L, mi.totalMem);
+        long avail = Math.max(0L, Math.min(total, mi.availMem));
+        long used = Math.max(0L, total - avail);
+        return I18n.resourceString(c, R.string.widget_cleanup_used_of,
+                formatRamBytes(used), formatRamBytes(total));
     }
 
-    private static void attachMemoryBar(Context c, View tile, float unit) {
-        if (!(tile instanceof LinearLayout) || ((LinearLayout) tile).getChildCount() < 2) return;
-        View texts = ((LinearLayout) tile).getChildAt(1);
-        if (!(texts instanceof LinearLayout)) return;
-        FrameLayout track = new FrameLayout(c);
-        GradientDrawable tb = new GradientDrawable();
-        tb.setCornerRadius(dp(unit, 2));
-        tb.setColor(0x40FFFFFF);
-        track.setBackground(tb);
-        memBarFill = new View(c);
-        GradientDrawable fb = new GradientDrawable();
-        fb.setCornerRadius(dp(unit, 2));
-        fb.setColor(Color.WHITE);
-        memBarFill.setBackground(fb);
-        track.addView(memBarFill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(unit, 78), dp(unit, 4));
-        lp.topMargin = dp(unit, 4);
-        ((LinearLayout) texts).addView(track, lp);
-        track.post(() -> updateMemoryBar(c));
+    private static String formatRamBytes(long bytes) {
+        if (bytes < 0L) bytes = 0L;
+        if (bytes >= 1024L * 1024L * 1024L) {
+            return String.format(java.util.Locale.US, "%.1f GB", bytes / 1073741824.0);
+        }
+        return (bytes / (1024L * 1024L)) + " MB";
     }
 
-    private static void updateMemoryBar(Context c) {
-        if (memBarFill == null || memBarFill.getParent() == null) return;
-        View track = (View) memBarFill.getParent();
-        float used = memoryUsed(c);
-        ViewGroup.LayoutParams lp = memBarFill.getLayoutParams();
-        lp.width = Math.round(track.getWidth() * used);
-        memBarFill.setLayoutParams(lp);
-        ((GradientDrawable) memBarFill.getBackground()).setColor(used > 0.85f ? 0xFFFF9F0A : Color.WHITE);
+    private static boolean isProtectedSystemPackage(String pkg, String selfPkg) {
+        if (pkg == null || pkg.isEmpty() || pkg.equals(selfPkg)) return true;
+        if (PowerService.isTransientOverlayOrIme(pkg)) return true;
+        return "com.google.android.gms".equals(pkg)
+                || "com.google.android.gsf".equals(pkg)
+                || pkg.startsWith("com.android.providers.");
+    }
+
+    /**
+     * Identifies the external foreground app running underneath the system-wide Control Panel
+     * overlay so memory cleanup does NOT stop the app the user is currently using.
+     * Returns {@code null} when the user is on our own launcher / settings screen.
+     */
+    public static String getProtectedForegroundApp(Context c) {
+        if (c == null) return null;
+        if (MainActivity.activeInstance != null && MainActivity.activeInstance.resumed) {
+            return null;
+        }
+        String selfPkg = c.getPackageName();
+        String liveTop = PowerService.getTopApplicationWindowPackage(c);
+        if (!liveTop.isEmpty()) {
+            return selfPkg.equals(liveTop) ? null : liveTop;
+        }
+        if (overlayForegroundPkg != null && !overlayForegroundPkg.isEmpty() && !selfPkg.equals(overlayForegroundPkg)) {
+            return overlayForegroundPkg;
+        }
+        return getProtectedForegroundAppFromSystem(c);
+    }
+
+    private static String getProtectedForegroundAppFromSystem(Context c) {
+        if (c == null) return null;
+        String selfPkg = c.getPackageName();
+        String psFg = PowerService.lastForegroundAppPackage;
+        if (psFg != null && !psFg.isEmpty() && !PowerService.isTransientOverlayOrIme(psFg)) {
+            return selfPkg.equals(psFg) ? null : psFg;
+        }
+        try {
+            android.app.usage.UsageStatsManager usm =
+                    (android.app.usage.UsageStatsManager) c.getSystemService(Context.USAGE_STATS_SERVICE);
+            if (usm != null) {
+                long now = System.currentTimeMillis();
+                android.app.usage.UsageEvents events = usm.queryEvents(now - 600000L, now);
+                if (events != null) {
+                    android.app.usage.UsageEvents.Event ev = new android.app.usage.UsageEvents.Event();
+                    String latestPkg = null;
+                    long latestTs = 0L;
+                    while (events.hasNextEvent()) {
+                        events.getNextEvent(ev);
+                        int t = ev.getEventType();
+                        if (t == android.app.usage.UsageEvents.Event.MOVE_TO_FOREGROUND
+                                || (android.os.Build.VERSION.SDK_INT >= 29
+                                    && t == android.app.usage.UsageEvents.Event.ACTIVITY_RESUMED)) {
+                            String p = ev.getPackageName();
+                            if (p != null && !PowerService.isTransientOverlayOrIme(p) && ev.getTimeStamp() >= latestTs) {
+                                latestTs = ev.getTimeStamp();
+                                latestPkg = p;
+                            }
+                        }
+                    }
+                    if (latestPkg != null) {
+                        return selfPkg.equals(latestPkg) ? null : latestPkg;
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
+        try {
+            ActivityManager am = c.getSystemService(ActivityManager.class);
+            if (am != null) {
+                List<ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
+                if (procs != null) {
+                    for (ActivityManager.RunningAppProcessInfo proc : procs) {
+                        if (proc == null || proc.pkgList == null) continue;
+                        if (proc.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+                            for (String p : proc.pkgList) {
+                                if (!selfPkg.equals(p) && !PowerService.isTransientOverlayOrIme(p)) {
+                                    return p;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
+        if (isShowing()) {
+            String ext = PowerService.lastExternalForegroundPackage;
+            if (ext != null && !ext.isEmpty() && !selfPkg.equals(ext) && !PowerService.isTransientOverlayOrIme(ext)) {
+                return ext;
+            }
+        }
+        return null;
+    }
+
+    private static final class ControlRamRingView extends View {
+        private final android.graphics.Paint trackPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint arcPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint textPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.RectF arcRect = new android.graphics.RectF();
+        private float progress = 0f;
+        private boolean focusedLightBg = false;
+        private android.animation.ValueAnimator anim;
+
+        ControlRamRingView(Context c, float unit) {
+            super(c);
+            float stroke = Math.max(2f, unit * 3.6f);
+            trackPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            trackPaint.setStrokeWidth(stroke);
+
+            arcPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            arcPaint.setStrokeWidth(stroke);
+            arcPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+
+            textPaint.setTextAlign(android.graphics.Paint.Align.CENTER);
+            textPaint.setTypeface(Ui.font(c, "semibold"));
+            textPaint.setTextSize(android.util.TypedValue.applyDimension(
+                    android.util.TypedValue.COMPLEX_UNIT_SP, 9.5f, c.getResources().getDisplayMetrics()));
+            updateColors();
+        }
+
+        void setFocusedLightBg(boolean focused) {
+            if (focusedLightBg == focused) return;
+            focusedLightBg = focused;
+            updateColors();
+            invalidate();
+        }
+
+        void setProgress(float target, boolean animate) {
+            final float clamped = Math.max(0f, Math.min(1f, target));
+            if (Math.abs(clamped - progress) < 0.005f) {
+                return;
+            }
+            if (anim != null) {
+                anim.cancel();
+                anim = null;
+            }
+            if (!animate) {
+                progress = clamped;
+                updateColors();
+                invalidate();
+                return;
+            }
+            anim = android.animation.ValueAnimator.ofFloat(progress, clamped);
+            anim.setDuration(420L);
+            anim.addUpdateListener(a -> {
+                progress = (Float) a.getAnimatedValue();
+                updateColors();
+                invalidate();
+            });
+            anim.start();
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (anim != null) {
+                anim.cancel();
+                anim = null;
+            }
+        }
+
+        private void updateColors() {
+            trackPaint.setColor(focusedLightBg ? 0x26111114 : 0x35FFFFFF);
+            textPaint.setColor(focusedLightBg ? 0xFF111114 : Color.WHITE);
+            if (progress > 0.85f) {
+                arcPaint.setColor(focusedLightBg ? 0xFFDC2626 : 0xFFF87171);
+            } else if (progress > 0.70f) {
+                arcPaint.setColor(focusedLightBg ? 0xFFD97706 : 0xFFFBBF24);
+            } else {
+                arcPaint.setColor(focusedLightBg ? 0xFF059669 : 0xFF34D399);
+            }
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas canvas) {
+            super.onDraw(canvas);
+            int w = getWidth();
+            int h = getHeight();
+            if (w <= 0 || h <= 0) return;
+            float pad = trackPaint.getStrokeWidth() * 0.65f + 1f;
+            float size = Math.min(w, h) - pad * 2f;
+            float left = (w - size) * 0.5f;
+            float top = (h - size) * 0.5f;
+            arcRect.set(left, top, left + size, top + size);
+            canvas.drawOval(arcRect, trackPaint);
+            canvas.drawArc(arcRect, -90f, Math.max(6f, 360f * progress), false, arcPaint);
+            String pct = Math.round(progress * 100f) + "%";
+            android.graphics.Paint.FontMetrics fm = textPaint.getFontMetrics();
+            float textY = h * 0.5f - (fm.ascent + fm.descent) * 0.5f;
+            canvas.drawText(pct, w * 0.5f, textY, textPaint);
+        }
+    }
+
+    /**
+     * Circular RAM gauge tile matching the Home RAM Cleanup widget:
+     * short tap cleans RAM right in place; long-press (Hold OK) opens Recent Apps.
+     */
+    private static View makeMemoryRingTile(
+            final Context c,
+            FrameLayout panel,
+            int x,
+            int y,
+            int w,
+            int h,
+            float unit,
+            int screenW,
+            int screenH,
+            MainActivity.LiquidGlass.Backdrop glassSource) {
+
+        float radius = h / 2f;
+        final android.graphics.drawable.Drawable idleBg =
+                createControlTileBg(c, radius, unit, glassSource, screenW, screenH);
+
+        LinearLayout t = new LinearLayout(c);
+        t.setOrientation(LinearLayout.HORIZONTAL);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setBackground(idleBg);
+        t.setFocusable(true);
+        t.setClickable(true);
+        t.setLongClickable(true);
+        t.setPadding(dp(unit, 10), 0, dp(unit, 12), 0);
+
+        final ControlRamRingView ring = new ControlRamRingView(c, unit);
+        int ringSize = dp(unit, 36);
+        t.addView(ring, new LinearLayout.LayoutParams(ringSize, ringSize));
+
+        LinearLayout texts = new LinearLayout(c);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setGravity(Gravity.START);
+
+        final TextView titleTv = new TextView(c);
+        Ui.textSize(titleTv, 12f);
+        titleTv.setTypeface(Ui.font(c, "semibold"));
+        titleTv.setTextColor(Color.WHITE);
+        titleTv.setText(I18n.resourceString(c, R.string.text_memory));
+        titleTv.setSingleLine(true);
+        titleTv.setEllipsize(TextUtils.TruncateAt.END);
+        texts.addView(titleTv);
+
+        final TextView subTv = new TextView(c);
+        Ui.textSize(subTv, 10f);
+        subTv.setTypeface(Ui.font(c, "regular"));
+        subTv.setTextColor(0xD9FFFFFF);
+        subTv.setSingleLine(true);
+        subTv.setEllipsize(TextUtils.TruncateAt.END);
+        texts.addView(subTv);
+
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = dp(unit, 8);
+        t.addView(texts, tlp);
+
+        GradientDrawable white = new GradientDrawable();
+        white.setCornerRadius(radius);
+        white.setColor(0xF7FFFFFF);
+
+        final boolean[] isCleaning = { false };
+        final long[] statusHighlightUntilMs = { 0L };
+
+        final Runnable applySubColor = () -> {
+            boolean focused = t.isFocused();
+            boolean highlighted = isCleaning[0] || System.currentTimeMillis() < statusHighlightUntilMs[0];
+            if (highlighted) {
+                subTv.setTextColor(focused ? 0xFF059669 : 0xFF34D399);
+            } else {
+                subTv.setTextColor(focused ? 0xB3111114 : 0xD9FFFFFF);
+            }
+        };
+
+        final boolean[] animateNextRefresh = { false };
+        final Runnable refreshMem = () -> {
+            boolean doAnim = animateNextRefresh[0];
+            animateNextRefresh[0] = false;
+            try {
+                float used = memoryUsed(c);
+                ring.setProgress(used, doAnim);
+                if (!isCleaning[0] && System.currentTimeMillis() >= statusHighlightUntilMs[0]) {
+                    String st = memoryState(c);
+                    if (!st.equals(subTv.getText().toString())) {
+                        subTv.setText(st);
+                    }
+                }
+                applySubColor.run();
+            } catch (Throwable ignored) { }
+        };
+
+        // Initial instant draw without animation
+        ring.setProgress(memoryUsed(c), false);
+        subTv.setText(memoryState(c));
+        activeMemoryRefresher = refreshMem;
+
+        final Runnable periodicTick = new Runnable() {
+            @Override
+            public void run() {
+                if (!t.isAttachedToWindow()) return;
+                if (!isCleaning[0]) {
+                    refreshMem.run();
+                }
+                MAIN.postDelayed(this, 3000L);
+            }
+        };
+        t.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View v) {
+                MAIN.removeCallbacks(periodicTick);
+                MAIN.postDelayed(periodicTick, 3000L);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View v) {
+                MAIN.removeCallbacks(periodicTick);
+                if (activeMemoryRefresher == refreshMem) {
+                    activeMemoryRefresher = null;
+                }
+            }
+        });
+
+        t.setOnFocusChangeListener((v, has) -> {
+            t.setBackground(has ? white : idleBg);
+            ring.setFocusedLightBg(has);
+            titleTv.setTextColor(has ? 0xFF111114 : Color.WHITE);
+            applySubColor.run();
+            v.animate().scaleX(has ? 1.05f : 1f).scaleY(has ? 1.05f : 1f)
+                    .setDuration(180).setInterpolator(MainActivity.LIFT).start();
+        });
+
+        // Short tap -> clean memory right in place (protecting active foreground app when in overlay)
+        t.setOnClickListener(v -> {
+            if (isCleaning[0]) return;
+            isCleaning[0] = true;
+            Clicks.select(c);
+            subTv.setText(I18n.resourceString(c, R.string.widget_cleanup_cleaning));
+            applySubColor.run();
+
+            cleanMemoryWithCallback(c, true, freedMb -> {
+                isCleaning[0] = false;
+                String msg = freedMb > 0L
+                        ? I18n.resourceString(c, R.string.widget_cleanup_freed_mb, (int) freedMb)
+                        : I18n.resourceString(c, R.string.widget_cleanup_optimized);
+                statusHighlightUntilMs[0] = System.currentTimeMillis() + 3500L;
+                subTv.setText(msg);
+                animateNextRefresh[0] = true;
+                refreshMem.run();
+                Toast.makeText(c.getApplicationContext(), msg, Toast.LENGTH_SHORT).show();
+                MAIN.postDelayed(refreshMem, 3600L);
+            });
+        });
+
+        // Hold OK (Long-press) -> open Recent Apps
+        t.setOnLongClickListener(v -> {
+            Clicks.select(c);
+            dismissAll(c);
+            RecentAppsOverlay.show(c);
+            return true;
+        });
+
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(w, h);
+        lp.leftMargin = x;
+        lp.topMargin = y;
+        panel.addView(t, lp);
+        return t;
+    }
+
+    public interface CleanCallback {
+        void onCleaned(long freedMb);
+    }
+
+    public static void cleanMemoryWithCallback(final Context c, final boolean protectForeground, final CleanCallback cb) {
+        final ActivityManager am = c.getSystemService(ActivityManager.class);
+        long availBefore = 0L;
+        if (am != null) {
+            ActivityManager.MemoryInfo miBefore = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(miBefore);
+            availBefore = miBefore.availMem;
+        }
+        final long beforeMem = availBefore;
+        final String selfPkg = c.getPackageName();
+        final String protectedFgPkg = protectForeground ? getProtectedForegroundApp(c) : null;
+
+        java.util.LinkedHashSet<String> targets = new java.util.LinkedHashSet<>();
+        for (String pkg : RecentAppsOverlay.getRecentPackagesForCleanup(c)) {
+            String trimmed = pkg != null ? pkg.trim() : "";
+            if (!isProtectedSystemPackage(trimmed, selfPkg)
+                    && !trimmed.equals(protectedFgPkg)
+                    && Suggestions.installed(c, trimmed)) {
+                targets.add(trimmed);
+            }
+        }
+        for (String p : c.getSharedPreferences("clean", Context.MODE_PRIVATE).getString("recent", "").split(",")) {
+            String trimmed = p.trim();
+            if (!isProtectedSystemPackage(trimmed, selfPkg)
+                    && !trimmed.equals(protectedFgPkg)
+                    && Suggestions.installed(c, trimmed)) {
+                targets.add(trimmed);
+            }
+        }
+        for (String p : c.getSharedPreferences("recents", Context.MODE_PRIVATE).getString("order", "").split(",")) {
+            String trimmed = p.trim();
+            if (!isProtectedSystemPackage(trimmed, selfPkg)
+                    && !trimmed.equals(protectedFgPkg)
+                    && Suggestions.installed(c, trimmed)) {
+                targets.add(trimmed);
+            }
+        }
+        if (am != null) {
+            try {
+                List<ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
+                if (procs != null) {
+                    for (ActivityManager.RunningAppProcessInfo proc : procs) {
+                        if (proc == null || proc.pkgList == null) continue;
+                        for (String pkg : proc.pkgList) {
+                            if (!isProtectedSystemPackage(pkg, selfPkg) && !pkg.equals(protectedFgPkg)) {
+                                targets.add(pkg);
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) { }
+            for (String pkg : targets) {
+                try {
+                    am.killBackgroundProcesses(pkg);
+                } catch (Throwable ignored) { }
+            }
+        }
+
+        List<String> targetList = new ArrayList<>(targets);
+        if (!targetList.isEmpty()) {
+            LocalAdb.forceStopPackagesAsync(c, targetList);
+        }
+        // Keep Recent Apps completely in sync with cleaned apps (preserving protected foreground app)
+        RecentAppsOverlay.markPackagesCleaned(c, targets, protectedFgPkg);
+
+        MAIN.postDelayed(() -> {
+            long freedMb = 0L;
+            if (am != null) {
+                ActivityManager.MemoryInfo miAfter = new ActivityManager.MemoryInfo();
+                am.getMemoryInfo(miAfter);
+                freedMb = Math.max(0L, (miAfter.availMem - beforeMem) / (1024L * 1024L));
+            }
+            if (MainActivity.activeInstance != null) {
+                try {
+                    MainActivity.activeInstance.updateMemoryBar();
+                } catch (Throwable ignored) { }
+            }
+            if (activeMemoryRefresher != null) {
+                activeMemoryRefresher.run();
+            }
+            try {
+                HomeDashboard.notifyMemoryCleaned();
+            } catch (Throwable ignored) { }
+            if (cb != null) {
+                cb.onCleaned(freedMb);
+            }
+        }, 650L);
     }
 
     public static void cleanMemory(Context c) {
-        ActivityManager am = c.getSystemService(ActivityManager.class);
-        List<String> apps = new ArrayList<>();
-        for (String p : c.getSharedPreferences("clean", Context.MODE_PRIVATE).getString("recent", "").split(",")) {
-            if (!p.isEmpty() && Suggestions.installed(c, p)) apps.add(p);
-        }
-        if (apps.isEmpty()) {
-            Toast.makeText(c, I18n.resourceString(c, R.string.text_no_apps_to_close), Toast.LENGTH_SHORT).show();
-            return;
-        }
-        ActivityManager.MemoryInfo miBefore = new ActivityManager.MemoryInfo();
-        am.getMemoryInfo(miBefore);
-        long before = miBefore.availMem;
-        for (String pkg : apps) {
-            try {
-                am.killBackgroundProcesses(pkg);
-            } catch (Exception ignored) { }
-        }
-        MAIN.postDelayed(() -> {
-            c.getSharedPreferences("clean", Context.MODE_PRIVATE).edit().remove("recent").apply();
-            ActivityManager.MemoryInfo miAfter = new ActivityManager.MemoryInfo();
-            am.getMemoryInfo(miAfter);
-            long freed = Math.max(0, miAfter.availMem - before) / (1024 * 1024);
-            updateMemoryBar(c);
-            Toast.makeText(c, I18n.resourceQuantityString(c, freed > 0
-                    ? R.plurals.message_closed_apps_freed : R.plurals.message_closed_apps,
-                    apps.size(), apps.size(), freed),
-                    Toast.LENGTH_SHORT).show();
-        }, 500);
+        cleanMemoryWithCallback(c, true, freedMb -> {
+            String msg = freedMb > 0L
+                    ? I18n.resourceString(c, R.string.widget_cleanup_freed_mb, (int) freedMb)
+                    : I18n.resourceString(c, R.string.widget_cleanup_optimized);
+            Toast.makeText(c.getApplicationContext(), msg, Toast.LENGTH_SHORT).show();
+        });
     }
 
     public static String dndState(Context c) {
@@ -1698,6 +2131,85 @@ public final class ControlPanelOverlay {
             return;
         }
         showInputsOverlay(c);
+    }
+
+    public static void showSearchOverlay(Context c) {
+        showSearchOverlay(c, null, null);
+    }
+
+    public static void showSearchOverlay(Context c, String query, android.graphics.Bitmap blur) {
+        if (c == null) return;
+        dismiss();
+        dismissInputsOverlay();
+        RecentAppsOverlay.dismiss();
+        if (MainActivity.activeInstance != null && MainActivity.activeInstance.resumed) {
+            final MainActivity main = MainActivity.activeInstance;
+            main.runOnUiThread(() -> main.showSearch(query));
+            return;
+        }
+        final Context appCtx = c.getApplicationContext();
+        final android.graphics.Bitmap validBlur = (blur != null && !blur.isRecycled()) ? blur : null;
+        if (validBlur == null
+                && PowerService.instance != null
+                && android.os.Build.VERSION.SDK_INT >= 30
+                && isBlurryBgMode(c)
+                && !isMediaPlaying(c)) {
+            Point sz = Ui.screen(PowerService.instance);
+            final boolean[] launched = {false};
+            final Runnable launchNow = () -> {
+                if (launched[0]) return;
+                launched[0] = true;
+                launchSearchOverlayActivity(appCtx, query, null);
+            };
+            MAIN.postDelayed(launchNow, 160);
+            captureLiveScreenBlurAsync(PowerService.instance, sz.x, sz.y, captured -> {
+                if (launched[0]) {
+                    if (captured != null) captured.recycle();
+                    return;
+                }
+                launched[0] = true;
+                MAIN.removeCallbacks(launchNow);
+                android.graphics.Bitmap usable = (captured != null && !isMostlyBlack(captured)) ? captured : null;
+                if (captured != null && usable == null) captured.recycle();
+                launchSearchOverlayActivity(appCtx, query, usable);
+            });
+            return;
+        }
+        launchSearchOverlayActivity(appCtx, query, validBlur);
+    }
+
+    private static void launchSearchOverlayActivity(Context c, String query, android.graphics.Bitmap blur) {
+        SearchOverlayActivity.pendingBackdropBlur = (blur != null && !blur.isRecycled()) ? blur : null;
+        Intent i = new Intent(c, SearchOverlayActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        if (query != null && !query.isEmpty()) i.putExtra("q", query);
+        try {
+            c.startActivity(i);
+        } catch (Throwable ignored) {
+            SearchOverlayActivity.pendingBackdropBlur = null;
+            Intent fallback = new Intent(c, MainActivity.class)
+                    .putExtra("panel", "search")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            if (query != null && !query.isEmpty()) fallback.putExtra("q", query);
+            try {
+                c.startActivity(fallback);
+            } catch (Throwable ignored2) { }
+        }
+    }
+
+    public static void toggleSearchOverlay(Context c) {
+        if (SearchOverlayActivity.isShowing()) {
+            SearchOverlayActivity.dismissActive();
+            return;
+        }
+        if (MainActivity.activeInstance != null
+                && MainActivity.activeInstance.resumed
+                && MainActivity.activeInstance.search != null) {
+            final MainActivity main = MainActivity.activeInstance;
+            main.runOnUiThread(main::closeSearch);
+            return;
+        }
+        showSearchOverlay(c);
     }
 
     public static void dismissInputsOverlay() {
