@@ -92,8 +92,8 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
   - **Secure Mode (Default & Recommended)**: Grants permissions once and immediately closes network ADB (`adb_enabled = 0`).
   - **Persistent ADB Mode**: Keeps network ADB open for runtime debloating, Recent Apps management, and silent background auto-updates.
 
-- **17 Supported Languages (Full RTL Support for Hebrew & Arabic)**
-  - Fully localized across **English, Turkish, Azerbaijani (Azərbaycan dili), Swedish, Hindi, Spanish, French, German, Italian, Russian, Portuguese, Brazilian Portuguese (Português do Brasil), Arabic, Japanese, Chinese, Korean (한국어), and Hebrew (עברית)** with right-to-left UI mirroring for both Hebrew and Arabic.
+- **Languages (Full RTL Support for Hebrew & Arabic)**
+  - Localized in **English, Turkish, Azerbaijani (Azərbaycan dili), Swedish, Hindi, Spanish, French, German, Italian, Russian, Polish, Portuguese, Brazilian Portuguese (Português do Brasil), Arabic, Japanese, Chinese, Korean (한국어), Hebrew (עברית), and Vietnamese (Tiếng Việt)** with right-to-left UI mirroring for both Hebrew and Arabic.
 
 - **Multi-User Profiles & Live Weather**
   - Up to 3 profiles, each with its own app order, hidden apps, and Continue Watching list, plus a free 5-day weather forecast via Open-Meteo, MET Norway, or wttr.in (no API key required).

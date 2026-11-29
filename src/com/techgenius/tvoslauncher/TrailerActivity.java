@@ -74,7 +74,7 @@ public final class TrailerActivity extends Activity {
         video.setOnCompletionListener(mp -> finish());
         video.setOnErrorListener((MediaPlayer mp, int what, int extra) -> {
             spinner.setVisibility(View.GONE);
-            message.setText(I18n.t(this, "cinema_trailer_error"));
+            message.setText(I18n.resourceString(this, R.string.cinema_trailer_error));
             message.setVisibility(View.VISIBLE);
             return true;
         });

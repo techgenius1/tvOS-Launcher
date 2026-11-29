@@ -252,7 +252,7 @@ Opened from the gear in Control Center. A main list opens a page per section (Ba
 Profiles, Top Shelf, Presentation, Inputs, Weather, Continue Watching, Home, Permissions, About, and
 the TV's own settings.
 
-**Language**: 15 languages, including Hebrew. In Hebrew, Settings, first-time setup, dialogs and the
+**Language**: Vietnamese is available alongside the other supported languages, including Hebrew. In Hebrew, Settings, first-time setup, dialogs and the
 Presentation web page are mirrored right to left; the Home screen keeps its layout (dock order, clock
 position) and shows Hebrew text right to left. The reading direction follows the in-app language,
 not the TV's system language.
