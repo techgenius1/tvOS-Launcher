@@ -221,7 +221,8 @@ public final class HomeDashboard {
         {"JP", "\uD83C\uDDEF\uD83C\uDDF5  日本 (Japan)", "ja", "JP:ja"},
         {"KR", "\uD83C\uDDF0\uD83C\uDDF7  대한민국 (South Korea)", "ko", "KR:ko"},
         {"TW", "\uD83C\uDDF9\uD83C\uDDFC  台灣 (Taiwan)", "zh-TW", "TW:zh-Hant"},
-        {"CN", "\uD83C\uDDE8\uD83C\uDDF3  中国 (China)", "zh-CN", "CN:zh-Hans"}
+        {"CN", "\uD83C\uDDE8\uD83C\uDDF3  中国 (China)", "zh-CN", "CN:zh-Hans"},
+        {"VN", "\uD83C\uDDFB\uD83C\uDDF3  Vi\u1ec7t Nam (Vietnam)", "vi", "VN:vi"}
     };
 
     private static final ExecutorService EXEC = Ui.newIdlePool(3, 20L, "dash-io");
@@ -2667,6 +2668,7 @@ public final class HomeDashboard {
 
     public static String getEffectiveNewsCountry(Context c) {
         if (isNewsCountryAuto(c)) {
+            if (I18n.LANG_VI.equals(I18n.getLang(c))) return "VN";
             return defaultCountryForUiLang(c);
         }
         return prefs(c).getString(KEY_NEWS_COUNTRY, "US").trim().toUpperCase(Locale.US);
