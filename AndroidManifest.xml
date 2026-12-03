@@ -105,7 +105,6 @@
             android:grantUriPermissions="true" />
         <service
             android:name=".PowerService"
-            android:directBootAware="true"
             android:exported="true"
             android:label="tvOS Launcher – Button Mapper &amp; Control Panel"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
