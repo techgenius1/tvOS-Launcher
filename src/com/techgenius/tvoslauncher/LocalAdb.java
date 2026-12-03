@@ -88,6 +88,13 @@ final class LocalAdb {
     private static volatile long lastRepairAttemptMs = 0L;
     private static final long KEEP_ALIVE_INTERVAL_MS = 60_000L;
     private static final long REPAIR_COOLDOWN_MS = 2_500L;
+    private static final long SERVICE_CONNECT_GRACE_MS = 15_000L;
+    private static final long SERVICE_RECONNECT_COOLDOWN_MS = 300_000L;
+    private static final int SERVICE_RECONNECT_MAX_ATTEMPTS = 3;
+    private static boolean serviceCheckScheduled = false;
+    private static boolean serviceReconnectInProgress = false;
+    private static int serviceReconnectAttempts = 0;
+    private static long lastServiceReconnectMs = 0L;
 
     private static final Runnable KEEP_ALIVE_TICK = new Runnable() {
         @Override
@@ -100,6 +107,7 @@ final class LocalAdb {
             try {
                 android.os.PowerManager pm = keepAliveAppCtx.getSystemService(android.os.PowerManager.class);
                 if (pm == null || pm.isInteractive()) {
+                    if (!serviceReconnectInProgress) restoreInterruptedServiceReconnect(keepAliveAppCtx);
                     checkAndRepairPermissionsIfNeeded(keepAliveAppCtx, false);
                 }
             } catch (Throwable ignored) {
@@ -370,6 +378,8 @@ final class LocalAdb {
             checkAndRepairPermissionsIfNeeded(c, true);
         } else {
             KEEP_ALIVE_HANDLER.removeCallbacks(KEEP_ALIVE_TICK);
+            KEEP_ALIVE_HANDLER.removeCallbacks(CHECK_DISCONNECTED_SERVICE);
+            serviceCheckScheduled = false;
             keepAliveWatchdogScheduled = false;
             if (accSettingsObserver != null) {
                 try {
@@ -383,13 +393,27 @@ final class LocalAdb {
 
     static void ensureKeepAliveWatchdog(Context c) {
         if (c == null) return;
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            Context appCtx = c.getApplicationContext();
+            KEEP_ALIVE_HANDLER.post(() -> ensureKeepAliveWatchdog(appCtx));
+            return;
+        }
         keepAliveAppCtx = c.getApplicationContext();
+        if (!serviceReconnectInProgress) restoreInterruptedServiceReconnect(keepAliveAppCtx);
         registerAccessibilityObserverIfNeeded(keepAliveAppCtx);
         if (!shouldAutoRepairAccessibility(keepAliveAppCtx)) return;
         if (!keepAliveWatchdogScheduled) {
             keepAliveWatchdogScheduled = true;
             KEEP_ALIVE_HANDLER.removeCallbacks(KEEP_ALIVE_TICK);
             KEEP_ALIVE_HANDLER.postDelayed(KEEP_ALIVE_TICK, 3_000L);
+        }
+    }
+
+    static void onAccessibilityServiceConnected() {
+        serviceReconnectAttempts = 0;
+        if (serviceCheckScheduled) {
+            KEEP_ALIVE_HANDLER.removeCallbacks(CHECK_DISCONNECTED_SERVICE);
+            serviceCheckScheduled = false;
         }
     }
 
@@ -400,6 +424,7 @@ final class LocalAdb {
                 @Override
                 public void onChange(boolean selfChange) {
                     if (keepAliveAppCtx == null || !shouldAutoRepairAccessibility(keepAliveAppCtx)) return;
+                    if (serviceReconnectInProgress) return;
                     if (!ButtonMapper.isServiceEnabled(keepAliveAppCtx)
                             || hasConflictingAccessibilityService(keepAliveAppCtx)) {
                         KEEP_ALIVE_HANDLER.postDelayed(() -> {
@@ -527,12 +552,152 @@ final class LocalAdb {
         return false;
     }
 
+    private static final Runnable CHECK_DISCONNECTED_SERVICE = () -> {
+        serviceCheckScheduled = false;
+        Context c = keepAliveAppCtx;
+        if (c == null || !shouldAutoRepairAccessibility(c) || setupGrantInProgress
+                || serviceReconnectInProgress) return;
+        if (PowerService.instance != null) {
+            serviceReconnectAttempts = 0;
+            return;
+        }
+        if (!ButtonMapper.isServiceEnabled(c)) return;
+
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (serviceReconnectAttempts >= SERVICE_RECONNECT_MAX_ATTEMPTS
+                || (lastServiceReconnectMs != 0L
+                    && now - lastServiceReconnectMs < SERVICE_RECONNECT_COOLDOWN_MS)) return;
+        serviceReconnectAttempts++;
+        lastServiceReconnectMs = now;
+
+        if (!hasWriteSecureSettings(c)) {
+            if (getAdbMode(c) == ADB_MODE_SECURE_CLOSE || !isPaired(c)) {
+                android.util.Log.w("tvOSLauncher", "Cannot reconnect accessibility service: WRITE_SECURE_SETTINGS unavailable");
+                return;
+            }
+            repairAccessibilityOnly(c, (success, message) -> KEEP_ALIVE_HANDLER.post(() -> {
+                if (!success || !hasWriteSecureSettings(c)) {
+                    android.util.Log.w("tvOSLauncher", "Cannot grant permission for accessibility reconnect: " + message);
+                    return;
+                }
+                reconnectDisconnectedService(c);
+            }));
+            return;
+        }
+        reconnectDisconnectedService(c);
+    };
+
+    private static void reconnectDisconnectedService(Context c) {
+        if (!shouldAutoRepairAccessibility(c) || setupGrantInProgress || PowerService.instance != null
+                || !ButtonMapper.isServiceEnabled(c)) return;
+        android.content.ContentResolver cr = c.getContentResolver();
+        android.content.ComponentName ourService = new android.content.ComponentName(c, PowerService.class);
+        try {
+            String existing = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            StringBuilder remaining = new StringBuilder();
+            boolean found = false;
+            if (existing != null) {
+                for (String part : existing.split(":")) {
+                    String entry = part.trim();
+                    if (entry.isEmpty()) continue;
+                    if (ourService.equals(android.content.ComponentName.unflattenFromString(entry))) {
+                        found = true;
+                    } else {
+                        if (remaining.length() > 0) remaining.append(':');
+                        remaining.append(entry);
+                    }
+                }
+            }
+            if (!found) return;
+            if (!c.getSharedPreferences("adb_state", Context.MODE_PRIVATE).edit()
+                    .putBoolean("accessibility_reconnect_pending", true).commit()) {
+                android.util.Log.e("tvOSLauncher", "Cannot persist accessibility reconnect state");
+                return;
+            }
+            serviceReconnectInProgress = true;
+            if (!Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, remaining.toString())) {
+                serviceReconnectInProgress = false;
+                clearPendingServiceReconnect(c);
+                android.util.Log.w("tvOSLauncher", "Failed to disconnect accessibility service for recovery");
+                return;
+            }
+            android.util.Log.w("tvOSLauncher", "Reconnecting unbound accessibility service");
+            KEEP_ALIVE_HANDLER.postDelayed(() -> {
+                try {
+                    restoreInterruptedServiceReconnect(c);
+                } finally {
+                    serviceReconnectInProgress = false;
+                }
+            }, 1_000L);
+        } catch (RuntimeException e) {
+            serviceReconnectInProgress = false;
+            android.util.Log.e("tvOSLauncher", "Failed to reconnect accessibility service", e);
+            restoreInterruptedServiceReconnect(c);
+        }
+    }
+
+    private static void clearPendingServiceReconnect(Context c) {
+        if (!c.getSharedPreferences("adb_state", Context.MODE_PRIVATE).edit()
+                .remove("accessibility_reconnect_pending").commit()) {
+            android.util.Log.e("tvOSLauncher", "Cannot clear accessibility reconnect state");
+        }
+    }
+
+    private static void restoreInterruptedServiceReconnect(Context c) {
+        if (!c.getSharedPreferences("adb_state", Context.MODE_PRIVATE)
+                .getBoolean("accessibility_reconnect_pending", false)) return;
+        if (isIntentionalRevokeActive(c)) {
+            clearPendingServiceReconnect(c);
+            return;
+        }
+        try {
+            android.content.ContentResolver cr = c.getContentResolver();
+            android.content.ComponentName ourService = new android.content.ComponentName(c, PowerService.class);
+            String current = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            StringBuilder restored = new StringBuilder();
+            boolean alreadyPresent = false;
+            if (current != null) {
+                for (String part : current.split(":")) {
+                    String entry = part.trim();
+                    if (entry.isEmpty()) continue;
+                    if (ourService.equals(android.content.ComponentName.unflattenFromString(entry))) {
+                        alreadyPresent = true;
+                    }
+                    if (restored.length() > 0) restored.append(':');
+                    restored.append(entry);
+                }
+            }
+            if (!alreadyPresent) {
+                if (restored.length() > 0) restored.append(':');
+                restored.append(ourService.flattenToString());
+                if (!Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, restored.toString())) {
+                    android.util.Log.e("tvOSLauncher", "Failed to restore accessibility service after reconnect");
+                    return;
+                }
+            }
+            if (!Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1)) {
+                android.util.Log.e("tvOSLauncher", "Failed to enable accessibility after reconnect");
+                return;
+            }
+            clearPendingServiceReconnect(c);
+        } catch (RuntimeException e) {
+            android.util.Log.e("tvOSLauncher", "Failed to restore accessibility service after reconnect", e);
+        }
+    }
+
     static void checkAndRepairPermissionsIfNeeded(Context c, boolean forceNow) {
         if (c == null) return;
         final Context appCtx = c.getApplicationContext();
-        if (isIntentionalRevokeActive(appCtx) || setupGrantInProgress) return;
+        keepAliveAppCtx = appCtx;
+        if (isIntentionalRevokeActive(appCtx) || setupGrantInProgress || serviceReconnectInProgress) return;
         if (!forceNow && !shouldAutoRepairAccessibility(appCtx)) return;
         if (!needsPermissionRepair(appCtx)) {
+            if (PowerService.instance != null) {
+                serviceReconnectAttempts = 0;
+            } else if (shouldAutoRepairAccessibility(appCtx) && !serviceCheckScheduled) {
+                serviceCheckScheduled = true;
+                KEEP_ALIVE_HANDLER.postDelayed(CHECK_DISCONNECTED_SERVICE, SERVICE_CONNECT_GRACE_MS);
+            }
             return;
         }
         // 1. First try in-process ServiceRepair via WRITE_SECURE_SETTINGS (instant, no network ADB needed!)
