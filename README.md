@@ -167,6 +167,9 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 # Output APK -> build/tvos-home.apk
 ```
 
+### 1-Click Windows TV Installer
+Double-click [`tools/windows-installer/Install-tvOS-TV.cmd`](tools/windows-installer/Install-tvOS-TV.cmd) to auto-detect TVs on Wi-Fi (`5555` / `5070`), verify TV compatibility (Android 6.0+ / API 23+, TV form-factor, free storage), choose your TV IP/port and default setup options, install the APK, and set Home — or run [`Uninstall-tvOS-TV.cmd`](tools/windows-installer/Uninstall-tvOS-TV.cmd) to cleanly uninstall and restore your TV to its original state.
+
 ### Install via ADB
 ```sh
 adb connect <tv-ip>:5555
