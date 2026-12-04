@@ -1700,4 +1700,10 @@
     <string name="widget_cleanup_tap_clean">"Press OK to clean memory"</string>
     <string name="widget_cleanup_title">"Memory Cleanup"</string>
     <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <!-- Wallpaper quality -->
+    <string name="text_wallpaper_quality">"Wallpaper quality"</string>
+    <string name="text_wallpaper_quality_compressed">"Default (Compressed)"</string>
+    <string name="text_wallpaper_quality_max">"Maximum (Native Resolution)"</string>
+    <string name="text_wallpaper_quality_hint">"Maximum keeps original local and Reddit wallpapers uncompressed and renders Night Scenes, Lock Screen, and the clock in ARGB_8888 at full native resolution. Uses more RAM on 1 GB TV boxes."</string>
 </resources>
