@@ -544,7 +544,7 @@ final class NotesCalendarWidgets {
         String id = "";
         String title = "";
         String location = "";
-        String source = "local"; // "device", "ical", "local"
+        String source = "local"; // "device", "ical", "lunar", "local"
         long startMs;
         boolean allDay;
     }
@@ -700,6 +700,19 @@ final class NotesCalendarWidgets {
             String icsBody = fetchOrCachedIcal(c, icalUrl, forceRefreshIcal);
             if (icsBody != null && !icsBody.isEmpty()) {
                 merged.addAll(parseIcalEvents(icsBody, startWin, endWin));
+            }
+        }
+
+        // 4) Vietnamese lunar & public milestones when Vietnamese UI language is active
+        if (I18n.LANG_VI.equals(I18n.getLang(c))) {
+            for (LunarCalendar.Milestone m : LunarCalendar.upcomingMilestones(startWin, 14)) {
+                CalEvent ev = new CalEvent();
+                ev.id = m.id;
+                ev.title = m.title;
+                ev.startMs = m.dayStartMs;
+                ev.allDay = true;
+                ev.source = "lunar";
+                merged.add(ev);
             }
         }
 
@@ -889,6 +902,24 @@ final class NotesCalendarWidgets {
         dayBadge.addView(domTv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
+        if (I18n.LANG_VI.equals(I18n.getLang(host))) {
+            domTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
+            domTv.setIncludeFontPadding(false);
+            LunarCalendar.LunarDate ld = LunarCalendar.today();
+            TextView lunarTv = new TextView(host);
+            lunarTv.setText(ld.shortDayMonth() + " \u00c2L");
+            boolean specialDay = (ld.day == 1 || ld.day == 15);
+            lunarTv.setTextColor(specialDay ? 0xFFFDE68A : 0xCCFFFFFF);
+            lunarTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 7.5f);
+            lunarTv.setTypeface(Ui.font(host, specialDay ? "semibold" : "regular"));
+            lunarTv.setGravity(Gravity.CENTER);
+            lunarTv.setSingleLine(true);
+            lunarTv.setIncludeFontPadding(false);
+            lunarTv.setPadding(0, 0, 0, dp(host, 2));
+            dayBadge.addView(lunarTv, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
         rootRow.addView(dayBadge, new LinearLayout.LayoutParams(dp(host, 48), dp(host, 56)));
 
         // Right column: Header + upcoming events
@@ -990,7 +1021,10 @@ final class NotesCalendarWidgets {
         Locale loc = I18n.locale(host);
         String todayStr = new SimpleDateFormat("EEEE, d MMM", loc).format(new Date());
         TextView titleTv = new TextView(host);
-        titleTv.setText("📅  " + I18n.resourceString(host, R.string.text_dash_calendar) + "  ·  " + todayStr);
+        String lunarSuffix = I18n.LANG_VI.equals(I18n.getLang(host))
+                ? ("  \u00b7  " + LunarCalendar.today().formatLong())
+                : "";
+        titleTv.setText("📅  " + I18n.resourceString(host, R.string.text_dash_calendar) + "  ·  " + todayStr + lunarSuffix);
         titleTv.setTextColor(Color.WHITE);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
         titleTv.setTypeface(Ui.font(host, "semibold"));
@@ -1128,7 +1162,7 @@ final class NotesCalendarWidgets {
 
                         String srcLabel = "device".equals(ev.source)
                                 ? I18n.resourceString(host, R.string.cal_source_device)
-                                : ("ical".equals(ev.source) ? "iCal" : I18n.resourceString(host, R.string.cal_source_local));
+                                : ("ical".equals(ev.source) ? "iCal" : ("lunar".equals(ev.source) ? I18n.resourceString(host, R.string.cal_source_lunar) : I18n.resourceString(host, R.string.cal_source_local)));
                         String subLine = !ev.location.isEmpty() ? (ev.location + " · " + srcLabel) : srcLabel;
                         TextView eSub = new TextView(host);
                         eSub.setText(subLine);
