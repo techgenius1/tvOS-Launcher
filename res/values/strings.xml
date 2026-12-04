@@ -1620,6 +1620,7 @@
     <string name="cal_no_upcoming_14d">"No upcoming events in the next 14 days.\nAdd a household event, sync your Google/Device Calendar, or paste a Google Calendar iCal (.ics) URL."</string>
     <string name="cal_source_device">"Google / Device Calendar"</string>
     <string name="cal_source_local">"Local Event"</string>
+    <string name="cal_source_lunar">"Lunar Calendar"</string>
     <string name="cal_sync_google">"Sync Google / Device Calendar"</string>
     <string name="cal_synced_toast">"Calendar synced."</string>
     <string name="cal_today">"Today"</string>
