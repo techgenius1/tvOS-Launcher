@@ -1010,7 +1010,8 @@ public final class Scenes {
             String lower = assetPath.toLowerCase(Locale.US);
             boolean isOpaqueBg = lower.endsWith(".jpg") || lower.endsWith(".jpeg")
                     || (lower.endsWith(".webp") && !lower.contains("-fg."));
-            opts.inPreferredConfig = isOpaqueBg ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
+            boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(c);
+            opts.inPreferredConfig = (isOpaqueBg && !maxRes) ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
             try (InputStream is = openAssetStream(c, assetPath)) {
                 return BitmapFactory.decodeStream(is, null, opts);
             }
@@ -1047,6 +1048,7 @@ public final class Scenes {
         private int weatherCode = -1;
         private boolean lockScreenMode = false;
         private boolean classicClockOnlyMode = false;
+        private boolean lastMaxResSetting = false;
         private int folderFlipCounter = 0;
 
         private final Paint bmpPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -1132,6 +1134,8 @@ public final class Scenes {
         public SceneView(Context c) {
             super(c);
             bmpPaint.setDither(true);
+            shadePaint.setDither(true);
+            lastMaxResSetting = CustomMedia.isMaxResolutionWallpaperEnabled(c);
             clockFillPaint.setStyle(Paint.Style.FILL);
             clockWetPaint.setStyle(Paint.Style.FILL);
             clockFrostPaint.setStyle(Paint.Style.FILL);
@@ -1215,6 +1219,15 @@ public final class Scenes {
         public void syncSettings() {
             advanceGen++;
             Context c = getContext();
+            boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(c);
+            if (this.lastMaxResSetting != maxRes) {
+                this.lastMaxResSetting = maxRes;
+                for (LoadedScene ls : cache.values()) {
+                    if (ls != null) ls.recycle();
+                }
+                cache.clear();
+                this.cachedFrameKey = null;
+            }
             List<String> enabled = lockScreenMode ? getEnabledLockSceneIds(c) : getEnabledSceneIds(c);
             activeIds = enabled;
             String preferKey = lockScreenMode ? "prefer_lock_scene_id" : "prefer_scene_id";
@@ -1372,9 +1385,12 @@ public final class Scenes {
 
         private void prepareAndCrossfade(final String targetId, final int gen) {
             final int w = getWidth(), h = getHeight();
-            final int fw = Math.max(1, Math.min(w > 0 ? w : 1920, 1920));
-            final int fh = Math.max(1, Math.min(h > 0 ? h : 1080, 1080));
             final Context ctx = getContext().getApplicationContext();
+            final boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(ctx);
+            final int maxDimW = maxRes ? 4096 : 1920;
+            final int maxDimH = maxRes ? 4096 : 1080;
+            final int fw = Math.max(1, Math.min(w > 0 ? w : 1920, maxDimW));
+            final int fh = Math.max(1, Math.min(h > 0 ? h : 1080, maxDimH));
             SCENE_IO.execute(() -> {
                 if (gen != advanceGen) return;
                 final LoadedScene nextLs = loadSceneForId(ctx, targetId);
@@ -1437,6 +1453,8 @@ public final class Scenes {
 
         private LoadedScene loadSceneForId(Context c, String id) {
             String base = baseSceneId(id);
+            int[] wb = CustomMedia.getPreferredWallpaperBounds(c);
+            int reqW = wb[0], reqH = wb[1];
             int cSlot = customSlotFromId(base);
             if (cSlot > 0) {
                 long ts = CustomMedia.getCustomSceneTimestamp(c, cSlot);
@@ -1446,17 +1464,17 @@ public final class Scenes {
                 ls.customFgTs = fgTs;
                 ls.ownsBg = false;
                 ls.ownsFg = false;
-                ls.bg = CustomMedia.getCustomSceneWallpaper(c, cSlot, 1920, 1080);
+                ls.bg = CustomMedia.getCustomSceneWallpaper(c, cSlot, reqW, reqH);
                 if (ls.bg == null) {
                     ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
-                ls.fg = CustomMedia.getCustomSceneForeground(c, cSlot, 1920, 1080);
+                ls.fg = CustomMedia.getCustomSceneForeground(c, cSlot, reqW, reqH);
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
             }
             if (REDDIT_WALLPAPER_ID.equals(base)) {
-                Bitmap rBmp = CustomMedia.getRedditWallpaperBitmap(c, CustomMedia.SCOPE_SCENE, 1920, 1080);
+                Bitmap rBmp = CustomMedia.getRedditWallpaperBitmap(c, CustomMedia.SCOPE_SCENE, reqW, reqH);
                 long rTs = CustomMedia.getRedditWallpaperTimestamp(c, CustomMedia.SCOPE_SCENE);
                 LoadedScene ls = new LoadedScene(REDDIT_WALLPAPER_SPEC);
                 if (rBmp != null && !rBmp.isRecycled()) {
@@ -1466,7 +1484,7 @@ public final class Scenes {
                 } else {
                     ls.customTs = -1L;
                     ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
@@ -1476,10 +1494,10 @@ public final class Scenes {
                 LoadedScene ls = new LoadedScene(LOCK_CUSTOM_SPEC);
                 ls.customTs = ts;
                 ls.ownsBg = false;
-                ls.bg = CustomMedia.getCustomLockWallpaper(c, 1920, 1080);
+                ls.bg = CustomMedia.getCustomLockWallpaper(c, reqW, reqH);
                 if (ls.bg == null) {
                     ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
@@ -1492,9 +1510,9 @@ public final class Scenes {
                 LoadedScene ls = new LoadedScene(spec);
                 ls.customTs = System.currentTimeMillis();
                 ls.ownsBg = true;
-                ls.bg = CustomMedia.getNextShuffledFolderBitmap(c, scope, 1920, 1080, true);
+                ls.bg = CustomMedia.getNextShuffledFolderBitmap(c, scope, reqW, reqH, true);
                 if (ls.bg == null) {
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
@@ -1502,12 +1520,12 @@ public final class Scenes {
             Spec spec = byId(base);
             LoadedScene ls = new LoadedScene(spec);
             if (base.startsWith("grad:")) {
-                ls.bg = createGradientBitmap(base, 1920, 1080);
+                ls.bg = createGradientBitmap(base, reqW, reqH);
             } else {
-                ls.bg = loadAssetBitmap(c, spec.bgAsset, 1920, 1080);
+                ls.bg = loadAssetBitmap(c, spec.bgAsset, reqW, reqH);
             }
             if (spec.fgAsset != null) {
-                ls.fg = loadAssetBitmap(c, spec.fgAsset, 1920, 1080);
+                ls.fg = loadAssetBitmap(c, spec.fgAsset, reqW, reqH);
             }
             if (spec.glassAsset != null) {
                 Bitmap rawGlass = loadAssetBitmap(c, spec.glassAsset, 480, 270);
@@ -1768,12 +1786,14 @@ public final class Scenes {
         }
 
         private Bitmap.Config frameBitmapConfig() {
-            return classicClockOnlyMode ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
+            return (classicClockOnlyMode || CustomMedia.isMaxResolutionWallpaperEnabled(getContext()))
+                    ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
         }
 
         private String buildFrameKey(Context ctx, String sceneId, int fw, int fh) {
             int cSlot = Math.max(1, customSlotFromId(baseSceneId(sceneId)));
             return sceneId + "|" + lockScreenMode + "|" + classicClockOnlyMode + "|"
+                    + CustomMedia.isMaxResolutionWallpaperEnabled(ctx) + "|"
                     + isSmallClockEnabled(ctx) + "|"
                     + formatTime(ctx) + "|"
                     + I18n.formatSceneDate(ctx, new Date()) + "|"
@@ -1800,7 +1820,8 @@ public final class Scenes {
             if (prevId != null && crossfade < 1f && !classicClockOnlyMode
                     && cachedFrameBmp != null && !cachedFrameBmp.isRecycled()
                     && nextFrameBmp != null && !nextFrameBmp.isRecycled()) {
-                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, null);
+                bmpPaint.setAlpha(255);
+                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, bmpPaint);
                 crossfadePaint.setAlpha(Math.round(255 * crossfade));
                 canvas.drawBitmap(nextFrameBmp, null, fullDstRect, crossfadePaint);
                 return;
@@ -1808,7 +1829,9 @@ public final class Scenes {
 
             LoadedScene cur = ensureLoaded(currentId);
             if (cur != null) {
-                int fw = Math.min(w, 1920), fh = Math.min(h, 1080);
+                boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(getContext());
+                int fw = maxRes ? Math.min(w, 4096) : Math.min(w, 1920);
+                int fh = maxRes ? Math.min(h, 4096) : Math.min(h, 1080);
                 Bitmap.Config cfg = frameBitmapConfig();
                 String frameKey = buildFrameKey(getContext(), currentId, fw, fh);
                 if (!frameKey.equals(cachedFrameKey) || cachedFrameBmp == null
@@ -1827,7 +1850,8 @@ public final class Scenes {
                     drawScene(off, cur, fw, fh, 1f);
                     cachedFrameKey = frameKey;
                 }
-                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, null);
+                bmpPaint.setAlpha(255);
+                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, bmpPaint);
             }
         }
 
