@@ -24,6 +24,7 @@
         <item>"Benvenuto"</item>
         <item>"Bem-vindo"</item>
         <item>"欢迎"</item>
+        <item>"Καλώς ήρθατε"</item>
         <item>"ברוכים הבאים"</item>
     </string-array>
     <string name="message_no_place_found">"No place found for “%1$s”."</string>
