@@ -1,0 +1,1678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_dash_now_in_cinemas">"Τώρα στους κινηματογράφους"</string>
+    <string name="cinema_loading">"Φόρτωση ταινιών…"</string>
+    <string name="cinema_unavailable">"Δεν υπάρχουν διαθέσιμες ταινίες"</string>
+    <string name="cinema_unavailable_detail">"Δεν υπάρχουν διαθέσιμα προγράμματα κινηματογράφων για αυτή τη χώρα."</string>
+    <string name="cinema_failed_detail">"Δεν ήταν δυνατή η φόρτωση των προγραμμάτων κινηματογράφων. Δοκιμάστε ξανά."</string>
+    <string name="cinema_trailer">"Τρέιλερ"</string>
+    <string name="cinema_trailer_error">"Δεν ήταν δυνατή η αναπαραγωγή του τρέιλερ."</string>
+    <string name="message_no_place_found">"Δεν βρέθηκε τοποθεσία για «%1$s»."</string>
+    <string name="message_location_set">"Η τοποθεσία ορίστηκε σε %1$s."</string>
+    <string name="message_update_current">"Είστε ενημερωμένοι (v%1$s)"</string>
+    <string name="message_update_changelog">"Σημειώσεις έκδοσης — v%1$s"</string>
+    <string name="message_update_downloading">"Λήψη ενημέρωσης v%1$s…"</string>
+    <string name="message_update_installing_adb">"Αυτόματη εγκατάσταση ενημέρωσης v%1$s μέσω ADB…"</string>
+    <string name="message_update_available_details">"Μια νέα έκδοση του tvOS Launcher είναι διαθέσιμη στο GitHub.\nΤρέχουσα έκδοση: v%1$s  →  Νέα έκδοση: v%2$s\n\n%3$s"</string>
+    <string name="message_update_signature_mismatch">"Η ενημέρωση που λήφθηκε (v%1$s) είναι υπογεγραμμένη με διαφορετικό κλειδί από την εγκατεστημένη εφαρμογή σας.\n\nΤο Android απαιτεί την απεγκατάσταση των υπαρχουσών εγκαταστάσεων πριν από την αλλαγή υπογραφής. Για να εγκαταστήσετε, δημιουργήστε αντίγραφο ασφαλείας των ρυθμίσεών σας από τις Ρυθμίσεις -&gt; Αντίγραφα ασφαλείας και επαναφορά και στη συνέχεια εγκαταστήστε ξανά."</string>
+    <string name="message_cloud_sign_in">"Σύνδεση στο %1$s"</string>
+    <string name="message_cloud_unreachable">"Δεν ήταν δυνατή η σύνδεση με το %1$s"</string>
+    <string name="message_cloud_unreachable_retry">"Δεν ήταν δυνατή η σύνδεση με το %1$s. Εστιάστε ξανά στο πλακίδιο για να δοκιμάσετε πάλι."</string>
+    <string name="message_cloud_sign_in_instructions">"Για να συνδεθείτε, εστιάστε στο πλακίδιο %1$s στην Αρχική οθόνη και σαρώστε τον κωδικό QR."</string>
+    <string name="message_cloud_sign_out_question">"Αποσύνδεση από το %1$s;"</string>
+    <string name="message_cloud_sign_out_details">"Η ενότητα «Συνέχεια παρακολούθησης» στο dock δεν θα εμφανίζει πλέον τους τίτλους σας από το %1$s. Η ίδια η εφαρμογή %1$s παραμένει συνδεδεμένη."</string>
+    <string name="message_cloud_signed_out">"Αποσυνδεθήκατε από το %1$s."</string>
+    <string name="message_app_not_installed">"Το %1$s δεν είναι εγκατεστημένο σε αυτή την τηλεόραση"</string>
+    <string name="message_sleep_off_in_minutes">"Απενεργοποίηση σε %1$s λεπτά"</string>
+    <string name="message_cannot_open_app">"Δεν είναι δυνατό το άνοιγμα του %1$s"</string>
+    <string name="message_cannot_switch_input">"Δεν είναι δυνατή η εναλλαγή στο %1$s"</string>
+    <string name="message_app_moved_to_other_apps">"Το %1$s μετακινήθηκε στις Άλλες εφαρμογές"</string>
+    <string name="message_app_hidden">"Το %1$s αποκρύφθηκε (Ρυθμίσεις &gt; Εφαρμογές &gt; Κρυφές εφαρμογές)"</string>
+    <string name="message_app_back_home">"Το %1$s επέστρεψε στην Αρχική"</string>
+    <string name="message_app_restored_home">"Το %1$s επανήλθε στην Αρχική οθόνη."</string>
+    <string name="message_delete_profile">"Διαγραφή του «%1$s»;"</string>
+    <string name="search_open_in">"▶  Άνοιγμα στο %1$s"</string>
+    <string name="search_get_app">"Λήψη του %1$s"</string>
+    <string name="message_removed">"Το %1$s αφαιρέθηκε"</string>
+    <string name="message_refreshing">"Ανανέωση"</string>
+    <string name="message_not_available_on_tv">"Μη διαθέσιμο σε αυτή την τηλεόραση"</string>
+    <string name="message_use_arrows_to_move">"Χρησιμοποιήστε τα βέλη για μετακίνηση · OK όταν τελειώσετε"</string>
+    <string name="news_age_now">"Μόλις τώρα"</string>
+    <string name="news_age_yesterday">"Χθες"</string>
+    <string name="news_age_minutes">"πριν από %1$s λεπτά"</string>
+    <string name="news_age_hours">"πριν από %1$s ώρ."</string>
+    <plurals name="news_age_days">
+        <item quantity="one">"πριν από %1$s ημέρα"</item>
+        <item quantity="other">"πριν από %1$s ημέρες"</item>
+    </plurals>
+    <plurals name="message_closed_apps">
+        <item quantity="one">"Έκλεισε %1$s εφαρμογή"</item>
+        <item quantity="other">"Έκλεισαν %1$s εφαρμογές"</item>
+    </plurals>
+    <plurals name="message_closed_apps_freed">
+        <item quantity="one">"Έκλεισε %1$s εφαρμογή · ελευθερώθηκαν %2$s MB"</item>
+        <item quantity="other">"Έκλεισαν %1$s εφαρμογές · ελευθερώθηκαν %2$s MB"</item>
+    </plurals>
+    <string name="power_service_desc">"Επιτρέπει στο tvOS Launcher της techgenius να αντιστοιχίζει εκ νέου τα κουμπιά του τηλεχειριστηρίου, να ανοίγει την επικάλυψη του Πίνακα Ελέγχου πάνω από οποιαδήποτε εφαρμογή, να θέτει την τηλεόραση σε αναστολή λειτουργίας (Απενεργοποίηση, Χρονοδιακόπτης ύπνου) και να κλείνει εφαρμογές παρασκηνίου."</string>
+    <string name="text_12_hour" formatted="false">"12ωρο"</string>
+    <string name="text_1_set_tvos_launcher_as_default_via_local" formatted="false">"1. Ορισμός του tvOS Launcher ως προεπιλογής μέσω Local ADB"</string>
+    <string name="text_24_hour" formatted="false">"24ωρο"</string>
+    <string name="text_2_disable_system_launchers_google_tv_and" formatted="false">"2. Απενεργοποίηση launcher συστήματος (Google TV / Android TV / OEM)"</string>
+    <string name="text_3_days" formatted="false">"3 ημέρες"</string>
+    <string name="text_3_fix_home_button_via_accessibility_butt" formatted="false">"3. Διόρθωση κουμπιού Home μέσω Προσβασιμότητας (Αντιστοίχιση κουμπιών)"</string>
+    <string name="text_4_open_android_system_home_settings" formatted="false">"4. Άνοιγμα ρυθμίσεων αρχικής οθόνης του Android"</string>
+    <string name="text_5_day_forecast" formatted="false">"ΠΡΟΓΝΩΣΗ 5 ΗΜΕΡΩΝ"</string>
+    <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Ένα μεγάλο γυάλινο ρολόι, με σκηνές που εναλλάσσονται"</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"Μια μικρή οθόνη καιρού στην Αρχική με πρόγνωση 5 ημερών (συγχρονίζει επίσης την τοποθεσία των Ωρών προσευχής)."</string>
+    <string name="text_about" formatted="false">"Σχετικά"</string>
+    <string name="text_accessibility" formatted="false">"Προσβασιμότητα"</string>
+    <string name="text_accessibility_service_a268b7" formatted="false">"ΥΠΗΡΕΣΙΑ ΠΡΟΣΒΑΣΙΜΟΤΗΤΑΣ"</string>
+    <string name="text_accessibility_service_bb9182" formatted="false">"Υπηρεσία προσβασιμότητας"</string>
+    <string name="text_account" formatted="false">"Λογαριασμός"</string>
+    <string name="text_actions" formatted="false">"ΕΝΕΡΓΕΙΕΣ"</string>
+    <string name="text_active_42209d" formatted="false">"ενεργά"</string>
+    <string name="text_active_60b543" formatted="false">"Ενεργό"</string>
+    <string name="text_active_in_accessibility" formatted="false">"Ενεργό στην Προσβασιμότητα"</string>
+    <string name="text_active_set_as_default_home_launcher" formatted="false">"Ενεργό — Ορισμός ως προεπιλεγμένου launcher αρχικής οθόνης"</string>
+    <string name="text_active_works_in_all_apps" formatted="false">"Ενεργό (λειτουργεί σε όλες τις εφαρμογές)"</string>
+    <string name="text_activities_in" formatted="false">"ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ΣΤΟ "</string>
+    <string name="text_ad_blocking_private_dns_adguard" formatted="false">"Ιδιωτικό DNS αποκλεισμού διαφημίσεων (AdGuard)"</string>
+    <string name="text_adb_connection_required" formatted="false">"Απαιτείται σύνδεση ADB"</string>
+    <string name="text_adb_connection_status" formatted="false">"Κατάσταση σύνδεσης ADB"</string>
+    <string name="text_adb_debugging_enabled" formatted="false">"Η αποσφαλμάτωση ADB ενεργοποιήθηκε."</string>
+    <string name="text_adb_debugging_is_currently_turned_off_pe" formatted="false">"Η αποσφαλμάτωση ADB είναι προς το παρόν απενεργοποιημένη. Η Μόνιμη λειτουργία ADB απαιτεί ενεργοποιημένο ADB.\n\nΘέλετε να ενεργοποιήσετε το ADB και να μεταβείτε στη Μόνιμη λειτουργία ADB;"</string>
+    <string name="text_adb_debugging_needed" formatted="false">"Απαιτείται αποσφαλμάτωση ADB"</string>
+    <string name="text_adb_enabled_and_switched_to_persistent_a" formatted="false">"Το ADB ενεργοποιήθηκε και έγινε μετάβαση στη Μόνιμη λειτουργία ADB."</string>
+    <string name="text_adb_enabled_not_paired" formatted="false">"ADB ενεργό · Μη συζευγμένο"</string>
+    <string name="text_adb_install_failed_opening_package_insta" formatted="false">"Η εγκατάσταση μέσω ADB απέτυχε, άνοιγμα του προγράμματος εγκατάστασης πακέτων…"</string>
+    <string name="text_adb_is_active_selecting_install_will_dow" formatted="false">"Το ADB είναι ενεργό — η επιλογή «Εγκατάσταση» θα κατεβάσει και θα εγκαταστήσει την ενημέρωση αυτόματα."</string>
+    <string name="text_adb_is_turned_off_secure_mode_selecting" formatted="false">"Το ADB είναι απενεργοποιημένο (Ασφαλής λειτουργία) — η επιλογή «Εγκατάσταση» θα κατεβάσει την ενημέρωση και θα ανοίξει το πρόγραμμα εγκατάστασης πακέτων του συστήματος."</string>
+    <string name="text_adb_mode_required" formatted="false">"Απαιτείται λειτουργία ADB"</string>
+    <string name="text_adb_operating_mode_01f44c" formatted="false">"Λειτουργία ADB"</string>
+    <string name="text_adb_operating_mode_1c02d4" formatted="false">"Λειτουργία ADB"</string>
+    <string name="text_adb_paired_and_all_permissions_granted" formatted="false">"Το ADB συζεύχθηκε και παραχωρήθηκαν όλες οι άδειες!"</string>
+    <string name="text_adb_security_mode" formatted="false">"ADB ΚΑΙ ΛΕΙΤΟΥΡΓΙΑ ΑΣΦΑΛΕΙΑΣ"</string>
+    <string name="text_add_a_person_ef7edb" formatted="false">"Προσθήκη ατόμου…"</string>
+    <string name="text_add_a_person_f14c89" formatted="false">"Προσθήκη ατόμου"</string>
+    <string name="text_add_as_many_custom_wallpapers_as_you_wan" formatted="false">"Προσθέστε όσες προσαρμοσμένες ταπετσαρίες θέλετε χωρίς κανένα όριο"</string>
+    <string name="text_add" formatted="false">"Προσθήκη"</string>
+    <string name="text_add_custom_subreddit" formatted="false">"Προσθήκη προσαρμοσμένου subreddit…"</string>
+    <string name="text_add_favorite_football_team_0ba5b6" formatted="false">"Προσθήκη αγαπημένης ποδοσφαιρικής ομάδας…"</string>
+    <string name="text_add_favorite_football_team_56b172" formatted="false">"Προσθήκη αγαπημένης ποδοσφαιρικής ομάδας"</string>
+    <string name="text_add_images_videos_or_webpages_from_a_pho" formatted="false">"Προσθέστε εικόνες, βίντεο ή ιστοσελίδες από τηλέφωνο ή υπολογιστή στο ίδιο Wi-Fi."</string>
+    <string name="text_add_new_button_to_remap_7d8e68" formatted="false">"+ Προσθήκη νέου κουμπιού για αντιστοίχιση…"</string>
+    <string name="text_add_new_button_to_remap_e322f7" formatted="false">"Προσθήκη νέου κουμπιού για αντιστοίχιση"</string>
+    <string name="text_add_new_wallpaper" formatted="false">"Προσθήκη νέας ταπετσαρίας…"</string>
+    <string name="text_add_subreddit" formatted="false">"Προσθήκη subreddit"</string>
+    <string name="text_add_user" formatted="false">"Προσθήκη χρήστη"</string>
+    <string name="text_added_custom_wallpaper_s" formatted="false">"Προστέθηκε η προσαρμοσμένη ταπετσαρία #%s."</string>
+    <string name="text_adds_a_presentation_card_to_home" formatted="false">"Προσθέτει μια κάρτα Παρουσίασης στην αρχική"</string>
+    <string name="text_advanced_981d59" formatted="false">"Για προχωρημένους ›"</string>
+    <string name="text_advanced_e7d42a" formatted="false">"Για προχωρημένους"</string>
+    <string name="text_align_center" formatted="false">"Κέντρο"</string>
+    <string name="text_align_dynamic" formatted="false">"Δυναμική"</string>
+    <string name="text_align_left" formatted="false">"Αριστερά"</string>
+    <string name="text_align_right" formatted="false">"Δεξιά"</string>
+    <string name="text_all_341_models" formatted="false">"Και τα 341 μοντέλα"</string>
+    <string name="text_all_button_mappings_cleared" formatted="false">"Όλες οι αντιστοιχίσεις κουμπιών διαγράφηκαν."</string>
+    <string name="text_all_disabled_s" formatted="false">"Όλα απενεργοποιημένα (%s)"</string>
+    <string name="text_all_permissions_granted_automatically" formatted="false">"Όλες οι άδειες παραχωρήθηκαν αυτόματα!"</string>
+    <string name="text_all_s" formatted="false">"Όλα (%s)"</string>
+    <string name="text_allow" formatted="false">"Επιτρέψτε…"</string>
+    <string name="text_allowed" formatted="false">"Επιτρέπεται"</string>
+    <string name="text_already_disabled" formatted="false">" [Ήδη απενεργοποιημένο]"</string>
+    <string name="text_always_on" formatted="false">"Πάντα ενεργό"</string>
+    <string name="text_ambient_colour_themes_028289" formatted="false">"Θέματα χρωμάτων Ambient…"</string>
+    <string name="text_ambient_colour_themes_930057" formatted="false">"Θέματα χρωμάτων Ambient"</string>
+    <string name="text_ambient_mode" formatted="false">"Λειτουργία Ambient"</string>
+    <string name="text_ambient_mode_standby" formatted="false">"Λειτουργία Ambient / StandBy"</string>
+    <string name="text_ambient_themes" formatted="false">"ΘΕΜΑΤΑ AMBIENT"</string>
+    <string name="text_and_enter" formatted="false">" και εισαγάγετε:"</string>
+    <string name="text_android_accessibility_suite_talkback_opt" formatted="false">"Android Accessibility Suite / TalkBack (προαιρετικό)"</string>
+    <string name="text_android_power_menu" formatted="false">"Μενού τροφοδοσίας Android"</string>
+    <string name="text_android_power_menu_shutdown_reboot_stand" formatted="false">"Μενού τροφοδοσίας Android (Τερματισμός / Επανεκκίνηση / Αναμονή)"</string>
+    <string name="text_android_tv_remote_service_optional_keep" formatted="false">"Android TV Remote Service (προαιρετικό — κρατήστε το αν χρησιμοποιείτε το κινητό ως τηλεχειριστήριο Google TV)"</string>
+    <string name="text_app_icon_editor" formatted="false">"Επεξεργασία εικονιδίου εφαρμογής"</string>
+    <string name="text_app_icon_reset_to_default" formatted="false">"Το εικονίδιο της εφαρμογής επανήλθε στην προεπιλογή"</string>
+    <string name="text_app_icon_updated" formatted="false">"Το εικονίδιο της εφαρμογής ενημερώθηκε"</string>
+    <string name="text_app_info_3cd62b" formatted="false">"Πληροφορίες εφαρμογής"</string>
+    <string name="text_app_info_c575c9" formatted="false">"Πληροφορίες εφαρμογής"</string>
+    <string name="text_app_layout_reset_to_default" formatted="false">"Η διάταξη των εφαρμογών επανήλθε στην προεπιλογή."</string>
+    <string name="text_app_name_or_package_name" formatted="false">"Όνομα εφαρμογής ή πακέτου…"</string>
+    <string name="text_app_switch_recents_187" formatted="false">"Εναλλαγή εφαρμογών / Πρόσφατα (187)"</string>
+    <string name="text_appearance" formatted="false">"Εμφάνιση"</string>
+    <string name="text_appearance_and_scenes" formatted="false">"Εμφάνιση και σκηνές"</string>
+    <string name="text_application" formatted="false">"ΕΦΑΡΜΟΓΗ"</string>
+    <string name="text_applications" formatted="false">"Εφαρμογές"</string>
+    <string name="text_apply" formatted="false">"Εφαρμογή"</string>
+    <string name="text_apps_825c0a" formatted="false">"Εφαρμογές"</string>
+    <string name="text_apps_ebb18e" formatted="false">"εφαρμογές"</string>
+    <string name="text_apps_settings" formatted="false">"Εφαρμογές και ρυθμίσεις"</string>
+    <string name="text_apps_using_nuvio" formatted="false">"Εφαρμογές που χρησιμοποιούν το Nuvio"</string>
+    <string name="text_ask_who_is_watching_on_wake" formatted="false">"Ερώτηση «Ποιος βλέπει;» κατά την ενεργοποίηση"</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_and_t" formatted="false">"Ορίστε ενέργειες Απλού (1x), Διπλού (2x) και Τριπλού (3x) πατήματος για κάθε κουμπί του τηλεχειριστηρίου — όπως άνοιγμα του Πίνακα Ελέγχου, του εναλλάκτη πρόσφατων εφαρμογών ή οποιασδήποτε εγκατεστημένης εφαρμογής."</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_tripl" formatted="false">"Ορίστε ενέργειες για Απλό (1x), Διπλό (2x) και Τριπλό (3x) πάτημα"</string>
+    <string name="text_audio" formatted="false">"Ήχος"</string>
+    <string name="text_audio_track_222" formatted="false">"Κανάλι ήχου (222)"</string>
+    <string name="text_auto" formatted="false">"Αυτόματα"</string>
+    <string name="text_auto_change_interval" formatted="false">"Διάστημα αυτόματης αλλαγής"</string>
+    <string name="text_auto_changing_1080p_4k_wallpapers_from_y" formatted="false">"Αυτόματη αλλαγή ταπετσαριών 1080p/4K από τα subreddit που επιλέξατε"</string>
+    <string name="text_auto_launch_lock_screen_when_idle" formatted="false">"Αυτόματη εκκίνηση Οθόνης κλειδώματος σε αδράνεια"</string>
+    <string name="text_automatic_from_internet" formatted="false">"Αυτόματα (από το διαδίκτυο)"</string>
+    <string name="text_automatic_launch_on_boot_disabled" formatted="false">"Η αυτόματη εκκίνηση κατά την εκκίνηση του συστήματος απενεργοποιήθηκε."</string>
+    <string name="text_automatic_updates" formatted="false">"Αυτόματες ενημερώσεις"</string>
+    <string name="text_automatic_updates_disabled" formatted="false">"Οι αυτόματες ενημερώσεις απενεργοποιήθηκαν."</string>
+    <string name="text_automatic_updates_enabled" formatted="false">"Οι αυτόματες ενημερώσεις ενεργοποιήθηκαν."</string>
+    <string name="text_automatically_follows_your_weather_locat" formatted="false">"Ακολουθεί αυτόματα την τοποθεσία καιρού σας"</string>
+    <string name="text_back_4" formatted="false">"Πίσω (4)"</string>
+    <string name="text_back" formatted="false">"Πίσω"</string>
+    <string name="text_back_to_apps" formatted="false">"Πίσω στις εφαρμογές"</string>
+    <string name="text_back_to_folders" formatted="false">"Πίσω στους φακέλους"</string>
+    <string name="text_back_to_parent_folder" formatted="false">"Πίσω στον γονικό φάκελο"</string>
+    <string name="text_back_to_return_hold_ok_for_options" formatted="false">"Πίσω για επιστροφή   ·   Κρατήστε το OK για επιλογές"</string>
+    <string name="text_back_to_usage_mode_selection" formatted="false">"Πίσω στην επιλογή τρόπου χρήσης"</string>
+    <string name="text_background_color" formatted="false">"Χρώμα φόντου"</string>
+    <string name="text_background_mode" formatted="false">"ΛΕΙΤΟΥΡΓΙΑ ΦΟΝΤΟΥ"</string>
+    <string name="text_backup_failed" formatted="false">"Η δημιουργία αντιγράφου ασφαλείας απέτυχε"</string>
+    <string name="text_backup_restore" formatted="false">"ΑΝΤΙΓΡΑΦΑ ΑΣΦΑΛΕΙΑΣ ΚΑΙ ΕΠΑΝΑΦΟΡΑ"</string>
+    <string name="text_backup_settings_to_download" formatted="false">"Αντίγραφο ασφαλείας ρυθμίσεων στα Στοιχεία λήψης"</string>
+    <string name="text_big_clock_night_scene_style" formatted="false">"Μεγάλο ρολόι (στυλ νυχτερινής σκηνής)"</string>
+    <string name="text_black" formatted="false">"Μαύρο"</string>
+    <string name="text_bloatware_background_service" formatted="false">"Bloatware / υπηρεσία παρασκηνίου"</string>
+    <string name="text_blue" formatted="false">"Μπλε"</string>
+    <string name="text_blue_button" formatted="false">"Μπλε κουμπί"</string>
+    <string name="text_bluetooth" formatted="false">"Bluetooth"</string>
+    <string name="text_bm_inputs_overlay" formatted="false">"Πίνακας εισόδων τηλεόρασης (επικάλυψη)"</string>
+    <string name="text_bookmark_favorite" formatted="false">"Σελιδοδείκτης / Αγαπημένο"</string>
+    <string name="text_browse_all_341_tv_models" formatted="false">"📋 Περιήγηση σε όλα τα 341 μοντέλα τηλεόρασης"</string>
+    <string name="text_built_in_actions" formatted="false">"ΕΝΣΩΜΑΤΩΜΕΝΕΣ ΕΝΕΡΓΕΙΕΣ"</string>
+    <string name="text_button_mapper_7fa6e3" formatted="false">"Αντιστοίχιση κουμπιών"</string>
+    <string name="text_button_mapper_accessibility_service" formatted="false">"Υπηρεσία προσβασιμότητας αντιστοίχισης κουμπιών"</string>
+    <string name="text_button_mapper_bed8af" formatted="false">"Αντιστοίχιση κουμπιών"</string>
+    <string name="text_button_mapper_control_panel" formatted="false">"Αντιστοίχιση κουμπιών και Πίνακας Ελέγχου"</string>
+    <string name="text_button_mapper_control_panel_accessibilit" formatted="false">"Αντιστοίχιση κουμπιών και Πίνακας Ελέγχου (Προσβασιμότητα)"</string>
+    <string name="text_button_remapping" formatted="false">"ΑΝΤΙΣΤΟΙΧΙΣΗ ΚΟΥΜΠΙΩΝ"</string>
+    <string name="text_by_default_live_news_automatically_syncs" formatted="false">"Από προεπιλογή, οι Ειδήσεις Live συγχρονίζονται αυτόματα με τη γλώσσα του launcher που έχετε επιλέξει. Η επιλογή χώρας παραπάνω την παρακάμπτει για το widget Ειδήσεων."</string>
+    <string name="text_by_default_most_watched_automatically_sy" formatted="false">"Από προεπιλογή, τα Περισσότερο προβεβλημένα συγχρονίζονται αυτόματα με τη γλώσσα διεπαφής που έχετε επιλέξει. Η επιλογή οποιασδήποτε χώρας παραπάνω μεταβαίνει σε προσαρμοσμένη λειτουργία πολλαπλών χωρών."</string>
+    <string name="text_by_default_prayer_times_syncs_with_the_w" formatted="false">"Από προεπιλογή, οι Ώρες προσευχής συγχρονίζονται με την τοποθεσία καιρού που επιλέξατε κατά τη ρύθμιση ή στις ρυθμίσεις Καιρού. Αναζητήστε ή επιλέξτε οποιαδήποτε πόλη παραπάνω για να ορίσετε ξεχωριστή τοποθεσία για τις Ώρες προσευχής."</string>
+    <string name="text_caffeine_desc" formatted="false">"Το Caffeine αποτρέπει τη λειτουργία αδράνειας του Android και την αυτόματη ενεργοποίηση της Λειτουργίας Ambient του Android TV, κρατώντας την τηλεόρασή σας ξύπνια και εμποδίζοντας την αναστολή λειτουργίας της."</string>
+    <string name="text_caffeine_disabled" formatted="false">"Το Caffeine απενεργοποιήθηκε."</string>
+    <string name="text_caffeine_enabled_tv_will_stay_awake_and" formatted="false">"Το Caffeine ενεργοποιήθηκε — η τηλεόραση θα παραμένει ξύπνια και θα αποκλείεται η αυτόματη λειτουργία Ambient / ύπνου."</string>
+    <string name="text_caffeine_title" formatted="false">"Caffeine (Αποτροπή ύπνου και λειτουργίας Ambient)"</string>
+    <string name="text_can_t_reach_the_internet" formatted="false">"Δεν υπάρχει σύνδεση στο διαδίκτυο"</string>
+    <string name="text_cancel" formatted="false">"Ακύρωση"</string>
+    <string name="text_center" formatted="false">"Κέντρο"</string>
+    <string name="text_change_any_of_this_later_in_settings_fro" formatted="false">"Μπορείτε να τα αλλάξετε αργότερα στις Ρυθμίσεις, από το γρανάζι στο Κέντρο Ελέγχου."</string>
+    <string name="text_change_app_icon" formatted="false">"Αλλαγή εικονιδίου εφαρμογής"</string>
+    <string name="text_change_colour" formatted="false">"Αλλαγή χρώματος"</string>
+    <string name="text_change_emoji" formatted="false">"Αλλαγή emoji"</string>
+    <string name="text_change_model" formatted="false">"Αλλαγή μοντέλου…"</string>
+    <string name="text_change_name_of_input" formatted="false">"Αλλαγή ονόματος εισόδου"</string>
+    <string name="text_changes_the_words_on_the_home_screen_dat" formatted="false">"Αλλάζει τη γλώσσα στην αρχική οθόνη, στην ημερομηνία, στον καιρό και στις ρυθμίσεις."</string>
+    <string name="text_channel_down" formatted="false">"Κανάλι κάτω"</string>
+    <string name="text_channel_up" formatted="false">"Κανάλι πάνω"</string>
+    <string name="text_channels" formatted="false">"Κανάλια"</string>
+    <string name="text_check_for_updates" formatted="false">"Έλεγχος για ενημερώσεις"</string>
+    <string name="text_check_now" formatted="false">"Έλεγχος τώρα ›"</string>
+    <string name="text_check_permissions" formatted="false">"Έλεγχος αδειών"</string>
+    <string name="text_checked_items_are_currently_disabled_dis" formatted="false">"Τα επιλεγμένα στοιχεία είναι αυτή τη στιγμή ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΑ. Η απενεργοποίηση του προεπιλεγμένου launcher συστήματος (π.χ. Google TV Home / LauncherX + setupwraith, Android TV Home ή TCL/Philips OEM Home) αναγκάζει το Android να χρησιμοποιεί το tvOS Launcher όταν πατάτε το πλήκτρο Home."</string>
+    <string name="text_checking" formatted="false">"Έλεγχος…"</string>
+    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Ελέγχει τα GitHub Releases (techgenius1/tvOS-Launcher) για το πιο πρόσφατο APK και εγκαθιστά τις ενημερώσεις απευθείας στην τηλεόρασή σας."</string>
+    <string name="text_choose_a_background" formatted="false">"Επιλέξτε φόντο"</string>
+    <string name="text_choose_a_city" formatted="false">"Επιλέξτε πόλη…"</string>
+    <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"Επιλέξτε μια φωτογραφία ή ένα θέμα χρωμάτων Ambient πίσω από τις εφαρμογές σας."</string>
+    <string name="text_choose_action" formatted="false">"Επιλογή ενέργειας"</string>
+    <string name="text_choose_activity" formatted="false">"Επιλογή δραστηριότητας"</string>
+    <string name="text_choose_background_folder_to_shuffle" formatted="false">"Επιλέξτε φάκελο φόντου για τυχαία εναλλαγή"</string>
+    <string name="text_choose_city" formatted="false">"Επιλογή πόλης"</string>
+    <string name="text_choose_custom_background_image" formatted="false">"Επιλογή προσαρμοσμένης εικόνας φόντου"</string>
+    <string name="text_choose_custom_scene_image" formatted="false">"Επιλογή προσαρμοσμένης εικόνας σκηνής"</string>
+    <string name="text_choose_folder_768e16" formatted="false">"Επιλογή φακέλου…"</string>
+    <string name="text_choose_folder_840d4f" formatted="false">"Επιλογή φακέλου ›"</string>
+    <string name="text_choose_folder_to_restore_settings" formatted="false">"Επιλογή φακέλου για επαναφορά ρυθμίσεων"</string>
+    <string name="text_choose_how_you_want_your_home_screen_to" formatted="false">"Επιλέξτε πώς θέλετε να φαίνεται η αρχική σας οθόνη."</string>
+    <string name="text_choose_image_44c803" formatted="false">"Επιλογή εικόνας…"</string>
+    <string name="text_choose_image_d3f17f" formatted="false">"Επιλογή εικόνας ›"</string>
+    <string name="text_choose_lock_screen_folder_to_shuffle" formatted="false">"Επιλέξτε φάκελο Οθόνης κλειδώματος για τυχαία εναλλαγή"</string>
+    <string name="text_choose_lock_screen_image" formatted="false">"Επιλογή εικόνας Οθόνης κλειδώματος"</string>
+    <string name="text_choose_tv_model_6fead7" formatted="false">"Επιλογή μοντέλου τηλεόρασης…"</string>
+    <string name="text_choose_tv_model_eb4b40" formatted="false">"Επιλογή μοντέλου τηλεόρασης"</string>
+    <string name="text_choose_tv_model_fcb2e7" formatted="false">"Επιλογή μοντέλου τηλεόρασης…"</string>
+    <string name="text_choose_tvos_launcher_when_asked" formatted="false">"Επιλέξτε το tvOS Launcher όταν σας ζητηθεί"</string>
+    <string name="text_choose_wallpaper_folder_to_shuffle" formatted="false">"Επιλέξτε φάκελο ταπετσαρίας για τυχαία εναλλαγή"</string>
+    <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"Επιλέξτε ποιες σκηνές θα εναλλάσσονται πίσω από το γυάλινο ρολόι."</string>
+    <string name="text_choose_your_scenes" formatted="false">"Επιλέξτε τις σκηνές σας"</string>
+    <string name="text_chromecast_built_in_google_cast_receiver" formatted="false">"Chromecast built-in / δέκτης Google Cast (προαιρετικό — κρατήστε το αν κάνετε Cast από το κινητό)"</string>
+    <string name="text_city_name_e_g_istanbul" formatted="false">"Όνομα πόλης, π.χ. Αθήνα"</string>
+    <string name="text_city_or_country_e_g_istanbul_london" formatted="false">"Πόλη ή χώρα, π.χ. Αθήνα, Λονδίνο"</string>
+    <string name="text_classic" formatted="false">"Κλασικό"</string>
+    <string name="text_classic_background" formatted="false">"ΚΛΑΣΙΚΟ ΦΟΝΤΟ"</string>
+    <string name="text_classic_clock_weather" formatted="false">"ΚΛΑΣΙΚΟ ΡΟΛΟΪ ΚΑΙ ΚΑΙΡΟΣ"</string>
+    <string name="text_classic_custom_wallpaper" formatted="false">"Κλασική προσαρμοσμένη ταπετσαρία"</string>
+    <string name="text_classic_look" formatted="false">"Κλασική εμφάνιση"</string>
+    <string name="text_classic_photo" formatted="false">"Κλασική φωτογραφία"</string>
+    <string name="text_classic_top_shelf" formatted="false">"Κλασικό Top Shelf"</string>
+    <string name="text_classic_wallpapers" formatted="false">"ΚΛΑΣΙΚΕΣ ΤΑΠΕΤΣΑΡΙΕΣ"</string>
+    <string name="text_clean_up_space" formatted="false">"Εκκαθάριση χώρου;"</string>
+    <string name="text_cleaning_up_files" formatted="false">"Εκκαθάριση αρχείων…"</string>
+    <string name="text_cleanyourtv_beta" formatted="false">"CLEANYOURTV (BETA)"</string>
+    <string name="text_cleanyourtv_beta_runs_the_cleanyourtv_de" formatted="false">"Το CleanYourTV (Beta) εκτελεί τα προφίλ αφαίρεσης bloatware του CleanYourTV απευθείας στην τηλεόρασή σας μέσω Local ADB, χωρίς να χρειάζεστε υπολογιστή. Επιλέξτε το μοντέλο της τηλεόρασής σας (ή σαρώστε με βάση τα εγκατεστημένα πακέτα εφαρμογών συστήματος), απενεργοποιήστε τα προεπιλεγμένα launcher ή το bloatware και επαναφέρετέ τα όποτε θέλετε με ένα πάτημα."</string>
+    <string name="text_cleanyourtv_downloaded_to_download_folde" formatted="false">"Το CleanYourTV λήφθηκε στον φάκελο Λήψεις."</string>
+    <string name="text_cleanyourtv_files_missing" formatted="false">"⚠️ Λείπουν αρχεία του CleanYourTV"</string>
+    <string name="text_clear_aeec76" formatted="false">"Εκκαθάριση"</string>
+    <string name="text_clear_all_remapped_buttons" formatted="false">"Διαγραφή όλων των αντιστοιχισμένων κουμπιών"</string>
+    <string name="text_clear_continue_watching_history" formatted="false">"Διαγραφή ιστορικού Συνέχειας παρακολούθησης"</string>
+    <string name="text_clear_filter" formatted="false">"Καθαρισμός φίλτρου"</string>
+    <string name="text_clear_filter_show_all" formatted="false">"Καθαρισμός φίλτρου (εμφάνιση όλων)"</string>
+    <string name="text_clock_alignment" formatted="false">"Στοίχιση ρολογιού"</string>
+    <string name="text_clock" formatted="false">"Ρολόι"</string>
+    <string name="text_clock_font" formatted="false">"Γραμματοσειρά ρολογιού"</string>
+    <string name="text_clock_position" formatted="false">"Θέση ρολογιού"</string>
+    <string name="text_close_adb_disable_port_5555" formatted="false">"Κλείσιμο ADB (απενεργοποίηση θύρας 5555)"</string>
+    <string name="text_close_adb_now" formatted="false">"Κλείσιμο ADB τώρα"</string>
+    <string name="text_close_all" formatted="false">"Κλείσιμο όλων"</string>
+    <string name="text_close" formatted="false">"Κλείσιμο"</string>
+    <string name="text_closing_adb" formatted="false">"Κλείσιμο ADB…"</string>
+    <string name="text_colour" formatted="false">"Χρώμα"</string>
+    <string name="text_connected" formatted="false">"Συνδεδεμένο"</string>
+    <string name="text_connecting_to_local_adb_on_port_5555_and" formatted="false">"Σύνδεση με το τοπικό ADB στη θύρα 5555 και παραχώρηση αδειών…\n\nΑν εμφανιστεί η ερώτηση «Να επιτρέπεται η αποσφαλμάτωση USB;», επιλέξτε «Να επιτρέπεται πάντα» και πατήστε Να επιτρέπεται."</string>
+    <string name="text_continue" formatted="false">"Συνέχεια"</string>
+    <string name="text_continue_watching" formatted="false">"Συνέχεια παρακολούθησης"</string>
+    <string name="text_continue_watching_5df929" formatted="false">"Συνέχεια παρακολούθησης"</string>
+    <string name="text_continue_watching_cleared" formatted="false">"Η Συνέχεια παρακολούθησης διαγράφηκε."</string>
+    <string name="text_continue_watching_dnd_notification_acces" formatted="false">"Συνέχεια παρακολούθησης και Μην ενοχλείτε (πρόσβαση σε ειδοποιήσεις)"</string>
+    <string name="text_continue_watching_dnd_permission" formatted="false">"Άδεια για Συνέχεια παρακολούθησης και Μην ενοχλείτε"</string>
+    <string name="text_continue_watching_do_not_disturb" formatted="false">"Συνέχεια παρακολούθησης και Μην ενοχλείτε"</string>
+    <string name="text_continue_watching_isn_t_available_on_thi" formatted="false">"Η Συνέχεια παρακολούθησης δεν είναι διαθέσιμη σε αυτή την τηλεόραση (το Android την περιορίζει σε τηλεοράσεις με χαμηλή μνήμη)."</string>
+    <string name="text_continue_watching_on_dock" formatted="false">"Συνέχεια παρακολούθησης στο dock"</string>
+    <string name="text_control_center" formatted="false">"Κέντρο Ελέγχου"</string>
+    <string name="text_control_panel" formatted="false">"Πίνακας Ελέγχου"</string>
+    <string name="text_control_panel_actions_and_items_reset_to" formatted="false">"Οι ενέργειες και τα στοιχεία του Πίνακα Ελέγχου επανήλθαν στις προεπιλογές."</string>
+    <string name="text_control_panel_items_show_hide" formatted="false">"ΣΤΟΙΧΕΙΑ ΠΙΝΑΚΑ ΕΛΕΓΧΟΥ (ΕΜΦΑΝΙΣΗ / ΑΠΟΚΡΥΨΗ)"</string>
+    <string name="text_control_panel_overlay" formatted="false">"Πίνακας Ελέγχου (επικάλυψη)"</string>
+    <string name="text_core_system_package" formatted="false">"⚠️ Βασικό πακέτο συστήματος"</string>
+    <string name="text_core_system_package_disabling_may_affect" formatted="false">"⚠️ Βασικό πακέτο συστήματος — η απενεργοποίηση μπορεί να επηρεάσει τη σταθερότητα του συστήματος"</string>
+    <string name="text_could_not_check_for_updates" formatted="false">"Αδυναμία ελέγχου για ενημερώσεις."</string>
+    <string name="text_could_not_connect_to_adb_enable_usb_netw" formatted="false">"Δεν ήταν δυνατή η σύνδεση με το ADB — ενεργοποιήστε την αποσφαλμάτωση USB/δικτύου ή χρησιμοποιήστε το Βήμα 3 / Βήμα 4."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75" formatted="false">"Αδυναμία σύνδεσης στο τοπικό ADB στη θύρα 5555.\n\nΒεβαιωθείτε ότι η αποσφαλμάτωση USB / δικτύου είναι ΕΝΕΡΓΗ στις Επιλογές προγραμματιστή και δοκιμάστε ξανά — ή επιλέξτε Χειροκίνητη ρύθμιση."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7" formatted="false">"Αδυναμία σύνδεσης στο τοπικό ADB στη θύρα 5555.\n\n1. Ανοίξτε Ρυθμίσεις → Σύστημα → Σχετικά και πατήστε 7 φορές στον Αριθμό έκδοσης.\n2. Ανοίξτε τις Επιλογές προγραμματιστή και ενεργοποιήστε την αποσφαλμάτωση USB / δικτύου.\n3. Επιστρέψτε εδώ και πατήστε ξανά Σύζευξη / Επανασύζευξη."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_4d4bb1" formatted="false">"Αδυναμία σύνδεσης στο τοπικό ADB στη θύρα 5555.\nΕνεργοποιήστε πρώτα την αποσφαλμάτωση USB / δικτύου στις Επιλογές προγραμματιστή και πατήστε Σύζευξη / Επανασύζευξη ADB."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_58099e" formatted="false">"Αδυναμία σύνδεσης στο τοπικό ADB στη θύρα 5555.\nΒεβαιωθείτε ότι η αποσφαλμάτωση USB / δικτύου είναι ενεργή στις Επιλογές προγραμματιστή και πατήστε πρώτα Σύζευξη / Επανασύζευξη ADB."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_ac5816" formatted="false">"Αδυναμία σύνδεσης στο τοπικό ADB στη θύρα 5555."</string>
+    <string name="text_could_not_decode_image_file" formatted="false">"Αδυναμία ανάγνωσης του αρχείου εικόνας."</string>
+    <string name="text_could_not_load_selected_image" formatted="false">"Αδυναμία φόρτωσης της επιλεγμένης εικόνας."</string>
+    <string name="text_could_not_start_installer" formatted="false">"Αδυναμία εκκίνησης του προγράμματος εγκατάστασης."</string>
+    <string name="text_couldn_t_search_check_the_internet_conne" formatted="false">"Η αναζήτηση απέτυχε. Ελέγξτε τη σύνδεση στο διαδίκτυο."</string>
+    <string name="text_countries_select_one_or_multiple" formatted="false">"ΧΩΡΕΣ (ΕΠΙΛΕΞΤΕ ΜΙΑ Η ΠΕΡΙΣΣΟΤΕΡΕΣ)"</string>
+    <string name="text_country" formatted="false">"ΧΩΡΑ"</string>
+    <string name="text_cp_bg_blurry" formatted="false">"Θαμπό (θόλωση τρέχοντος περιεχομένου)"</string>
+    <string name="text_cp_bg_mode" formatted="false">"Φόντο Πίνακα Ελέγχου"</string>
+    <string name="text_cp_bg_transparent" formatted="false">"Διαφανές"</string>
+    <string name="text_create_your_profile" formatted="false">"Δημιουργήστε το προφίλ σας"</string>
+    <string name="text_critical_system_service" formatted="false">"🛑 Κρίσιμη υπηρεσία συστήματος"</string>
+    <string name="text_critical_system_service_protected_cannot" formatted="false">"🛑 Κρίσιμη υπηρεσία συστήματος — προστατευμένη (δεν μπορεί να απενεργοποιηθεί)"</string>
+    <string name="text_critical_system_service_protected" formatted="false">" [Κρίσιμη υπηρεσία συστήματος — Προστατευμένη]"</string>
+    <string name="text_current_place" formatted="false">"Τρέχουσα τοποθεσία"</string>
+    <string name="text_current_version" formatted="false">"Τρέχουσα έκδοση"</string>
+    <string name="text_currently_synced_to_d6cd7b" formatted="false">"Τρέχων συγχρονισμός με: "</string>
+    <string name="text_currently_synced_to_e6a065" formatted="false">"Τρέχων συγχρονισμός με: "</string>
+    <string name="text_custom" formatted="false">"Προσαρμοσμένο"</string>
+    <string name="text_custom_background_updated" formatted="false">"Το προσαρμοσμένο φόντο ενημερώθηκε."</string>
+    <string name="text_custom_folder_shuffle" formatted="false">"ΠΡΟΣΑΡΜΟΣΜΕΝΗ ΚΑΙ ΤΥΧΑΙΑ ΕΝΑΛΛΑΓΗ ΦΑΚΕΛΟΥ"</string>
+    <string name="text_custom_image" formatted="false">"Προσαρμοσμένη εικόνα"</string>
+    <string name="text_custom_key_code_enter_number" formatted="false">"Προσαρμοσμένος κωδικός πλήκτρου (εισαγάγετε αριθμό…)"</string>
+    <string name="text_custom_label" formatted="false">"Προσαρμοσμένη ετικέτα"</string>
+    <string name="text_custom_lock_screen_image_updated" formatted="false">"Η προσαρμοσμένη εικόνα Οθόνης κλειδώματος ενημερώθηκε."</string>
+    <string name="text_custom_scene_wallpaper_updated" formatted="false">"Η προσαρμοσμένη ταπετσαρία σκηνής ενημερώθηκε."</string>
+    <string name="text_custom_wallpaper_1e4315" formatted="false">"Προσαρμοσμένη ταπετσαρία #"</string>
+    <string name="text_custom_wallpaper_208136" formatted="false">"ΠΡΟΣΑΡΜΟΣΜΕΝΗ ΤΑΠΕΤΣΑΡΙΑ"</string>
+    <string name="text_custom_wallpaper_clock_alignment" formatted="false">"Στοίχιση ρολογιού προσαρμοσμένης ταπετσαρίας"</string>
+    <string name="text_custom_wallpaper_mode_9acb13" formatted="false">"ΛΕΙΤΟΥΡΓΙΑ ΠΡΟΣΑΡΜΟΣΜΕΝΗΣ ΤΑΠΕΤΣΑΡΙΑΣ"</string>
+    <string name="text_custom_wallpaper_mode_f2890b" formatted="false">"Λειτουργία προσαρμοσμένης ταπετσαρίας"</string>
+    <string name="text_custom_wallpaper_settings" formatted="false">"Ρυθμίσεις προσαρμοσμένης ταπετσαρίας…"</string>
+    <string name="text_custom_wallpapers_unlimited" formatted="false">"ΠΡΟΣΑΡΜΟΣΜΕΝΕΣ ΤΑΠΕΤΣΑΡΙΕΣ (ΑΠΕΡΙΟΡΙΣΤΕΣ)"</string>
+    <string name="text_dark" formatted="false">"Σκούρο"</string>
+    <string name="text_dash_football" formatted="false">"Ποδοσφαιρικοί αγώνες"</string>
+    <string name="text_dash_latest_releases" formatted="false">"Περισσότερο προβεβλημένα"</string>
+    <string name="text_dash_news" formatted="false">"Ειδήσεις Live"</string>
+    <string name="text_dash_prayer_times" formatted="false">"Ώρες προσευχής"</string>
+    <string name="text_dash_top_media" formatted="false">"Κορυφαίες ταινίες και σειρές"</string>
+    <string name="text_dashboard_widgets" formatted="false">"WIDGET ΠΙΝΑΚΑ"</string>
+    <string name="text_date_time" formatted="false">"Ημερομηνία και ώρα"</string>
+    <string name="text_debloat_complete" formatted="false">"Η αφαίρεση bloatware ολοκληρώθηκε"</string>
+    <string name="text_debloat_status" formatted="false">"Κατάσταση αφαίρεσης bloatware"</string>
+    <string name="text_debloat_tv_3ec289" formatted="false">"Αφαίρεση bloatware από την τηλεόραση…"</string>
+    <string name="text_debloat_tv_af7d50" formatted="false">"Αφαίρεση bloatware — "</string>
+    <string name="text_debloating_tv" formatted="false">"Αφαίρεση bloatware από την τηλεόραση…"</string>
+    <string name="text_default" formatted="false">"Προεπιλογή"</string>
+    <string name="text_default_ambient_mode" formatted="false">"Προεπιλογή (Λειτουργία Ambient)"</string>
+    <string name="text_default_app_launch_main_activity" formatted="false">"Προεπιλεγμένη εκκίνηση εφαρμογής (κύρια δραστηριότητα)"</string>
+    <string name="text_default_automatic" formatted="false">"Προεπιλογή (αυτόματα)"</string>
+    <string name="text_default_home_launcher_set_via_adb" formatted="false">"Ο προεπιλεγμένος launcher αρχικής οθόνης ορίστηκε μέσω ADB!"</string>
+    <string name="text_default_home_screen_3e8523" formatted="false">"Προεπιλεγμένη αρχική οθόνη"</string>
+    <string name="text_default_home_screen_57e442" formatted="false">"Προεπιλεγμένη αρχική οθόνη"</string>
+    <string name="text_default_launcher_setup_tcl_philips_googl" formatted="false">"ΡΥΘΜΙΣΗ ΠΡΟΕΠΙΛΕΓΜΕΝΟΥ LAUNCHER (TCL / PHILIPS / GOOGLE TV)"</string>
+    <string name="text_default_playlist_cannot_be_deleted" formatted="false">"Η προεπιλεγμένη λίστα αναπαραγωγής δεν μπορεί να διαγραφεί"</string>
+    <string name="text_default_screen_off" formatted="false">"Προεπιλογή (Σβήσιμο οθόνης)"</string>
+    <string name="text_default_wallpaper_clock_alignment" formatted="false">"Στοίχιση ρολογιού προεπιλεγμένης ταπετσαρίας"</string>
+    <string name="text_delete" formatted="false">"Διαγραφή"</string>
+    <string name="text_depth_effect_foreground_png" formatted="false">"Πρώτο πλάνο εφέ βάθους (PNG) #"</string>
+    <string name="text_depth_effect_foreground_removed" formatted="false">"Το πρώτο πλάνο εφέ βάθους αφαιρέθηκε."</string>
+    <string name="text_depth_effect_foreground_updated" formatted="false">"Το πρώτο πλάνο εφέ βάθους ενημερώθηκε."</string>
+    <string name="text_detected_automatically" formatted="false">"Εντοπίστηκε αυτόματα"</string>
+    <string name="text_detected_your_current_wi_fi_network_is_o" formatted="false">"⚠️ Εντοπίστηκε: Το τρέχον δίκτυο Wi-Fi σας ανήκει στο setupwraith (cname=com.google.android.tungsten.setupwraith).\n\n"</string>
+    <string name="text_developer" formatted="false">"Προγραμματιστής"</string>
+    <string name="text_developer_options" formatted="false">"Επιλογές προγραμματιστή…"</string>
+    <string name="text_didn_t_catch_that_press_the_mic_to_try_a" formatted="false">"Δεν το κατάλαβα — πατήστε το μικρόφωνο για να δοκιμάσετε ξανά"</string>
+    <string name="text_disable_all" formatted="false">"Απενεργοποίηση όλων ›"</string>
+    <string name="text_disable_all_stock_launchers" formatted="false">"Απενεργοποίηση όλων των προεπιλεγμένων launcher"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau" formatted="false">"Απενεργοποίηση όλων των προεπιλεγμένων launcher και ορισμός του tvOS Launcher ως αρχικής"</string>
+    <string name="text_disable_anyway" formatted="false">"Απενεργοποίηση παρόλα αυτά"</string>
+    <string name="text_disable" formatted="false">"Απενεργοποίηση"</string>
+    <string name="text_disable_selected" formatted="false">"Απενεργοποίηση επιλεγμένων"</string>
+    <string name="text_disable_stock_tv_launchers_tcl_philips_g" formatted="false">"Απενεργοποίηση προεπιλεγμένων launcher τηλεόρασης (TCL / Philips / Google TV)"</string>
+    <string name="text_disable_system_launchers_072c87" formatted="false">"Απενεργοποίηση launcher συστήματος"</string>
+    <string name="text_disable_system_launchers_13dcb9" formatted="false">"Απενεργοποίηση launcher συστήματος"</string>
+    <string name="text_disable_system_launchers_e1810e" formatted="false">"Απενεργοποίηση launcher συστήματος…"</string>
+    <string name="text_disabled_31f3e7" formatted="false">" [Απενεργοποιημένο]"</string>
+    <string name="text_disabled_62ff42" formatted="false">"Απενεργοποιημένο"</string>
+    <string name="text_disabled_a89c2a" formatted="false">" [Απενεργοποιημένο]"</string>
+    <string name="text_disabled_ae652f" formatted="false">"Απενεργοποιημένο"</string>
+    <string name="text_disabled_apps_backup" formatted="false">"Αντίγραφο ασφαλείας απενεργοποιημένων εφαρμογών"</string>
+    <string name="text_disabled_apps_record" formatted="false">"Καταγραφή απενεργοποιημένων εφαρμογών"</string>
+    <string name="text_disabled_tap_to_enable_85233e" formatted="false">" [Απενεργοποιημένο — πατήστε για ενεργοποίηση]"</string>
+    <string name="text_disabled_tap_to_enable_ad587c" formatted="false">" [Απενεργοποιημένο — πατήστε για ενεργοποίηση]"</string>
+    <string name="text_disabling_package" formatted="false">"Απενεργοποίηση πακέτου…"</string>
+    <string name="text_disconnected_adb_off" formatted="false">"Αποσυνδεδεμένο (ADB ανενεργό)"</string>
+    <string name="text_display" formatted="false">"Οθόνη"</string>
+    <string name="text_displayed_when_no_app_is_focused_when_fo" formatted="false">"Εμφανίζεται όταν δεν είναι εστιασμένη καμία εφαρμογή, όταν η εστίαση είναι στις Ρυθμίσεις / σε στοιχεία που δεν είναι εφαρμογές ή όταν η εστιασμένη εφαρμογή δεν έχει στοιχεία Συνέχειας παρακολούθησης."</string>
+    <string name="text_do_not_disturb" formatted="false">"Μην ενοχλείτε"</string>
+    <string name="text_dock" formatted="false">"DOCK"</string>
+    <string name="text_dock_rows" formatted="false">"Γραμμές dock"</string>
+    <string name="text_dock_scale_50_to_50" formatted="false">"ΜΕΓΕΘΟΣ DOCK (-50% ΕΩΣ +50%)"</string>
+    <string name="text_dock_size" formatted="false">"Μέγεθος dock"</string>
+    <string name="text_don_t_show_weather" formatted="false">"Να μην εμφανίζεται ο καιρός"</string>
+    <string name="text_done" formatted="false">"Τέλος"</string>
+    <string name="text_double_tap_2x" formatted="false">"Διπλό πάτημα (2x)"</string>
+    <string name="text_down" formatted="false">"Κάτω"</string>
+    <string name="text_download_all_tv_models_again" formatted="false">"Νέα λήψη όλων των μοντέλων τηλεόρασης;"</string>
+    <string name="text_download_cleanyourtv" formatted="false">"Λήψη CleanYourTV"</string>
+    <string name="text_download_cleanyourtv_first" formatted="false">"Κάντε πρώτα λήψη του CleanYourTV"</string>
+    <string name="text_download_cleanyourtv_now" formatted="false">"Λήψη CleanYourTV τώρα"</string>
+    <string name="text_download_cleanyourtv_required" formatted="false">"Απαιτείται λήψη του CleanYourTV"</string>
+    <string name="text_download" formatted="false">"Λήψη"</string>
+    <string name="text_download_failed" formatted="false">"Η λήψη απέτυχε"</string>
+    <string name="text_downloading_cleanyourtv" formatted="false">"Λήψη CleanYourTV…"</string>
+    <string name="text_downloading_to_download_folder" formatted="false">"Λήψη στον φάκελο Λήψεις…"</string>
+    <string name="text_e_g_85_play_pause_164_mute_178_tv_input" formatted="false">"π.χ. 85 (Αναπαραγωγή/Παύση), 164 (Σίγαση), 178 (Είσοδος τηλεόρασης)"</string>
+    <string name="text_e_g_tcl_philips_sony_hisense_xiaomi" formatted="false">"π.χ. tcl, philips, sony, hisense, xiaomi…"</string>
+    <string name="text_e_g_tcl_sony_hisense_xiaomi_philips_skyw" formatted="false">"π.χ. tcl, sony, hisense, xiaomi, philips, skyworth…"</string>
+    <string name="text_each_person_keeps_their_own_keep_watchin" formatted="false">"Κάθε άτομο διατηρεί τη δική του σειρά «Συνεχίστε να βλέπετε» και τη δική του σειρά εφαρμογών."</string>
+    <string name="text_each_scene_stays" formatted="false">"Κάθε σκηνή μένει για"</string>
+    <string name="text_each_tv_brand_uses_different_package_and" formatted="false">"Κάθε μάρκα τηλεόρασης χρησιμοποιεί διαφορετικά ονόματα πακέτων και activity για Wi-Fi, Bluetooth, Ήχο, Εισόδους και Λειτουργία Ambient. Μπορείτε επίσης να επιλέξετε την Οθόνη κλειδώματος για τη Λειτουργία Ambient (για τηλεοράσεις χωρίς ενσωματωμένη Λειτουργία Ambient) και να ενεργοποιήσετε ή να απενεργοποιήσετε μεμονωμένα στοιχεία του Πίνακα Ελέγχου."</string>
+    <string name="text_each_wallpaper_stays" formatted="false">"Κάθε ταπετσαρία παραμένει"</string>
+    <string name="text_emoji" formatted="false">"Emoji"</string>
+    <string name="text_enable_accessibility_service_in_settings" formatted="false">"Ενεργοποιήστε την Υπηρεσία προσβασιμότητας στις Ρυθμίσεις για να ανοίξετε το Μενού τροφοδοσίας Android"</string>
+    <string name="text_enable_adb_debugging" formatted="false">"Ενεργοποίηση αποσφαλμάτωσης ADB"</string>
+    <string name="text_enable_adb_for_persistent_mode" formatted="false">"Ενεργοποίηση ADB για Μόνιμη λειτουργία;"</string>
+    <string name="text_enable_adb_now" formatted="false">"Ενεργοποίηση ADB τώρα"</string>
+    <string name="text_enable_adb_switch" formatted="false">"Ενεργοποίηση ADB και μετάβαση"</string>
+    <string name="text_enable_all" formatted="false">"Ενεργοποίηση όλων ›"</string>
+    <string name="text_enable_button_mapper_in_accessibility" formatted="false">"Ενεργοποίηση της αντιστοίχισης κουμπιών στην Προσβασιμότητα…"</string>
+    <string name="text_enable_home_button_fix_accessibility_rem" formatted="false">"Ενεργοποίηση διόρθωσης κουμπιού Home (αντιστοίχιση μέσω Προσβασιμότητας)"</string>
+    <string name="text_enable_home_dashboard" formatted="false">"Ενεργοποίηση πίνακα Αρχικής"</string>
+    <string name="text_enable_in_accessibility" formatted="false">"Ενεργοποίηση στην Προσβασιμότητα…"</string>
+    <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"Ενεργοποιήστε το στην Προσβασιμότητα ώστε τα αντιστοιχισμένα κουμπιά να λειτουργούν σε όλες τις εφαρμογές"</string>
+    <string name="text_enable_keep_alive_348093" formatted="false">"Ενεργοποίηση Keep Alive"</string>
+    <string name="text_enable_keep_alive_5ae818" formatted="false">"Ενεργοποίηση Keep Alive;"</string>
+    <string name="text_enable_usb_network_debugging_in_develope" formatted="false">"Ενεργοποιήστε την αποσφαλμάτωση USB / δικτύου στις Επιλογές προγραμματιστή"</string>
+    <string name="text_enable_via_adb" formatted="false">"Ενεργοποίηση μέσω ADB"</string>
+    <string name="text_enabled" formatted="false">" [Ενεργοποιημένο]"</string>
+    <string name="text_enabled_in_shuffle" formatted="false">"Ενεργό στην τυχαία εναλλαγή"</string>
+    <string name="text_enabled_tap_to_disable_046b6f" formatted="false">" [Ενεργοποιημένο — πατήστε για απενεργοποίηση]"</string>
+    <string name="text_enabled_tap_to_disable_fff589" formatted="false">" [Ενεργοποιημένο — πατήστε για απενεργοποίηση]"</string>
+    <string name="text_enabling_adb" formatted="false">"Ενεργοποίηση ADB…"</string>
+    <string name="text_enabling_adb_debugging" formatted="false">"Ενεργοποίηση αποσφαλμάτωσης ADB…"</string>
+    <string name="text_enabling_adb_debugging_and_switching_to" formatted="false">"Ενεργοποίηση αποσφαλμάτωσης ADB και μετάβαση στη Μόνιμη λειτουργία ADB…"</string>
+    <string name="text_enabling_package" formatted="false">"Ενεργοποίηση πακέτου…"</string>
+    <string name="text_endpoint_not_found" formatted="false">"Το endpoint δεν βρέθηκε"</string>
+    <string name="text_enter_android_key_code" formatted="false">"Εισαγωγή κωδικού πλήκτρου Android"</string>
+    <string name="text_enter_any_club_or_national_team" formatted="false">"Εισαγάγετε οποιαδήποτε ομάδα συλλόγου ή εθνική ομάδα…"</string>
+    <string name="text_exact_model_code_match" formatted="false">"Ακριβής αντιστοίχιση κωδικού μοντέλου"</string>
+    <string name="text_exact_model_match" formatted="false">"Ακριβής αντιστοίχιση μοντέλου"</string>
+    <string name="text_fast_forward" formatted="false">"Γρήγορη προώθηση"</string>
+    <string name="text_fetching_next_reddit_wallpaper" formatted="false">"Λήψη επόμενης ταπετσαρίας Reddit…"</string>
+    <string name="text_filter_all_matches" formatted="false">"Φίλτρο: Όλοι οι αγώνες"</string>
+    <string name="text_filter_b3bfd1" formatted="false">"Φίλτρο"</string>
+    <string name="text_filter_bf262c" formatted="false">"Φίλτρο ›"</string>
+    <string name="text_filter_favorites" formatted="false">"Φίλτρο: ★ Αγαπημένα"</string>
+    <string name="text_filter_system_apps_b26cf2" formatted="false">"🔍 Φίλτρο εφαρμογών συστήματος…"</string>
+    <string name="text_filter_system_apps_f2c530" formatted="false">"Φίλτρο εφαρμογών συστήματος"</string>
+    <string name="text_filter_tv_models" formatted="false">"Φίλτρο μοντέλων τηλεόρασης"</string>
+    <string name="text_finish_setting_up" formatted="false">"Ολοκλήρωση ρύθμισης"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher" formatted="false">"Διόρθωση κουμπιού Home (εκκίνηση του tvOS Launcher)"</string>
+    <string name="text_folder_shuffle" formatted="false">"Τυχαία εναλλαγή φακέλου"</string>
+    <string name="text_football_fav_teams" formatted="false">"Αγαπημένες ομάδες"</string>
+    <string name="text_football_loading" formatted="false">"Φόρτωση αγώνων…"</string>
+    <string name="text_football_no_matches" formatted="false">"Δεν υπάρχουν προγραμματισμένοι αγώνες αυτή τη στιγμή"</string>
+    <string name="text_forecast_provider" formatted="false">"ΠΑΡΟΧΟΣ ΠΡΟΓΝΩΣΗΣ"</string>
+    <string name="text_found_from_your_internet_connection" formatted="false">"Βρέθηκε από τη σύνδεσή σας στο διαδίκτυο"</string>
+    <string name="text_free_forecast_service_no_account_needed" formatted="false">"Δωρεάν υπηρεσία πρόγνωσης, χωρίς λογαριασμό"</string>
+    <string name="text_generic_android_tv_google_tv_profile" formatted="false">"Γενικό προφίλ Android TV / Google TV"</string>
+    <string name="text_get" formatted="false">"Λήψη"</string>
+    <string name="text_get_started" formatted="false">"Ας ξεκινήσουμε"</string>
+    <string name="text_getting_the_weather" formatted="false">"Λήψη καιρού…"</string>
+    <string name="text_github_release_latest_version" formatted="false">"Τελευταία έκδοση στο GitHub"</string>
+    <string name="text_go_to_home_screen" formatted="false">"Μετάβαση στην αρχική οθόνη"</string>
+    <string name="text_good_afternoon" formatted="false">"Καλό απόγευμα"</string>
+    <string name="text_good_evening" formatted="false">"Καλησπέρα"</string>
+    <string name="text_good_morning" formatted="false">"Καλημέρα"</string>
+    <string name="text_good_night" formatted="false">"Καληνύχτα"</string>
+    <string name="text_google_assistant_voice_search_optional" formatted="false">"Google Assistant / Φωνητική αναζήτηση (προαιρετικό)"</string>
+    <string name="text_google_play_games_optional" formatted="false">"Google Play Games (προαιρετικό)"</string>
+    <string name="text_google_telemetry_diagnostics" formatted="false">"Τηλεμετρία και διαγνωστικά Google"</string>
+    <string name="text_google_tv_notice_setupwraith_wi_fi_check" formatted="false">"ℹ️ Ειδοποίηση Google TV (έλεγχος Wi-Fi του setupwraith):\n\n"</string>
+    <string name="text_google_tv_setup_wizard_launcher_watchdog" formatted="false">"Οδηγός ρύθμισης Google TV και watchdog του launcher"</string>
+    <string name="text_google_tv_store_movies_tv" formatted="false">"Κατάστημα Google TV / Ταινίες και τηλεόραση"</string>
+    <string name="text_google_tv_wi_fi_notice" formatted="false">"ΕΙΔΟΠΟΙΗΣΗ WI-FI ΓΙΑ GOOGLE TV"</string>
+    <string name="text_google_tv_wi_fi_warning" formatted="false">"Προειδοποίηση Wi-Fi για Google TV"</string>
+    <string name="text_grant_all" formatted="false">"Παραχώρηση όλων ›"</string>
+    <string name="text_grant_all_files_access" formatted="false">"Παραχώρηση πρόσβασης σε όλα τα αρχεία…"</string>
+    <string name="text_grant_all_permissions_via_local_adb" formatted="false">"Παραχώρηση όλων των αδειών μέσω Local ADB"</string>
+    <string name="text_grant_permissions_close_adb_now" formatted="false">"Παραχώρηση αδειών και κλείσιμο ADB τώρα"</string>
+    <string name="text_grant_permissions_now_keep_adb_open" formatted="false">"Παραχώρηση αδειών τώρα (το ADB παραμένει ανοιχτό)"</string>
+    <string name="text_grant_permissions_one_by_one_manually_th" formatted="false">"Παραχωρήστε τις άδειες μία προς μία χειροκίνητα μέσω των Ρυθμίσεων του Android TV"</string>
+    <string name="text_grant_storage_access" formatted="false">"Παραχώρηση πρόσβασης στον αποθηκευτικό χώρο…"</string>
+    <string name="text_granting_permissions_via_local_adb_if_an" formatted="false">"Παραχώρηση αδειών μέσω τοπικού ADB…\n\nΑν εμφανιστεί στην οθόνη το μήνυμα «Να επιτρέπεται η αποσφαλμάτωση USB;», επιλέξτε «Να επιτρέπεται πάντα» και πατήστε Να επιτρέπεται."</string>
+    <string name="text_grants_write_secure_settings_closes_port" formatted="false">"Παραχωρεί το WRITE_SECURE_SETTINGS και κλείνει τη θύρα 5555 όταν ολοκληρωθεί"</string>
+    <string name="text_grants_write_secure_settings_once_to_sel" formatted="false">"Παραχωρεί το WRITE_SECURE_SETTINGS μία φορά για αυτόματη επισκευή της Προσβασιμότητας και στη συνέχεια κλείνει τη θύρα 5555"</string>
+    <string name="text_gray" formatted="false">"Γκρι"</string>
+    <string name="text_green_button" formatted="false">"Πράσινο κουμπί"</string>
+    <string name="text_green" formatted="false">"Πράσινο"</string>
+    <string name="text_guide_button" formatted="false">"Κουμπί οδηγού"</string>
+    <string name="text_h" formatted="false">"Υ:"</string>
+    <string name="text_headlines_from_your_city_and_the_world" formatted="false">"Ειδήσεις από την πόλη σας και τον κόσμο"</string>
+    <string name="text_hidden_apps" formatted="false">"Κρυφές εφαρμογές"</string>
+    <string name="text_hide" formatted="false">"Απόκρυψη"</string>
+    <string name="text_hide_input" formatted="false">"Απόκρυψη εισόδου"</string>
+    <string name="text_hide_inputs_or_change_name_of_hdmi_tv_in" formatted="false">"Απόκρυψη εισόδων ή αλλαγή ονόματος εισόδων HDMI και τηλεόρασης ›"</string>
+    <string name="text_home_3" formatted="false">"Αρχική (3)"</string>
+    <string name="text_home_button_fix_accessibility_enabled" formatted="false">"Η διόρθωση κουμπιού Home και η Προσβασιμότητα ενεργοποιήθηκαν!"</string>
+    <string name="text_home_button_fix_disabled" formatted="false">"Η διόρθωση κουμπιού Home απενεργοποιήθηκε."</string>
+    <string name="text_home_button_fix_enabled_5232e5" formatted="false">"Η διόρθωση κουμπιού Home ενεργοποιήθηκε."</string>
+    <string name="text_home_button_fix_enabled_d7a9be" formatted="false">"Η διόρθωση κουμπιού Home ενεργοποιήθηκε!"</string>
+    <string name="text_home_button_fix_enabled_please_also_enab" formatted="false">"Η διόρθωση κουμπιού Home ενεργοποιήθηκε — ενεργοποιήστε και την υπηρεσία Προσβασιμότητας παραπάνω, ώστε να μπορεί να αναχαιτιστεί το πλήκτρο Home."</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi" formatted="false">"Η διόρθωση κουμπιού Home ενεργοποιήθηκε — το πάτημα του Home θα ανοίγει το tvOS Launcher."</string>
+    <string name="text_home_permissions" formatted="false">"ΑΡΧΙΚΗ ΚΑΙ ΑΔΕΙΕΣ"</string>
+    <string name="text_home_screen" formatted="false">"Αρχική οθόνη"</string>
+    <string name="text_home_screen_search_shortcut" formatted="false">"Συντόμευση αναζήτησης αρχικής οθόνης"</string>
+    <string name="text_home_screen_weather_shortcut" formatted="false">"Συντόμευση καιρού αρχικής οθόνης"</string>
+    <string name="text_home_screen_widget_settings" formatted="false">"Ρυθμίσεις widget αρχικής οθόνης"</string>
+    <string name="text_home_screen_widgets" formatted="false">"WIDGET ΑΡΧΙΚΗΣ ΟΘΟΝΗΣ"</string>
+    <string name="text_home_settings_2f49b8" formatted="false">"Ρυθμίσεις αρχικής"</string>
+    <string name="text_home_settings_c5e57e" formatted="false">"Ρυθμίσεις αρχικής"</string>
+    <string name="text_hourly_forecast" formatted="false">"ΩΡΙΑΙΑ ΠΡΟΓΝΩΣΗ"</string>
+    <string name="text_how_to_watch" formatted="false">"ΠΩΣ ΝΑ ΤΟ ΔΕΙΤΕ"</string>
+    <string name="text_humidity" formatted="false">"Υγρασία "</string>
+    <string name="text_i_understand_open_manual_debloat" formatted="false">"Κατανοώ — Άνοιγμα χειροκίνητης αφαίρεσης"</string>
+    <string name="text_images" formatted="false">"εικόνες"</string>
+    <string name="text_images_videos_and_webpages_sent_from_any" formatted="false">"Εικόνες, βίντεο και ιστοσελίδες που στέλνονται από οποιοδήποτε κινητό ή υπολογιστή στο ίδιο Wi-Fi. Για όλους σε αυτή την τηλεόραση."</string>
+    <string name="text_in_control_center_needs_location_access" formatted="false">"Στο Κέντρο Ελέγχου (απαιτεί πρόσβαση τοποθεσίας)"</string>
+    <string name="text_included_in_rotation" formatted="false">"Περιλαμβάνεται στην εναλλαγή"</string>
+    <string name="text_indigo" formatted="false">"Λουλακί"</string>
+    <string name="text_info_button" formatted="false">"Κουμπί πληροφοριών"</string>
+    <string name="text_input" formatted="false">"Είσοδος"</string>
+    <string name="text_inputs_app_on_dock" formatted="false">"ΕΦΑΡΜΟΓΗ ΕΙΣΟΔΩΝ ΣΤΟ DOCK"</string>
+    <string name="text_inputs" formatted="false">"Είσοδοι"</string>
+    <string name="text_inputs_control_panel_dock" formatted="false">"Είσοδοι (Πίνακας Ελέγχου και Dock)"</string>
+    <string name="text_install" formatted="false">"Εγκατάσταση"</string>
+    <string name="text_installed_apps" formatted="false">"ΕΓΚΑΤΕΣΤΗΜΕΝΕΣ ΕΦΑΡΜΟΓΕΣ"</string>
+    <string name="text_installed_system_launchers_on_this_tv_s" formatted="false">"ΕΓΚΑΤΕΣΤΗΜΕΝΟΙ LAUNCHER ΣΥΣΤΗΜΑΤΟΣ ΣΕ ΑΥΤΗ ΤΗΝ ΤΗΛΕΟΡΑΣΗ (%s)"</string>
+    <string name="text_internal_storage" formatted="false">"Εσωτερικός αποθηκευτικός χώρος"</string>
+    <string name="text_iphone_duo" formatted="false">"iPhone Duo"</string>
+    <string name="text_iphone_rounded" formatted="false">"iPhone στρογγυλεμένο"</string>
+    <string name="text_its_layout_and_continue_watching_list_wi" formatted="false">"Η διάταξη και η λίστα Συνέχειας παρακολούθησής του θα αφαιρεθούν."</string>
+    <string name="text_just_your_background_for_now" formatted="false">"Μόνο το φόντο σας προς το παρόν"</string>
+    <string name="text_keep_alive_auto_repair_accessibility" formatted="false">"Keep Alive (αυτόματη επισκευή Προσβασιμότητας)"</string>
+    <string name="text_keep_alive_disabled" formatted="false">"Το Keep Alive απενεργοποιήθηκε."</string>
+    <string name="text_keep_alive_enabled" formatted="false">"Το Keep Alive ενεργοποιήθηκε."</string>
+    <string name="text_keep_screen_awake" formatted="false">"Διατήρηση οθόνης ενεργής"</string>
+    <string name="text_keeps_network_adb_enabled_for_cleanyourt" formatted="false">"Διατηρεί ενεργό το ADB δικτύου για την αφαίρεση bloatware μέσω CleanYourTV (Σημείωση: αφήνει ανοιχτή τη θύρα 5555 στο τοπικό δίκτυο)"</string>
+    <string name="text_key" formatted="false">"Πλήκτρο: "</string>
+    <string name="text_l" formatted="false">"Χ:"</string>
+    <string name="text_language" formatted="false">"Γλώσσα"</string>
+    <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Γλώσσα, καιρός, σκηνές, εφαρμογές και άτομα"</string>
+    <string name="text_last_channel" formatted="false">"Προηγούμενο κανάλι"</string>
+    <string name="text_launch_automatically_on_system_boot" formatted="false">"Αυτόματη εκκίνηση με την εκκίνηση του συστήματος"</string>
+    <string name="text_left" formatted="false">"Αριστερά"</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Ας ρυθμίσουμε το tvOS Launcher."</string>
+    <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Συνδέστε forks του Nuvio (όπως το Nuvio Native Legacy) που συνδέονται στον ίδιο λογαριασμό Nuvio. Το πλακίδιό τους στο dock εμφανίζει τότε τη Συνέχεια παρακολούθησης του Nuvio και η Αναζήτηση ανοίγει τους τίτλους σε αυτά."</string>
+    <string name="text_listening" formatted="false">"Ακούω…"</string>
+    <string name="text_live_cricket_scores" formatted="false">"Αποτελέσματα κρίκετ Live"</string>
+    <string name="text_live_news_headlines" formatted="false">"Πρωτοσέλιδα ειδήσεων Live"</string>
+    <string name="text_loading_cricket_scores" formatted="false">"Φόρτωση αποτελεσμάτων κρίκετ…"</string>
+    <string name="text_loading_imdb_top" formatted="false">"Φόρτωση IMDb Top…"</string>
+    <string name="text_loading_next_reddit_wallpaper" formatted="false">"Φόρτωση επόμενης ταπετσαρίας Reddit…"</string>
+    <string name="text_loading_top_headlines" formatted="false">"Φόρτωση βασικών τίτλων…"</string>
+    <string name="text_loading_tv_models" formatted="false">"Φόρτωση μοντέλων τηλεόρασης…"</string>
+    <string name="text_location_873ca7" formatted="false">"ΤΟΠΟΘΕΣΙΑ"</string>
+    <string name="text_location_eeea97" formatted="false">"Τοποθεσία"</string>
+    <string name="text_location_mode" formatted="false">"ΛΕΙΤΟΥΡΓΙΑ ΤΟΠΟΘΕΣΙΑΣ"</string>
+    <string name="text_lock_now" formatted="false">"Κλείδωμα τώρα"</string>
+    <string name="text_lock_screen" formatted="false">"Οθόνη κλειδώματος"</string>
+    <string name="text_lock_screen_options" formatted="false">"ΕΠΙΛΟΓΕΣ ΟΘΟΝΗΣ ΚΛΕΙΔΩΜΑΤΟΣ"</string>
+    <string name="text_lock_screen_settings_8b5317" formatted="false">"Ρυθμίσεις οθόνης κλειδώματος…"</string>
+    <string name="text_lock_screen_settings_d4db1f" formatted="false">"Ρυθμίσεις οθόνης κλειδώματος"</string>
+    <string name="text_long_press_volume_button_fix" formatted="false">"Διόρθωση παρατεταμένου πατήματος έντασης"</string>
+    <string name="text_long_press_volume_fix_disabled_using_nat" formatted="false">"Η διόρθωση παρατεταμένου πατήματος έντασης απενεργοποιήθηκε (χρήση της εγγενούς έντασης της τηλεόρασης)."</string>
+    <string name="text_long_press_volume_fix_enabled_for_tvs_wh" formatted="false">"Η διόρθωση παρατεταμένου πατήματος έντασης ενεργοποιήθηκε (για τηλεοράσεις όπου το κράτημα της έντασης σταματά να επαναλαμβάνεται)."</string>
+    <string name="text_look" formatted="false">"ΕΜΦΑΝΙΣΗ"</string>
+    <string name="text_looks_like" formatted="false">"Πιθανή τοποθεσία: "</string>
+    <string name="text_m" formatted="false">"λ"</string>
+    <string name="text_make_home_screen" formatted="false">"Ορισμός ως αρχικής οθόνης"</string>
+    <string name="text_make_tvos_launcher_default_home" formatted="false">"Ορισμός του tvOS Launcher ως προεπιλεγμένης αρχικής οθόνης"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Ορισμός του tvOS Launcher ως αρχικής οθόνης"</string>
+    <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"Να γίνει το tvOS Launcher η αρχική σας οθόνη;"</string>
+    <string name="text_manage_system_apps_in_tv_settings" formatted="false">"Διαχείριση εφαρμογών συστήματος στις ρυθμίσεις τηλεόρασης…"</string>
+    <string name="text_manual_debloat_all_system_apps_22aced" formatted="false">"Χειροκίνητη αφαίρεση (όλες οι εφαρμογές συστήματος)"</string>
+    <string name="text_manual_debloat_all_system_apps_99b35c" formatted="false">"Χειροκίνητη αφαίρεση (όλες οι εφαρμογές συστήματος)…"</string>
+    <string name="text_manual_debloat_warning" formatted="false">"⚠️ Προειδοποίηση χειροκίνητης αφαίρεσης"</string>
+    <string name="text_manual_setup" formatted="false">"Χειροκίνητη ρύθμιση"</string>
+    <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"Αντιστοιχίστε οποιοδήποτε κουμπί του τηλεχειριστηρίου με ενέργειες Απλού (1x), Διπλού (2x) και Τριπλού (3x) πατήματος — ανοίξτε τον Πίνακα Ελέγχου, τον εναλλάκτη πρόσφατων εφαρμογών ή οποιαδήποτε εφαρμογή."</string>
+    <string name="text_matching_models_for" formatted="false">"ΜΟΝΤΕΛΑ ΠΟΥ ΤΑΙΡΙΑΖΟΥΝ ΓΙΑ "</string>
+    <string name="text_matching_places" formatted="false">"Τοποθεσίες που ταιριάζουν"</string>
+    <string name="text_media_file_is_missing_for_slide" formatted="false">"Λείπει το αρχείο πολυμέσων για τη διαφάνεια"</string>
+    <string name="text_media_item_not_found" formatted="false">"Το στοιχείο πολυμέσων δεν βρέθηκε"</string>
+    <string name="text_memory" formatted="false">"Μνήμη"</string>
+    <string name="text_menu_button" formatted="false">"Κουμπί μενού"</string>
+    <string name="text_min_0240eb" formatted="false">" λεπτά"</string>
+    <string name="text_min_938b57" formatted="false">"λεπτά"</string>
+    <string name="text_min_left" formatted="false">" λεπτά απομένουν"</string>
+    <string name="text_minutes" formatted="false">" λεπτά"</string>
+    <string name="text_mode_1_standard_default" formatted="false">"Λειτουργία 1 (Τυπική · Προεπιλογή)"</string>
+    <string name="text_mode_1_standard_default_for_most_android" formatted="false">"Λειτουργία 1 — Τυπική (Προεπιλογή, για τις περισσότερες τηλεοράσεις Android και τηλεχειριστήρια IR)"</string>
+    <string name="text_mode_2_hy320_projector" formatted="false">"Λειτουργία 2 (HY320 / Προβολέας)"</string>
+    <string name="text_mode_2_hy320_projector_audioservice_ir_p" formatted="false">"Λειτουργία 2 — HY320 / Προβολέας (AudioService και λειτουργία παλμών IR)"</string>
+    <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex" formatted="false">"Λειτουργία 3 — Onn TV Box (Διακοπή με γρήγορη απελευθέρωση, 0 επιπλέον βήματα κατά την απελευθέρωση, ADB και Ασφαλής λειτουργία)"</string>
+    <string name="text_mode_manual_setup_without_adb" formatted="false">"Λειτουργία: Χειροκίνητη ρύθμιση (χωρίς ADB)"</string>
+    <string name="text_mode_persistent_adb_setup_keep_adb_open" formatted="false">"Λειτουργία: Μόνιμη ρύθμιση ADB (το ADB παραμένει ανοιχτό)"</string>
+    <string name="text_mode_secure_auto_setup_close_adb_recomme" formatted="false">"Λειτουργία: Ασφαλής αυτόματη ρύθμιση και κλείσιμο ADB (προτείνεται)"</string>
+    <string name="text_models_by_system_app_similarity" formatted="false">"Μοντέλα κατά ομοιότητα εφαρμογών συστήματος"</string>
+    <string name="text_move" formatted="false">"Μετακίνηση"</string>
+    <string name="text_move_icon" formatted="false">"Μετακίνηση εικονιδίου"</string>
+    <string name="text_move_to_other_apps" formatted="false">"Μετακίνηση στις Άλλες εφαρμογές"</string>
+    <string name="text_movie" formatted="false">"Ταινία"</string>
+    <string name="text_movies_tv" formatted="false">"Ταινίες και τηλεόραση"</string>
+    <string name="text_mute_unmute_164" formatted="false">"Σίγαση / Κατάργηση σίγασης (164)"</string>
+    <string name="text_my_location" formatted="false">"Η τοποθεσία μου"</string>
+    <string name="text_name" formatted="false">"Όνομα"</string>
+    <string name="text_navigation_click_sounds" formatted="false">"Ήχοι κλικ πλοήγησης"</string>
+    <string name="text_new_profile" formatted="false">"Νέο προφίλ"</string>
+    <string name="text_news" formatted="false">"Ειδήσεις"</string>
+    <string name="text_news_country_auto" formatted="false">"Αυτόματα (συγχρονισμός με τη γλώσσα του περιβάλλοντος)"</string>
+    <string name="text_news_country_setting" formatted="false">"Χώρα ζωντανών ειδήσεων"</string>
+    <string name="text_next_9f81b4" formatted="false">"Επόμενο"</string>
+    <string name="text_next_b8f003" formatted="false">"Επόμενο: "</string>
+    <string name="text_next_page" formatted="false">"Επόμενη σελίδα"</string>
+    <string name="text_next_track" formatted="false">"Επόμενο κομμάτι"</string>
+    <string name="text_next_wallpaper_b7a1c2" formatted="false">"Επόμενη ταπετσαρία"</string>
+    <string name="text_next_wallpaper_f38b4f" formatted="false">"Επόμενη ταπετσαρία"</string>
+    <string name="text_night_scenes_6b95bc" formatted="false">"Νυχτερινές σκηνές"</string>
+    <string name="text_night_scenes_b6104d" formatted="false">"ΝΥΧΤΕΡΙΝΕΣ ΣΚΗΝΕΣ"</string>
+    <string name="text_night_scenes_clock" formatted="false">"ΡΟΛΟΪ ΝΥΧΤΕΡΙΝΩΝ ΣΚΗΝΩΝ"</string>
+    <string name="text_night_scenes_custom_wallpaper" formatted="false">"Προσαρμοσμένη ταπετσαρία νυχτερινών σκηνών"</string>
+    <string name="text_no_apps_to_close" formatted="false">"Δεν υπάρχουν εφαρμογές για κλείσιμο"</string>
+    <string name="text_no_changelog_text_provided_for_this_rele" formatted="false">"Δεν υπάρχει κείμενο αλλαγών για αυτή την έκδοση."</string>
+    <string name="text_no_disabled_packages_have_been_recorded" formatted="false">"Το CleanYourTV δεν έχει καταγράψει ακόμη απενεργοποιημένα πακέτα."</string>
+    <string name="text_no_enabled_slides_in_the_active_playlist" formatted="false">"Δεν υπάρχουν ενεργές διαφάνειες στην ενεργή λίστα αναπαραγωγής"</string>
+    <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the" formatted="false">"Δεν υπάρχουν κρυφές εφαρμογές. Κρατήστε πατημένο το OK σε οποιαδήποτε εφαρμογή στο dock της αρχικής οθόνης και επιλέξτε Απόκρυψη."</string>
+    <string name="text_no_images_in_this_folder_open_a_subfolde" formatted="false">"Δεν υπάρχουν εικόνες σε αυτόν τον φάκελο (ανοίξτε έναν υποφάκελο παρακάτω)"</string>
+    <string name="text_no_keep_all" formatted="false">"Όχι, να διατηρηθούν όλα"</string>
+    <string name="text_no_matching_apps_found" formatted="false">"Δεν βρέθηκαν εφαρμογές που να ταιριάζουν"</string>
+    <string name="text_no_matching_city_or_country_found" formatted="false">"Δεν βρέθηκε πόλη ή χώρα που να ταιριάζει."</string>
+    <string name="text_no_movies_or_shows_found" formatted="false">"Δεν βρέθηκαν ταινίες ή σειρές"</string>
+    <string name="text_no_recent_apps_yet" formatted="false">"Δεν υπάρχουν ακόμη πρόσφατες εφαρμογές"</string>
+    <string name="text_no_results" formatted="false">"Κανένα αποτέλεσμα"</string>
+    <string name="text_no_saved_disabled_app_backup_was_found_a" formatted="false">"Δεν βρέθηκε αποθηκευμένο αντίγραφο απενεργοποιημένων εφαρμογών και δεν έχει επιλεγεί ακόμη μοντέλο τηλεόρασης. Επιλέξτε πρώτα μοντέλο τηλεόρασης αν θέλετε επαναφορά με βάση το προφίλ μοντέλου."</string>
+    <string name="text_no_screensaver_or_sleep_while_presenting" formatted="false">"Χωρίς προφύλαξη οθόνης ή αναστολή κατά την παρουσίαση"</string>
+    <string name="text_no_settings_backup_json_found_in_this_fo" formatted="false">"Δεν βρέθηκε αντίγραφο ασφαλείας ρυθμίσεων (.json) σε αυτόν τον φάκελο"</string>
+    <string name="text_no_stock_android_tv_google_tv_launcher_p" formatted="false">"Δεν εντοπίστηκαν προεπιλεγμένα πακέτα launcher Android TV / Google TV σε αυτή την τηλεόραση."</string>
+    <string name="text_no_stock_android_tv_google_tv_oem_launch" formatted="false">"Δεν εντοπίστηκαν προεπιλεγμένα πακέτα launcher Android TV / Google TV / OEM σε αυτή την τηλεόραση."</string>
+    <string name="text_no_system_file_picker_available_on_this" formatted="false">"Δεν υπάρχει επιλογέας αρχείων συστήματος σε αυτή την τηλεόραση."</string>
+    <string name="text_no_upcoming_or_live_matches_found_for_yo" formatted="false">"Δεν βρέθηκαν επερχόμενοι ή ζωντανοί αγώνες για τις αγαπημένες σας ομάδες."</string>
+    <string name="text_none" formatted="false">"Καμία"</string>
+    <string name="text_none_choose_png" formatted="false">"Καμία — Επιλογή PNG ›"</string>
+    <string name="text_none_clear_action" formatted="false">"Καμία (εκκαθάριση ενέργειας)"</string>
+    <string name="text_none_found" formatted="false">"Δεν βρέθηκε τίποτα"</string>
+    <string name="text_none_no_action" formatted="false">"Καμία (χωρίς ενέργεια)"</string>
+    <string name="text_none_saved" formatted="false">"Δεν έχει αποθηκευτεί τίποτα"</string>
+    <string name="text_not_allowed" formatted="false">"Δεν επιτρέπεται"</string>
+    <string name="text_not_connected_85d0dd" formatted="false">"Μη συνδεδεμένο"</string>
+    <string name="text_not_connected_ebd8d2" formatted="false">"Μη συνδεδεμένο"</string>
+    <string name="text_not_done" formatted="false">"Δεν έγινε"</string>
+    <string name="text_not_done_select_tv_model_first" formatted="false">"Δεν έγινε (επιλέξτε πρώτα μοντέλο τηλεόρασης)"</string>
+    <string name="text_not_downloaded_tap_to_download" formatted="false">"Δεν έχει ληφθεί · Πατήστε για λήψη ›"</string>
+    <string name="text_not_installed" formatted="false">"Δεν είναι εγκατεστημένο"</string>
+    <string name="text_not_now" formatted="false">"Όχι τώρα"</string>
+    <string name="text_not_on_this_tv" formatted="false">"Δεν υπάρχει σε αυτή την τηλεόραση"</string>
+    <string name="text_not_selected" formatted="false">"Δεν έχει επιλεγεί"</string>
+    <string name="text_not_set" formatted="false">"Δεν έχει οριστεί"</string>
+    <string name="text_not_signed_in" formatted="false">"Δεν έχετε συνδεθεί"</string>
+    <string name="text_not_streaming_right_now" formatted="false">"Δεν είναι διαθέσιμο σε streaming αυτή τη στιγμή."</string>
+    <string name="text_nothing_to_continue_yet" formatted="false">"Δεν υπάρχει τίποτα για συνέχιση ακόμη"</string>
+    <string name="text_nothing_to_present_yet" formatted="false">"Δεν υπάρχει τίποτα για παρουσίαση ακόμη"</string>
+    <string name="text_notifications_83" formatted="false">"Ειδοποιήσεις (83)"</string>
+    <string name="text_now" formatted="false">"Τώρα"</string>
+    <string name="status_off" formatted="false">"Ανενεργό"</string>
+    <string name="text_off_tap_to_enable_home_button_remap" formatted="false">"Ανενεργό — πατήστε για ενεργοποίηση της αντιστοίχισης του κουμπιού Home"</string>
+    <string name="text_official_app" formatted="false">"Επίσημη εφαρμογή"</string>
+    <string name="text_ok" formatted="false">"OK"</string>
+    <string name="text_ok_to_change_back_to_go_back" formatted="false">"OK για αλλαγή, Πίσω για επιστροφή"</string>
+    <string name="text_ok_to_change_hold_ok_to_move_back_to_go" formatted="false">"OK για αλλαγή, κρατήστε το OK για μετακίνηση, Πίσω για επιστροφή"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OK για άνοιγμα  ·  Κρατήστε το OK για επαναφορά"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"OK για άνοιγμα  ·  Κρατήστε το OK για επαναφορά  ·  Πίσω για επιστροφή"</string>
+    <string name="text_ok_to_switch_or_edit" formatted="false">"OK για εναλλαγή ή επεξεργασία"</string>
+    <string name="text_on_default" formatted="false">"Ενεργό (προεπιλογή)"</string>
+    <string name="status_on" formatted="false">"Ενεργό"</string>
+    <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"Στο Google TV, αν απενεργοποιήσετε το setupwraith, βεβαιωθείτε ότι το δίκτυο Wi-Fi σας έχει προστεθεί ξανά στις Ρυθμίσεις Wi-Fi."</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"Ενεργό — το πάτημα του Home ανοίγει το tvOS Launcher"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"Στις τηλεοράσεις TCL και Philips με Android 11/12, το OEM firmware συχνά κρύβει τη διεπαφή προεπιλεγμένης αρχικής του Android και επιβάλλει το προεπιλεγμένο launcher όταν πατάτε Home. Η απενεργοποίηση του προεπιλεγμένου launcher (Επιλογή 2) ή η ενεργοποίηση της Διόρθωσης κουμπιού Home (Επιλογή 3) εξασφαλίζει ότι το πάτημα του Home ανοίγει πάντα το tvOS Launcher."</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"Στις τηλεοράσεις TCL, Philips και Google, το υλικολογισμικό του κατασκευαστή συχνά επιβάλλει το προεπιλεγμένο launcher όταν πατάτε Home. Ακολουθήστε τα παρακάτω βήματα ώστε το πάτημα του Home να ανοίγει πάντα το tvOS Launcher και έπειτα πατήστε Συνέχεια."</string>
+    <string name="text_on_the_lock_screen_only_clock_date_and_g" formatted="false">"Στην οθόνη κλειδώματος εμφανίζονται μόνο το ρολόι, η ημερομηνία και ο χαιρετισμός πάνω από τα φόντα που επιλέξατε. Αν πατήσετε οποιοδήποτε κουμπί του τηλεχειριστηρίου, επιστρέφετε εκεί που ήσασταν."</string>
+    <string name="text_on_this_tv" formatted="false">"Σε αυτή την τηλεόραση"</string>
+    <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"Μία φωτογραφία και ένα πλέγμα με banner εφαρμογών"</string>
+    <string name="text_one_scene_has_to_stay_on" formatted="false">"Τουλάχιστον μία σκηνή πρέπει να μένει ενεργή."</string>
+    <string name="text_one_tap_actions" formatted="false">"ΕΝΕΡΓΕΙΕΣ ΜΕ ΕΝΑ ΠΑΤΗΜΑ"</string>
+    <string name="text_one_wallpaper_has_to_stay_on" formatted="false">"Μία ταπετσαρία πρέπει να παραμείνει ενεργή."</string>
+    <string name="text_only_your_currently_selected_tv_model_is" formatted="false">"Στον φάκελο Λήψεις διατηρείται μόνο το μοντέλο τηλεόρασης που έχετε επιλέξει αυτή τη στιγμή.\n\nΘέλετε να κατεβάσετε ξανά όλα τα μοντέλα CleanYourTV για να επιλέξετε διαφορετικό μοντέλο τηλεόρασης;"</string>
+    <string name="text_open_4f0000" formatted="false">"Άνοιγμα"</string>
+    <string name="text_open_55abf9" formatted="false">"Άνοιγμα"</string>
+    <string name="text_open_android_default_home_settings" formatted="false">"Άνοιγμα ρυθμίσεων προεπιλεγμένης αρχικής του Android"</string>
+    <string name="text_open_android_tv_settings" formatted="false">"Άνοιγμα ρυθμίσεων Android TV…"</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e" formatted="false">"Ανοίξτε τις Επιλογές προγραμματιστή και ενεργοποιήστε την Αποσφαλμάτωση USB / Αποσφαλμάτωση δικτύου."</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_c22f55" formatted="false">"Ανοίξτε τις Επιλογές προγραμματιστή και ενεργοποιήστε την Αποσφαλμάτωση USB / Αποσφαλμάτωση δικτύου για να ολοκληρωθεί η μετάβαση στη Μόνιμη λειτουργία ADB."</string>
+    <string name="text_open_developer_options" formatted="false">"Άνοιγμα Επιλογών προγραμματιστή…"</string>
+    <string name="text_open_developer_options_tv_settings" formatted="false">"Άνοιγμα Επιλογών προγραμματιστή / Ρυθμίσεων τηλεόρασης…"</string>
+    <string name="text_open_on_a_phone_or_computer_on_the_same" formatted="false">"Ανοίξτε σε κινητό ή υπολογιστή στο ίδιο Wi-Fi:\n\n"</string>
+    <string name="text_open_settings" formatted="false">"Άνοιγμα ρυθμίσεων"</string>
+    <string name="text_open_system_file_picker" formatted="false">"Άνοιγμα επιλογέα αρχείων συστήματος…"</string>
+    <string name="text_open_system_selector_if_supported_by_tv" formatted="false">"Άνοιγμα επιλογέα συστήματος (αν υποστηρίζεται από την τηλεόραση) ›"</string>
+    <string name="text_open_tv_ambient_mode_screensaver_or_buil" formatted="false">"Άνοιγμα Ambient Mode / Προφύλαξης οθόνης της τηλεόρασης (ή ενσωματωμένης εναλλακτικής)"</string>
+    <string name="text_open_wi_fi_settings" formatted="false">"📶 Άνοιγμα ρυθμίσεων Wi-Fi…"</string>
+    <string name="text_optional" formatted="false">" [Προαιρετικό]"</string>
+    <string name="text_options" formatted="false">"ΕΠΙΛΟΓΕΣ"</string>
+    <string name="text_or_open" formatted="false">"Ή ανοίξτε "</string>
+    <string name="text_orange" formatted="false">"Πορτοκαλί"</string>
+    <string name="text_other_apps_5ccac2" formatted="false">"Άλλες εφαρμογές"</string>
+    <string name="text_other_apps_bdcc9c" formatted="false">"Άλλες εφαρμογές"</string>
+    <string name="text_packages" formatted="false">"πακέτα"</string>
+    <string name="text_page_navigation" formatted="false">"ΠΛΟΗΓΗΣΗ ΣΕΛΙΔΩΝ"</string>
+    <string name="text_pair_now" formatted="false">"Σύζευξη τώρα"</string>
+    <string name="text_pair_repair_adb_connection" formatted="false">"Σύζευξη / Επανασύζευξη σύνδεσης ADB"</string>
+    <string name="text_pair_repair_adb" formatted="false">"Σύζευξη / Επανασύζευξη ADB"</string>
+    <string name="text_pair_with_the_tv_pin_first" formatted="false">"Πρώτα κάντε σύζευξη με το PIN της τηλεόρασης"</string>
+    <string name="text_paired" formatted="false">" συζευγμένες συσκευές"</string>
+    <string name="text_paired_adb_enabled" formatted="false">"Συζευγμένο · ADB ενεργό"</string>
+    <string name="text_pairing_code_146fc7" formatted="false">"Κωδικός σύζευξης\n"</string>
+    <string name="text_pairing_code_216a41" formatted="false">"ΚΩΔΙΚΟΣ ΣΥΖΕΥΞΗΣ"</string>
+    <string name="text_pause" formatted="false">"Παύση"</string>
+    <string name="text_paused" formatted="false">"Σε παύση"</string>
+    <string name="text_people_3a2eb8" formatted="false">"Άτομα"</string>
+    <string name="text_people_c31d4d" formatted="false">"ΑΤΟΜΑ"</string>
+    <string name="text_permission_status" formatted="false">"ΚΑΤΑΣΤΑΣΗ ΑΔΕΙΩΝ"</string>
+    <string name="text_permissions_granted_adb_closed" formatted="false">"Οι άδειες παραχωρήθηκαν και το ADB έκλεισε"</string>
+    <string name="text_persistent_adb_mode_required" formatted="false">"Απαιτείται Μόνιμη λειτουργία ADB"</string>
+    <string name="text_persistent_adb_mode_selected_port_5555_s" formatted="false">"Επιλέχθηκε η Μόνιμη λειτουργία ADB — η θύρα 5555 παραμένει ανοιχτή για το CleanYourTV και τα εργαλεία ADB."</string>
+    <string name="text_persistent_adb_setup" formatted="false">"Ρύθμιση μόνιμου ADB"</string>
+    <string name="text_pictures" formatted="false">"Εικόνες"</string>
+    <string name="text_pink" formatted="false">"Ροζ"</string>
+    <string name="text_play_as_soon_as_the_tv_turns_on_signage" formatted="false">"Αναπαραγωγή μόλις ανάψει η τηλεόραση (signage)"</string>
+    <string name="text_play" formatted="false">"Αναπαραγωγή"</string>
+    <string name="text_play_pause" formatted="false">"Αναπαραγωγή / Παύση"</string>
+    <string name="text_playing" formatted="false">"Σε αναπαραγωγή"</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Επιτρέψτε την «Εγκατάσταση άγνωστων εφαρμογών» για το tvOS Launcher."</string>
+    <string name="text_please_download_cleanyourtv_first_it_wil" formatted="false">"Κατεβάστε πρώτα το CleanYourTV. Θα γίνει λήψη της τελευταίας έκδοσης στον φάκελο Λήψεις και εξαγωγή των προφίλ τηλεοράσεων."</string>
+    <string name="text_please_enable_usb_debugging_network_debu" formatted="false">"Ενεργοποιήστε την Αποσφαλμάτωση USB / Αποσφαλμάτωση δικτύου στις Επιλογές προγραμματιστή και επιστρέψτε εδώ για να εκτελέσετε αυτό το βήμα."</string>
+    <string name="text_popular_cities" formatted="false">"ΔΗΜΟΦΙΛΕΙΣ ΠΟΛΕΙΣ"</string>
+    <string name="text_popular_movies_and_series_on_your_stream" formatted="false">"Δημοφιλείς ταινίες και σειρές στις υπηρεσίες streaming σας"</string>
+    <string name="text_power_menu" formatted="false">"Μενού λειτουργίας"</string>
+    <string name="text_power_off" formatted="false">"Απενεργοποίηση"</string>
+    <string name="text_power_off_screen_off" formatted="false">"Απενεργοποίηση (σβήσιμο οθόνης)"</string>
+    <string name="text_prayer_asr" formatted="false">"Ασρ"</string>
+    <string name="text_prayer_calculation_method_92d541" formatted="false">"Μέθοδος υπολογισμού προσευχής"</string>
+    <string name="text_prayer_calculation_method_f4f921" formatted="false">"Μέθοδος υπολογισμού προσευχής"</string>
+    <string name="text_prayer_dhuhr" formatted="false">"Ντουχρ"</string>
+    <string name="text_prayer_fajr" formatted="false">"Φατζρ"</string>
+    <string name="text_prayer_isha" formatted="false">"Ίσα"</string>
+    <string name="text_prayer_maghrib" formatted="false">"Μαγκρίμπ"</string>
+    <string name="text_prayer_method_label" formatted="false">"Μέθοδος υπολογισμού"</string>
+    <string name="text_prayer_remaining" formatted="false">"απομένουν"</string>
+    <string name="text_prayer_sunrise" formatted="false">"Ανατολή"</string>
+    <string name="text_prayer_times_location_01fe75" formatted="false">"Τοποθεσία ωρών προσευχής"</string>
+    <string name="text_prayer_times_location_3a3188" formatted="false">"Τοποθεσία ωρών προσευχής"</string>
+    <string name="text_preparing_cleanyourtv" formatted="false">"Προετοιμασία CleanYourTV…"</string>
+    <string name="text_preparing_download_folder" formatted="false">"Προετοιμασία φακέλου Λήψεις…"</string>
+    <string name="text_preparing_qr_code" formatted="false">"Προετοιμασία κωδικού QR…"</string>
+    <string name="text_preparing_to_clean_up_unnecessary_files" formatted="false">"Προετοιμασία για τον καθαρισμό περιττών αρχείων…"</string>
+    <string name="text_preparing_uninstall" formatted="false">"Προετοιμασία απεγκατάστασης…"</string>
+    <string name="text_presentation" formatted="false">"Παρουσίαση"</string>
+    <string name="text_presentation_address_qr_code" formatted="false">"Διεύθυνση παρουσίασης και κωδικός QR"</string>
+    <string name="text_presentation_isn_t_on_screen" formatted="false">"Η παρουσίαση δεν εμφανίζεται στην οθόνη"</string>
+    <string name="text_presentation_isn_t_on_screen_start_it_fr" formatted="false">"Η παρουσίαση δεν εμφανίζεται στην οθόνη. Ξεκινήστε την από την τηλεόραση ή ενεργοποιήστε το «Εκκίνηση κατά την ενεργοποίηση»."</string>
+    <string name="text_presentation_mode" formatted="false">"Λειτουργία παρουσίασης"</string>
+    <string name="text_presentation_system" formatted="false">"ΠΑΡΟΥΣΙΑΣΗ ΚΑΙ ΣΥΣΤΗΜΑ"</string>
+    <string name="text_press_back_again_to_exit" formatted="false">"Πατήστε ξανά Πίσω για έξοδο"</string>
+    <string name="text_press_ok_to_include_releases_from_this_c" formatted="false">"Πατήστε OK για να συμπεριληφθούν οι κυκλοφορίες από αυτή τη χώρα"</string>
+    <string name="text_press_ok_to_select_this_city" formatted="false">"Πατήστε OK για να επιλέξετε αυτή την πόλη"</string>
+    <string name="text_press_ok_to_select_this_country" formatted="false">"Πατήστε OK για να επιλέξετε αυτή τη χώρα"</string>
+    <string name="text_press_on_an_app_to_close_it" formatted="false">"Πατήστε ▲ σε μια εφαρμογή για να την κλείσετε"</string>
+    <string name="text_press_the_button_on_your_remote_that_you" formatted="false">"Πατήστε το κουμπί του τηλεχειριστηρίου που θέλετε να αντιστοιχίσετε…\n\n(Τα βέλη πλοήγησης, το OK και το Πίσω διατηρούνται για την κανονική πλοήγηση.)"</string>
+    <string name="text_preview" formatted="false">"Προεπισκόπηση"</string>
+    <string name="text_preview_lock_screen_now" formatted="false">"Προεπισκόπηση οθόνης κλειδώματος τώρα"</string>
+    <string name="text_previous_page" formatted="false">"Προηγούμενη σελίδα"</string>
+    <string name="text_previous_track" formatted="false">"Προηγούμενο κομμάτι"</string>
+    <string name="text_proceed_to_the_next_setup_step_when_you" formatted="false">"Προχωρήστε στο επόμενο βήμα ρύθμισης όταν ολοκληρώσετε εδώ"</string>
+    <string name="text_profile" formatted="false">"Προφίλ "</string>
+    <string name="text_protected_core_package" formatted="false">"Προστατευμένο βασικό πακέτο"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_17de20" formatted="false">"Λήψη πλήρους λίστας εφαρμογών από το ADB και αντιστοίχιση μοντέλων βάσει ονομάτων πακέτων συστήματος/OEM"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_795599" formatted="false">"Λήψη πλήρους λίστας εφαρμογών από το ADB και αντιστοίχιση μοντέλων βάσει πακέτων OEM/συστήματος"</string>
+    <string name="text_pulling_full_package_list_from_adb_and_c" formatted="false">"Λήψη πλήρους λίστας πακέτων από το ADB και σύγκριση ονομάτων πακέτων συστήματος/OEM με 341 μοντέλα τηλεόρασης…"</string>
+    <string name="text_purple" formatted="false">"Μωβ"</string>
+    <string name="text_quick_brand_filters" formatted="false">"ΓΡΗΓΟΡΑ ΦΙΛΤΡΑ ΜΑΡΚΑΣ"</string>
+    <string name="text_quick_settings" formatted="false">"Γρήγορες ρυθμίσεις"</string>
+    <string name="text_ram_s_used_of_s" formatted="false">"RAM: %s σε χρήση από %s"</string>
+    <string name="text_re_added_wi_fi_continue" formatted="false">"✅ Το Wi-Fi προστέθηκε ξανά (συνέχεια)"</string>
+    <string name="text_re_enable_all_packages_disabled_by_clean" formatted="false">"Επανενεργοποίηση όλων των πακέτων που απενεργοποίησε το CleanYourTV μέσω ADB"</string>
+    <string name="text_re_enable_all_stock_launchers" formatted="false">"Επανενεργοποίηση όλων των προεπιλεγμένων launcher"</string>
+    <string name="text_recent_apps" formatted="false">"Πρόσφατες εφαρμογές"</string>
+    <string name="text_recent_apps_manager_cannot_clear_apps_wh" formatted="false">"Η Διαχείριση πρόσφατων εφαρμογών δεν μπορεί να καθαρίσει εφαρμογές ενώ η Ασφαλής λειτουργία ADB είναι ενεργή.\n\nΕνεργοποιήστε τη Μόνιμη λειτουργία ADB στις Ρυθμίσεις › Για προχωρημένους › Λειτουργία ADB για να χρησιμοποιήσετε τη λειτουργία Πρόσφατες εφαρμογές."</string>
+    <string name="text_recent_apps_switcher" formatted="false">"Εναλλάκτης πρόσφατων εφαρμογών"</string>
+    <string name="text_recent_apps_switcher_overlay" formatted="false">"Εναλλάκτης πρόσφατων εφαρμογών (επικάλυψη)"</string>
+    <string name="text_recent_searches" formatted="false">"Πρόσφατες αναζητήσεις"</string>
+    <string name="text_recommendations" formatted="false">"Προτάσεις"</string>
+    <string name="text_recommendations_news" formatted="false">"Προτάσεις και ειδήσεις"</string>
+    <string name="text_record_button" formatted="false">"Κουμπί εγγραφής"</string>
+    <string name="text_red" formatted="false">"Κόκκινο"</string>
+    <string name="text_red_button" formatted="false">"Κόκκινο κουμπί"</string>
+    <string name="text_reddit_wallpaper_options" formatted="false">"ΕΠΙΛΟΓΕΣ ΤΑΠΕΤΣΑΡΙΑΣ REDDIT"</string>
+    <string name="text_reddit_wallpaper_updated" formatted="false">"Η ταπετσαρία Reddit ενημερώθηκε."</string>
+    <string name="text_reddit_wallpapers" formatted="false">"Ταπετσαρίες Reddit"</string>
+    <string name="text_refresh" formatted="false">"Ανανέωση"</string>
+    <string name="text_refresh_carousel" formatted="false">"Ανανέωση καρουσέλ"</string>
+    <string name="text_refresh_scores" formatted="false">"Ανανέωση αποτελεσμάτων"</string>
+    <string name="text_refresh_system_app_list" formatted="false">"↻ Ανανέωση λίστας εφαρμογών συστήματος"</string>
+    <string name="text_region_mode" formatted="false">"ΛΕΙΤΟΥΡΓΙΑ ΠΕΡΙΟΧΗΣ"</string>
+    <string name="text_releases_country_auto" formatted="false">"Αυτόματα (συγχρονισμός με τη γλώσσα του περιβάλλοντος)"</string>
+    <string name="text_releases_country_setting" formatted="false">"Χώρες με τις περισσότερες προβολές"</string>
+    <string name="text_releases_loading" formatted="false">"Φόρτωση τίτλων…"</string>
+    <string name="text_remapped_buttons_1x_2x_3x_tap" formatted="false">"ΑΝΤΙΣΤΟΙΧΙΣΜΕΝΑ ΚΟΥΜΠΙΑ (ΠΑΤΗΜΑ 1X / 2X / 3X)"</string>
+    <string name="text_remember_what_you_play_in_each_app" formatted="false">"Θυμάται τι παίζετε σε κάθε εφαρμογή"</string>
+    <string name="text_remove_7e2800" formatted="false">"ΑΦΑΙΡΕΣΗ"</string>
+    <string name="text_remove_8d75c6" formatted="false">"Αφαίρεση"</string>
+    <string name="text_remove_button_remap" formatted="false">"Αφαίρεση αντιστοίχισης κουμπιού"</string>
+    <string name="text_remove_foreground_cutout" formatted="false">"Αφαίρεση περιγράμματος προσκηνίου"</string>
+    <string name="text_remove_from_continue_watching" formatted="false">"Αφαίρεση από το Συνέχεια παρακολούθησης"</string>
+    <string name="text_remove_from_keep_watching" formatted="false">"Αφαίρεση από το «Συνεχίστε να βλέπετε»"</string>
+    <string name="text_remove_person" formatted="false">"Αφαίρεση ατόμου"</string>
+    <string name="text_remove_revoke_all_permissions_0a9dac" formatted="false">"Αφαίρεση / ανάκληση όλων των αδειών"</string>
+    <string name="text_remove_revoke_all_permissions_c108cc" formatted="false">"Αφαίρεση / ανάκληση όλων των αδειών"</string>
+    <string name="text_remove_this_wallpaper" formatted="false">"Αφαίρεση αυτής της ταπετσαρίας"</string>
+    <string name="text_remove_wallpaper" formatted="false">"Αφαίρεση ταπετσαρίας #"</string>
+    <string name="text_rename_app" formatted="false">"Μετονομασία εφαρμογής"</string>
+    <string name="text_rename_e8372b" formatted="false">"Μετονομασία…"</string>
+    <string name="text_rename_f9a6a6" formatted="false">"Μετονομασία"</string>
+    <string name="text_rename_person" formatted="false">"Μετονομασία ατόμου"</string>
+    <string name="text_rename_profile" formatted="false">"Μετονομασία προφίλ"</string>
+    <string name="text_repair" formatted="false">"Επανασύζευξη"</string>
+    <string name="text_replace_wallpaper" formatted="false">"Αντικατάσταση ταπετσαρίας #"</string>
+    <string name="text_required_so_mapped_buttons_work_over_eve" formatted="false">"Απαιτείται ώστε τα αντιστοιχισμένα κουμπιά να λειτουργούν πάνω από κάθε εφαρμογή"</string>
+    <string name="text_reset_043c3c" formatted="false">"ΕΠΑΝΑΦΟΡΑ"</string>
+    <string name="text_reset_a1f27d" formatted="false">"Επαναφορά"</string>
+    <string name="text_reset_app_order_unhide_all" formatted="false">"Επαναφορά σειράς εφαρμογών και εμφάνιση όλων"</string>
+    <string name="text_reset_control_panel_actions_to_default" formatted="false">"Επαναφορά ενεργειών του Πίνακα Ελέγχου στις προεπιλογές"</string>
+    <string name="text_reset_layout" formatted="false">"Επαναφορά διάταξης"</string>
+    <string name="text_reset_settings" formatted="false">"Επαναφορά ρυθμίσεων;"</string>
+    <string name="text_reset_settings_to_defaults" formatted="false">"Επαναφορά ρυθμίσεων στις προεπιλογές"</string>
+    <string name="text_reset_to_default" formatted="false">"Επαναφορά στις προεπιλογές"</string>
+    <string name="text_reset_to_default_icon" formatted="false">"Επαναφορά στο προεπιλεγμένο εικονίδιο"</string>
+    <string name="text_restore" formatted="false">"Επαναφορά ›"</string>
+    <string name="text_restore_all_0aeae4" formatted="false">"Επαναφορά όλων ›"</string>
+    <string name="text_restore_all_9e718c" formatted="false">"Επαναφορά όλων"</string>
+    <string name="text_restore_apps_launchers_first" formatted="false">"Πρώτα επαναφορά εφαρμογών και launcher"</string>
+    <string name="text_restore_by_selected_tv_model" formatted="false">"Επαναφορά με βάση το επιλεγμένο μοντέλο τηλεόρασης"</string>
+    <string name="text_restore_complete" formatted="false">"Η επαναφορά ολοκληρώθηκε"</string>
+    <string name="text_restore_debloated_apps_2f2301" formatted="false">"Επαναφορά εφαρμογών που αφαιρέθηκαν"</string>
+    <string name="text_restore_debloated_apps_3d05c1" formatted="false">"Επαναφορά εφαρμογών που αφαιρέθηκαν…"</string>
+    <string name="text_restore_debloated_apps_43153c" formatted="false">"Επαναφορά εφαρμογών που αφαιρέθηκαν"</string>
+    <string name="text_restore_debloated_apps_disabled_launcher" formatted="false">"Επαναφορά εφαρμογών που αφαιρέθηκαν και απενεργοποιημένων launcher, ανάκληση αδειών και απεγκατάσταση ›"</string>
+    <string name="text_restore_failed" formatted="false">"Η επαναφορά απέτυχε"</string>
+    <string name="text_restore_options" formatted="false">"ΕΠΙΛΟΓΕΣ ΕΠΑΝΑΦΟΡΑΣ"</string>
+    <string name="text_restore_settings_from_folder" formatted="false">"Επαναφορά ρυθμίσεων από φάκελο…"</string>
+    <string name="text_restoring_apps" formatted="false">"Επαναφορά εφαρμογών…"</string>
+    <string name="text_resume_06852b" formatted="false">"Συνέχεια"</string>
+    <string name="text_resume_45e750" formatted="false">"Συνέχεια"</string>
+    <string name="text_resume_playback" formatted="false">"Συνέχεια αναπαραγωγής"</string>
+    <string name="text_retry" formatted="false">"Επανάληψη"</string>
+    <string name="text_revoke_all_permissions" formatted="false">"Ανάκληση όλων των αδειών"</string>
+    <string name="text_revoke" formatted="false">"Ανάκληση ›"</string>
+    <string name="text_revoking_all_permissions" formatted="false">"Ανάκληση όλων των αδειών…"</string>
+    <string name="text_revoking_all_permissions_and_opening_and" formatted="false">"Ανάκληση όλων των αδειών και άνοιγμα της οθόνης απεγκατάστασης του Android…"</string>
+    <string name="text_revoking_permissions" formatted="false">"Ανάκληση αδειών…"</string>
+    <string name="text_rewind" formatted="false">"Γρήγορη επιστροφή"</string>
+    <string name="text_right" formatted="false">"Δεξιά"</string>
+    <string name="text_rotating_nature_scenes_with_a_glass_cloc" formatted="false">"Εναλλασσόμενες σκηνές φύσης με γυάλινο ρολόι και dock στο κάτω μέρος"</string>
+    <string name="text_run_first_time_setup_again" formatted="false">"Εκτέλεση της αρχικής ρύθμισης ξανά…"</string>
+    <string name="text_run_role_home_set_home_activity" formatted="false">"Εκτέλεση ROLE_HOME και set-home-activity ›"</string>
+    <string name="text_run_role_home_set_home_activity_over_loc" formatted="false">"Εκτέλεση ROLE_HOME και set-home-activity μέσω τοπικού ADB ›"</string>
+    <string name="text_run_via_adb" formatted="false">"Εκτέλεση μέσω ADB ›"</string>
+    <string name="text_running_settings_put_global_adb_enabled" formatted="false">"Εκτέλεση settings put global adb_enabled 0 και έλεγχος της θύρας 5555…"</string>
+    <string name="text_s_active_s_found" formatted="false">"%s ενεργά / %s βρέθηκαν ›"</string>
+    <string name="text_save" formatted="false">"Αποθήκευση"</string>
+    <string name="text_saved_disabled_packages_tap_to_re_enable" formatted="false">"ΑΠΟΘΗΚΕΥΜΕΝΑ ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΑ ΠΑΚΕΤΑ (ΠΑΤΗΣΤΕ ΓΙΑ ΕΠΑΝΕΝΕΡΓΟΠΟΙΗΣΗ)"</string>
+    <string name="text_say_a_movie_show_or_app" formatted="false">"Πείτε μια ταινία, σειρά ή εφαρμογή"</string>
+    <string name="text_scan_apps_adb" formatted="false">"Σάρωση εφαρμογών (ADB)"</string>
+    <string name="text_scan_installed_apps" formatted="false">"Σάρωση εγκατεστημένων εφαρμογών"</string>
+    <string name="text_scan_installed_system_apps_to_find_match" formatted="false">"🔍 Σάρωση εγκατεστημένων εφαρμογών συστήματος για εύρεση μοντέλου"</string>
+    <string name="text_scan_installed_system_apps_via_adb" formatted="false">"🔍 Σάρωση εγκατεστημένων εφαρμογών συστήματος μέσω ADB"</string>
+    <string name="text_scan_the_code_or_open_this_address_on_a" formatted="false">"Σαρώστε τον κωδικό ή ανοίξτε αυτή τη διεύθυνση σε κινητό ή υπολογιστή που είναι στο ίδιο Wi-Fi."</string>
+    <string name="text_scan_with_your_phone_and_approve" formatted="false">"Σαρώστε με το κινητό σας και εγκρίνετε."</string>
+    <string name="text_scanning_tv_system_apps" formatted="false">"Σάρωση εφαρμογών συστήματος της τηλεόρασης…"</string>
+    <string name="text_scenes" formatted="false">"ΣΚΗΝΕΣ"</string>
+    <string name="text_screen_off" formatted="false">"Σβήσιμο οθόνης"</string>
+    <string name="text_screen_saver" formatted="false">"Προφύλαξη οθόνης"</string>
+    <string name="text_screensaver" formatted="false">"Προφύλαξη οθόνης"</string>
+    <string name="text_scroll_for_more" formatted="false">"Κύλιση για περισσότερα ›"</string>
+    <string name="text_search_946f53" formatted="false">"Αναζήτηση"</string>
+    <string name="text_search_button" formatted="false">"Κουμπί αναζήτησης"</string>
+    <string name="text_search_by_name" formatted="false">"Αναζήτηση με όνομα"</string>
+    <string name="text_search_city_or_country_65bcc6" formatted="false">"Αναζήτηση πόλης ή χώρας"</string>
+    <string name="text_search_city_or_country_96234e" formatted="false">"Αναζήτηση πόλης ή χώρας…"</string>
+    <string name="text_search_city_or_country_e_g_istanbul_lond" formatted="false">"Αναζήτηση πόλης ή χώρας (π.χ. Αθήνα, Λονδίνο)…"</string>
+    <string name="text_search_def46e" formatted="false">"🔍 Αναζήτηση…"</string>
+    <string name="text_search_failed_check_internet_connection" formatted="false">"Η αναζήτηση απέτυχε. Ελέγξτε τη σύνδεση στο διαδίκτυο."</string>
+    <string name="text_search_filter_by_brand_or_model" formatted="false">"🔍 Αναζήτηση / Φίλτρο κατά μάρκα ή μοντέλο…"</string>
+    <string name="text_search_for_a_city_or_town" formatted="false">"Αναζήτηση πόλης ή κωμόπολης…"</string>
+    <string name="text_search_tv_model_or_brand" formatted="false">"Αναζήτηση μοντέλου ή μάρκας τηλεόρασης"</string>
+    <string name="text_searching" formatted="false">"Αναζήτηση…"</string>
+    <string name="text_seconds_344f8a" formatted="false">"δευτερόλεπτα"</string>
+    <string name="text_seconds_ee379b" formatted="false">" δευτερόλεπτα"</string>
+    <string name="text_secure_mode_active_adb_not_used_self_rep" formatted="false">"Ασφαλής λειτουργία ενεργή (χωρίς χρήση ADB · έτοιμη αυτοεπιδιόρθωση)"</string>
+    <string name="text_secure_mode_grant_write_secure_settings" formatted="false">"Ασφαλής λειτουργία — Παραχώρηση WRITE_SECURE_SETTINGS και κλείσιμο ADB (προτείνεται)"</string>
+    <string name="text_secure_mode_needs_one_time_pair_to_grant" formatted="false">"Ασφαλής λειτουργία (απαιτεί εφάπαξ σύζευξη για παραχώρηση αδειών)"</string>
+    <string name="text_secure_mode_selected_adb_will_grant_writ" formatted="false">"Επιλέχθηκε η Ασφαλής λειτουργία — το ADB θα παραχωρήσει το WRITE_SECURE_SETTINGS και θα κλείσει τη θύρα 5555 μετά τη σύζευξη."</string>
+    <string name="text_secure_mode_write_secure_settings_close" formatted="false">"Ασφαλής λειτουργία — WRITE_SECURE_SETTINGS και κλείσιμο ADB (προτείνεται)"</string>
+    <string name="text_secure_setup_adb" formatted="false">"Ασφαλής ρύθμιση (ADB)"</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"Σημείωση ασφαλείας: Το Keep Alive είναι ενεργοποιημένο από προεπιλογή. Στην Ασφαλή λειτουργία, το tvOS Launcher χρησιμοποιεί το WRITE_SECURE_SETTINGS για να επαναφέρει την Προσβασιμότητα απευθείας εντός της εφαρμογής, χωρίς να χρησιμοποιεί το ADB (ακόμη και αν το ADB είναι ενεργό στην τηλεόραση). Στη Μόνιμη λειτουργία ADB, το Keep Alive μπορεί επίσης να χρησιμοποιεί το τοπικό ADB στη θύρα 5555."</string>
+    <string name="text_select_a_folder_and_enable_or_disable_in" formatted="false">"Επιλέξτε έναν φάκελο και ενεργοποιήστε ή απενεργοποιήστε μεμονωμένες ταπετσαρίες μέσα σε αυτόν"</string>
+    <string name="text_select_a_usage_mode_for_permissions_butt" formatted="false">"Επιλέξτε λειτουργία χρήσης για τις άδειες (Προσβασιμότητα Button Mapper, Συνέχεια παρακολούθησης και Wi-Fi). Επιλέξτε ΜΙΑ λειτουργία χρήσης παρακάτω:"</string>
+    <string name="text_select_all_none" formatted="false">"Επιλογή όλων / κανενός"</string>
+    <string name="text_select_all_select_none" formatted="false">"Επιλογή όλων / Καμίας επιλογής"</string>
+    <string name="text_select_at_least_one_package_first" formatted="false">"Επιλέξτε πρώτα τουλάχιστον ένα πακέτο."</string>
+    <string name="text_select_home_app" formatted="false">"Επιλογή εφαρμογής αρχικής οθόνης"</string>
+    <string name="text_select_transparent_png_foreground" formatted="false">"Επιλογή προσκηνίου PNG με διαφάνεια"</string>
+    <string name="text_select_tv_model_first" formatted="false">"Επιλέξτε πρώτα μοντέλο τηλεόρασης"</string>
+    <string name="text_select_wallpaper_folder_0c14ac" formatted="false">"Επιλογή φακέλου ταπετσαριών"</string>
+    <string name="text_select_wallpaper_folder_9bea6b" formatted="false">"Επιλογή φακέλου ταπετσαριών…"</string>
+    <string name="text_select_wallpaper_image" formatted="false">"Επιλογή εικόνας ταπετσαρίας"</string>
+    <string name="text_selected" formatted="false">"Επιλεγμένο"</string>
+    <string name="text_selected_press_ok_to_toggle" formatted="false">"Επιλεγμένο — πατήστε OK για εναλλαγή"</string>
+    <string name="text_send_any_android_keyevent_keycode_withou" formatted="false">"Αποστολή οποιουδήποτε κωδικού πλήκτρου Android KeyEvent χωρίς εφαρμογές τρίτων"</string>
+    <string name="text_send_key_code_566257" formatted="false">"Αποστολή κωδικού πλήκτρου…"</string>
+    <string name="text_send_key_code_fb16e1" formatted="false">"Αποστολή κωδικού πλήκτρου"</string>
+    <string name="text_send_key_code_remote_media_system" formatted="false">"Αποστολή κωδικού πλήκτρου (τηλεχειριστήριο / πολυμέσα / σύστημα)…"</string>
+    <string name="text_send_to_this_tv_535246" formatted="false">"Αποστολή σε αυτή την τηλεόραση"</string>
+    <string name="text_send_to_this_tv_f2720f" formatted="false">"Αποστολή σε αυτή την τηλεόραση"</string>
+    <string name="text_series" formatted="false">"Σειρές"</string>
+    <string name="text_set_as_default" formatted="false">"Ορισμός ως προεπιλογής…"</string>
+    <string name="text_set_default_home_launcher" formatted="false">"Ορισμός προεπιλεγμένου launcher αρχικής οθόνης"</string>
+    <string name="text_set_default_via_local_adb_recommended" formatted="false">"Ορισμός προεπιλογής μέσω Local ADB (συνιστάται)"</string>
+    <string name="text_set_manually" formatted="false">"Χειροκίνητος ορισμός"</string>
+    <string name="text_set_png_cutout" formatted="false">"Ορισμός (περίγραμμα PNG) ›"</string>
+    <string name="text_setting_default_launcher" formatted="false">"Ορισμός προεπιλεγμένου launcher…"</string>
+    <string name="text_setting_role_home_and_default_home_activ" formatted="false">"Ορισμός ROLE_HOME και προεπιλεγμένης δραστηριότητας αρχικής μέσω Local ADB…"</string>
+    <string name="text_settings_602_scan_641" formatted="false">"Ρυθμίσεις (#602 · Σάρωση 641)"</string>
+    <string name="text_settings" formatted="false">"Ρυθμίσεις"</string>
+    <string name="text_settings_backed_up" formatted="false">"Δημιουργήθηκε αντίγραφο ασφαλείας ρυθμίσεων"</string>
+    <string name="text_settings_button" formatted="false">"Κουμπί ρυθμίσεων"</string>
+    <string name="text_settings_kept" formatted="false">"Οι ρυθμίσεις διατηρήθηκαν"</string>
+    <string name="text_settings_restored" formatted="false">"Οι ρυθμίσεις επαναφέρθηκαν"</string>
+    <string name="text_show_app_names" formatted="false">"Εμφάνιση ονομάτων εφαρμογών"</string>
+    <string name="text_show_changelog" formatted="false">"Εμφάνιση αλλαγών"</string>
+    <string name="text_show_clock_date_greeting_over_your_chose" formatted="false">"Εμφάνιση ρολογιού, ημερομηνίας και χαιρετισμού πάνω από την ταπετσαρία που επιλέξατε (πατήστε οποιοδήποτε πλήκτρο για επιστροφή)"</string>
+    <string name="text_show_continue_watching_on_home" formatted="false">"Εμφάνιση Συνέχειας παρακολούθησης στην αρχική"</string>
+    <string name="text_show_inputs_app_on_dock" formatted="false">"Εμφάνιση της εφαρμογής Εισόδων στο Dock"</string>
+    <string name="text_show_native_android_shutdown_reboot_and" formatted="false">"Εμφάνιση του εγγενούς μενού τερματισμού, επανεκκίνησης και αναμονής του Android"</string>
+    <string name="text_show_on_home_screen" formatted="false">"Εμφάνιση στην αρχική οθόνη"</string>
+    <string name="text_show_the_wi_fi_name" formatted="false">"Εμφάνιση ονόματος Wi-Fi"</string>
+    <string name="text_show_widgets_when_selected_app_has_no_co" formatted="false">"Εμφάνιση widget όταν η επιλεγμένη εφαρμογή δεν έχει Συνέχεια παρακολούθησης"</string>
+    <string name="text_shows_and_movies_you_play_will_appear_he" formatted="false">"Οι σειρές και οι ταινίες που παίζετε θα εμφανίζονται εδώ."</string>
+    <string name="text_shuffle_folder_86fcb0" formatted="false">"ΤΥΧΑΙΑ ΣΕΙΡΑ ΦΑΚΕΛΟΥ"</string>
+    <string name="text_shuffle_folder_dc8ec3" formatted="false">"Τυχαία σειρά φακέλου"</string>
+    <string name="text_sign_out" formatted="false">"Αποσύνδεση"</string>
+    <string name="text_signed_in_sign_out" formatted="false">"Συνδεδεμένος · Αποσύνδεση"</string>
+    <string name="text_similar_model_name" formatted="false">"Παρόμοιο όνομα μοντέλου"</string>
+    <string name="text_single_multi_wallpapers" formatted="false">"Μία / Πολλές ταπετσαρίες"</string>
+    <string name="text_single_tap_1x" formatted="false">"Απλό πάτημα (1x)"</string>
+    <string name="text_skip_now" formatted="false">"Παράλειψη τώρα ›"</string>
+    <string name="text_skip_restore_continue" formatted="false">"Παράλειψη επαναφοράς και συνέχεια"</string>
+    <string name="text_skip_setup" formatted="false">"Παράλειψη ρύθμισης"</string>
+    <string name="text_skip_setupwraith" formatted="false">"🛡️ Παράλειψη setupwraith"</string>
+    <string name="text_skip_this_step" formatted="false">"Παράλειψη αυτού του βήματος"</string>
+    <string name="text_skip_to_the_next_reddit_wallpaper" formatted="false">"Μετάβαση στην επόμενη ταπετσαρία Reddit"</string>
+    <string name="text_skipping_this_slide" formatted="false">"Παράλειψη αυτής της διαφάνειας"</string>
+    <string name="text_sleep_standby_223" formatted="false">"Ύπνος / Αναμονή (223)"</string>
+    <string name="text_sleep_timer_3ba051" formatted="false">"Χρονοδιακόπτης ύπνου"</string>
+    <string name="text_sleep_timer_e034d8" formatted="false">"Χρονοδιακόπτης ύπνου"</string>
+    <string name="text_small_clock" formatted="false">"Μικρό ρολόι"</string>
+    <string name="text_smaller_more_compact_dock" formatted="false">"Μικρότερο, πιο συμπαγές dock"</string>
+    <string name="text_sound" formatted="false">"Ήχος"</string>
+    <string name="text_sources_input_602_scan_757" formatted="false">"Πηγές / Είσοδος (#602 · Σάρωση 757)"</string>
+    <string name="text_standard_apple_tvos_dock_size" formatted="false">"Τυπικό μέγεθος dock του Apple tvOS"</string>
+    <string name="text_start" formatted="false">"Έναρξη ›"</string>
+    <string name="text_start_with_the_tv" formatted="false">"Εκκίνηση μαζί με την τηλεόραση"</string>
+    <string name="text_startup_keep_alive" formatted="false">"ΕΚΚΙΝΗΣΗ ΚΑΙ KEEP ALIVE"</string>
+    <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"Το βήμα 1 ολοκληρώθηκε: Το προεπιλεγμένο launcher αρχικής οθόνης ορίστηκε μέσω ADB!"</string>
+    <string name="text_step_1_set_tvos_launcher_as_default_via" formatted="false">"Βήμα 1: Ορισμός του tvOS Launcher ως προεπιλογής μέσω τοπικού ADB"</string>
+    <string name="text_step_2_disable_system_launchers_google_t" formatted="false">"Βήμα 2: Απενεργοποίηση launcher συστήματος (Google TV / Android TV / κατασκευαστής)"</string>
+    <string name="text_step_3_fix_home_button_via_accessibility" formatted="false">"Βήμα 3: Διόρθωση κουμπιού Home μέσω Προσβασιμότητας (Button Mapper)"</string>
+    <string name="text_step_4_open_android_system_home_settings" formatted="false">"Βήμα 4: Άνοιγμα των ρυθμίσεων αρχικής οθόνης συστήματος Android"</string>
+    <string name="text_stock_android_tv_home_sponsored_rows" formatted="false">"Προεπιλεγμένη αρχική Android TV και χορηγούμενες σειρές"</string>
+    <string name="text_stock_google_tv_home_banner_ads" formatted="false">"Προεπιλεγμένη αρχική Google TV και διαφημιστικά banner"</string>
+    <string name="text_stop" formatted="false">"Διακοπή"</string>
+    <string name="text_storage" formatted="false">"Αποθηκευτικός χώρος"</string>
+    <string name="text_subreddits_select_single_or_multiple" formatted="false">"SUBREDDITS (ΕΠΙΛΕΞΤΕ ΕΝΑ Ή ΠΕΡΙΣΣΟΤΕΡΑ)"</string>
+    <string name="text_subtitles_cc" formatted="false">"Υπότιτλοι / CC"</string>
+    <string name="text_suggested" formatted="false">"Προτεινόμενα"</string>
+    <string name="text_suggestions" formatted="false">"Προτάσεις"</string>
+    <string name="text_switch_between_secure_auto_setup_persist" formatted="false">"Εναλλαγή μεταξύ Ασφαλούς αυτόματης ρύθμισης, Μόνιμου ADB ή Χειροκίνητης ρύθμισης"</string>
+    <string name="text_switch_profile" formatted="false">"Αλλαγή προφίλ"</string>
+    <string name="text_switch_tv_hdmi_inputs_on_screen_even_if" formatted="false">"Εναλλαγή εισόδων τηλεόρασης / HDMI στην οθόνη ακόμη και αν το Google TV Launcher είναι απενεργοποιημένο"</string>
+    <string name="text_sync_with_weather" formatted="false">"Συγχρονισμός με τον καιρό"</string>
+    <string name="text_sync_with_weather_location" formatted="false">"Συγχρονισμός με την τοποθεσία καιρού"</string>
+    <string name="text_system_home_launcher_detected_on_this_tv" formatted="false">"Εντοπίστηκε launcher αρχικής συστήματος σε αυτή την τηλεόραση"</string>
+    <string name="text_system_launchers_83a49b" formatted="false">"Launcher συστήματος"</string>
+    <string name="text_system_launchers_d659b5" formatted="false">"Launcher συστήματος"</string>
+    <string name="text_tall_glass" formatted="false">"Ψηλό γυαλί"</string>
+    <string name="text_tap_actions" formatted="false">"ΕΝΕΡΓΕΙΕΣ ΠΑΤΗΜΑΤΟΣ"</string>
+    <string name="text_tap_check_for_updates" formatted="false">"Πατήστε «Έλεγχος για ενημερώσεις»"</string>
+    <string name="text_tap_to_detect_select" formatted="false">"Πατήστε για εντοπισμό / επιλογή…"</string>
+    <string name="text_tap_to_include" formatted="false">"Πατήστε για συμπερίληψη"</string>
+    <string name="text_tap_to_set_as_active_wallpaper" formatted="false">"Πατήστε για ορισμό ως ενεργής ταπετσαρίας"</string>
+    <string name="text_tap_to_toggle_in_scene_rotation_long_pre" formatted="false">"Πατήστε για εναλλαγή στην περιστροφή σκηνών · Παρατεταμένο πάτημα ή χρήση των ενεργειών παρακάτω"</string>
+    <string name="text_target_action_application" formatted="false">"ΕΝΕΡΓΕΙΑ-ΣΤΟΧΟΣ / ΕΦΑΡΜΟΓΗ"</string>
+    <string name="text_teal" formatted="false">"Τιρκουάζ"</string>
+    <string name="text_temperature" formatted="false">"Θερμοκρασία"</string>
+    <string name="text_that_pin_doesn_t_match_the_one_on_the_tv" formatted="false">"Αυτό το PIN δεν ταιριάζει με αυτό της τηλεόρασης."</string>
+    <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"Το κουμπί Home του τηλεχειριστηρίου θα ανοίγει το tvOS Launcher."</string>
+    <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"Το κουμπί Home ανοίγει το tvOS Launcher"</string>
+    <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"Αυτό επαναφέρει τις ρυθμίσεις εμφάνισης, σκηνών, ρολογιού και γλώσσας στις προεπιλογές."</string>
+    <string name="text_this_tv_does_not_have_a_built_in_accessi" formatted="false">"Αυτή η τηλεόραση δεν διαθέτει ενσωματωμένη οθόνη ρυθμίσεων Προσβασιμότητας. Μπορείτε να ενεργοποιήσετε αυτόματα την υπηρεσία Αντιστοίχισης κουμπιών και Πίνακα Ελέγχου μέσω Local ADB."</string>
+    <string name="text_this_tv_s_settings_have_no_switch_for_th" formatted="false">"Οι ρυθμίσεις αυτής της τηλεόρασης δεν έχουν διακόπτη για αυτή την άδεια. Όποιος ρύθμισε την τηλεόραση μπορεί να την ενεργοποιήσει μία φορά από υπολογιστή στο ίδιο δίκτυο:\n\n"</string>
+    <string name="text_this_will_disable_keep_alive_and_remove" formatted="false">"Αυτό θα απενεργοποιήσει το Keep Alive και θα αφαιρέσει την Υπηρεσία προσβασιμότητας, την Πρόσβαση στις ειδοποιήσεις, τον Προεπιλεγμένο ρόλο αρχικής οθόνης και τις άδειες του launcher (τοπικά και μέσω ADB)."</string>
+    <string name="text_tip_blur_can_t_be_shown_while_a_video_is" formatted="false">"Συμβουλή: Η θόλωση δεν μπορεί να εμφανιστεί ενώ παίζει βίντεο. Το Android δεν μπορεί να θολώσει ζωντανό βίντεο (και το βίντεο με DRM δεν μπορεί να καταγραφεί), οπότε το βίντεο συνεχίζει να παίζει πίσω από τον πίνακα με μια απαλή σκίαση."</string>
+    <string name="text_tip_hold_ok_on_any_app_on_the_home_scree" formatted="false">"Συμβουλή: Κρατήστε πατημένο το OK σε οποιαδήποτε εφαρμογή στο dock της αρχικής οθόνης για να τη μετακινήσετε ή να την κρύψετε."</string>
+    <string name="text_tip_press_and_hold_ok_on_any_widget_on_t" formatted="false">"Συμβουλή: Πατήστε παρατεταμένα OK σε οποιοδήποτε widget στην αρχική οθόνη για να ανοίξετε το μενού του και να το μετακινήσετε (αναδιάταξη) ή να το απενεργοποιήσετε."</string>
+    <string name="text_tmdb_connected" formatted="false">"Συνδέθηκε το TMDB"</string>
+    <string name="text_to_see_what_you_watch_here_allow_it_in_s" formatted="false">"Για να βλέπετε εδώ τι παρακολουθείτε, επιτρέψτε το στις Ρυθμίσεις → Άδειες."</string>
+    <string name="text_today" formatted="false">"Σήμερα"</string>
+    <string name="text_tomorrow_short" formatted="false">"Αύριο"</string>
+    <string name="text_top_movies_web_series" formatted="false">"Κορυφαίες ταινίες και web series"</string>
+    <string name="text_top_right_search_shortcut" formatted="false">"Συντόμευση αναζήτησης επάνω δεξιά"</string>
+    <string name="text_top_right_weather_shortcut" formatted="false">"Συντόμευση καιρού επάνω δεξιά"</string>
+    <string name="text_top_shelf_6_column_app_grid_and_custom_w" formatted="false">"Top shelf, πλέγμα εφαρμογών 6 στηλών και προσαρμοσμένες ταπετσαρίες"</string>
+    <string name="text_top_shelf_content" formatted="false">"ΠΕΡΙΕΧΟΜΕΝΟ TOP SHELF"</string>
+    <string name="text_trending" formatted="false">"Τάσεις"</string>
+    <string name="text_triple_tap_3x" formatted="false">"Τριπλό πάτημα (3x)"</string>
+    <string name="text_turn_off_custom_image" formatted="false">"Απενεργοποίηση προσαρμοσμένης εικόνας"</string>
+    <string name="text_turn_off_custom_scene" formatted="false">"Απενεργοποίηση προσαρμοσμένης σκηνής"</string>
+    <string name="text_turn_off_folder_shuffle" formatted="false">"Απενεργοποίηση τυχαίας σειράς φακέλου"</string>
+    <string name="text_turn_off_screen_put_tv_to_sleep" formatted="false">"Σβήσιμο οθόνης / αναμονή τηλεόρασης"</string>
+    <string name="text_turn_on_adb_debugging" formatted="false">"Ενεργοποίηση αποσφαλμάτωσης ADB"</string>
+    <string name="text_turn_on_custom_image" formatted="false">"Ενεργοποίηση προσαρμοσμένης εικόνας"</string>
+    <string name="text_turn_on_custom_scene" formatted="false">"Ενεργοποίηση προσαρμοσμένης σκηνής"</string>
+    <string name="text_turn_on_first" formatted="false">"Ενεργοποιήστε πρώτα"</string>
+    <string name="text_turn_on_folder_shuffle" formatted="false">"Ενεργοποίηση τυχαίας σειράς φακέλου"</string>
+    <string name="text_turn_on_off_adb" formatted="false">"Ενεργοποίηση / Απενεργοποίηση ADB"</string>
+    <string name="text_turn_on_presentation_mode_first" formatted="false">"Ενεργοποιήστε πρώτα τη Λειτουργία παρουσίασης"</string>
+    <string name="text_turn_the_tv_off_after" formatted="false">"Απενεργοποίηση τηλεόρασης μετά από"</string>
+    <string name="text_turning_on_adb" formatted="false">"Ενεργοποίηση ADB…"</string>
+    <string name="text_turning_on_adb_debugging_for_this_troubl" formatted="false">"Ενεργοποίηση αποσφαλμάτωσης ADB για αυτό το βήμα αντιμετώπισης προβλημάτων…"</string>
+    <string name="text_tv_input_source" formatted="false">"Είσοδος / Πηγή τηλεόρασης"</string>
+    <string name="text_tv_model_matched" formatted="false">"Βρέθηκε μοντέλο τηλεόρασης"</string>
+    <string name="text_tv_settings_32ce87" formatted="false">"Ρυθμίσεις τηλεόρασης"</string>
+    <string name="text_tv_settings_95b137" formatted="false">"Ρυθμίσεις τηλεόρασης"</string>
+    <string name="text_tv_speakers" formatted="false">"Ηχεία τηλεόρασης"</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"Το tvOS Launcher θα εκκινείται αμέσως κατά την εκκίνηση του συστήματος."</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"Το tvOS Launcher λειτουργεί καλύτερα ως αρχική οθόνη. Επιτρέψτε τα αυτά μία φορά· ό,τι δεν υποστηρίζει αυτή η τηλεόραση παραλείπεται."</string>
+    <string name="text_unexpected_server_error" formatted="false">"Μη αναμενόμενο σφάλμα διακομιστή"</string>
+    <string name="text_uninstall_3fd78c" formatted="false">"Απεγκατάσταση"</string>
+    <string name="text_uninstall_f2f89e" formatted="false">"ΑΠΕΓΚΑΤΑΣΤΑΣΗ"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"Απεγκατάσταση του tvOS Launcher"</string>
+    <string name="text_universal_shortcut_actions" formatted="false">"ΓΕΝΙΚΕΣ ΕΝΕΡΓΕΙΕΣ ΣΥΝΤΟΜΕΥΣΗΣ"</string>
+    <string name="text_unsupported_playback_command" formatted="false">"Μη υποστηριζόμενη εντολή αναπαραγωγής"</string>
+    <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"Πάνω/κάτω για περιήγηση, OK για αλλαγή, Πίσω για κλείσιμο"</string>
+    <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"Πάνω/κάτω για μετακίνηση, OK όταν τελειώσετε"</string>
+    <string name="text_up" formatted="false">"Πάνω"</string>
+    <string name="text_up_next" formatted="false">"Στη συνέχεια"</string>
+    <string name="text_update_available" formatted="false">"Διαθέσιμη ενημέρωση"</string>
+    <string name="text_update_download_failed" formatted="false">"Η λήψη της ενημέρωσης απέτυχε."</string>
+    <string name="text_update_every" formatted="false">"Ενημέρωση κάθε"</string>
+    <string name="text_update_installed" formatted="false">"Η ενημέρωση εγκαταστάθηκε!"</string>
+    <string name="text_update_signature_mismatch" formatted="false">"Ασυμφωνία υπογραφής ενημέρωσης"</string>
+    <string name="text_update_signature_mismatch_cannot_update" formatted="false">"Ασυμφωνία υπογραφής ενημέρωσης: δεν είναι δυνατή η ενημέρωση επί τόπου."</string>
+    <string name="text_updated" formatted="false">"Ενημερώθηκε "</string>
+    <string name="text_updates_22906d" formatted="false">"ΕΝΗΜΕΡΩΣΕΙΣ"</string>
+    <string name="text_updates_3c957c" formatted="false">"Ενημερώσεις"</string>
+    <string name="text_upload_form_field_named_file_is_required" formatted="false">"Απαιτείται το πεδίο φόρμας μεταφόρτωσης με όνομα file"</string>
+    <string name="text_usb_storage" formatted="false">"USB / Αποθήκευση"</string>
+    <string name="text_use_automatic_location" formatted="false">"Χρήση αυτόματης τοποθεσίας"</string>
+    <string name="text_use_built_in_android_tv_shortcut" formatted="false">"Χρήση ενσωματωμένης συντόμευσης Android TV"</string>
+    <string name="text_use_custom_background" formatted="false">"Χρήση προσαρμοσμένου φόντου"</string>
+    <string name="text_use_folder_shuffle_background" formatted="false">"Χρήση φόντου τυχαίας σειράς φακέλου"</string>
+    <string name="text_use_my_location" formatted="false">"Χρήση της τοποθεσίας μου"</string>
+    <string name="text_use_presentation" formatted="false">"Χρήση Παρουσίασης"</string>
+    <string name="text_used_clean" formatted="false">"% σε χρήση  ·  Καθαρισμός"</string>
+    <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"Χρησιμοποιείται για τον καιρό στην αρχική οθόνη και τις τοπικές ειδήσεις."</string>
+    <string name="text_used_recent_apps" formatted="false">"% σε χρήση · Πρόσφατες εφαρμογές"</string>
+    <string name="text_uses_local_adb_to_grant_permissions_and" formatted="false">"Χρησιμοποιεί το τοπικό ADB για παραχώρηση αδειών και διατηρεί το ADB ανοιχτό"</string>
+    <string name="text_version" formatted="false">"Έκδοση"</string>
+    <string name="text_version_info" formatted="false">"ΠΛΗΡΟΦΟΡΙΕΣ ΕΚΔΟΣΗΣ"</string>
+    <string name="text_video_failed_1_s_2_s" formatted="false">"Το βίντεο απέτυχε: %1$s\n%2$s"</string>
+    <string name="text_video_failed_1_s_media_error_2_d_3_d" formatted="false">"Το βίντεο απέτυχε: %1$s\nΣφάλμα πολυμέσων %2$d (%3$d)"</string>
+    <string name="text_view_or_filter_the_complete_list_of_supp" formatted="false">"Προβολή ή φιλτράρισμα της πλήρους λίστας υποστηριζόμενων μοντέλων τηλεόρασης"</string>
+    <string name="text_voice_input_isn_t_available_on_this_tv" formatted="false">"Η φωνητική εισαγωγή δεν είναι διαθέσιμη σε αυτή την τηλεόραση"</string>
+    <string name="text_voice_needs_the_internet" formatted="false">"Η φωνητική εισαγωγή χρειάζεται διαδίκτυο"</string>
+    <string name="text_volume_button_fix_mode_28c643" formatted="false">"Λειτουργία διόρθωσης κουμπιού έντασης"</string>
+    <string name="text_volume_button_fix_mode_87cb31" formatted="false">"Λειτουργία διόρθωσης κουμπιού έντασης"</string>
+    <string name="text_volume_down_25" formatted="false">"Μείωση έντασης (25)"</string>
+    <string name="text_volume_fix_mode_1_standard_selected" formatted="false">"Επιλέχθηκε η Λειτουργία διόρθωσης έντασης 1 (Στάνταρ)."</string>
+    <string name="text_volume_fix_mode_2_hy320_projector_select" formatted="false">"Επιλέχθηκε η Λειτουργία διόρθωσης έντασης 2 (HY320 / Προβολέας)."</string>
+    <string name="text_volume_fix_mode_3_onn_tv_box_selected" formatted="false">"Επιλέχθηκε η Λειτουργία διόρθωσης έντασης 3 (Onn TV Box)."</string>
+    <string name="text_volume_up_24" formatted="false">"Αύξηση έντασης (24)"</string>
+    <string name="text_waiting_for_approval" formatted="false">"Αναμονή έγκρισης…"</string>
+    <string name="text_wallpapers_in_folder_tap_to_enable_disab" formatted="false">"ΤΑΠΕΤΣΑΡΙΕΣ ΣΤΟΝ ΦΑΚΕΛΟ (ΠΑΤΗΣΤΕ ΓΙΑ ΕΝΕΡΓΟΠΟΙΗΣΗ / ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ)"</string>
+    <string name="text_watching_now_ok_to_switch_or_rename" formatted="false">"Βλέπει τώρα · OK για εναλλαγή ή μετονομασία"</string>
+    <string name="text_weather" formatted="false">"Καιρός"</string>
+    <string name="text_weather_a5c8c4" formatted="false">"ΚΑΙΡΟΣ"</string>
+    <string name="text_weather_and_location" formatted="false">"Καιρός και τοποθεσία"</string>
+    <string name="text_weather_forecast_0d1601" formatted="false">"Πρόγνωση καιρού"</string>
+    <string name="text_weather_forecast_1f637b" formatted="false">"Πρόγνωση καιρού"</string>
+    <string name="text_weather_from" formatted="false">"Πάροχος καιρού"</string>
+    <string name="text_weather_on_the_home_screen" formatted="false">"Καιρός στην αρχική οθόνη"</string>
+    <string name="text_weather_source" formatted="false">"Πηγή καιρού"</string>
+    <string name="text_weather_updating" formatted="false">"Ενημέρωση…"</string>
+    <string name="text_web_series" formatted="false">"Web series"</string>
+    <string name="text_webpage_failed_to_load_1_s" formatted="false">"Η φόρτωση της ιστοσελίδας απέτυχε: %1$s"</string>
+    <string name="text_webpage_slide_is_missing_a_url" formatted="false">"Στη διαφάνεια ιστοσελίδας λείπει διεύθυνση URL"</string>
+    <string name="text_welcome" formatted="false">"Καλώς ήρθατε"</string>
+    <string name="text_what_appears_at_the_top_of_home_behind_y" formatted="false">"Τι εμφανίζεται στο πάνω μέρος της αρχικής, πίσω από τις εφαρμογές σας. Επιλέξτε όσα θέλετε ή κανένα."</string>
+    <string name="text_what_you_were_watching_mixed_into_the_ca" formatted="false">"Αυτά που βλέπατε, ανακατεμένα στο καρουσέλ"</string>
+    <string name="text_white" formatted="false">"Λευκό"</string>
+    <string name="text_who_s_watching" formatted="false">"Ποιος βλέπει;"</string>
+    <string name="text_wi_fi" formatted="false">"Wi-Fi"</string>
+    <string name="text_wi_fi_name_location" formatted="false">"Όνομα Wi-Fi (τοποθεσία)"</string>
+    <string name="text_wi_fi_picture_sound_and_the_rest_of_the" formatted="false">"Wi-Fi, εικόνα, ήχος και τα υπόλοιπα της τηλεόρασης"</string>
+    <string name="text_wi_fi_settings" formatted="false">"📶 Ρυθμίσεις Wi-Fi…"</string>
+    <string name="text_widget_settings" formatted="false">"ΡΥΘΜΙΣΕΙΣ WIDGET"</string>
+    <string name="text_wind" formatted="false">"Άνεμος "</string>
+    <string name="text_yellow" formatted="false">"Κίτρινο"</string>
+    <string name="text_yellow_button" formatted="false">"Κίτρινο κουμπί"</string>
+    <string name="text_yes_delete_unnecessary_files" formatted="false">"Ναι, διαγραφή περιττών αρχείων"</string>
+    <string name="text_you_can_also_configure_buttons_later_in" formatted="false">"Μπορείτε να ρυθμίσετε τα κουμπιά και αργότερα στις Ρυθμίσεις"</string>
+    <string name="text_you_need_the_adb_mode_enabled_for_this_t" formatted="false">"Για αυτό το βήμα αντιμετώπισης προβλημάτων χρειάζεται να είναι ενεργή η λειτουργία ADB. Μπορείτε πάντα να αλλάξετε τη λειτουργία ADB αργότερα από τις Ρυθμίσεις.\n\nΘέλετε να ενεργοποιήσετε το ADB τώρα ή να παραλείψετε αυτό το βήμα;"</string>
+    <string name="text_you_re_all_set" formatted="false">"Είστε έτοιμοι"</string>
+    <string name="text_your_home_screen" formatted="false">"Η αρχική σας οθόνη"</string>
+    <string name="text_your_name" formatted="false">"Το όνομά σας"</string>
+    <string name="text_your_name_and_an_avatar_each_profile_kee" formatted="false">"Το όνομά σας και ένα avatar. Κάθε προφίλ έχει τις δικές του εφαρμογές, το δικό του φόντο και τη δική του αρχική οθόνη. Έως τρία άτομα μπορούν να έχουν προφίλ."</string>
+    <string name="text_your_selected_tv_model_s_files_in_the_do" formatted="false">"Τα αρχεία του μοντέλου τηλεόρασης που επιλέξατε στον φάκελο Λήψεις διαγράφηκαν.\n\nΘέλετε να κατεβάσετε ξανά το CleanYourTV για να συνεχίσετε;"</string>
+    <string name="text_your_wi_fi_network_is_currently_owned_by" formatted="false">"⚠️ Το δίκτυο Wi-Fi σας ανήκει αυτή τη στιγμή στο setupwraith. Πριν απενεργοποιήσετε το setupwraith, ανοίξτε τις Ρυθμίσεις Wi-Fi, επιλέξτε Διαγραφή του δικτύου Wi-Fi σας και συνδεθείτε ξανά, ώστε το Wi-Fi να παραμείνει αποθηκευμένο."</string>
+    <string name="text_youtube_music_optional" formatted="false">"YouTube Music (προαιρετικό)"</string>
+    <string name="text_zoom" formatted="false">"Ζουμ"</string>
+    <string name="text_zoom_in" formatted="false">"Μεγέθυνση"</string>
+    <string name="text_zoom_out" formatted="false">"Σμίκρυνση"</string>
+    <string name="weather_condition_sunny">"Ηλιοφάνεια"</string>
+    <string name="weather_condition_clear">"Αίθριος"</string>
+    <string name="weather_condition_mostly_sunny">"Κυρίως ηλιοφάνεια"</string>
+    <string name="weather_condition_mostly_clear">"Κυρίως αίθριος"</string>
+    <string name="weather_condition_partly_cloudy">"Σποραδικά σύννεφα"</string>
+    <string name="weather_condition_cloudy">"Συννεφιά"</string>
+    <string name="weather_condition_foggy">"Ομιχλώδης"</string>
+    <string name="weather_condition_drizzle">"Ψιχάλες"</string>
+    <string name="weather_condition_rain">"Βροχή"</string>
+    <string name="weather_condition_heavy_rain">"Δυνατή βροχή"</string>
+    <string name="weather_condition_sleet">"Χιονόνερο"</string>
+    <string name="weather_condition_snow">"Χιόνι"</string>
+    <string name="weather_condition_thunderstorms">"Καταιγίδες"</string>
+    <string name="message_downloaded_1_s_tv_models_ready" formatted="false">"Ελήφθη (%1$s μοντέλα τηλεοράσεων έτοιμα)"</string>
+    <string name="message_selected_tv_files_missing_1_s_download_cleanyour" formatted="false">"⚠️ Λείπουν τα αρχεία της επιλεγμένης τηλεόρασης (%1$s) — Κατεβάστε ξανά το CleanYourTV"</string>
+    <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t" formatted="false">"Επιλεγμένο μοντέλο τηλεόρασης:\n%1$s\n\nΘέλετε να διαγράψετε τα υπόλοιπα περιττά αρχεία μοντέλων CleanYourTV για να καθαρίσετε χώρο αποθήκευσης;"</string>
+    <string name="message_deleting_unnecessary_model_files_1_s_2_s" formatted="false">"Διαγραφή περιττών αρχείων μοντέλων… (%1$s / %2$s)"</string>
+    <string name="message_downloading_to_download_folder_1_s" formatted="false">"Λήψη στον φάκελο Λήψεις… (%1$s)"</string>
+    <string name="message_unzipping_tv_models_in_download_folder_1_s_files" formatted="false">"Αποσυμπίεση μοντέλων τηλεοράσεων στον φάκελο Λήψεις… (%1$s αρχεία)"</string>
+    <string name="message_could_not_download_cleanyourtv_from_github_1_s" formatted="false">"Αδυναμία λήψης του CleanYourTV από το GitHub.\n\n%1$s"</string>
+    <string name="message_model_1_s" formatted="false">"Μοντέλο: %1$s"</string>
+    <string name="message_product_1_s" formatted="false">"Προϊόν: %1$s"</string>
+    <string name="message_board_device_1_s" formatted="false">"Πλακέτα/Συσκευή: %1$s"</string>
+    <string name="message_oem_family_1_s" formatted="false">"Οικογένεια κατασκευαστή: %1$s"</string>
+    <string name="message_exact_tv_model_found_and_selected_automatically" formatted="false">"Βρέθηκε και επιλέχθηκε αυτόματα το ακριβές μοντέλο τηλεόρασης:\n\n• %1$s (%2$s)\n%3$s"</string>
+    <string name="message_choose_closest_tv_model_1_s" formatted="false">"Επιλογή πλησιέστερου μοντέλου τηλεόρασης — %1$s"</string>
+    <string name="message_on_google_tv_sets_wi_fi_networks_saved_during_in" formatted="false">"Στις τηλεοράσεις Google TV, τα δίκτυα Wi-Fi που αποθηκεύτηκαν κατά την αρχική ρύθμιση ανήκουν στο com.google.android.tungsten.setupwraith. Η απενεργοποίηση του setupwraith, ώστε το αρχικό launcher του Google TV να παραμείνει ανενεργό, θα διαγράψει ένα δίκτυο Wi-Fi που ανήκει στο setupwraith.\n\nΠριν απενεργοποιήσετε το setupwraith:\n1. Ανοίξτε τις Ρυθμίσεις Wi-Fi → επιλέξτε το δίκτυο Wi-Fi σας → Διαγραφή δικτύου.\n2. Συνδεθείτε ξανά στο δίκτυο Wi-Fi σας (θα ανήκει πλέον στο com.android.tv.settings).\n3. Επιστρέψτε εδώ και πατήστε «I Forgot &amp; Re-added Wi-Fi — Continue»."</string>
+    <string name="message_no_disabled_app_list_has_been_saved_by_cleanyour" formatted="false">"Το CleanYourTV δεν έχει αποθηκεύσει ακόμη λίστα απενεργοποιημένων εφαρμογών.\n\nΌταν εκτελέσετε το Start Debloat, κάθε απενεργοποιημένο πακέτο καταγράφεται εδώ, ώστε να μπορείτε να ελέγξετε ή να ενεργοποιήσετε ξανά μεμονωμένες εφαρμογές ή να τις επαναφέρετε όλες."</string>
+    <string name="message_no_saved_disabled_app_backup_was_found_and_no_tv" formatted="false">"Δεν βρέθηκε αποθηκευμένο αντίγραφο ασφαλείας απενεργοποιημένων εφαρμογών και δεν έχει επιλεγεί μοντέλο τηλεόρασης.\n\nΕπιλέξτε πρώτα το μοντέλο της τηλεόρασής σας, ώστε η Επαναφορά να γνωρίζει ποια πακέτα πρέπει να ενεργοποιηθούν ξανά."</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa" formatted="false">"Οι τρέχουσες ρυθμίσεις του tvOS Launcher αποθηκεύτηκαν στο:\n\n%1$s"</string>
+    <string name="message_persistent_adb_mode_keep_port_1_s_open" formatted="false">"Μόνιμη λειτουργία ADB (η θύρα %1$s παραμένει ανοιχτή)"</string>
+    <string name="message_connected_paired_port_1_s_open" formatted="false">"Συνδεδεμένο και συζευγμένο (θύρα %1$s ανοιχτή)"</string>
+    <string name="message_port_1_s_open_ready_to_pair" formatted="false">"Θύρα %1$s ανοιχτή · Έτοιμο για σύζευξη"</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over" formatted="false">"Αυτό εκτελεί την εντολή 'settings put global adb_enabled 0' μέσω τοπικού ADB και επαληθεύει ότι η θύρα 5555 είναι κλειστή στο οικιακό σας δίκτυο.\n\nΑν το WRITE_SECURE_SETTINGS έχει ήδη παραχωρηθεί, το tvOS Launcher θα συνεχίσει να επιδιορθώνει την Προσβασιμότητα εντός της εφαρμογής χωρίς να χρειάζεται ADB!\n\nΣυμβουλή: Για μέγιστη ασφάλεια, μπορείτε επίσης να ανοίξετε τις Επιλογές προγραμματιστή και να πατήσετε 'Ανάκληση εξουσιοδοτήσεων αποσφαλμάτωσης USB'."</string>
+    <string name="message_keep_alive_monitors_the_accessibility_service_an" formatted="false">"Το Keep Alive παρακολουθεί την Υπηρεσία προσβασιμότητας και την επαναφέρει αυτόματα αν η τηλεόρασή σας την απενεργοποιήσει.\n\n✓ Επειδή το WRITE_SECURE_SETTINGS έχει παραχωρηθεί σε αυτή την τηλεόραση, το Keep Alive επιδιορθώνει την Προσβασιμότητα απευθείας εντός της εφαρμογής, χωρίς να χρειάζεται να παραμένει ανοιχτό το ADB δικτύου (θύρα 5555)."</string>
+    <string name="message_security_warning_keep_alive_monitors_and_restore" formatted="false">"⚠️ Προειδοποίηση ασφαλείας:\n\nΤο Keep Alive παρακολουθεί και επαναφέρει τις άδειες αν η τηλεόρασή σας τις απενεργοποιήσει στο παρασκήνιο.\n\nΧωρίς το WRITE_SECURE_SETTINGS, το Keep Alive απαιτεί να παραμένει ενεργή η Αποσφαλμάτωση δικτύου (ADB στη θύρα 5555) στο οικιακό σας δίκτυο. Για καλύτερη ασφάλεια, εκτελέστε πρώτα το Pair / Repair ADB σε Ασφαλή λειτουργία, ώστε να παραχωρηθεί το WRITE_SECURE_SETTINGS και να μπορεί να κλείσει η θύρα 5555.\n\nΝα ενεργοποιηθεί το Keep Alive παρ' όλα αυτά;"</string>
+    <string name="message_warning_manual_debloat_lists_all_system_apps_ins" formatted="false">"ΠΡΟΣΟΧΗ: Η Χειροκίνητη αφαίρεση bloatware εμφανίζει ΟΛΕΣ τις εφαρμογές συστήματος που είναι εγκατεστημένες στην τηλεόρασή σας.\n\n• Απενεργοποιήστε πακέτα μόνο αν γνωρίζετε ακριβώς τι κάνετε.\n• Η απενεργοποίηση βασικών υπηρεσιών συστήματος Android, υπηρεσιών εισόδου/δέκτη τηλεόρασης ή πακέτων Ρυθμίσεων μπορεί να προκαλέσει βλάβη σε εισόδους HDMI, Wi-Fi, τηλεχειριστήριο ή να οδηγήσει σε bootloop.\n\nΝα συνεχίσετε με δική σας ευθύνη;"</string>
+    <string name="message_browse_search_all_1_s_tv_models" formatted="false">"📋 Περιήγηση / Αναζήτηση σε όλα τα %1$s μοντέλα τηλεόρασης"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"Σάρωση εγκατεστημένων πακέτων συστήματος μέσω ADB και σύγκριση σε %1$s μοντέλα τηλεοράσεων…"</string>
+    <string name="message_all_1_s_tv_models" formatted="false">"Όλα τα %1$s μοντέλα τηλεόρασης"</string>
+    <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"Το WRITE_SECURE_SETTINGS και όλες οι άδειες του launcher είναι πλέον ενεργές και το ADB (θύρα 5555) έκλεισε για την ασφάλειά σας.\n\nΣυμβουλή: Για μέγιστη ασφάλεια, μπορείτε επίσης να επιλέξετε «Ανάκληση εξουσιοδοτήσεων αποσφαλμάτωσης USB» στις Επιλογές προγραμματιστή."</string>
+    <string name="search_offer_subscription">"Συνδρομή"</string>
+    <string name="search_offer_free">"Δωρεάν"</string>
+    <string name="search_offer_free_with_ads">"Δωρεάν με διαφημίσεις"</string>
+    <string name="search_offer_rent">"Ενοικίαση"</string>
+    <string name="search_offer_buy">"Αγορά"</string>
+    <string name="search_offer_addons">"Πρόσθετα"</string>
+    <string name="network_online">"Συνδεδεμένο"</string>
+    <string name="network_no_internet">"Χωρίς διαδίκτυο"</string>
+    <string name="network_offline">"Εκτός σύνδεσης"</string>
+    <string name="presentation_video_missing_media">"Στη διαφάνεια βίντεο λείπει το πολυμέσο"</string>
+    <string name="presentation_image_missing_media">"Στη διαφάνεια εικόνας λείπει το πολυμέσο"</string>
+    <string name="control_item_memory" formatted="false">"Μνήμη / Πρόσφατες εφαρμογές"</string>
+    <string name="control_item_audio" formatted="false">"Έξοδος ήχου"</string>
+    <string name="control_item_ambient" formatted="false">"Λειτουργία Ambient / Οθόνη κλειδώματος"</string>
+    <string name="control_item_power" formatted="false">"Απενεργοποίηση / Σβήσιμο οθόνης"</string>
+    <string name="control_item_inputs" formatted="false">"Συντόμευση εισόδων τηλεόρασης"</string>
+    <string name="control_item_mapper" formatted="false">"Συντόμευση αντιστοίχισης κουμπιών"</string>
+    <string name="control_item_settings" formatted="false">"Συντόμευση ρυθμίσεων"</string>
+    <string name="control_item_search" formatted="false">"Συντόμευση αναζήτησης / βοηθού"</string>
+    <string name="control_item_weather_panel" formatted="false">"Πίνακας καιρού (σήμερα και αύριο)"</string>
+    <string name="cyt_all_count">"Όλα (%1$s)"</string>
+    <string name="cyt_page_range">"ΣΕΛΙΔΑ %1$s ΑΠΟ %2$s (%3$s–%4$s ΑΠΟ %5$s)"</string>
+    <string name="cyt_models_count">"ΜΟΝΤΕΛΑ (%1$s)"</string>
+    <string name="cyt_page_number">"Σελίδα %1$s από %2$s"</string>
+    <string name="cyt_packages_on_tv">"ΠΑΚΕΤΑ ΣΕ ΑΥΤΗ ΤΗΝ ΤΗΛΕΟΡΑΣΗ (%1$s)"</string>
+    <string name="cyt_all_system_apps">"ΟΛΕΣ ΟΙ ΕΦΑΡΜΟΓΕΣ ΣΥΣΤΗΜΑΤΟΣ (%1$s — ΠΑΤΗΣΤΕ ΓΙΑ ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ / ΕΝΕΡΓΟΠΟΙΗΣΗ)"</string>
+    <string name="football_favorite_team_added">"Προστέθηκε αγαπημένη ομάδα: %1$s"</string>
+    <string name="wallpaper_tessellated_pavement" formatted="false">"Ψηφιδωτό πλακόστρωτο"</string>
+    <string name="wallpaper_grose_valley" formatted="false">"Κοιλάδα Γκρόουζ"</string>
+    <string name="wallpaper_albury_storm" formatted="false">"Καταιγίδα στο Άλμπερι"</string>
+    <string name="wallpaper_aresquiers_beach" formatted="false">"Παραλία Αρεσκιέ"</string>
+    <string name="wallpaper_vang_vieng_sunset" formatted="false">"Ηλιοβασίλεμα στο Βανγκ Βιενγκ"</string>
+    <string name="wallpaper_aurora" formatted="false">"Σέλας"</string>
+    <string name="wallpaper_midnight" formatted="false">"Μεσάνυχτα"</string>
+    <string name="wallpaper_sunset" formatted="false">"Ηλιοβασίλεμα"</string>
+    <string name="wallpaper_ocean" formatted="false">"Ωκεανός"</string>
+    <string name="wallpaper_graphite" formatted="false">"Γραφίτης"</string>
+    <string name="profile_emoji_grin" formatted="false">"Χαμόγελο"</string>
+    <string name="profile_emoji_cool" formatted="false">"Κουλ"</string>
+    <string name="profile_emoji_cowboy" formatted="false">"Καουμπόης"</string>
+    <string name="profile_emoji_party" formatted="false">"Πάρτι"</string>
+    <string name="profile_emoji_fox" formatted="false">"Αλεπού"</string>
+    <string name="profile_emoji_panda" formatted="false">"Πάντα"</string>
+    <string name="profile_emoji_tiger" formatted="false">"Τίγρη"</string>
+    <string name="profile_emoji_lion" formatted="false">"Λιοντάρι"</string>
+    <string name="profile_emoji_frog" formatted="false">"Βάτραχος"</string>
+    <string name="profile_emoji_monkey" formatted="false">"Μαϊμού"</string>
+    <string name="profile_emoji_koala" formatted="false">"Κοάλα"</string>
+    <string name="profile_emoji_unicorn" formatted="false">"Μονόκερος"</string>
+    <string name="profile_emoji_dog" formatted="false">"Σκύλος"</string>
+    <string name="profile_emoji_cat" formatted="false">"Γάτα"</string>
+    <string name="profile_emoji_bear" formatted="false">"Αρκούδα"</string>
+    <string name="profile_emoji_bunny" formatted="false">"Λαγουδάκι"</string>
+    <string name="profile_emoji_ghost" formatted="false">"Φάντασμα"</string>
+    <string name="profile_emoji_robot" formatted="false">"Ρομπότ"</string>
+    <string name="profile_emoji_alien" formatted="false">"Εξωγήινος"</string>
+    <string name="profile_emoji_pumpkin" formatted="false">"Κολοκύθα"</string>
+    <string name="profile_color_sky" formatted="false">"Ουρανός"</string>
+    <string name="profile_color_pink" formatted="false">"Ροζ"</string>
+    <string name="profile_color_mint" formatted="false">"Μέντα"</string>
+    <string name="profile_color_lemon" formatted="false">"Λεμονί"</string>
+    <string name="profile_color_lavender" formatted="false">"Λεβάντα"</string>
+    <string name="profile_color_peach" formatted="false">"Ροδακινί"</string>
+    <string name="profile_color_silver" formatted="false">"Ασημί"</string>
+    <string name="setup_adb_close_steps" formatted="false">"1. Ανοίξτε τις Ρυθμίσεις της τηλεόρασης → Σύστημα → Σχετικά και πατήστε 7 φορές το Build για να ξεκλειδώσετε τις Επιλογές προγραμματιστή.\n2. Ανοίξτε Ρυθμίσεις → Σύστημα → Επιλογές προγραμματιστή και ενεργοποιήστε την Αποσφαλμάτωση USB / Αποσφαλμάτωση δικτύου.\n3. Επιστρέψτε εδώ και επιλέξτε Παραχώρηση αδειών τώρα (η θύρα ADB 5555 θα κλείσει αυτόματα αμέσως μετά τη ρύθμιση)."</string>
+    <string name="setup_adb_keep_steps" formatted="false">"1. Ανοίξτε τις Ρυθμίσεις της τηλεόρασης → Σύστημα → Σχετικά και πατήστε 7 φορές το Build για να ξεκλειδώσετε τις Επιλογές προγραμματιστή.\n2. Ανοίξτε Ρυθμίσεις → Σύστημα → Επιλογές προγραμματιστή και ενεργοποιήστε την Αποσφαλμάτωση USB / Αποσφαλμάτωση δικτύου.\n3. Επιστρέψτε εδώ και επιλέξτε Παραχώρηση αδειών τώρα (το ADB θα παραμείνει ενεργό για το CleanYourTV)."</string>
+    <string name="cyt_disable_selected_packages" formatted="false">"✅ Απενεργοποίηση επιλεγμένων πακέτων (%1$s)"</string>
+    <string name="cyt_restore_all_saved_packages" formatted="false">"Επαναφορά όλων των αποθηκευμένων πακέτων (%1$s)"</string>
+    <string name="cyt_all_tv_models" formatted="false">"Όλα τα μοντέλα τηλεόρασης (%1$s)"</string>
+    <string name="cyt_disabled_apps" formatted="false">"Απενεργοποιημένες εφαρμογές (%1$s — Πατήστε μια εφαρμογή για επανενεργοποίηση)"</string>
+    <string name="cyt_restore_saved" formatted="false">"Επαναφορά αποθηκευμένων (%1$s)"</string>
+    <string name="cyt_restore_model_list" formatted="false">"Επαναφορά λίστας μοντέλου (%1$s)"</string>
+    <string name="launcher_desc_stock_google_tv_home_screen_banner_ads" formatted="false">"Προεπιλεγμένη αρχική οθόνη Google TV και διαφημιστικά banner"</string>
+    <string name="launcher_desc_google_tv_launcher_watchdog_disable_together_with_launcherx" formatted="false">"Watchdog του launcher Google TV (απενεργοποιήστε το μαζί με το LauncherX)"</string>
+    <string name="launcher_desc_stock_android_tv_home_screen" formatted="false">"Προεπιλεγμένη αρχική οθόνη Android TV"</string>
+    <string name="launcher_desc_stock_android_tv_leanback_launcher" formatted="false">"Προεπιλεγμένο launcher Leanback του Android TV"</string>
+    <string name="launcher_desc_philips_oem_home_launcher" formatted="false">"Launcher αρχικής οθόνης OEM της Philips"</string>
+    <string name="launcher_desc_philips_oem_home_screen" formatted="false">"Αρχική οθόνη OEM της Philips"</string>
+    <string name="launcher_desc_tcl_oem_home_screen" formatted="false">"Αρχική οθόνη OEM της TCL"</string>
+    <string name="launcher_desc_tcl_oem_tv_home_launcher" formatted="false">"Launcher αρχικής οθόνης τηλεόρασης OEM της TCL"</string>
+    <string name="launcher_desc_tcl_oem_home_launcher" formatted="false">"Launcher αρχικής οθόνης OEM της TCL"</string>
+    <string name="launcher_desc_tcl_iffalcon_oem_home_launcher" formatted="false">"Launcher αρχικής οθόνης OEM των TCL / iFFALCON"</string>
+    <string name="launcher_desc_ffalcon_oem_home_launcher" formatted="false">"Launcher αρχικής οθόνης OEM της FFALCON"</string>
+    <string name="launcher_desc_hisense_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της Hisense"</string>
+    <string name="launcher_desc_xiaomi_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της Xiaomi"</string>
+    <string name="launcher_desc_sony_oem_tv_home_menu" formatted="false">"Μενού αρχικής τηλεόρασης OEM της Sony"</string>
+    <string name="launcher_desc_skyworth_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της Skyworth"</string>
+    <string name="launcher_desc_coocaa_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της Coocaa"</string>
+    <string name="launcher_desc_haier_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της Haier"</string>
+    <string name="launcher_desc_zeasn_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της Zeasn"</string>
+    <string name="launcher_desc_sdmc_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της SDMC"</string>
+    <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some" formatted="false">"Αρχική οθόνη TV Box OEM της Amlogic — Προσοχή: η απενεργοποίηση μπορεί να προκαλέσει bootloop σε ορισμένα box· δοκιμάστε πρώτα Ορισμός ως προεπιλογής + Εκκίνηση κατά την ενεργοποίηση"</string>
+    <string name="launcher_desc_amazon_oem_tv_home_screen" formatted="false">"Αρχική οθόνη τηλεόρασης OEM της Amazon"</string>
+    <string name="launcher_desc_amazon_fire_os_home_button_interceptor" formatted="false">"Αναχαίτιση κουμπιού Home του Amazon Fire OS"</string>
+    <string name="presentation_name_required" formatted="false">"Το όνομα της λίστας αναπαραγωγής είναι υποχρεωτικό"</string>
+    <string name="presentation_name_too_long" formatted="false">"Το όνομα της λίστας αναπαραγωγής πρέπει να έχει έως 80 χαρακτήρες"</string>
+    <string name="presentation_duplicate_id" formatted="false">"Η διαφάνεια %1$d έχει διπλότυπο αναγνωριστικό"</string>
+    <string name="presentation_invalid_duration" formatted="false">"Η διάρκεια της διαφάνειας %1$d πρέπει να είναι από 1 δευτερόλεπτο έως 24 ώρες"</string>
+    <string name="presentation_negative_order" formatted="false">"Η σειρά της διαφάνειας %1$d δεν πρέπει να είναι αρνητική"</string>
+    <string name="presentation_media_required" formatted="false">"Η διαφάνεια %1$d απαιτεί ένα στοιχείο πολυμέσου"</string>
+    <string name="presentation_invalid_url" formatted="false">"Η διεύθυνση URL ιστοσελίδας της διαφάνειας %1$d πρέπει να ξεκινά με http:// ή https://"</string>
+    <string name="presentation_invalid_scroll_speed" formatted="false">"Η ταχύτητα κύλισης ιστοσελίδας της διαφάνειας %1$d πρέπει να είναι από 5 έως 1000 pixel ανά δευτερόλεπτο"</string>
+    <string name="presentation_invalid_wait" formatted="false">"Ο χρόνος αναμονής ιστοσελίδας της διαφάνειας %1$d πρέπει να είναι από 0 έως 300 δευτερόλεπτα"</string>
+    <string name="presentation_type_required" formatted="false">"Ο τύπος διαφάνειας είναι υποχρεωτικός"</string>
+    <string name="remaining_minutes" formatted="false">"Απομένουν %1$s λ"</string>
+    <string name="remaining_hours_minutes" formatted="false">"Απομένουν %1$s ώ %2$s λ"</string>
+    <string name="unit_row_one" formatted="false">"γραμμή"</string>
+    <string name="unit_row_other" formatted="false">"γραμμές"</string>
+    <string name="unit_minute_one" formatted="false">"λεπτό"</string>
+    <string name="unit_minute_other" formatted="false">"λεπτά"</string>
+    <string name="unit_hour_one" formatted="false">"ώρα"</string>
+    <string name="unit_hour_other" formatted="false">"ώρες"</string>
+    <string name="scene_custom_lock_image" formatted="false">"Προσαρμοσμένη εικόνα κλειδώματος"</string>
+    <string name="scene_custom_number" formatted="false">"Προσαρμοσμένο %1$s"</string>
+    <string name="scene_custom_number_fallback" formatted="false">"Προσαρμοσμένο %1$s"</string>
+    <string name="scene_fog" formatted="false">"Ομίχλη"</string>
+    <string name="scene_folder_shuffle" formatted="false">"Τυχαία σειρά φακέλου"</string>
+    <string name="scene_golden_hour" formatted="false">"Χρυσή ώρα"</string>
+    <string name="scene_night" formatted="false">"Νύχτα"</string>
+    <string name="scene_rainforest_dawn" formatted="false">"Αυγή στο τροπικό δάσος"</string>
+    <string name="scene_waterline" formatted="false">"Γραμμή νερού"</string>
+    <string name="scene_gradient_aurora">@string/wallpaper_aurora</string>
+    <string name="scene_photo_tessellated">@string/wallpaper_tessellated_pavement</string>
+    <string name="cyt_summary_done" formatted="false">"Ολοκληρώθηκε (%1$s εφαρμογές απενεργοποιήθηκαν)"</string>
+    <string name="cyt_summary_not_done" formatted="false">"Δεν ολοκληρώθηκε (%1$s/%2$s απενεργοποιήθηκαν)"</string>
+    <string name="cyt_similar_apps_scanned" formatted="false">"Μοντέλα με παρόμοιες εφαρμογές συστήματος (σαρώθηκαν %1$s εφαρμογές)"</string>
+    <string name="cyt_closest_matches_scanned" formatted="false">"ΠΛΗΣΙΕΣΤΕΡΕΣ ΑΝΤΙΣΤΟΙΧΙΣΕΙΣ (ΣΑΡΩΘΗΚΑΝ %1$s ΕΦΑΡΜΟΓΕΣ)"</string>
+    <string name="cyt_restore_saved_disabled_apps" formatted="false">"Επαναφορά αποθηκευμένων απενεργοποιημένων εφαρμογών (%1$s πακέτα)"</string>
+    <string name="cyt_restore_package_count" formatted="false">"Επαναφορά (%1$s πακ.)"</string>
+    <string name="cyt_starting_disable" formatted="false">"Έναρξη αφαίρεσης bloatware μέσω ADB για %1$s πακέτα…"</string>
+    <string name="cyt_starting_restore" formatted="false">"Επανενεργοποίηση %1$s πακέτων μέσω ADB…"</string>
+    <string name="cyt_restore_success" formatted="false">"Τα %1$s πακέτα επανενεργοποιήθηκαν σε αυτή την τηλεόραση και η κατάσταση αποθηκεύτηκε στον δίσκο (sync)."</string>
+    <string name="folder_select_shuffle_count" formatted="false">"Επιλογή αυτού του φακέλου και τυχαία σειρά (%1$s εικόνες)"</string>
+    <string name="folder_no_image_files" formatted="false">"Δεν υπάρχουν αρχεία εικόνας (%1$s) σε αυτόν τον φάκελο"</string>
+    <string name="settings_restore_from_download" formatted="false">"Επαναφορά από Download/%1$s"</string>
+    <string name="settings_restore_from_folder" formatted="false">"Επαναφορά από αυτόν τον φάκελο (%1$s)"</string>
+    <string name="uninstall_restore_permissions_explanation" formatted="false">"Πριν από την απεγκατάσταση του tvOS Launcher:\n\n1. Επαναφορά / επανενεργοποίηση των εφαρμογών που αφαιρέθηκαν και των απενεργοποιημένων launcher συστήματος, ώστε η τηλεόρασή σας να έχει μια λειτουργική προεπιλεγμένη αρχική οθόνη.\n2. Αυτόματη ανάκληση όλων των ειδικών αδειών του tvOS Launcher (Προσβασιμότητα, Keep Alive, ρόλος προεπιλεγμένης αρχικής) ώστε το Android να μπορέσει να το απεγκαταστήσει σωστά.\n3. Άνοιγμα της οθόνης απεγκατάστασης εφαρμογής του Android για το tvOS Launcher.\n\nΠώς θέλετε να συνεχίσετε;"</string>
+    <string name="cyt_restore_saved_confirmation" formatted="false">"Βρέθηκαν αποθηκευμένα δεδομένα απενεργοποιημένων εφαρμογών (%1$s πακέτα).\n\nΝα επανενεργοποιηθούν και τα %1$s αποθηκευμένα πακέτα μέσω ADB;"</string>
+    <string name="folder_shuffle_enabled" formatted="false">"Η τυχαία σειρά φακέλου ενεργοποιήθηκε: %1$s"</string>
+    <string name="folder_shuffle_enabled_empty" formatted="false">"Η τυχαία σειρά φακέλου ενεργοποιήθηκε: "</string>
+    <string name="lock_folder_shuffle_enabled" formatted="false">"Η τυχαία σειρά φακέλου στην οθόνη κλειδώματος ενεργοποιήθηκε: %1$s"</string>
+    <string name="lock_folder_shuffle_enabled_empty" formatted="false">"Η τυχαία σειρά φακέλου στην οθόνη κλειδώματος ενεργοποιήθηκε: "</string>
+    <string name="cyt_no_direct_model" formatted="false">"Δεν βρέθηκε άμεση αντιστοίχιση ονόματος μοντέλου για %1$s. Χρησιμοποιήστε παραπάνω τη Σάρωση εγκατεστημένων εφαρμογών συστήματος μέσω ADB για να βρείτε το πλησιέστερο προφίλ τηλεόρασης."</string>
+    <string name="cyt_no_direct_model_empty" formatted="false">"Δεν βρέθηκε άμεση αντιστοίχιση ονόματος μοντέλου για . Χρησιμοποιήστε παραπάνω τη Σάρωση εγκατεστημένων εφαρμογών συστήματος μέσω ADB για να βρείτε το πλησιέστερο προφίλ τηλεόρασης."</string>
+    <string name="cyt_selected_model" formatted="false">"Επιλεγμένο μοντέλο: %1$s"</string>
+    <string name="cyt_selected_model_empty" formatted="false">"Επιλεγμένο μοντέλο: "</string>
+    <string name="cyt_checking_model" formatted="false">"Έλεγχος εγκατεστημένων πακέτων μέσω ADB για %1$s…"</string>
+    <string name="cyt_checking_model_empty" formatted="false">"Έλεγχος εγκατεστημένων πακέτων μέσω ADB για …"</string>
+    <string name="cyt_checking_model_wifi" formatted="false">"Έλεγχος εγκατεστημένων πακέτων και κατάστασης Wi-Fi μέσω ADB για %1$s…"</string>
+    <string name="cyt_checking_model_wifi_empty" formatted="false">"Έλεγχος εγκατεστημένων πακέτων και κατάστασης Wi-Fi μέσω ADB για …"</string>
+    <string name="cyt_no_model_packages" formatted="false">"Κανένα από τα πακέτα που αναφέρονται στο %1$s δεν είναι εγκατεστημένο σε αυτή την τηλεόραση."</string>
+    <string name="cyt_no_model_packages_empty" formatted="false">"Κανένα από τα πακέτα που αναφέρονται στο  δεν είναι εγκατεστημένο σε αυτή την τηλεόραση."</string>
+    <string name="cyt_restore_selected_model" formatted="false">"Επαναφορά προφίλ επιλεγμένου μοντέλου (%1$s — %2$s πακέτα)"</string>
+    <string name="cyt_restore_selected_model_empty" formatted="false">"Επαναφορά προφίλ επιλεγμένου μοντέλου ( — %2$s πακέτα)"</string>
+    <string name="cyt_reenable_model_packages" formatted="false">"Επανενεργοποίηση όλων των πακέτων στο %1$s"</string>
+    <string name="cyt_reenable_model_packages_empty" formatted="false">"Επανενεργοποίηση όλων των πακέτων στο "</string>
+    <string name="cyt_brand_oem" formatted="false">"Μάρκα/OEM: %1$s"</string>
+    <string name="cyt_model_search" formatted="false">"Αναζήτηση: \"%1$s\" (%2$s)"</string>
+    <string name="cyt_disabling_progress" formatted="false">"Απενεργοποίηση (%1$s/%2$s):\n%3$s"</string>
+    <string name="cyt_enabling_progress" formatted="false">"Ενεργοποίηση (%1$s/%2$s):\n%3$s"</string>
+    <string name="settings_restored_from_path" formatted="false">"Οι ρυθμίσεις επαναφέρθηκαν με επιτυχία από:\n%1$s"</string>
+    <string name="settings_restore_failed_from_path" formatted="false">"Δεν ήταν δυνατή η επαναφορά ρυθμίσεων από:\n%1$s"</string>
+    <string name="settings_backup_write_failed" formatted="false">"Δεν ήταν δυνατή η εγγραφή στο Download/%2$s%1$s\n\nΕπιτρέψτε την πρόσβαση στον αποθηκευτικό χώρο και δοκιμάστε ξανά."</string>
+    <string name="cyt_one_model_kept" formatted="false">"1 μοντέλο διατηρήθηκε (%1$s) · Πατήστε για λήψη όλων"</string>
+    <string name="cyt_oem_package_match" formatted="false">"%1$s/%2$s πακέτα OEM: %3$s"</string>
+    <string name="cyt_protected_package" formatted="false">"Το %1$s είναι προστατευμένο βασικό πακέτο συστήματος και δεν μπορεί να απενεργοποιηθεί αυτόματα."</string>
+    <string name="cyt_select_apps_for_model" formatted="false">"Επιλογή εφαρμογών για απενεργοποίηση — %1$s (βρέθηκαν %2$s)"</string>
+    <string name="cyt_select_apps_for_model_empty" formatted="false">"Επιλογή εφαρμογών για απενεργοποίηση —  (βρέθηκαν %2$s)"</string>
+    <string name="cyt_disabled_for_model" formatted="false">"Απενεργοποιήθηκαν με επιτυχία %1$s πακέτα για %2$s.\n\n• Η λίστα απενεργοποιημένων εφαρμογών (%3$s εφαρμογές) αποθηκεύτηκε για επαναφορά με ένα πάτημα.\n• Η κατάσταση των πακέτων αποθηκεύτηκε στον δίσκο (sync)."</string>
+    <string name="cyt_disabled_for_model_empty" formatted="false">"Απενεργοποιήθηκαν με επιτυχία %1$s πακέτα για .\n\n• Η λίστα απενεργοποιημένων εφαρμογών (%3$s εφαρμογές) αποθηκεύτηκε για επαναφορά με ένα πάτημα.\n• Η κατάσταση των πακέτων αποθηκεύτηκε στον δίσκο (sync)."</string>
+    <string name="cyt_restore_model_confirmation" formatted="false">"Δεν βρέθηκε αποθηκευμένη λίστα απενεργοποιημένων εφαρμογών.\n\nΗ επαναφορά θα χρησιμοποιήσει το επιλεγμένο μοντέλο τηλεόρασης (%1$s) και θα επανενεργοποιήσει τα %2$s πακέτα του μέσω ADB."</string>
+    <string name="cyt_restore_model_confirmation_empty" formatted="false">"Δεν βρέθηκε αποθηκευμένη λίστα απενεργοποιημένων εφαρμογών.\n\nΗ επαναφορά θα χρησιμοποιήσει το επιλεγμένο μοντέλο τηλεόρασης () και θα επανενεργοποιήσει τα %2$s πακέτα του μέσω ADB."</string>
+    <string name="cyt_critical_service_warning" formatted="false">"Το %1$s (%2$s) είναι κρίσιμη υπηρεσία συστήματος που απαιτείται για το τηλεχειριστήριο και τη σύνδεση Bluetooth της τηλεόρασής σας.\n\nΔεν μπορεί να απενεργοποιηθεί σε καμία περίπτωση."</string>
+    <string name="cyt_critical_service_warning_hebrew_fallback" formatted="false">"Το %1$s (%2$s) είναι κρίσιμη υπηρεσία συστήματος που απαιτείται για το τηλεχειριστήριο και τη σύνδεση Bluetooth της τηλεόρασής σας.\n\nΔεν μπορεί να απενεργοποιηθεί σε καμία περίπτωση."</string>
+    <string name="cyt_core_package_warning" formatted="false">"Το %1$s (%2$s) είναι βασικό πακέτο συστήματος.\n\nΗ απενεργοποίησή του μπορεί να προκαλέσει δυσλειτουργία στις ρυθμίσεις συστήματος και τις εισόδους της τηλεόρασης ή αστάθεια. Να γίνει απενεργοποίηση παρ' όλα αυτά;"</string>
+    <string name="cyt_core_package_warning_hebrew_fallback" formatted="false">"Το %1$s (%2$s) είναι βασικό πακέτο συστήματος.\n\nΗ απενεργοποίησή του μπορεί να προκαλέσει δυσλειτουργία στις ρυθμίσεις συστήματος και τις εισόδους της τηλεόρασης ή αστάθεια. Να γίνει απενεργοποίηση παρ' όλα αυτά;"</string>
+    <string name="cyt_no_model_packages_scan" formatted="false">"Κανένα από τα πακέτα που αναφέρονται στο %1$s (%2$s) δεν είναι εγκατεστημένο σε αυτή την τηλεόραση.\n\nΘέλετε να σαρωθούν οι εγκατεστημένες εφαρμογές της τηλεόρασής σας μέσω ADB για να βρεθεί το πλησιέστερο μοντέλο τηλεόρασης;"</string>
+    <string name="cyt_no_model_packages_scan_hebrew_fallback" formatted="false">"Κανένα από τα πακέτα που αναφέρονται στο %1$s (%2$s) δεν είναι εγκατεστημένο σε αυτή την τηλεόραση.\n\nΘέλετε να σαρωθούν οι εγκατεστημένες εφαρμογές της τηλεόρασής σας μέσω ADB για να βρεθεί το πλησιέστερο μοντέλο τηλεόρασης;"</string>
+    <string name="button_remap_removed" formatted="false">"Η αντιστοίχιση για το %1$s αφαιρέθηκε."</string>
+    <string name="button_remap_removed_empty" formatted="false">"Η αντιστοίχιση για το  αφαιρέθηκε."</string>
+    <string name="dock_move_tooltip" formatted="false">"Μετακίνηση %1$s  ·  Αριστερά/Δεξιά, OK όταν τελειώσετε"</string>
+    <string name="dock_move_tooltip_empty" formatted="false">"Μετακίνηση   ·  Αριστερά/Δεξιά, OK όταν τελειώσετε"</string>
+    <string name="cyt_package_match_reason" formatted="false">"%1$s/%2$s εφαρμογές (%3$s)"</string>
+    <string name="profile_switch_to" formatted="false">"Αλλαγή σε %1$s"</string>
+    <string name="profile_switch_to_empty" formatted="false">"Αλλαγή σε "</string>
+    <string name="profile_switch_to_manual_setup" formatted="false">"Μετάβαση σε χειροκίνητη ρύθμιση"</string>
+    <string name="profile_name_default" formatted="false">"Προεπιλογή"</string>
+    <string name="profile_name_kids" formatted="false">"Παιδιά"</string>
+    <string name="profile_name_person" formatted="false">"Άτομο %1$s"</string>
+    <string name="profile_name_profile" formatted="false">"Προφίλ %1$s"</string>
+    <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Αφαίρεση από το dock"</string>
+    <string name="language_option_title" formatted="false">"Ελληνικά"</string>
+    <string name="language_option_description" formatted="false">"Χρήση του tvOS Launcher στα ελληνικά"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f" formatted="false">"Παρουσίαση · tvOS Launcher"</string>
+    <string name="presentation_web_pair_with_your_tv_72e248d6" formatted="false">"Σύζευξη με την τηλεόρασή σας"</string>
+    <string name="presentation_web_enter_the_6_digit_code_shown_on_the_tv_5bdd16e7" formatted="false">"Εισαγάγετε τον 6ψήφιο κωδικό που εμφανίζεται στην τηλεόραση."</string>
+    <string name="presentation_web_pairing_code_1c5ea2f7" formatted="false">"Κωδικός σύζευξης"</string>
+    <string name="presentation_web_digit_1_ae93e575" formatted="false">"Ψηφίο 1"</string>
+    <string name="presentation_web_digit_2_beadac2c" formatted="false">"Ψηφίο 2"</string>
+    <string name="presentation_web_digit_3_f8b74e73" formatted="false">"Ψηφίο 3"</string>
+    <string name="presentation_web_digit_4_c36fd656" formatted="false">"Ψηφίο 4"</string>
+    <string name="presentation_web_digit_5_9d7fe2d6" formatted="false">"Ψηφίο 5"</string>
+    <string name="presentation_web_digit_6_a4865e85" formatted="false">"Ψηφίο 6"</string>
+    <string name="presentation_web_pair_989da04b" formatted="false">"Σύζευξη"</string>
+    <string name="presentation_web_can_t_see_the_code_on_the_tv_open_presentatio_8ebb1347" formatted="false">"Δεν βλέπετε τον κωδικό; Στην τηλεόραση, ανοίξτε την Παρουσίαση και πατήστε ▲ στο τηλεχειριστήριο."</string>
+    <string name="presentation_web_sections_9bae918a" formatted="false">"Ενότητες"</string>
+    <string name="presentation_web_library_dc20b3d5" formatted="false">"Βιβλιοθήκη"</string>
+    <string name="presentation_web_playlist_7af36c50" formatted="false">"Λίστα αναπαραγωγής"</string>
+    <string name="presentation_web_forget_this_browser_94e93346" formatted="false">"Διαγραφή αυτού του προγράμματος περιήγησης"</string>
+    <string name="presentation_web_unpair_10be2fd8" formatted="false">"Αποσύζευξη"</string>
+    <string name="presentation_web_now_playing_on_tv_abe04c28" formatted="false">"Αναπαράγεται τώρα στην τηλεόραση"</string>
+    <string name="presentation_web_connecting_72021eb7" formatted="false">"Σύνδεση…"</string>
+    <string name="presentation_web_previous_slide_bfb54922" formatted="false">"Προηγούμενη διαφάνεια"</string>
+    <string name="presentation_web_next_slide_cdc93d1c" formatted="false">"Επόμενη διαφάνεια"</string>
+    <string name="presentation_web_start_over_5eed7e9f" formatted="false">"Από την αρχή"</string>
+    <string name="presentation_web_show_the_address_and_code_on_the_tv_120c6380" formatted="false">"Εμφάνιση της διεύθυνσης και του κωδικού στην τηλεόραση"</string>
+    <string name="presentation_web_show_code_on_tv_4bb6f289" formatted="false">"Εμφάνιση κωδικού στην τηλεόραση"</string>
+    <string name="presentation_web_drop_images_or_videos_here_02e76e67" formatted="false">"Αφήστε εδώ εικόνες ή βίντεο"</string>
+    <string name="presentation_web_or_link_uploads_go_straight_to_the_tv_80b3ef38" formatted="false">"ή {link} · τα αρχεία ανεβαίνουν απευθείας στην τηλεόραση"</string>
+    <string name="presentation_web_choose_files_70deb128" formatted="false">"επιλέξτε αρχεία"</string>
+    <string name="presentation_web_all_a52ace42" formatted="false">"Όλα"</string>
+    <string name="presentation_web_images_be7e2f20" formatted="false">"Εικόνες"</string>
+    <string name="presentation_web_videos_c9a96394" formatted="false">"Βίντεο"</string>
+    <string name="presentation_web_add_slide_51dd24ab" formatted="false">"Προσθήκη διαφάνειας"</string>
+    <string name="presentation_web_from_library_b5e37739" formatted="false">"Από τη βιβλιοθήκη…"</string>
+    <string name="presentation_web_webpage_b1c356d7" formatted="false">"Ιστοσελίδα…"</string>
+    <string name="presentation_web_slides_a0ffe381" formatted="false">"Διαφάνειες"</string>
+    <string name="presentation_web_drag_to_reorder_ef86a0ed" formatted="false">"Σύρετε για αναδιάταξη"</string>
+    <string name="presentation_web_slide_settings_430bbbc9" formatted="false">"Ρυθμίσεις διαφάνειας"</string>
+    <string name="presentation_web_no_slides_yet_b0e09084" formatted="false">"Δεν υπάρχουν διαφάνειες ακόμη"</string>
+    <string name="presentation_web_add_images_or_videos_from_your_library_or_a_w_78c8f641" formatted="false">"Προσθέστε εικόνες ή βίντεο από τη βιβλιοθήκη σας ή μια ιστοσελίδα. Οι διαφάνειες παίζουν με τη σειρά και επαναλαμβάνονται."</string>
+    <string name="presentation_web_add_webpage_fff7d0f1" formatted="false">"Προσθήκη ιστοσελίδας"</string>
+    <string name="presentation_web_add_from_library_e9a0efb1" formatted="false">"Προσθήκη από τη βιβλιοθήκη"</string>
+    <string name="presentation_web_unsaved_changes_a710c2b9" formatted="false">"Μη αποθηκευμένες αλλαγές"</string>
+    <string name="presentation_web_revert_0026c505" formatted="false">"Επαναφορά"</string>
+    <string name="presentation_web_save_to_tv_46bc0108" formatted="false">"Αποθήκευση στην τηλεόραση"</string>
+    <string name="presentation_web_paired_with_the_tv_2a24e68a" formatted="false">"Συζευγμένο με την τηλεόραση"</string>
+    <string name="presentation_web_not_on_screen_797f0f00" formatted="false">"Δεν εμφανίζεται στην οθόνη"</string>
+    <string name="presentation_web_open_presentation_on_the_tv_or_turn_on_start_09099f48" formatted="false">"Ανοίξτε την Παρουσίαση στην τηλεόραση ή ενεργοποιήστε το «Εκκίνηση κατά την ενεργοποίηση» στις Ρυθμίσεις."</string>
+    <string name="presentation_web_nothing_playing_05aed12e" formatted="false">"Δεν γίνεται αναπαραγωγή"</string>
+    <string name="presentation_web_add_slides_in_playlist_then_save_to_tv_34d9de3a" formatted="false">"Προσθέστε διαφάνειες στη Λίστα αναπαραγωγής και μετά επιλέξτε Αποθήκευση στην τηλεόραση."</string>
+    <string name="presentation_web_skipping_dc5420d3" formatted="false">"Παράλειψη"</string>
+    <string name="presentation_web_starting_aeed4d26" formatted="false">"Εκκίνηση"</string>
+    <string name="presentation_web_label_slide_n_of_count_4197ebe9" formatted="false">"{label} · Διαφάνεια {n} από {count}"</string>
+    <string name="presentation_web_no_files_yet_drop_images_or_videos_above_3bfd937b" formatted="false">"Δεν υπάρχουν αρχεία ακόμη. Αφήστε εικόνες ή βίντεο παραπάνω."</string>
+    <string name="presentation_web_no_images_yet_c397a5b4" formatted="false">"Δεν υπάρχουν εικόνες ακόμη."</string>
+    <string name="presentation_web_no_videos_yet_1151b358" formatted="false">"Δεν υπάρχουν βίντεο ακόμη."</string>
+    <string name="presentation_web_video_d534be82" formatted="false">"Βίντεο"</string>
+    <string name="presentation_web_image_1aa4cb0b" formatted="false">"Εικόνα"</string>
+    <string name="presentation_web_file_50009ce1" formatted="false">"Αρχείο"</string>
+    <string name="presentation_web_add_to_playlist_f659f573" formatted="false">"Προσθήκη στη λίστα αναπαραγωγής"</string>
+    <string name="presentation_web_delete_name_3cf8146e" formatted="false">"Διαγραφή {name}"</string>
+    <string name="presentation_web_delete_name_8e13216a" formatted="false">"Διαγραφή του «{name}»;"</string>
+    <string name="presentation_web_it_will_be_removed_from_the_tv_along_with_any_f1383104" formatted="false">"Θα αφαιρεθεί από την τηλεόραση, μαζί με όλες τις διαφάνειες που το χρησιμοποιούν."</string>
+    <string name="presentation_web_deleted_b48ff39c" formatted="false">"Διαγράφηκε"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_uploaded_7cf8003d" formatted="false">"Μπορείτε να ανεβάσετε μόνο εικόνες και βίντεο"</string>
+    <string name="presentation_web_waiting_612ffc5c" formatted="false">"Αναμονή…"</string>
+    <string name="presentation_web_pct_of_size_7b41a303" formatted="false">"{pct}% από {size}"</string>
+    <string name="presentation_web_uploaded_3cc3767e" formatted="false">"Ανέβηκε"</string>
+    <string name="presentation_web_upload_failed_6efc5d27" formatted="false">"Η μεταφόρτωση απέτυχε"</string>
+    <string name="presentation_web_name_uploaded_2ba2624a" formatted="false">"Το «{name}» ανέβηκε"</string>
+    <string name="presentation_web_n_files_uploaded_862e4840" formatted="false">"Ανέβηκαν {n} αρχεία"</string>
+    <string name="presentation_web_ok_uploaded_failed_failed_f434f81f" formatted="false">"Ανέβηκαν {ok}, απέτυχαν {failed}"</string>
+    <string name="presentation_web_n_uploads_failed_54a17745" formatted="false">"Απέτυχαν {n} μεταφορτώσεις"</string>
+    <string name="presentation_web_upload_failed_status_08b501ad" formatted="false">"Η μεταφόρτωση απέτυχε ({status})"</string>
+    <string name="presentation_web_upload_failed_check_the_tv_is_on_and_on_the_s_5574c47b" formatted="false">"Η μεταφόρτωση απέτυχε. Βεβαιωθείτε ότι η τηλεόραση είναι ανοιχτή και στο ίδιο δίκτυο."</string>
+    <string name="presentation_web_webpage_dccfc4ad" formatted="false">"Ιστοσελίδα"</string>
+    <string name="presentation_web_missing_file_693f5909" formatted="false">"Λείπει αρχείο"</string>
+    <string name="presentation_web_slide_n_title_beab46ed" formatted="false">"Διαφάνεια {n}: {title}"</string>
+    <string name="presentation_web_on_tv_7001d394" formatted="false">"Στην τηλεόραση"</string>
+    <string name="presentation_web_scroll_291873e3" formatted="false">"Κύλιση"</string>
+    <string name="presentation_web_no_address_yet_7a908fce" formatted="false">"Δεν υπάρχει διεύθυνση ακόμη"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_84248c8b" formatted="false">"Εμφανίζεται στην τηλεόραση ως σελίδα πλάτους 1920 px"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_scroll_71ebcb30" formatted="false">"Εμφανίζεται στην τηλεόραση ως σελίδα πλάτους 1920 px, με κύλιση προς τα κάτω"</string>
+    <string name="presentation_web_choose_another_file_for_this_slide_9084e548" formatted="false">"Επιλέξτε άλλο αρχείο για αυτή τη διαφάνεια."</string>
+    <string name="presentation_web_n_of_count_03e1f091" formatted="false">"{n} από {count}"</string>
+    <string name="presentation_web_on_tv_now_4b481d71" formatted="false">"Τώρα στην τηλεόραση"</string>
+    <string name="presentation_web_hidden_7e6fefff" formatted="false">"Κρυφή"</string>
+    <string name="presentation_web_webpage_address_c02cb87f" formatted="false">"Διεύθυνση ιστοσελίδας"</string>
+    <string name="presentation_web_auto_scroll_30fb5ec8" formatted="false">"Αυτόματη κύλιση"</string>
+    <string name="presentation_web_scroll_speed_2632882d" formatted="false">"Ταχύτητα κύλισης"</string>
+    <string name="presentation_web_pause_on_each_screen_d6a984d0" formatted="false">"Παύση σε κάθε οθόνη"</string>
+    <string name="presentation_web_n_px_s_e1159729" formatted="false">"{n} px/δ"</string>
+    <string name="presentation_web_n_s_8e6df4a0" formatted="false">"{n} δ"</string>
+    <string name="presentation_web_s_043a7187" formatted="false">"δ"</string>
+    <string name="presentation_web_time_on_screen_9fa05c65" formatted="false">"Χρόνος στην οθόνη"</string>
+    <string name="presentation_web_plays_to_the_end_194589fa" formatted="false">"Αναπαράγεται μέχρι το τέλος"</string>
+    <string name="presentation_web_until_it_reaches_the_bottom_f3c94373" formatted="false">"Μέχρι να φτάσει στο τέλος της σελίδας"</string>
+    <string name="presentation_web_5_seconds_less_bccb7d2e" formatted="false">"5 δευτερόλεπτα λιγότερο"</string>
+    <string name="presentation_web_5_seconds_more_0ff54420" formatted="false">"5 δευτερόλεπτα περισσότερο"</string>
+    <string name="presentation_web_seconds_381a8e96" formatted="false">"Δευτερόλεπτα"</string>
+    <string name="presentation_web_playback_2db1db07" formatted="false">"Αναπαραγωγή"</string>
+    <string name="presentation_web_fit_9f872ed4" formatted="false">"Προσαρμογή"</string>
+    <string name="presentation_web_contain_e534a2c2" formatted="false">"Εμφάνιση ολόκληρου"</string>
+    <string name="presentation_web_cover_fa8d8456" formatted="false">"Κάλυψη"</string>
+    <string name="presentation_web_fill_033955d4" formatted="false">"Πλήρωση"</string>
+    <string name="presentation_web_show_all_of_it_8b61252d" formatted="false">"Εμφάνιση ολόκληρου του περιεχομένου"</string>
+    <string name="presentation_web_fill_the_screen_cropping_edges_3c4d2350" formatted="false">"Γέμισμα της οθόνης με περικοπή των άκρων"</string>
+    <string name="presentation_web_stretch_to_the_screen_0e4fa364" formatted="false">"Έκταση στην οθόνη"</string>
+    <string name="presentation_web_play_sound_017e4fd8" formatted="false">"Αναπαραγωγή ήχου"</string>
+    <string name="presentation_web_show_this_slide_47e42125" formatted="false">"Εμφάνιση αυτής της διαφάνειας"</string>
+    <string name="presentation_web_earlier_e10ae990" formatted="false">"Νωρίτερα"</string>
+    <string name="presentation_web_later_73b6e48a" formatted="false">"Αργότερα"</string>
+    <string name="presentation_web_remove_slide_913ae394" formatted="false">"Αφαίρεση διαφάνειας"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_slides_11e3db96" formatted="false">"Μόνο εικόνες και βίντεο μπορούν να γίνουν διαφάνειες"</string>
+    <string name="presentation_web_slide_added_save_to_tv_when_ready_ac4d8f72" formatted="false">"Η διαφάνεια προστέθηκε — Αποθηκεύστε στην τηλεόραση όταν είστε έτοιμοι"</string>
+    <string name="presentation_web_the_page_opens_full_screen_on_the_tv_and_scro_cd0e902c" formatted="false">"Η σελίδα ανοίγει σε πλήρη οθόνη στην τηλεόραση και κυλά αργά προς τα κάτω. Μπορείτε να αλλάξετε την κύλιση στις ρυθμίσεις της διαφάνειας."</string>
+    <string name="presentation_web_webpage_address_must_start_with_http_or_https_10e086d4" formatted="false">"Η διεύθυνση της ιστοσελίδας πρέπει να ξεκινά με http:// ή https://"</string>
+    <string name="presentation_web_your_library_is_empty_upload_images_or_videos_1b1e7e11" formatted="false">"Η Βιβλιοθήκη σας είναι άδεια. Ανεβάστε πρώτα εικόνες ή βίντεο."</string>
+    <string name="presentation_web_saving_23e39291" formatted="false">"Αποθήκευση…"</string>
+    <string name="presentation_web_saved_now_playing_on_the_tv_53e2afb1" formatted="false">"Αποθηκεύτηκε — αναπαράγεται τώρα στην τηλεόραση"</string>
+    <string name="presentation_web_showing_the_address_and_code_on_the_tv_7b38bbb2" formatted="false">"Εμφανίζεται η διεύθυνση και ο κωδικός στην τηλεόραση"</string>
+    <string name="presentation_web_slide_n_time_on_screen_must_be_at_least_1_sec_33e688bf" formatted="false">"Διαφάνεια {n}: ο χρόνος στην οθόνη πρέπει να είναι τουλάχιστον 1 δευτερόλεπτο."</string>
+    <string name="presentation_web_slide_n_webpage_address_must_start_with_http_c20d1c1c" formatted="false">"Διαφάνεια {n}: η διεύθυνση της ιστοσελίδας πρέπει να ξεκινά με http:// ή https://."</string>
+    <string name="presentation_web_slide_n_scroll_speed_must_be_between_5_and_10_7bf1f5cf" formatted="false">"Διαφάνεια {n}: η ταχύτητα κύλισης πρέπει να είναι μεταξύ 5 και 1000."</string>
+    <string name="presentation_web_slide_n_pause_must_be_between_0_and_300_secon_ee5928bf" formatted="false">"Διαφάνεια {n}: η παύση πρέπει να είναι μεταξύ 0 και 300 δευτερολέπτων."</string>
+    <string name="presentation_web_slide_n_choose_a_file_ce3b2b2e" formatted="false">"Διαφάνεια {n}: επιλέξτε ένα αρχείο."</string>
+    <string name="presentation_web_slide_n_uses_a_deleted_file_59410ac6" formatted="false">"Διαφάνεια {n}: χρησιμοποιεί αρχείο που έχει διαγραφεί."</string>
+    <string name="presentation_web_you_have_unsaved_playlist_changes_leave_anywa_794f9b62" formatted="false">"Έχετε μη αποθηκευμένες αλλαγές στη λίστα αναπαραγωγής. Να γίνει έξοδος;"</string>
+    <string name="presentation_web_video_plays_to_the_end_d1317306" formatted="false">"Βίντεο · αναπαράγεται μέχρι το τέλος"</string>
+    <string name="presentation_web_image_d_a95fd646" formatted="false">"Εικόνα · {d}"</string>
+    <string name="presentation_web_webpage_auto_scroll_7b4685ed" formatted="false">"Ιστοσελίδα · αυτόματη κύλιση"</string>
+    <string name="presentation_web_webpage_d_5742e375" formatted="false">"Ιστοσελίδα · {d}"</string>
+    <string name="presentation_web_empty_c6c094bc" formatted="false">"Κενό"</string>
+    <string name="presentation_web_loop_d_af1a13c7" formatted="false">"Επανάληψη {d}"</string>
+    <string name="presentation_web_base_n_video_scroll_109344e2" formatted="false">"{base} + {n} βίντεο/κύλιση"</string>
+    <string name="presentation_web_request_failed_status_d5f9abf9" formatted="false">"Το αίτημα απέτυχε ({status})"</string>
+    <string name="presentation_web_pair_this_browser_again_with_the_code_on_the_36a7b9e9" formatted="false">"Συζεύξτε ξανά αυτό το πρόγραμμα περιήγησης με τον κωδικό στην τηλεόραση."</string>
+    <string name="presentation_web_something_went_wrong_ab827e3f" formatted="false">"Κάτι πήγε στραβά"</string>
+    <string name="presentation_web_s_s_07f67a15" formatted="false">"{s}δ"</string>
+    <string name="presentation_web_m_m_79989309" formatted="false">"{m}λ"</string>
+    <string name="presentation_web_m_m_s_s_53e20375" formatted="false">"{m}λ {s}δ"</string>
+    <string name="search_keywords_input" formatted="false">"είσοδος hdmi av τηλεόραση πηγή input"</string>
+    <string name="search_keywords_control_center" formatted="false">"έλεγχος ενέργεια ύπνος controls power sleep"</string>
+    <string name="search_keywords_weather" formatted="false">"καιρός θερμοκρασία βροχή weather"</string>
+    <string name="search_keywords_profile" formatted="false">"προφίλ χρήστης ποιος profile user"</string>
+    <string name="search_keywords_home_settings" formatted="false">"ρυθμίσεις launcher προτιμήσεις settings"</string>
+    <string name="search_keywords_refresh" formatted="false">"ανανέωση επαναφόρτωση ειδήσεις προτάσεις refresh news"</string>
+    <string name="search_keywords_wifi" formatted="false">"wifi δίκτυο διαδίκτυο network internet"</string>
+    <string name="search_keywords_bluetooth" formatted="false">"bluetooth τηλεχειριστήριο χειριστήριο ακουστικά ηχείο σύζευξη pair"</string>
+    <string name="search_keywords_sound" formatted="false">"ήχος ηχητικά ένταση ηχείο sound audio volume"</string>
+    <string name="search_keywords_display" formatted="false">"οθόνη ανάλυση εικόνα display resolution"</string>
+    <string name="search_keywords_screen_saver" formatted="false">"προφύλαξη οθόνης ambient screensaver"</string>
+    <string name="search_keywords_date_time" formatted="false">"ημερομηνία ώρα ρολόι date time clock"</string>
+    <string name="search_keywords_accessibility" formatted="false">"προσβασιμότητα υπότιτλοι accessibility captions"</string>
+    <string name="search_keywords_apps" formatted="false">"εφαρμογές απεγκατάσταση αποθηκευτικός χώρος apps uninstall"</string>
+    <string name="search_keywords_storage" formatted="false">"αποθηκευτικός χώρος μνήμη storage memory"</string>
+    <string name="search_keywords_tv_settings" formatted="false">"ρυθμίσεις σύστημα συσκευή settings system device"</string>
+    <string name="search_available_on">"Στο %1$s"</string>
+    <string name="adb_mode_wifi">"ADB WiFi — Ασύρματη αποσφαλμάτωση (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — Ασύρματη αποσφαλμάτωση (θύρα %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi συνδεδεμένο (θύρα %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi μη συζευγμένο · Πατήστε για σύζευξη με κωδικό"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi συζευγμένο (ενεργοποιήστε την Ασύρματη αποσφαλμάτωση όταν χρειαστεί)"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi συζευγμένο · Ασύρματη αποσφαλμάτωση ενεργή"</string>
+    <string name="adb_wifi_autopair_title">"Αυτόματη σύζευξη ADB WiFi"</string>
+    <string name="adb_wifi_autopairing">"Αυτόματη σύζευξη με την Ασύρματη αποσφαλμάτωση…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 Επιλέξτε «Έναρξη επικάλυψης αυτόματης σύζευξης» για σύζευξη πάνω από τις Επιλογές για προγραμματιστές"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ Η αυτόματη σύζευξη χωρίς χειρισμό είναι έτοιμη (διαβάζει αυτόματα τη θύρα και τον 6ψήφιο κωδικό από την οθόνη)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ Η επικάλυψη πάνω από όλα είναι έτοιμη (εντοπίζει αυτόματα τη θύρα και εμφανίζει πληκτρολόγιο στην οθόνη)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"Εμφάνιση πάνω από άλλες εφαρμογές"</string>
+    <string name="adb_wifi_btn_grant_manual">"Παραχώρηση / Χειροκίνητη σύζευξη"</string>
+    <string name="adb_wifi_btn_open_a11y">"Άνοιγμα ρυθμίσεων προσβασιμότητας"</string>
+    <string name="adb_wifi_btn_pair">"Σύζευξη"</string>
+    <string name="adb_wifi_btn_pair_manual">"Χειροκίνητη σύζευξη"</string>
+    <string name="adb_wifi_btn_start_overlay">"Έναρξη επικάλυψης αυτόματης σύζευξης →"</string>
+    <string name="adb_wifi_btn_try_again">"Δοκιμή ξανά"</string>
+    <string name="adb_wifi_connect_port_found">"✓ Ασύρματη αποσφαλμάτωση ΕΝΕΡΓΗ (θύρα σύνδεσης: %1$d) — ανοίξτε το «Σύζευξη με κωδικό»"</string>
+    <string name="adb_wifi_connected_granting_msg">"Η σύζευξη ολοκληρώθηκε! Εντοπισμός θύρας Ασύρματης αποσφαλμάτωσης και παραχώρηση αδειών…"</string>
+    <string name="adb_wifi_connected_returning_settings">"Συνδέθηκε στη θύρα %1$d — επιστροφή στις Ρυθμίσεις…"</string>
+    <string name="adb_wifi_connected_returning_setup">"Συνδέθηκε στη θύρα %1$d — επιστροφή στη Ρύθμιση…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi συνδεδεμένο"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ Αυτόματος εντοπισμός θύρας σύζευξης: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (Ασύρματη αποσφαλμάτωση)"</string>
+    <string name="adb_wifi_enter_6_digits">"Εισαγάγετε και τα 6 ψηφία που εμφανίζονται στην οθόνη."</string>
+    <string name="adb_wifi_enter_port_and_code">"Εισαγάγετε τη θύρα σύζευξης και τον 6ψήφιο κωδικό ή χρησιμοποιήστε την Έναρξη επικάλυψης αυτόματης σύζευξης."</string>
+    <string name="adb_wifi_hint_code">"6ψήφιος κωδικός (χειροκίνητα)"</string>
+    <string name="adb_wifi_hint_connect_port">"Θύρα σύνδεσης (αυτόματος εντοπισμός)"</string>
+    <string name="adb_wifi_hint_ip">"Διεύθυνση IP (προεπιλογή: 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"Θύρα σύζευξης (χειροκίνητα)"</string>
+    <string name="adb_wifi_instructions">"Πώς λειτουργεί η αυτόματη σύζευξη ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Ενεργοποιήστε τις Επιλογές για προγραμματιστές (Ρυθμίσεις → Σύστημα → Πληροφορίες → πατήστε 7 φορές στο Build λειτουργικού συστήματος).\n2. Επιλέξτε «Έναρξη επικάλυψης αυτόματης σύζευξης →» παρακάτω (ανοίγει τις Επιλογές για προγραμματιστές με έναν πλωτό βοηθό από πάνω).\n3. Ενεργοποιήστε την Ασύρματη αποσφαλμάτωση → ανοίξτε το «Σύζευξη συσκευής με κωδικό σύζευξης».\n4. Μείνετε σε αυτή την οθόνη! Το tvOS Launcher εντοπίζει αυτόματα τη θύρα σύζευξης, διαβάζει τον 6ψήφιο κωδικό απευθείας από την οθόνη και συζεύγνυται αυτόματα."</string>
+    <string name="adb_wifi_invalid_pair_port">"Μη έγκυρος αριθμός θύρας σύζευξης."</string>
+    <string name="adb_wifi_keypad_prompt">"Εισαγάγετε τον 6ψήφιο κωδικό που εμφανίζεται δεξιά (Πίσω για απόκρυψη του πληκτρολογίου):"</string>
+    <string name="adb_wifi_listening">"🔍 Αναζήτηση υπηρεσίας σύζευξης Ασύρματης αποσφαλμάτωσης…"</string>
+    <string name="adb_wifi_overlay_failed">"Δεν ήταν δυνατή η εμφάνιση της επικάλυψης. Ενεργοποιήστε την Προσβασιμότητα ή την Εμφάνιση πάνω από άλλες εφαρμογές."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"Ανοίξτε την Ασύρματη αποσφαλμάτωση → «Σύζευξη συσκευής με κωδικό σύζευξης». Η θύρα και ο κωδικός θα διαβαστούν αυτόματα."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"Ανοίξτε την Ασύρματη αποσφαλμάτωση → «Σύζευξη συσκευής με κωδικό σύζευξης». Η θύρα θα συμπληρωθεί αυτόματα και θα εμφανιστεί πληκτρολόγιο."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Επειδή το Android TV κλείνει τον κωδικό σύζευξης της Ασύρματης αποσφαλμάτωσης μόλις φύγετε από τις Ρυθμίσεις, το tvOS Launcher πρέπει να εμφανίζεται πάνω από την οθόνη σύζευξης.\n\n• Ενεργοποιήστε την Υπηρεσία προσβασιμότητας του tvOS Launcher (Προτείνεται): διαβάζει αυτόματα τη θύρα σύζευξης και τον 6ψήφιο κωδικό χωρίς πληκτρολόγηση.\n• Ή επιτρέψτε την «Εμφάνιση πάνω από άλλες εφαρμογές»: εντοπίζει τη θύρα σύζευξης μέσω mDNS και εμφανίζει ένα γρήγορο πληκτρολόγιο πάνω από τον κωδικό σύζευξης."</string>
+    <string name="adb_wifi_overlay_perm_title">"Απαιτείται επικάλυψη για τη σύζευξη ADB WiFi"</string>
+    <string name="adb_wifi_pair_failed_banner">"Η σύζευξη απέτυχε — κρατήστε ανοιχτό το «Σύζευξη με κωδικό» ή δοκιμάστε ξανά."</string>
+    <string name="adb_wifi_pair_failed_msg">"Δεν ήταν δυνατή η σύζευξη με την Ασύρματη αποσφαλμάτωση (%1$s).\n\nΧρησιμοποιήστε την «Έναρξη επικάλυψης αυτόματης σύζευξης →» ώστε ο κωδικός σύζευξης να μένει ανοιχτός στην οθόνη κατά τη σύζευξη."</string>
+    <string name="adb_wifi_pair_failed_title">"Η σύζευξη ADB WiFi απέτυχε"</string>
+    <string name="adb_wifi_pair_service_found">"✓ Βρέθηκε υπηρεσία σύζευξης (θύρα %1$d) — ανάγνωση κωδικού…"</string>
+    <string name="adb_wifi_paired_granting">"✓ Η σύζευξη ολοκληρώθηκε! Σύνδεση και παραχώρηση αδειών…"</string>
+    <string name="adb_wifi_paired_short">"✓ Συζεύχθηκε μέσω ADB WiFi!"</string>
+    <string name="adb_wifi_paired_success_sub">"Η Ασύρματη αποσφαλμάτωση συζεύχθηκε με επιτυχία"</string>
+    <string name="adb_wifi_pairing_progress_msg">"Ολοκλήρωση σύζευξης Ασύρματης αποσφαλμάτωσης TLS / SPAKE2…"</string>
+    <string name="adb_wifi_pairing_progress_title">"Σύζευξη ADB WiFi…"</string>
+    <string name="adb_wifi_port_code_detail">"Θύρα: %1$d  ·  Κωδικός: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ Το ADB WiFi είναι έτοιμο! Όλες οι άδειες παραχωρήθηκαν."</string>
+    <string name="adb_wifi_requires_android_11">"Το ADB WiFi απαιτεί Android 11 ή νεότερο."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ Το ADB WiFi απαιτεί Android 11+ (αυτή η συσκευή έχει Android %1$s)."</string>
+    <string name="adb_wifi_returning_settings">"Επιστροφή στις Ρυθμίσεις…"</string>
+    <string name="adb_wifi_returning_setup">"Επιστροφή στη Ρύθμιση…"</string>
+    <string name="adb_wifi_toast_paired_granted">"Το ADB WiFi συζεύχθηκε και όλες οι άδειες παραχωρήθηκαν!"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"Η σύζευξη ολοκληρώθηκε! Κρατήστε ενεργή την Ασύρματη αποσφαλμάτωση και εισαγάγετε τη θύρα σύνδεσης αν οι άδειες δεν έχουν παραχωρηθεί ακόμη."</string>
+    <string name="adb_wifi_waiting_mdns">"Αναμονή για θύρα σύζευξης μέσω mDNS…"</string>
+    <string name="bm_search_overlay">"Αναζήτηση (επικάλυψη)"</string>
+    <string name="bm_vol_fix_mode_3">"Λειτουργία 3 (Onn TV Box / Zero-Overshoot)"</string>
+    <string name="cal_add_event">"Προσθήκη συμβάντος"</string>
+    <string name="cal_add_event_dialog_title">"Προσθήκη συμβάντος ημερολογίου"</string>
+    <string name="cal_all_day">"Ολοήμερο"</string>
+    <string name="cal_badge_today">"%1$d σήμερα"</string>
+    <string name="cal_badge_upcoming">"%1$d επερχόμενα"</string>
+    <string name="cal_empty_card">"Δεν υπάρχουν επερχόμενα συμβάντα · Πατήστε για προσθήκη ή συγχρονισμό"</string>
+    <string name="cal_event_time_hint">"Ώρα ΩΩ:ΛΛ (προαιρετικό, κενό = Ολοήμερο)"</string>
+    <string name="cal_event_title_hint">"Τίτλος συμβάντος (π.χ. Οδοντίατρος, Δείπνο)"</string>
+    <string name="cal_google_synced">"Συγχρονισμός Google / συσκευής ✓"</string>
+    <string name="cal_header_today">"ΣΗΜΕΡΑ"</string>
+    <string name="cal_header_tomorrow">"ΑΥΡΙΟ"</string>
+    <string name="cal_ical_dialog_msg">"Επικολλήστε το ιδιωτικό σας URL iCal (.ics) από το Google Calendar, το Apple iCloud ή το Nextcloud (αφήστε κενό για εκκαθάριση)."</string>
+    <string name="cal_ical_dialog_title">"URL iCal (.ics) ημερολογίου"</string>
+    <string name="cal_ical_synced">"iCal συγχρονίστηκε ✓"</string>
+    <string name="cal_ical_url_btn">"URL iCal (.ics)"</string>
+    <string name="cal_loading">"Φόρτωση επερχόμενων συμβάντων…"</string>
+    <string name="cal_no_upcoming_14d">"Δεν υπάρχουν επερχόμενα συμβάντα τις επόμενες 14 ημέρες.\nΠροσθέστε ένα οικογενειακό συμβάν, συγχρονίστε το ημερολόγιο Google/συσκευής ή επικολλήστε ένα URL iCal (.ics) του Google Calendar."</string>
+    <string name="cal_source_device">"Ημερολόγιο Google / συσκευής"</string>
+    <string name="cal_source_local">"Τοπικό συμβάν"</string>
+    <string name="cal_sync_google">"Συγχρονισμός ημερολογίου Google / συσκευής"</string>
+    <string name="cal_synced_toast">"Το ημερολόγιο συγχρονίστηκε."</string>
+    <string name="cal_today">"Σήμερα"</string>
+    <string name="cal_tomorrow_short">"Αύρ."</string>
+    <string name="notes_add_item_hint">"Προσθέστε είδος αγορών, εργασία ή υπενθύμιση…"</string>
+    <string name="notes_all_done">"Όλα ολοκληρώθηκαν"</string>
+    <string name="notes_clear_done">"Εκκαθάριση ολοκληρωμένων"</string>
+    <string name="notes_empty_card">"Πατήστε για προσθήκη λίστας αγορών, υπενθύμισης ή κοινής σημείωσης…"</string>
+    <string name="notes_memo_header">"ΓΡΗΓΟΡΗ ΣΗΜΕΙΩΣΗ / ΥΠΟΜΝΗΜΑ"</string>
+    <string name="notes_memo_hint">"Γράψτε εδώ μια κοινή σημείωση για το νοικοκυριό…"</string>
+    <string name="notes_no_items">"Δεν υπάρχουν στοιχεία λίστας ακόμη. Πληκτρολογήστε παραπάνω και επιλέξτε Προσθήκη."</string>
+    <string name="notes_remaining_count">"%1$d ακόμη"</string>
+    <string name="notes_save_and_close">"Αποθήκευση και κλείσιμο"</string>
+    <string name="notes_widget_title_dialog">"Τίτλος widget σημειώσεων"</string>
+    <string name="scene_dock_full">"Το dock είναι γεμάτο (έως %1$d εφαρμογές για το τρέχον μέγεθος dock). Αφαιρέστε μια εφαρμογή ή αλλάξτε το μέγεθος του dock."</string>
+    <string name="scene_move_dock_arrows">"Μετακίνηση %1$s  ·  Βέλη, OK όταν τελειώσετε"</string>
+    <string name="scene_move_to_row">"Μετακίνηση στη γραμμή %1$d"</string>
+    <string name="search_app_shortcut">"Συντόμευση αναζήτησης εφαρμογών"</string>
+    <string name="search_empty_hint">"Πατήστε OK στο πλαίσιο αναζήτησης για να ανοίξει το πληκτρολόγιο ή χρησιμοποιήστε το μικρόφωνο για αναζήτηση."</string>
+    <string name="search_hint_click_to_type">"Πατήστε για πληκτρολόγηση — αναζήτηση εφαρμογών, ταινιών, YouTube…"</string>
+    <string name="search_keep_typing_all">"Συνεχίστε να πληκτρολογείτε για αναζήτηση εφαρμογών, YouTube, ταινιών και σειρών"</string>
+    <string name="search_no_results_in_app">"Δεν υπάρχουν αποτελέσματα σε αυτή την εφαρμογή"</string>
+    <string name="search_no_searchable_apps_tv">"Δεν βρέθηκαν εφαρμογές με δυνατότητα αναζήτησης σε αυτή την τηλεόραση."</string>
+    <string name="search_open_full_search_in_app">"Άνοιγμα πλήρους αναζήτησης στο %1$s"</string>
+    <string name="search_open_in_other_apps">"Άνοιγμα αναζήτησης σε άλλες εφαρμογές"</string>
+    <string name="search_open_search_in_app">"Άνοιγμα αναζήτησης στο %1$s"</string>
+    <string name="search_reset_defaults">"Επαναφορά προεπιλογών"</string>
+    <string name="search_sources_subtitle">"Επιλέξτε ποιες εφαρμογές μπορούν να εμφανίζονται στις καρτέλες Αναζήτησης και στην αναζήτηση εφαρμογών."</string>
+    <string name="search_sources_title">"Εφαρμογές με δυνατότητα αναζήτησης"</string>
+    <string name="search_tab_all">"Όλα"</string>
+    <string name="settings_adb_mode_persistent_port">"Μόνιμη λειτουργία ADB — Διατήρηση ανοιχτού δικτυακού ADB (θύρα 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"Λειτουργία ADB WiFi — Σύζευξη Ασύρματης αποσφαλμάτωσης (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"Αναζήτηση εφαρμογών"</string>
+    <string name="settings_calendar_ical_url">"URL iCal (.ics) ημερολογίου…"</string>
+    <string name="settings_configured_check">"Ρυθμίστηκε ✓"</string>
+    <string name="settings_dock_larger_sub">"Μεγαλύτερο dock — οι επιπλέον εφαρμογές μετακινούνται στις Άλλες εφαρμογές"</string>
+    <string name="settings_dock_max_apps">"Έως %1$d εφαρμογές στο dock"</string>
+    <string name="settings_dock_size_set_max">"Το μέγεθος του dock ορίστηκε στο %1$d%% (έως %2$d εφαρμογές)."</string>
+    <string name="settings_in_app_tab_api">"API καρτέλας εντός εφαρμογής"</string>
+    <string name="settings_installed_searchable_apps">"ΕΓΚΑΤΕΣΤΗΜΕΝΕΣ ΕΦΑΡΜΟΓΕΣ ΜΕ ΔΥΝΑΤΟΤΗΤΑ ΑΝΑΖΗΤΗΣΗΣ"</string>
+    <string name="settings_no_searchable_apps">"Δεν βρέθηκαν εφαρμογές με δυνατότητα αναζήτησης σε αυτή τη συσκευή."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"Συζευγμένο · Συζεύξτε ξανά ή εισαγάγετε τη θύρα σύνδεσης (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"Σύζευξη με 6ψήφιο κωδικό και οδηγίες βήμα προς βήμα (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"Σύζευξη ADB WiFi (Ασύρματη αποσφαλμάτωση)…"</string>
+    <string name="settings_reset_searchable_apps">"Επαναφορά εφαρμογών αναζήτησης στις προεπιλογές"</string>
+    <string name="settings_reset_searchable_apps_done">"Οι εφαρμογές αναζήτησης επανήλθαν στις προεπιλογές."</string>
+    <string name="settings_searchable_apps_heading">"Εφαρμογές με δυνατότητα αναζήτησης"</string>
+    <string name="settings_searchable_apps_info">"Επιλέξτε ποιες εγκατεστημένες εφαρμογές μπορούν να εμφανίζονται στις καρτέλες Αναζήτησης και στην αναζήτηση εφαρμογών. Εφαρμογές όπως το Google Play Store, το MX Player, το Ημερολόγιο και ο Διαχειριστής εφαρμογών είναι απενεργοποιημένες από προεπιλογή."</string>
+    <string name="settings_searchable_apps_sub">"Επιλέξτε ποιες εφαρμογές εμφανίζονται στις καρτέλες και τα αποτελέσματα Αναζήτησης ›"</string>
+    <string name="settings_searchable_apps_title">"Εφαρμογές με δυνατότητα αναζήτησης…"</string>
+    <string name="settings_show_greeting_line">"Εμφάνιση γραμμής χαιρετισμού"</string>
+    <string name="setup_adb_mode_wifi_desc">"Χρησιμοποιεί Ασύρματη αποσφαλμάτωση με 6ψήφιο κωδικό σύζευξης — λειτουργεί όταν η θύρα 5555 είναι απενεργοποιημένη στο Android 14"</string>
+    <string name="setup_adb_mode_wifi_title">"Λειτουργία: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"Ημερολόγιο"</string>
+    <string name="text_dash_notes">"Κοινές σημειώσεις"</string>
+    <string name="update_adb_fail_auth_required">"Απαιτείται εξουσιοδότηση ADB ή έχει ανακληθεί. Συζεύξτε ξανά το ADB στις Ρυθμίσεις → Για προχωρημένους → Τοπικό ADB ή εγκαταστήστε χειροκίνητα παρακάτω."</string>
+    <string name="update_adb_fail_blocked">"Η τηλεόραση απέκλεισε την αυτόματη εγκατάσταση ADB (%1$s)."</string>
+    <string name="update_adb_fail_generic">"Η αυτόματη εγκατάσταση ADB δεν ολοκληρώθηκε (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"Η θύρα ADB δεν είναι προσβάσιμη σε αυτή την τηλεόραση."</string>
+    <string name="update_adb_fail_wifi_unavailable">"Η Ασύρματη αποσφαλμάτωση είναι απενεργοποιημένη ή αποσυνδεδεμένη. Ενεργοποιήστε την στις Επιλογές για προγραμματιστές ή εγκαταστήστε χειροκίνητα παρακάτω."</string>
+    <string name="update_adb_failed_title">"Η αυτόματη ενημέρωση ADB απέτυχε — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"Να επιτρέπονται άγνωστες εφαρμογές"</string>
+    <string name="update_manual_btn_alt_installer">"Εναλλακτικό πρόγραμμα εγκατάστασης"</string>
+    <string name="update_manual_btn_install">"Χειροκίνητη εγκατάσταση"</string>
+    <string name="update_manual_file_hint">"Αν η τηλεόρασή σας αποκλείει τα προγράμματα εγκατάστασης εντός εφαρμογής, ανοίξτε το αποθηκευμένο APK παραπάνω με οποιαδήποτε εφαρμογή διαχείρισης αρχείων."</string>
+    <string name="update_manual_installer_failed">"Σφάλμα προγράμματος εγκατάστασης: %1$s"</string>
+    <string name="update_manual_perm_needed">"Ενεργοποιήστε την «Εγκατάσταση άγνωστων εφαρμογών» για το tvOS Launcher και επιστρέψτε εδώ για να εγκαταστήσετε."</string>
+    <string name="update_manual_saved_apk">"Το APK της ενημέρωσης έχει ήδη ληφθεί και είναι έτοιμο για εγκατάσταση:\n%1$s"</string>
+    <string name="update_manual_title">"Χειροκίνητη εγκατάσταση — v%1$s"</string>
+    <string name="widget_cleanup_cleaning">"Εκκαθάριση…"</string>
+    <string name="widget_cleanup_free_short">"%1$s ελεύθερα"</string>
+    <string name="widget_cleanup_freed_mb">"Αποδεσμεύτηκαν %1$d MB"</string>
+    <string name="widget_cleanup_optimized">"Η μνήμη βελτιστοποιήθηκε"</string>
+    <string name="widget_cleanup_tap_clean">"Πατήστε OK για εκκαθάριση μνήμης"</string>
+    <string name="widget_cleanup_title">"Εκκαθάριση μνήμης"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+</resources>

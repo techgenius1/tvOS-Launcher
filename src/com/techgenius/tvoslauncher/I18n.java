@@ -16,7 +16,7 @@ import java.util.WeakHashMap;
  * Multi-language localization support for tvOS Launcher:
  * English (en), Turkish (tr), Swedish (sv), Hindi/Indian (hi), Spanish (es), French (fr),
  * German (de), Italian (it), Russian (ru), Portuguese (pt), Arabic (ar),
- * Japanese (ja), Chinese (zh), Korean (ko), Hebrew (he) and Vietnamese (vi).
+ * Japanese (ja), Chinese (zh), Korean (ko), Hebrew (he), Vietnamese (vi) and Greek (el).
  */
 public final class I18n {
     public static final String LANG_EN = "en";
@@ -39,11 +39,12 @@ public final class I18n {
     public static final String LANG_KO = "ko";
     public static final String LANG_HE = "he";
     public static final String LANG_VI = "vi";
+    public static final String LANG_EL = "el";
 
     // Pinned at top: English & Turkish; remaining languages sorted alphabetically.
     private static final String[] LANGUAGE_CODES = {
         LANG_EN, LANG_TR,
-        LANG_AZ, LANG_DE, LANG_ES, LANG_FR, LANG_IT, LANG_PL, LANG_PT_BR, LANG_PT,
+        LANG_AZ, LANG_DE, LANG_EL, LANG_ES, LANG_FR, LANG_IT, LANG_PL, LANG_PT_BR, LANG_PT,
         LANG_SV, LANG_VI, LANG_RU, LANG_UK, LANG_HE, LANG_AR, LANG_HI, LANG_ZH, LANG_JA, LANG_KO
     };
 
@@ -159,6 +160,7 @@ public final class I18n {
             case LANG_KO: return Locale.forLanguageTag("ko-KR");
             case LANG_HE: return Locale.forLanguageTag("he-IL");
             case LANG_VI: return Locale.forLanguageTag("vi-VN");
+            case LANG_EL: return Locale.forLanguageTag("el-GR");
             default: return Locale.US;
         }
     }
@@ -265,6 +267,7 @@ public final class I18n {
             case LANG_PT_BR:
                 return new SimpleDateFormat("EEEE, d 'de' MMMM", loc).format(date);
             case LANG_SV:
+            case LANG_EL:
             case LANG_ES:
             case LANG_FR:
             case LANG_IT:
