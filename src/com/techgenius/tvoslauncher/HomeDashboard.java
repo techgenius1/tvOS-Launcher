@@ -1664,7 +1664,9 @@ public final class HomeDashboard {
 
     private static View createWidgetCardById(MainActivity host, String id, NavBridge nav) {
         View card = null;
-        if (WIDGET_BIBLE.equals(id)) card = BibleVerseWidget.createBibleWidgetCard(host);
+        // WIDGET_BIBLE is rendered as the large floating top-left Liquid Glass card in both
+        // Night Scenes and Classic modes so full verses are readable without truncation.
+        if (WIDGET_BIBLE.equals(id)) return null;
         else if (WIDGET_PRAYER.equals(id)) card = createPrayerWidgetCard(host);
         else if (WIDGET_FOOTBALL.equals(id)) card = createFootballWidgetCard(host);
         else if (WIDGET_RELEASES.equals(id)) card = createReleasesWidgetCard(host);

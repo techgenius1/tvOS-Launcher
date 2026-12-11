@@ -56,6 +56,7 @@ final class SceneHome {
     final List<WatchPopup> watchPopups = new ArrayList<>();
 
     LinearLayout whoBar;
+    View bibleCard;
     LinearLayout weatherBtn;
     ImageView weatherIcon;
     LinearLayout searchBtn;
@@ -222,6 +223,7 @@ final class SceneHome {
     }
 
     void invalidateSceneGlass() {
+        if (bibleCard != null) bibleCard.invalidate();
         if (whoBar != null) whoBar.invalidate();
         if (weatherBtn != null) weatherBtn.invalidate();
         if (searchBtn != null) searchBtn.invalidate();
@@ -468,6 +470,32 @@ final class SceneHome {
         trlp.rightMargin = dp(40) - grow;
         trlp.topMargin = dp(28) - grow;
         overlay.addView(topRightRow, trlp);
+
+        // Top-left floating Liquid Glass Bible Verse of the Day card
+        bibleCard = BibleVerseWidget.createFloatingTopLeftCard(host);
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                dp(370), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+        blp.leftMargin = dp(40);
+        blp.topMargin = Scenes.isSmallClockEnabled(host) ? dp(86) : dp(28);
+        overlay.addView(bibleCard, blp);
+        refreshBibleCard();
+    }
+
+    void refreshBibleCard() {
+        if (bibleCard == null) return;
+        boolean show = HomeDashboard.isWidgetBibleEnabled(host);
+        if (bibleCard.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) bibleCard.getLayoutParams();
+            int targetTop = Scenes.isSmallClockEnabled(host) ? dp(86) : dp(28);
+            if (lp.topMargin != targetTop) {
+                lp.topMargin = targetTop;
+                bibleCard.setLayoutParams(lp);
+            }
+        }
+        bibleCard.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (show) {
+            BibleVerseWidget.refreshFloatingCards();
+        }
     }
 
     void refreshWhoBar() {
@@ -3781,13 +3809,19 @@ final class SceneHome {
         }
 
         // Top Bar navigation
+        boolean bibleVisible = bibleCard != null && bibleCard.getVisibility() == View.VISIBLE;
         boolean whoVisible = whoBar != null && whoBar.getVisibility() == View.VISIBLE;
         boolean wxVisible = weatherBtn != null && weatherBtn.getVisibility() == View.VISIBLE;
         boolean searchVisible = searchBtn != null && searchBtn.getVisibility() == View.VISIBLE;
-        if (f == whoBar || f == weatherBtn || f == searchBtn || f == moonBtn) {
+        if (f == bibleCard || f == whoBar || f == weatherBtn || f == searchBtn || f == moonBtn) {
             if (k == KeyEvent.KEYCODE_DPAD_RIGHT) {
                 if (down) {
-                    if (f == whoBar) {
+                    if (f == bibleCard) {
+                        if (whoVisible) whoBar.requestFocus();
+                        else if (wxVisible) weatherBtn.requestFocus();
+                        else if (searchVisible) searchBtn.requestFocus();
+                        else moonBtn.requestFocus();
+                    } else if (f == whoBar) {
                         if (wxVisible) weatherBtn.requestFocus();
                         else if (searchVisible) searchBtn.requestFocus();
                         else moonBtn.requestFocus();
@@ -3806,11 +3840,16 @@ final class SceneHome {
                         if (searchVisible) searchBtn.requestFocus();
                         else if (wxVisible) weatherBtn.requestFocus();
                         else if (whoVisible) whoBar.requestFocus();
+                        else if (bibleVisible) bibleCard.requestFocus();
                     } else if (f == searchBtn) {
                         if (wxVisible) weatherBtn.requestFocus();
                         else if (whoVisible) whoBar.requestFocus();
-                    } else if (f == weatherBtn && whoVisible) {
-                        whoBar.requestFocus();
+                        else if (bibleVisible) bibleCard.requestFocus();
+                    } else if (f == weatherBtn) {
+                        if (whoVisible) whoBar.requestFocus();
+                        else if (bibleVisible) bibleCard.requestFocus();
+                    } else if (f == whoBar && bibleVisible) {
+                        bibleCard.requestFocus();
                     }
                 }
                 return true;
@@ -3858,7 +3897,10 @@ final class SceneHome {
                 return true;
             }
             if (k == KeyEvent.KEYCODE_DPAD_UP) {
-                if (down) moonBtn.requestFocus();
+                if (down) {
+                    if (dbIdx == 0 && bibleVisible) bibleCard.requestFocus();
+                    else moonBtn.requestFocus();
+                }
                 return true;
             }
             if (k == KeyEvent.KEYCODE_DPAD_DOWN) {
