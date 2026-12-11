@@ -1045,6 +1045,12 @@ public final class HomeDashboard {
             };
     private static final java.util.WeakHashMap<View, Runnable> sCardRefreshers = new java.util.WeakHashMap<View, Runnable>();
 
+    static void registerCardRefresher(View card, Runnable refresher) {
+        if (card != null && refresher != null) {
+            sCardRefreshers.put(card, refresher);
+        }
+    }
+
     public static void refreshCardsInPlace(List<View> cards) {
         if (cards == null) return;
         for (int i = 0; i < cards.size(); i++) {

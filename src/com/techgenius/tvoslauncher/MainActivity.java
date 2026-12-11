@@ -540,7 +540,12 @@ public class MainActivity extends Activity {
             scenesSyncedOnCreate = false;
             loadHero();
             if (wasReturningFromSettings) refreshClassicDashboard();
-            else HomeDashboard.notifyMemoryCleaned();
+            else {
+                HomeDashboard.notifyMemoryCleaned();
+                if (!classicDashboardCards.isEmpty()) {
+                    HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+                }
+            }
             if (pickerLayer == null && menuLayer == null && (sceneHome == null || !sceneHome.isSheetOpen())
                     && !statusFocused() && !shelfView.hasFocus()
                     && !classicDashboardCards.contains(getCurrentFocus())

@@ -24,16 +24,19 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
  * Daily Bible Verse widget ("Versículo del Día") for the Liquid Glass Home Dashboard.
  * Fetches the Spanish Verse of the Day from https://www.bible.com/es/verse-of-the-day
- * once per calendar day and caches it locally in SharedPreferences.
+ * once per calendar day, caches it locally in SharedPreferences, and automatically
+ * refreshes on day rollover, TV wake/resume, and midnight while attached.
  */
 final class BibleVerseWidget {
 
@@ -41,10 +44,14 @@ final class BibleVerseWidget {
     private static final String KEY_VERSE_DAY = "bible_verse_day";
     private static final String KEY_VERSE_REF = "bible_verse_ref";
     private static final String KEY_VERSE_TEXT = "bible_verse_text";
+    private static final String KEY_VERSE_FETCH_TS = "bible_verse_fetch_ts";
+    private static final String KEY_VERSE_STALE_RETRY = "bible_verse_stale_retry";
     private static final String VERSE_URL = "https://www.bible.com/es/verse-of-the-day";
+    private static final long STALE_RETRY_MS = 60L * 60L * 1000L; // 1 hour retry if CDN hadn't flipped at midnight
 
     private static final ExecutorService IO = Ui.newIdlePool(1, 15L, "bible-io");
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final AtomicBoolean FETCHING = new AtomicBoolean(false);
 
     private static final Pattern META_OG_DESC_1 = Pattern.compile(
             "<meta[^>]+(?:property|name)\\s*=\\s*[\"']og:description[\"'][^>]+content\\s*=\\s*[\"']([^\"']+)[\"']",
@@ -97,6 +104,17 @@ final class BibleVerseWidget {
         return new SimpleDateFormat("d 'de' MMMM 'de' yyyy", new Locale("es", "ES")).format(new Date());
     }
 
+    private static long msUntilNextMidnight() {
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.DAY_OF_YEAR, 1);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 20);
+        cal.set(Calendar.MILLISECOND, 0);
+        long delay = cal.getTimeInMillis() - System.currentTimeMillis();
+        return Math.max(60_000L, delay);
+    }
+
     static VerseData getCachedVerse(Context c) {
         SharedPreferences sp = prefs(c);
         String ref = sp.getString(KEY_VERSE_REF, "");
@@ -106,29 +124,60 @@ final class BibleVerseWidget {
         return new VerseData(ref, text, day);
     }
 
+    static boolean needsFetch(Context c) {
+        SharedPreferences sp = prefs(c);
+        VerseData cached = getCachedVerse(c);
+        if (cached == null || !cached.isValid()) return true;
+        String today = todayKey();
+        if (!today.equals(cached.day)) return true;
+        if (sp.getBoolean(KEY_VERSE_STALE_RETRY, false)) {
+            long lastTs = sp.getLong(KEY_VERSE_FETCH_TS, 0L);
+            if (System.currentTimeMillis() - lastTs >= STALE_RETRY_MS) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void fetchVerse(final Context c, final boolean force, final Callback cb) {
         final Context app = c.getApplicationContext();
         final String today = todayKey();
-        if (!force) {
-            VerseData cached = getCachedVerse(app);
-            if (cached != null && today.equals(cached.day)) {
-                MAIN.post(() -> cb.onResult(cached));
-                return;
-            }
+        if (!force && !needsFetch(app)) {
+            final VerseData cached = getCachedVerse(app);
+            MAIN.post(() -> cb.onResult(cached));
+            return;
+        }
+        if (!force && !FETCHING.compareAndSet(false, true)) {
+            return;
+        }
+        if (force) {
+            FETCHING.set(true);
         }
         IO.execute(() -> {
-            VerseData fetched = fetchFromWeb(today);
-            if (fetched != null && fetched.isValid()) {
-                prefs(app).edit()
-                        .putString(KEY_VERSE_DAY, fetched.day)
-                        .putString(KEY_VERSE_REF, fetched.ref)
-                        .putString(KEY_VERSE_TEXT, fetched.text)
-                        .apply();
-                final VerseData res = fetched;
-                MAIN.post(() -> cb.onResult(res));
-            } else {
-                final VerseData fallback = getCachedVerse(app);
-                MAIN.post(() -> cb.onResult(fallback));
+            try {
+                VerseData prev = getCachedVerse(app);
+                VerseData fetched = fetchFromWeb(today);
+                if (fetched != null && fetched.isValid()) {
+                    // If the day rolled over but bible.com still served yesterday's verse
+                    // (e.g. timezone offset right after midnight), allow a retry in 1 hour.
+                    boolean sameAsPreviousDay = prev != null
+                            && !today.equals(prev.day)
+                            && fetched.text.equals(prev.text);
+                    prefs(app).edit()
+                            .putString(KEY_VERSE_DAY, fetched.day)
+                            .putString(KEY_VERSE_REF, fetched.ref)
+                            .putString(KEY_VERSE_TEXT, fetched.text)
+                            .putLong(KEY_VERSE_FETCH_TS, System.currentTimeMillis())
+                            .putBoolean(KEY_VERSE_STALE_RETRY, sameAsPreviousDay)
+                            .apply();
+                    final VerseData res = fetched;
+                    MAIN.post(() -> cb.onResult(res));
+                } else {
+                    final VerseData fallback = getCachedVerse(app);
+                    MAIN.post(() -> cb.onResult(fallback));
+                }
+            } finally {
+                FETCHING.set(false);
             }
         });
     }
@@ -139,9 +188,11 @@ final class BibleVerseWidget {
             URL url = new URL(VERSE_URL);
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
+            conn.setUseCaches(false);
             conn.setConnectTimeout(8000);
             conn.setReadTimeout(8000);
             conn.setInstanceFollowRedirects(true);
+            conn.setRequestProperty("Cache-Control", "no-cache");
             conn.setRequestProperty("User-Agent",
                     "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36");
             conn.setRequestProperty("Accept-Language", "es-ES,es;q=0.9");
@@ -270,7 +321,7 @@ final class BibleVerseWidget {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         final VerseData[] latestRef = new VerseData[1];
-        Runnable applyUi = () -> {
+        final Runnable applyUi = () -> {
             VerseData v = latestRef[0];
             if (v != null && v.isValid()) {
                 refTv.setText(v.ref.isEmpty() ? "Biblia" : v.ref);
@@ -282,18 +333,52 @@ final class BibleVerseWidget {
             }
         };
 
-        latestRef[0] = getCachedVerse(host);
-        applyUi.run();
-
-        fetchVerse(host, false, data -> {
-            if (data != null && data.isValid()) {
-                latestRef[0] = data;
+        final Runnable refreshCard = () -> {
+            VerseData cached = getCachedVerse(host);
+            if (cached != null && cached.isValid()) {
+                latestRef[0] = cached;
                 applyUi.run();
-            } else if (latestRef[0] == null) {
-                refTv.setVisibility(View.GONE);
-                bodyTv.setText("Sin conexi\u00f3n. Pulsa OK para reintentar.");
+            }
+            if (needsFetch(host)) {
+                fetchVerse(host, false, data -> {
+                    if (data != null && data.isValid()) {
+                        latestRef[0] = data;
+                        applyUi.run();
+                    } else if (latestRef[0] == null) {
+                        refTv.setVisibility(View.GONE);
+                        bodyTv.setText("Sin conexi\u00f3n. Pulsa OK para reintentar.");
+                    }
+                });
+            }
+        };
+
+        // Schedule a single zero-CPU wakeup at next local midnight while the card is attached.
+        final Runnable[] midnightTick = new Runnable[1];
+        midnightTick[0] = () -> {
+            refreshCard.run();
+            MAIN.removeCallbacks(midnightTick[0]);
+            MAIN.postDelayed(midnightTick[0], msUntilNextMidnight());
+        };
+        card.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View v) {
+                refreshCard.run();
+                MAIN.removeCallbacks(midnightTick[0]);
+                MAIN.postDelayed(midnightTick[0], msUntilNextMidnight());
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View v) {
+                MAIN.removeCallbacks(midnightTick[0]);
             }
         });
+
+        // Register for in-place refresh on TV wake, onResume, and Home presses (just like Weather).
+        HomeDashboard.registerCardRefresher(card, refreshCard);
+
+        latestRef[0] = getCachedVerse(host);
+        applyUi.run();
+        refreshCard.run();
 
         card.setOnClickListener(v -> showBibleModal(host, latestRef[0]));
         return card;
@@ -397,6 +482,15 @@ final class BibleVerseWidget {
             }
         };
         renderRef[0].run();
+
+        if (needsFetch(host)) {
+            fetchVerse(host, false, fresh -> {
+                if (fresh != null && fresh.isValid()) {
+                    cur[0] = fresh;
+                    renderRef[0].run();
+                }
+            });
+        }
 
         refreshBtn.setOnClickListener(v -> {
             modalVerseTv.setText("Actualizando vers\u00edculo del d\u00eda...");
