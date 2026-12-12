@@ -72,6 +72,7 @@ public final class HomeDashboard {
     private static final String PREF = "home_dashboard_prefs";
     private static final String KEY_ENABLED = "dashboard_enabled";
     private static final String KEY_SHOW_WHEN_NO_CW = "show_when_no_cw";
+    private static final String KEY_W_BIBLE = "widget_bible";
     private static final String KEY_W_PRAYER = "widget_prayer";
     private static final String KEY_W_FOOTBALL = "widget_football";
     private static final String KEY_W_RELEASES = "widget_releases";
@@ -86,6 +87,7 @@ public final class HomeDashboard {
     private static final String KEY_WIDGET_ORDER = "widget_order";
     private static final String KEY_ALL_DEFAULT_V2 = "widgets_all_default_v2";
 
+    public static final String WIDGET_BIBLE = "bible";
     public static final String WIDGET_PRAYER = "prayer";
     public static final String WIDGET_FOOTBALL = "football";
     public static final String WIDGET_RELEASES = "releases";
@@ -99,9 +101,9 @@ public final class HomeDashboard {
     public static final String WIDGET_CLEANUP = "cleanup";
 
     public static final String[] DEFAULT_WIDGET_IDS = {
-        WIDGET_PRAYER, WIDGET_FOOTBALL, WIDGET_RELEASES, WIDGET_WEATHER,
-        WIDGET_CRICKET, WIDGET_NEWS, WIDGET_TOP_MEDIA, WIDGET_CINEMAS,
-        WIDGET_NOTES, WIDGET_CALENDAR, WIDGET_CLEANUP
+        WIDGET_BIBLE, WIDGET_WEATHER, WIDGET_RELEASES, WIDGET_FOOTBALL,
+        WIDGET_TOP_MEDIA, WIDGET_CINEMAS, WIDGET_NOTES, WIDGET_CALENDAR,
+        WIDGET_CLEANUP, WIDGET_NEWS, WIDGET_CRICKET, WIDGET_PRAYER
     };
 
     private static volatile String sMovingWidgetId = null;
@@ -236,8 +238,10 @@ public final class HomeDashboard {
         if (!sp.getBoolean(KEY_ALL_DEFAULT_V2, false)) {
             sp.edit()
                     .putBoolean(KEY_ALL_DEFAULT_V2, true)
-                    .putBoolean(KEY_W_CRICKET, true)
-                    .putBoolean(KEY_W_NEWS, true)
+                    .putBoolean(KEY_W_BIBLE, true)
+                    .putBoolean(KEY_W_PRAYER, false)
+                    .putBoolean(KEY_W_CRICKET, false)
+                    .putBoolean(KEY_W_NEWS, false)
                     .putBoolean(KEY_W_TOP_MEDIA, true)
                     .apply();
         }
@@ -260,8 +264,16 @@ public final class HomeDashboard {
         prefs(c).edit().putBoolean(KEY_SHOW_WHEN_NO_CW, en).apply();
     }
 
+    public static boolean isWidgetBibleEnabled(Context c) {
+        return prefs(c).getBoolean(KEY_W_BIBLE, true);
+    }
+
+    public static void setWidgetBibleEnabled(Context c, boolean en) {
+        prefs(c).edit().putBoolean(KEY_W_BIBLE, en).apply();
+    }
+
     public static boolean isWidgetPrayerEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_PRAYER, true);
+        return prefs(c).getBoolean(KEY_W_PRAYER, false);
     }
 
     public static void setWidgetPrayerEnabled(Context c, boolean en) {
@@ -293,7 +305,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetCricketEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_CRICKET, true);
+        return prefs(c).getBoolean(KEY_W_CRICKET, false);
     }
 
     public static void setWidgetCricketEnabled(Context c, boolean en) {
@@ -301,7 +313,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetNewsEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_NEWS, true);
+        return prefs(c).getBoolean(KEY_W_NEWS, false);
     }
 
     public static void setWidgetNewsEnabled(Context c, boolean en) {
@@ -388,6 +400,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetEnabledById(Context c, String id) {
+        if (WIDGET_BIBLE.equals(id)) return isWidgetBibleEnabled(c);
         if (WIDGET_PRAYER.equals(id)) return isWidgetPrayerEnabled(c);
         if (WIDGET_FOOTBALL.equals(id)) return isWidgetFootballEnabled(c);
         if (WIDGET_RELEASES.equals(id)) return isWidgetReleasesEnabled(c);
@@ -403,7 +416,8 @@ public final class HomeDashboard {
     }
 
     public static void setWidgetEnabledById(Context c, String id, boolean en) {
-        if (WIDGET_PRAYER.equals(id)) setWidgetPrayerEnabled(c, en);
+        if (WIDGET_BIBLE.equals(id)) setWidgetBibleEnabled(c, en);
+        else if (WIDGET_PRAYER.equals(id)) setWidgetPrayerEnabled(c, en);
         else if (WIDGET_FOOTBALL.equals(id)) setWidgetFootballEnabled(c, en);
         else if (WIDGET_RELEASES.equals(id)) setWidgetReleasesEnabled(c, en);
         else if (WIDGET_WEATHER.equals(id)) setWidgetWeatherEnabled(c, en);
@@ -417,6 +431,7 @@ public final class HomeDashboard {
     }
 
     public static String getWidgetTitleById(Context c, String id) {
+        if (WIDGET_BIBLE.equals(id)) return "Vers\u00edculo del D\u00eda";
         if (WIDGET_PRAYER.equals(id)) return I18n.resourceString(c, R.string.text_dash_prayer_times);
         if (WIDGET_FOOTBALL.equals(id)) return I18n.resourceString(c, R.string.text_dash_football);
         if (WIDGET_RELEASES.equals(id)) return I18n.resourceString(c, R.string.text_dash_latest_releases);
@@ -432,6 +447,7 @@ public final class HomeDashboard {
     }
 
     public static String getWidgetEmojiById(String id) {
+        if (WIDGET_BIBLE.equals(id)) return "\uD83D\uDCD6  ";
         if (WIDGET_PRAYER.equals(id)) return "🕌  ";
         if (WIDGET_FOOTBALL.equals(id)) return "⚽  ";
         if (WIDGET_RELEASES.equals(id)) return "🎬  ";
@@ -511,7 +527,8 @@ public final class HomeDashboard {
     }
 
     public static boolean hasAnyWidgetEnabled(Context c) {
-        return isEnabled(c) && (isWidgetPrayerEnabled(c)
+        return isEnabled(c) && (isWidgetBibleEnabled(c)
+                || isWidgetPrayerEnabled(c)
                 || isWidgetFootballEnabled(c)
                 || isWidgetReleasesEnabled(c)
                 || isWidgetWeatherEnabled(c)
@@ -1027,6 +1044,12 @@ public final class HomeDashboard {
                 }
             };
     private static final java.util.WeakHashMap<View, Runnable> sCardRefreshers = new java.util.WeakHashMap<View, Runnable>();
+
+    static void registerCardRefresher(View card, Runnable refresher) {
+        if (card != null && refresher != null) {
+            sCardRefreshers.put(card, refresher);
+        }
+    }
 
     public static void refreshCardsInPlace(List<View> cards) {
         if (cards == null) return;
@@ -1641,7 +1664,10 @@ public final class HomeDashboard {
 
     private static View createWidgetCardById(MainActivity host, String id, NavBridge nav) {
         View card = null;
-        if (WIDGET_PRAYER.equals(id)) card = createPrayerWidgetCard(host);
+        // WIDGET_BIBLE is rendered as the large floating top-left Liquid Glass card in both
+        // Night Scenes and Classic modes so full verses are readable without truncation.
+        if (WIDGET_BIBLE.equals(id)) return null;
+        else if (WIDGET_PRAYER.equals(id)) card = createPrayerWidgetCard(host);
         else if (WIDGET_FOOTBALL.equals(id)) card = createFootballWidgetCard(host);
         else if (WIDGET_RELEASES.equals(id)) card = createReleasesWidgetCard(host);
         else if (WIDGET_WEATHER.equals(id)) card = createWeatherWidgetCard(host, nav);

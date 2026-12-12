@@ -518,6 +518,7 @@ public class MainActivity extends Activity {
                 sceneHome.sceneView.syncSettings();
                 sceneHome.sceneView.start();
                 sceneHome.refreshWhoBar();
+                sceneHome.refreshBibleCard();
                 sceneHome.refreshWeatherBtn();
                 sceneHome.refreshSearchBtn();
                 sceneHome.refreshMoonBtn();
@@ -540,7 +541,13 @@ public class MainActivity extends Activity {
             scenesSyncedOnCreate = false;
             loadHero();
             if (wasReturningFromSettings) refreshClassicDashboard();
-            else HomeDashboard.notifyMemoryCleaned();
+            else {
+                HomeDashboard.notifyMemoryCleaned();
+                if (!classicDashboardCards.isEmpty()) {
+                    HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+                }
+            }
+            BibleVerseWidget.refreshFloatingCards();
             if (pickerLayer == null && menuLayer == null && (sceneHome == null || !sceneHome.isSheetOpen())
                     && !statusFocused() && !shelfView.hasFocus()
                     && !classicDashboardCards.contains(getCurrentFocus())
@@ -1000,6 +1007,14 @@ public class MainActivity extends Activity {
         wlp.topMargin = dp(24);
         wlp.leftMargin = dockOuter;
         root.addView(weatherCard, wlp);
+
+        // Floating top-left Bible Verse of the Day card for Classic mode (adapts below weatherCard)
+        classicBibleCard = BibleVerseWidget.createFloatingTopLeftCard(this);
+        FrameLayout.LayoutParams classicBibleLp = new FrameLayout.LayoutParams(
+                dp(252), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+        classicBibleLp.topMargin = dp(24) + dp(WeatherView.COMPACT_H) + dp(10);
+        classicBibleLp.leftMargin = dockOuter;
+        root.addView(classicBibleCard, classicBibleLp);
         root.addView(sceneHome.overlay, match());
 
         launchDimView = new View(this) {
@@ -1019,8 +1034,12 @@ public class MainActivity extends Activity {
     void syncClassicClockAndWeatherUi() {
         boolean scenes = Scenes.isScenesLook(this);
         if (scenes) {
-            if (sceneHome != null) sceneHome.sceneView.setClassicClockOnlyMode(false);
+            if (sceneHome != null) {
+                sceneHome.sceneView.setClassicClockOnlyMode(false);
+                sceneHome.refreshBibleCard();
+            }
             if (classicWeatherButton != null) classicWeatherButton.setVisibility(View.GONE);
+            if (classicBibleCard != null) classicBibleCard.setVisibility(View.GONE);
             return;
         }
         boolean bigClock = Scenes.isClassicBigClockEnabled(this);
@@ -1039,6 +1058,21 @@ public class MainActivity extends Activity {
                     && Weather.enabled(this) && Weather.cached(this) != null;
             if (!showCard && weatherCard.isFocused()) focusTop();
             weatherCard.setVisibility(showCard ? View.VISIBLE : View.GONE);
+        }
+        if (classicBibleCard != null) {
+            boolean showBible = HomeDashboard.isWidgetBibleEnabled(this);
+            boolean wxVisible = weatherCard != null && weatherCard.getVisibility() == View.VISIBLE;
+            if (classicBibleCard.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+                FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) classicBibleCard.getLayoutParams();
+                int targetTop = wxVisible ? (dp(24) + dp(WeatherView.COMPACT_H) + dp(10)) : dp(24);
+                if (lp.topMargin != targetTop) {
+                    lp.topMargin = targetTop;
+                    classicBibleCard.setLayoutParams(lp);
+                }
+            }
+            if (!showBible && classicBibleCard.isFocused()) focusTop();
+            classicBibleCard.setVisibility(showBible ? View.VISIBLE : View.GONE);
+            if (showBible) BibleVerseWidget.refreshFloatingCards();
         }
         if (sceneHome != null) {
             if (wallView != null && wallView.getDrawable() instanceof BitmapDrawable) {
@@ -1308,6 +1342,7 @@ public class MainActivity extends Activity {
         if (searchButton != null) searchButton.invalidate();
         if (ccButton != null) ccButton.invalidate();
         if (weatherCard != null) weatherCard.invalidate();
+        if (classicBibleCard != null) classicBibleCard.invalidate();
         for (View c : classicCwCards) c.invalidate();
         for (View c : classicDashboardCards) c.invalidate();
         if (sceneHome != null) sceneHome.invalidateSceneGlass();
@@ -2973,6 +3008,7 @@ public class MainActivity extends Activity {
     SearchPanel search;
     android.net.ConnectivityManager.NetworkCallback netCallback;
     WeatherView weatherCard;
+    View classicBibleCard;
     LiquidGlass weatherGlass;
     int avatarSize;
     FrameLayout pickerLayer;
@@ -3165,6 +3201,7 @@ public class MainActivity extends Activity {
                         classicWeatherButton.requestFocus();
                     } else if (switcher.getVisibility() == View.VISIBLE) switcher.requestFocus();
                     else if (weatherShown()) weatherCard.requestFocus();
+                    else if (classicBibleCard != null && classicBibleCard.getVisibility() == View.VISIBLE) classicBibleCard.requestFocus();
                 }
                 return true;
             }
@@ -3192,12 +3229,38 @@ public class MainActivity extends Activity {
             switch (k) {
                 case KeyEvent.KEYCODE_DPAD_RIGHT: if (down) focusTop(); return true;
                 case KeyEvent.KEYCODE_DPAD_DOWN:
+                    if (down) {
+                        if (classicBibleCard != null && classicBibleCard.getVisibility() == View.VISIBLE) {
+                            classicBibleCard.requestFocus();
+                        } else {
+                            focusBelowStatus();
+                        }
+                    }
+                    return true;
                 case KeyEvent.KEYCODE_BACK:
                     if (down) {
                         focusBelowStatus();
                     }
                     return true;
                 case KeyEvent.KEYCODE_DPAD_UP:
+                case KeyEvent.KEYCODE_DPAD_LEFT:
+                    return true;
+                default: return false;
+            }
+        }
+        if (f == classicBibleCard) {
+            switch (k) {
+                case KeyEvent.KEYCODE_DPAD_RIGHT: if (down) focusTop(); return true;
+                case KeyEvent.KEYCODE_DPAD_UP:
+                    if (down) {
+                        if (weatherShown()) weatherCard.requestFocus();
+                        else focusTop();
+                    }
+                    return true;
+                case KeyEvent.KEYCODE_DPAD_DOWN:
+                case KeyEvent.KEYCODE_BACK:
+                    if (down) focusBelowStatus();
+                    return true;
                 case KeyEvent.KEYCODE_DPAD_LEFT:
                     return true;
                 default: return false;
