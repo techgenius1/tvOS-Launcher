@@ -64,9 +64,9 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
   - Displays live memory usage (`RAM used / total`), smooth horizontal app cards, **DPAD UP** to force-stop/dismiss individual apps, a **Close All** button, and clear status guidance if Secure ADB Mode restricts background task listing.
 
 - **Multi-Tap Remote Button Mapper, ScanCode Discrimination & 3-Mode Volume Button Hold Fix**
-  - Direct-boot–aware, crash-safe Accessibility Service that intercepts remote buttons with independent actions for **Single Tap (1x)**, **Double Tap (2x)**, and **Triple Tap (3x)**, plus **Send Key Code**.
+  - Accessibility Service available after user unlock that intercepts remote buttons with independent actions for **Single Tap (1x)**, **Double Tap (2x)**, and **Triple Tap (3x)**, plus **Send Key Code**. Keep Alive can reconnect an enabled service that has failed to bind.
   - **Hardware ScanCode Support & Bluetooth Remote Safety**: Distinguishes buttons that share the same Android keyCode (such as Philips TV *Sources* `scanCode 757` and *Settings* `scanCode 641` on keyCode `#602`) while passing standard gamepad controller buttons and keyboard D-Pad hold inputs through untouched without blocking Bluetooth TV remotes.
-  - **Fix Home Button & Instant Boot Priority**: Intercepts Home key presses and launches tvOS Launcher immediately after boot/unlock (`directBootAware` + `USER_UNLOCKED`) without OEM launcher delay.
+  - **Fix Home Button & Instant Boot Priority**: Intercepts Home key presses and launches tvOS Launcher after boot/unlock, without waiting for the OEM launcher.
   - **Universal Volume Button Hold Fix**:
     - **Mode 1 (Standard — Default)**: Smooth volume repeat (`320ms` delay, `85ms` repeat) and instant stopping (`<= 45ms`) on Android 9–14 TVs.
     - **Mode 2 (HY320 / Projector)**: Binder dump watcher with IR pulse-burst handling tailored for Magcubic HY320 and Android 9–12 projectors.

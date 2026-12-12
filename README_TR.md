@@ -63,9 +63,9 @@ Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zaman
   - Atanmış kumanda tuşuyla veya Denetim Panelindeki **RAM** kutucuğundan her uygulamanın üzerinde açılır; pürüzsüz kart kapanış animasyonu, **Yukarı (DPAD UP)** tuşuyla tekil uygulama kapatma (`force-stop`), **Tümünü Kapat** butonu ve Güvenli ADB Modu bilgilendirmesi içerir.
 
 - **Çoklu Basış Kumanda Tuş Atayıcı, ScanCode Desteği & 3 Modlu Ses Tuşu Düzeltmesi**
-  - Direct-boot destekli Erişilebilirlik Servisi ile kumandadaki herhangi bir tuşa **Tek Basış (1x)**, **Çift Basış (2x)** ve **Üçlü Basış (3x)** için bağımsız görevler veya **Tuş Kodu Gönder** atayabilirsiniz.
+  - Kullanıcı kilidi açıldıktan sonra çalışan Erişilebilirlik Servisi ile kumandadaki tuşlara **Tek Basış (1x)**, **Çift Basış (2x)** ve **Üçlü Basış (3x)** için bağımsız görevler veya **Tuş Kodu Gönder** atayabilirsiniz. Keep Alive, etkin ama bağlanmamış servisi yeniden bağlayabilir.
   - **Donanım ScanCode Desteği & Bluetooth Kumanda Uyumluluğu**: Aynı Android keyCode değerini paylaşan farklı tuşları (ör. Philips TV'lerde `#602` keyCode gönderen *Kaynaklar* `scanCode 757` ve *Ayarlar* `scanCode 641` tuşlarını) birbirinden ayırır; oyun kolu (gamepad) tuşlarını ve klavye yön tuşu basılı tutma hareketlerini Bluetooth kumandaları engellemeden doğrudan geçirir.
-  - **Ana Ekran Tuşu Düzeltmesi & Gecikmesiz Açılış**: Direct-boot ve `USER_UNLOCKED` desteğiyle açılışta OEM başlatıcıların araya girmesini engelleyerek tvOS Launcher'ı anında ekrana getirir.
+  - **Ana Ekran Tuşu Düzeltmesi & Gecikmesiz Açılış**: Açılış ve kullanıcı kilidi açıldıktan sonra tvOS Launcher'ı OEM başlatıcıyı beklemeden ekrana getirir.
   - **Evrensel Ses Tuşu Basılı Tutma Düzeltmesi**: Standart, HY320 Projeksiyon ve Onn TV Box modlarıyla hem Güvenli Modda hem Kalıcı ADB Modunda çalışır.
 
 - **CleanYourTV (Beta) — Bilgisayar Gerektirmeyen Dahili Debloat Aracı & Kaldırma Yardımcısı (`Ayarlar → Gelişmiş`)**
