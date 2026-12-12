@@ -36,6 +36,7 @@ public final class ButtonMapper {
     public static final String TARGET_CONTROL_PANEL = "control_panel";
     public static final String TARGET_RECENT_APPS = "recent_apps";
     public static final String TARGET_INPUTS_OVERLAY = "inputs_overlay";
+    public static final String TARGET_SEARCH_OVERLAY = "search_overlay";
     public static final String TARGET_AMBIENT = "ambient";
     public static final String TARGET_LOCK_SCREEN = "lock_screen";
     public static final String TARGET_STANDBY = "standby";
@@ -83,15 +84,15 @@ public final class ButtonMapper {
 
     public static String sendKeyCodeName(Context c, int code) {
         switch (code) {
-            case KeyEvent.KEYCODE_VOLUME_MUTE: return I18n.s(c, "Mute / Unmute (164)", "Sesi Kapat / Aç (164)");
-            case KeyEvent.KEYCODE_VOLUME_UP: return I18n.s(c, "Volume Up (24)", "Sesini Aç (24)");
-            case KeyEvent.KEYCODE_VOLUME_DOWN: return I18n.s(c, "Volume Down (25)", "Sesini Kıs (25)");
-            case KeyEvent.KEYCODE_MEDIA_AUDIO_TRACK: return I18n.s(c, "Audio Track (222)", "Ses Parçası / Dil (222)");
-            case KeyEvent.KEYCODE_BACK: return I18n.s(c, "Back (4)", "Geri (4)");
-            case KeyEvent.KEYCODE_HOME: return I18n.s(c, "Home (3)", "Ana Ekran (3)");
-            case KeyEvent.KEYCODE_APP_SWITCH: return I18n.s(c, "App Switch / Recents (187)", "Son Uygulamalar (187)");
-            case KeyEvent.KEYCODE_NOTIFICATION: return I18n.s(c, "Notifications (83)", "Bildirimler (83)");
-            case KeyEvent.KEYCODE_SLEEP: return I18n.s(c, "Sleep / Standby (223)", "Uyku / Bekleme (223)");
+            case KeyEvent.KEYCODE_VOLUME_MUTE: return I18n.resourceString(c, R.string.text_mute_unmute_164);
+            case KeyEvent.KEYCODE_VOLUME_UP: return I18n.resourceString(c, R.string.text_volume_up_24);
+            case KeyEvent.KEYCODE_VOLUME_DOWN: return I18n.resourceString(c, R.string.text_volume_down_25);
+            case KeyEvent.KEYCODE_MEDIA_AUDIO_TRACK: return I18n.resourceString(c, R.string.text_audio_track_222);
+            case KeyEvent.KEYCODE_BACK: return I18n.resourceString(c, R.string.text_back_4);
+            case KeyEvent.KEYCODE_HOME: return I18n.resourceString(c, R.string.text_home_3);
+            case KeyEvent.KEYCODE_APP_SWITCH: return I18n.resourceString(c, R.string.text_app_switch_recents_187);
+            case KeyEvent.KEYCODE_NOTIFICATION: return I18n.resourceString(c, R.string.text_notifications_83);
+            case KeyEvent.KEYCODE_SLEEP: return I18n.resourceString(c, R.string.text_sleep_standby_223);
             default: return keyLabel(c, code) + " (" + code + ")";
         }
     }
@@ -165,14 +166,39 @@ public final class ButtonMapper {
     }
 
     public static String getVolumeHoldFixModeLabel(Context c) {
-        if (getVolumeHoldFixMode(c) == VOLUME_FIX_MODE_2) {
-            return I18n.s(c, "Mode 2 (HY320 / Projector)", "Mod 2 (HY320 / Projeksiyon)");
+        int m = getVolumeHoldFixMode(c);
+        if (m == VOLUME_FIX_MODE_2) {
+            return I18n.resourceString(c, R.string.text_mode_2_hy320_projector);
         }
-        return I18n.s(c, "Mode 1 (Standard · Default)", "Mod 1 (Standart · Varsayılan)");
+        if (m == VOLUME_FIX_MODE_3) {
+            return I18n.resourceString(c, R.string.bm_vol_fix_mode_3);
+        }
+        return I18n.resourceString(c, R.string.text_mode_1_standard_default);
+    }
+
+    public static int extractKeyCode(int keyId) {
+        return keyId > 0 ? (keyId & 0xFFFF) : keyId;
+    }
+
+    public static int extractScanCode(int keyId) {
+        return keyId > 0 ? ((keyId >>> 16) & 0xFFFF) : 0;
+    }
+
+    public static int makeKeyId(int keyCode, int scanCode) {
+        if (keyCode <= 0) return keyCode;
+        if (scanCode > 0 && scanCode <= 0x7FFF) {
+            return ((scanCode & 0x7FFF) << 16) | (keyCode & 0xFFFF);
+        }
+        return keyCode & 0xFFFF;
     }
 
     public static boolean isKeyCustomMapped(Context c, int keyCode) {
-        return hasAnyMapping(c, keyCode);
+        if (hasAnyMapping(c, keyCode)) return true;
+        int rawCode = extractKeyCode(keyCode);
+        for (int mapped : getMappedKeys(c)) {
+            if (extractKeyCode(mapped) == rawCode) return true;
+        }
+        return false;
     }
 
     private static final String KEY_HOME_FIX = "home_button_fix";
@@ -183,7 +209,7 @@ public final class ButtonMapper {
      * stock launcher even after another home app was chosen.
      */
     public static boolean isHomeFixEnabled(Context c) {
-        return c != null && prefs(c).getBoolean(KEY_HOME_FIX, false);
+        return c != null && prefs(c).getBoolean(KEY_HOME_FIX, true);
     }
 
     public static void setHomeFixEnabled(Context c, boolean enabled) {
@@ -197,6 +223,7 @@ public final class ButtonMapper {
         try {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
         } catch (Throwable ignored) { }
         try {
             Intent home = new Intent(c, MainActivity.class)
@@ -222,7 +249,8 @@ public final class ButtonMapper {
         return false;
     }
 
-    public static boolean isCapturableKey(int keyCode) {
+    public static boolean isCapturableKey(int keyId) {
+        int keyCode = extractKeyCode(keyId);
         switch (keyCode) {
             case KeyEvent.KEYCODE_UNKNOWN:
             case KeyEvent.KEYCODE_DPAD_UP:
@@ -379,9 +407,9 @@ public final class ButtonMapper {
 
     public static String tapTypeLabel(Context c, int tapCount) {
         switch (tapCount) {
-            case TAP_SINGLE: return I18n.s(c, "Single Tap (1x)", "Tek Basış (1x)");
-            case TAP_DOUBLE: return I18n.s(c, "Double Tap (2x)", "Çift Basış (2x)");
-            case TAP_TRIPLE: return I18n.s(c, "Triple Tap (3x)", "Üçlü Basış (3x)");
+            case TAP_SINGLE: return I18n.resourceString(c, R.string.text_single_tap_1x);
+            case TAP_DOUBLE: return I18n.resourceString(c, R.string.text_double_tap_2x);
+            case TAP_TRIPLE: return I18n.resourceString(c, R.string.text_triple_tap_3x);
             default: return tapCount + "x";
         }
     }
@@ -395,74 +423,106 @@ public final class ButtonMapper {
         if (!t1.isEmpty()) parts.add("1x: " + targetLabel(c, t1));
         if (!t2.isEmpty()) parts.add("2x: " + targetLabel(c, t2));
         if (!t3.isEmpty()) parts.add("3x: " + targetLabel(c, t3));
-        if (parts.isEmpty()) return I18n.s(c, "None", "Yok");
+        if (parts.isEmpty()) return I18n.resourceString(c, R.string.text_none);
         if (parts.size() == 1 && !t1.isEmpty() && t2.isEmpty() && t3.isEmpty()) {
             return "1x: " + targetLabel(c, t1);
         }
         return TextUtils.join("  ·  ", parts);
     }
 
-    public static String keyLabel(Context c, int keyCode) {
+    static String removedMappingMessage(Context c, String keyName) {
+        String label = String.valueOf(keyName);
+        if (label.isEmpty()) return I18n.resourceString(c, R.string.button_remap_removed_empty);
+        return I18n.resourceString(c, R.string.button_remap_removed, label);
+    }
+
+    public static String keyLabel(Context c, int keyId) {
+        int keyCode = extractKeyCode(keyId);
+        int scanCode = extractScanCode(keyId);
+        // Philips TV remote special buttons sharing keyCode 602 with distinct scanCodes
+        if (keyCode == 602) {
+            if (scanCode == 757) {
+                return I18n.resourceString(c, R.string.text_sources_input_602_scan_757);
+            }
+            if (scanCode == 641) {
+                return I18n.resourceString(c, R.string.text_settings_602_scan_641);
+            }
+        }
+        String base;
         switch (keyCode) {
-            case KeyEvent.KEYCODE_PROG_RED: return I18n.s(c, "Red Button", "Kırmızı Tuş");
-            case KeyEvent.KEYCODE_PROG_GREEN: return I18n.s(c, "Green Button", "Yeşil Tuş");
-            case KeyEvent.KEYCODE_PROG_YELLOW: return I18n.s(c, "Yellow Button", "Sarı Tuş");
-            case KeyEvent.KEYCODE_PROG_BLUE: return I18n.s(c, "Blue Button", "Mavi Tuş");
-            case KeyEvent.KEYCODE_MENU: return I18n.s(c, "Menu Button", "Menü Tuşu");
-            case KeyEvent.KEYCODE_GUIDE: return I18n.s(c, "Guide Button", "Rehber Tuşu");
-            case KeyEvent.KEYCODE_INFO: return I18n.s(c, "Info Button", "Bilgi Tuşu");
-            case KeyEvent.KEYCODE_CAPTIONS: return I18n.s(c, "Subtitles / CC", "Altyazı Tuşu");
-            case KeyEvent.KEYCODE_TV_INPUT: return I18n.s(c, "TV Input / Source", "Giriş / Kaynak Tuşu");
-            case KeyEvent.KEYCODE_CHANNEL_UP: return I18n.s(c, "Channel Up", "Kanal Yukarı");
-            case KeyEvent.KEYCODE_CHANNEL_DOWN: return I18n.s(c, "Channel Down", "Kanal Aşağı");
-            case KeyEvent.KEYCODE_BOOKMARK: return I18n.s(c, "Bookmark / Favorite", "Favori Tuşu");
-            case KeyEvent.KEYCODE_DVR: return "DVR";
-            case KeyEvent.KEYCODE_LAST_CHANNEL: return I18n.s(c, "Last Channel", "Son Kanal");
-            case KeyEvent.KEYCODE_SETTINGS: return I18n.s(c, "Settings Button", "Ayarlar Tuşu");
-            case KeyEvent.KEYCODE_SEARCH: return I18n.s(c, "Search Button", "Arama Tuşu");
-            case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: return I18n.s(c, "Play / Pause", "Oynat / Duraklat");
-            case KeyEvent.KEYCODE_MEDIA_PLAY: return I18n.s(c, "Play", "Oynat");
-            case KeyEvent.KEYCODE_MEDIA_PAUSE: return I18n.s(c, "Pause", "Duraklat");
-            case KeyEvent.KEYCODE_MEDIA_STOP: return I18n.s(c, "Stop", "Durdur");
-            case KeyEvent.KEYCODE_MEDIA_REWIND: return I18n.s(c, "Rewind", "Geri Sar");
-            case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD: return I18n.s(c, "Fast Forward", "İleri Sar");
-            case KeyEvent.KEYCODE_MEDIA_NEXT: return I18n.s(c, "Next Track", "Sonraki Parça");
-            case KeyEvent.KEYCODE_MEDIA_PREVIOUS: return I18n.s(c, "Previous Track", "Önceki Parça");
-            case KeyEvent.KEYCODE_MEDIA_RECORD: return I18n.s(c, "Record Button", "Kayıt Tuşu");
+            case KeyEvent.KEYCODE_PROG_RED: base = I18n.resourceString(c, R.string.text_red_button); break;
+            case KeyEvent.KEYCODE_PROG_GREEN: base = I18n.resourceString(c, R.string.text_green_button); break;
+            case KeyEvent.KEYCODE_PROG_YELLOW: base = I18n.resourceString(c, R.string.text_yellow_button); break;
+            case KeyEvent.KEYCODE_PROG_BLUE: base = I18n.resourceString(c, R.string.text_blue_button); break;
+            case KeyEvent.KEYCODE_MENU: base = I18n.resourceString(c, R.string.text_menu_button); break;
+            case KeyEvent.KEYCODE_GUIDE: base = I18n.resourceString(c, R.string.text_guide_button); break;
+            case KeyEvent.KEYCODE_INFO: base = I18n.resourceString(c, R.string.text_info_button); break;
+            case KeyEvent.KEYCODE_CAPTIONS: base = I18n.resourceString(c, R.string.text_subtitles_cc); break;
+            case KeyEvent.KEYCODE_TV_INPUT: base = I18n.resourceString(c, R.string.text_tv_input_source); break;
+            case KeyEvent.KEYCODE_CHANNEL_UP: base = I18n.resourceString(c, R.string.text_channel_up); break;
+            case KeyEvent.KEYCODE_CHANNEL_DOWN: base = I18n.resourceString(c, R.string.text_channel_down); break;
+            case KeyEvent.KEYCODE_BOOKMARK: base = I18n.resourceString(c, R.string.text_bookmark_favorite); break;
+            case KeyEvent.KEYCODE_DVR: base = "DVR"; break;
+            case KeyEvent.KEYCODE_LAST_CHANNEL: base = I18n.resourceString(c, R.string.text_last_channel); break;
+            case KeyEvent.KEYCODE_SETTINGS: base = I18n.resourceString(c, R.string.text_settings_button); break;
+            case KeyEvent.KEYCODE_SEARCH: base = I18n.resourceString(c, R.string.text_search_button); break;
+            case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: base = I18n.resourceString(c, R.string.text_play_pause); break;
+            case KeyEvent.KEYCODE_MEDIA_PLAY: base = I18n.resourceString(c, R.string.text_play); break;
+            case KeyEvent.KEYCODE_MEDIA_PAUSE: base = I18n.resourceString(c, R.string.text_pause); break;
+            case KeyEvent.KEYCODE_MEDIA_STOP: base = I18n.resourceString(c, R.string.text_stop); break;
+            case KeyEvent.KEYCODE_MEDIA_REWIND: base = I18n.resourceString(c, R.string.text_rewind); break;
+            case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD: base = I18n.resourceString(c, R.string.text_fast_forward); break;
+            case KeyEvent.KEYCODE_MEDIA_NEXT: base = I18n.resourceString(c, R.string.text_next_track); break;
+            case KeyEvent.KEYCODE_MEDIA_PREVIOUS: base = I18n.resourceString(c, R.string.text_previous_track); break;
+            case KeyEvent.KEYCODE_MEDIA_RECORD: base = I18n.resourceString(c, R.string.text_record_button); break;
             default: {
                 String raw = KeyEvent.keyCodeToString(keyCode);
                 if (raw != null && raw.startsWith("KEYCODE_")) {
                     raw = raw.substring(8).replace('_', ' ');
                 }
+                if (scanCode > 0) {
+                    return raw + " (#" + keyCode + " · Scan " + scanCode + ")";
+                }
                 return raw + " (#" + keyCode + ")";
             }
         }
+        if (scanCode > 0 && c != null) {
+            for (int mapped : getMappedKeys(c)) {
+                if (mapped != keyId && extractKeyCode(mapped) == keyCode) {
+                    return base + " (Scan " + scanCode + ")";
+                }
+            }
+        }
+        return base;
     }
 
     public static String targetLabel(Context c, String target) {
-        if (target == null || target.isEmpty()) return I18n.s(c, "None", "Yok");
+        if (target == null || target.isEmpty()) return I18n.resourceString(c, R.string.text_none);
         if (TARGET_CONTROL_PANEL.equals(target)) {
-            return I18n.s(c, "Control Panel", "Denetim Paneli");
+            return I18n.resourceString(c, R.string.text_control_panel);
         }
         if (TARGET_RECENT_APPS.equals(target)) {
-            return I18n.s(c, "Recent Apps Switcher", "Son Uygulamalar");
+            return I18n.resourceString(c, R.string.text_recent_apps_switcher);
         }
         if (TARGET_INPUTS_OVERLAY.equals(target)) {
-            return I18n.t(c, "bm_inputs_overlay");
+            return I18n.resourceString(c, R.string.text_bm_inputs_overlay);
+        }
+        if (TARGET_SEARCH_OVERLAY.equals(target)) {
+            return I18n.resourceString(c, R.string.bm_search_overlay);
         }
         if (TARGET_AMBIENT.equals(target) || TARGET_STANDBY.equals(target)) {
-            return I18n.s(c, "Ambient Mode / StandBy", "Ortam Modu / StandBy");
+            return I18n.resourceString(c, R.string.text_ambient_mode_standby);
         }
         if (TARGET_LOCK_SCREEN.equals(target)) {
-            return I18n.s(c, "Lock Screen", "Kilit Ekranı");
+            return I18n.resourceString(c, R.string.text_lock_screen);
         }
         if (TARGET_POWER_OFF.equals(target)) {
-            return I18n.s(c, "Power Off (Screen Off)", "Kapat (Ekranı Kapat)");
+            return I18n.resourceString(c, R.string.text_power_off_screen_off);
         }
         if (target.startsWith(TARGET_KEYCODE_PREFIX)) {
             try {
                 int kc = Integer.parseInt(target.substring(TARGET_KEYCODE_PREFIX.length()).trim());
-                return I18n.s(c, "Key: ", "Tuş: ") + sendKeyCodeName(c, kc);
+                return I18n.resourceString(c, R.string.text_key) + sendKeyCodeName(c, kc);
             } catch (Exception ignored) {
                 return target;
             }
@@ -524,7 +584,11 @@ public final class ButtonMapper {
             return false;
         }
 
-        // Never intercept or lock core navigation, selection, back, or volume keys under any scenario.
+        // Never intercept standard gamepad controller buttons (A/B/X/Y/L1/R1/L2/R2/Start/Select/Thumb/Mode).
+        // Do NOT filter by SOURCE_GAMEPAD/SOURCE_JOYSTICK because many Bluetooth TV remotes advertise those flags.
+        if (code >= KeyEvent.KEYCODE_BUTTON_A && code <= KeyEvent.KEYCODE_BUTTON_MODE) {
+            return false;
+        }
         switch (code) {
             case KeyEvent.KEYCODE_DPAD_UP:
             case KeyEvent.KEYCODE_DPAD_DOWN:
@@ -553,6 +617,9 @@ public final class ButtonMapper {
             return false;
         }
 
+        final int scanCode = ev.getScanCode();
+        final int compositeKeyId = makeKeyId(code, scanCode);
+
         KeyCaptureListener cap = captureListener;
         if (cap != null) {
             AlertDialog activeDlg = captureDialogRef != null ? captureDialogRef.get() : null;
@@ -562,7 +629,7 @@ public final class ButtonMapper {
             } else {
                 if (isCapturableKey(code)) {
                     if (action == KeyEvent.ACTION_DOWN && ev.getRepeatCount() == 0) {
-                        MAIN.post(() -> cap.onKeyCaptured(code));
+                        MAIN.post(() -> cap.onKeyCaptured(compositeKeyId));
                     }
                     return true;
                 }
@@ -570,9 +637,11 @@ public final class ButtonMapper {
             }
         }
 
-        String t1 = getTarget(c, code, TAP_SINGLE);
-        String t2 = getTarget(c, code, TAP_DOUBLE);
-        String t3 = getTarget(c, code, TAP_TRIPLE);
+        // Resolve scanCode+keyCode mapping first; fall back to keyCode-only mapping for legacy saved mappings
+        final int activeKeyId = hasAnyMapping(c, compositeKeyId) ? compositeKeyId : code;
+        String t1 = getTarget(c, activeKeyId, TAP_SINGLE);
+        String t2 = getTarget(c, activeKeyId, TAP_DOUBLE);
+        String t3 = getTarget(c, activeKeyId, TAP_TRIPLE);
         if (t1.isEmpty() && t2.isEmpty() && t3.isEmpty()) {
             return false;
         }
@@ -581,32 +650,32 @@ public final class ButtonMapper {
             final Context appCtx = c.getApplicationContext();
             int maxTap = !t3.isEmpty() ? TAP_TRIPLE : (!t2.isEmpty() ? TAP_DOUBLE : TAP_SINGLE);
 
-            Runnable existing = pendingTapRunnables.remove(code);
+            Runnable existing = pendingTapRunnables.remove(activeKeyId);
             if (existing != null) {
                 MAIN.removeCallbacks(existing);
             }
 
-            int prevCount = pendingTapCounts.containsKey(code) ? pendingTapCounts.get(code) : 0;
+            int prevCount = pendingTapCounts.containsKey(activeKeyId) ? pendingTapCounts.get(activeKeyId) : 0;
             final int newCount = prevCount + 1;
 
             if (newCount >= maxTap) {
-                pendingTapCounts.remove(code);
-                final String targetToRun = getTargetForTapOrFallback(c, code, newCount);
+                pendingTapCounts.remove(activeKeyId);
+                final String targetToRun = getTargetForTapOrFallback(c, activeKeyId, newCount);
                 if (!targetToRun.isEmpty()) {
                     MAIN.post(() -> executeTarget(appCtx, targetToRun));
                 }
             } else {
-                pendingTapCounts.put(code, newCount);
+                pendingTapCounts.put(activeKeyId, newCount);
                 Runnable dispatch = () -> {
-                    pendingTapRunnables.remove(code);
-                    Integer finalCountObj = pendingTapCounts.remove(code);
+                    pendingTapRunnables.remove(activeKeyId);
+                    Integer finalCountObj = pendingTapCounts.remove(activeKeyId);
                     int finalCount = finalCountObj != null ? finalCountObj : newCount;
-                    String targetToRun = getTargetForTapOrFallback(appCtx, code, finalCount);
+                    String targetToRun = getTargetForTapOrFallback(appCtx, activeKeyId, finalCount);
                     if (!targetToRun.isEmpty()) {
                         executeTarget(appCtx, targetToRun);
                     }
                 };
-                pendingTapRunnables.put(code, dispatch);
+                pendingTapRunnables.put(activeKeyId, dispatch);
                 MAIN.postDelayed(dispatch, MULTI_TAP_WINDOW_MS);
             }
         }
@@ -637,24 +706,32 @@ public final class ButtonMapper {
         }
         if (TARGET_INPUTS_OVERLAY.equals(target)) {
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             ControlPanelOverlay.toggleInputsOverlay(c);
+            return;
+        }
+        if (TARGET_SEARCH_OVERLAY.equals(target)) {
+            ControlPanelOverlay.toggleSearchOverlay(c);
             return;
         }
         if (TARGET_AMBIENT.equals(target) || TARGET_STANDBY.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             ControlPanelOverlay.startAmbientMode(c);
             return;
         }
         if (TARGET_LOCK_SCREEN.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             MainActivity.triggerLockScreen(c);
             return;
         }
         if (TARGET_POWER_OFF.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             SleepReceiver.sleepNow(c);
             return;
         }
@@ -668,6 +745,7 @@ public final class ButtonMapper {
         if (target.startsWith(TARGET_APP_PREFIX)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            SearchOverlayActivity.dismissActive();
             String pkg = target.substring(TARGET_APP_PREFIX.length());
             RecentAppsOverlay.recordAppUsed(c, pkg);
             PackageManager pm = c.getPackageManager();
@@ -706,11 +784,9 @@ public final class ButtonMapper {
             }
         });
 
-        AlertDialog dlg = themedDialog(a, I18n.s(a, "Add new button to remap", "Yeniden eşlemek için yeni düğme ekle"))
-                .setMessage(I18n.s(a,
-                        "Press the button on your remote that you want to remap…\n\n(D-pad navigation, OK and Back are kept for normal navigation.)",
-                        "Yeniden eşlemek istediğiniz kumanda düğmesine basın…\n\n(Yön tuşları, OK ve Geri tuşu normal gezinme için korunur.)"))
-                .setNegativeButton(I18n.s(a, "Cancel", "İptal"), (d, w) -> captureListener = null)
+        AlertDialog dlg = themedDialog(a, I18n.resourceString(a, R.string.text_add_new_button_to_remap_e322f7))
+                .setMessage(I18n.resourceString(a, R.string.text_press_the_button_on_your_remote_that_you))
+                .setNegativeButton(I18n.resourceString(a, R.string.text_cancel), (d, w) -> captureListener = null)
                 .setOnCancelListener(d -> captureListener = null)
                 .setOnDismissListener(d -> {
                     captureListener = null;
@@ -729,12 +805,13 @@ public final class ButtonMapper {
             }
             if (isCapturableKey(keyCode)) {
                 if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    int capturedKeyId = makeKeyId(keyCode, event.getScanCode());
                     captureListener = null;
                     d.dismiss();
                     if (a instanceof SettingsActivity) {
-                        ((SettingsActivity) a).openButtonKeySubMenu(keyCode);
+                        ((SettingsActivity) a).openButtonKeySubMenu(capturedKeyId);
                     } else {
-                        showConfigureKeyDialog(a, keyCode, onChanged);
+                        showConfigureKeyDialog(a, capturedKeyId, onChanged);
                     }
                 }
                 return true;
@@ -756,9 +833,9 @@ public final class ButtonMapper {
         items.add(tapTypeLabel(a, TAP_SINGLE) + ":  " + targetLabel(a, t1));
         items.add(tapTypeLabel(a, TAP_DOUBLE) + ":  " + targetLabel(a, t2));
         items.add(tapTypeLabel(a, TAP_TRIPLE) + ":  " + targetLabel(a, t3));
-        items.add("✓  " + I18n.s(a, "Done", "Tamam"));
+        items.add("✓  " + I18n.resourceString(a, R.string.text_done));
         if (hasAny) {
-            items.add("🗑  " + I18n.s(a, "Remove button remap", "Düğme eşlemesini kaldır"));
+            items.add("🗑  " + I18n.resourceString(a, R.string.text_remove_button_remap));
         }
 
         themedDialog(a, keyName)
@@ -775,11 +852,11 @@ public final class ButtonMapper {
                         removeMapping(a, keyCode);
                         if (onChanged != null) onChanged.run();
                         Toast.makeText(a,
-                                I18n.s(a, "Removed remap for " + keyName + ".", keyName + " eşlemesi kaldırıldı."),
+                                removedMappingMessage(a, keyName),
                                 Toast.LENGTH_SHORT).show();
                     }
                 })
-                .setNegativeButton(I18n.s(a, "Close", "Kapat"), (d, w) -> {
+                .setNegativeButton(I18n.resourceString(a, R.string.text_close), (d, w) -> {
                     if (onChanged != null) onChanged.run();
                 })
                 .show();
@@ -795,32 +872,36 @@ public final class ButtonMapper {
         List<String> targets = new ArrayList<>();
 
         // 1. Control Panel (Overlay)
-        labels.add("🎛  " + I18n.s(a, "Control Panel (Overlay)", "Denetim Paneli (Ekran Üstü)"));
+        labels.add("🎛  " + I18n.resourceString(a, R.string.text_control_panel_overlay));
         targets.add(TARGET_CONTROL_PANEL);
 
         // 2. Recent Apps Switcher (Overlay)
-        labels.add("🗂  " + I18n.s(a, "Recent Apps Switcher (Overlay)", "Son Uygulamalar Değiştiricisi (Ekran Üstü)"));
+        labels.add("🗂  " + I18n.resourceString(a, R.string.text_recent_apps_switcher_overlay));
         targets.add(TARGET_RECENT_APPS);
 
         // 2b. Inputs Panel (Overlay)
-        labels.add("📺  " + I18n.t(a, "bm_inputs_overlay"));
+        labels.add("📺  " + I18n.resourceString(a, R.string.text_bm_inputs_overlay));
         targets.add(TARGET_INPUTS_OVERLAY);
 
+        // 2c. Search (Overlay)
+        labels.add("🔍  " + I18n.resourceString(a, R.string.bm_search_overlay));
+        targets.add(TARGET_SEARCH_OVERLAY);
+
         // 3. Ambient Mode / StandBy
-        labels.add("🌙  " + I18n.s(a, "Ambient Mode / StandBy", "Ortam Modu / StandBy"));
+        labels.add("🌙  " + I18n.resourceString(a, R.string.text_ambient_mode_standby));
         targets.add(TARGET_AMBIENT);
 
         // 4. Power Off (Screen Off)
-        labels.add("⏻  " + I18n.s(a, "Power Off (Screen Off)", "Kapat (Ekranı Kapat)"));
+        labels.add("⏻  " + I18n.resourceString(a, R.string.text_power_off_screen_off));
         targets.add(TARGET_POWER_OFF);
 
         // 5. Send Key Code (Media, Mute, Input, Subtitles, Custom KeyCode...)
-        labels.add("⌨  " + I18n.s(a, "Send Key Code…", "Tuş Kodu Gönder…"));
+        labels.add("⌨  " + I18n.resourceString(a, R.string.text_send_key_code_566257));
         targets.add(TARGET_PICK_KEYCODE);
 
         // 6. Clear / None option if already set
         if (!current.isEmpty()) {
-            labels.add("🚫  " + I18n.s(a, "None (Clear action)", "Yok (Eylemi temizle)"));
+            labels.add("🚫  " + I18n.resourceString(a, R.string.text_none_clear_action));
             targets.add("");
         }
 
@@ -861,21 +942,21 @@ public final class ButtonMapper {
                     // Re-open the key's 1x/2x/3x tap dialog so user can easily configure double/triple tap too
                     showConfigureKeyDialog(a, keyCode, onChanged);
                 })
-                .setNegativeButton(I18n.s(a, "Back", "Geri"), (d, w) -> showConfigureKeyDialog(a, keyCode, onChanged))
+                .setNegativeButton(I18n.resourceString(a, R.string.text_back), (d, w) -> showConfigureKeyDialog(a, keyCode, onChanged))
                 .show();
     }
 
     public static void showSendKeyCodePickerDialog(Activity a, int keyCode, int tapCount, Runnable onDone) {
         List<String> items = new ArrayList<>();
         List<Integer> codes = new ArrayList<>();
-        items.add("🔢  " + I18n.s(a, "Custom Key Code (Enter Number…)", "Özel Tuş Kodu (Sayı Girin…)"));
+        items.add("🔢  " + I18n.resourceString(a, R.string.text_custom_key_code_enter_number));
         codes.add(-1);
         for (int[] row : COMMON_SEND_KEYCODES) {
             int kc = row[0];
             items.add(sendKeyCodeName(a, kc));
             codes.add(kc);
         }
-        themedDialog(a, I18n.s(a, "Send Key Code", "Tuş Kodu Gönder"))
+        themedDialog(a, I18n.resourceString(a, R.string.text_send_key_code_fb16e1))
                 .setItems(items.toArray(new String[0]), (d, which) -> {
                     int picked = codes.get(which);
                     if (picked == -1) {
@@ -885,7 +966,7 @@ public final class ButtonMapper {
                         if (onDone != null) onDone.run();
                     }
                 })
-                .setNegativeButton(I18n.s(a, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(a, R.string.text_cancel), null)
                 .show();
     }
 
@@ -893,14 +974,14 @@ public final class ButtonMapper {
         android.widget.EditText in = new android.widget.EditText(a);
         in.setSingleLine(true);
         in.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        in.setHint(I18n.s(a, "e.g. 85 (Play/Pause), 164 (Mute), 178 (TV Input)", "örn. 85 (Oynat/Duraklat), 164 (Sessiz), 178 (TV Girişi)"));
+        in.setHint(I18n.resourceString(a, R.string.text_e_g_85_play_pause_164_mute_178_tv_input));
         android.widget.FrameLayout box = new android.widget.FrameLayout(a);
         int pad = Math.round(16 * Ui.unit(a));
-        box.setPadding(pad, pad / 2, pad, 0);
+        box.setPaddingRelative(pad, pad / 2, pad, 0);
         box.addView(in);
-        AlertDialog dlg = themedDialog(a, I18n.s(a, "Enter Android Key Code", "Android Tuş Kodunu Girin"))
+        AlertDialog dlg = themedDialog(a, I18n.resourceString(a, R.string.text_enter_android_key_code))
                 .setView(box)
-                .setPositiveButton(I18n.s(a, "Save", "Kaydet"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(a, R.string.text_save), (d, w) -> {
                     try {
                         int customKc = Integer.parseInt(in.getText().toString().trim());
                         if (customKc > 0) {
@@ -909,7 +990,7 @@ public final class ButtonMapper {
                         }
                     } catch (Exception ignored) { }
                 })
-                .setNegativeButton(I18n.s(a, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(a, R.string.text_cancel), null)
                 .show();
         Ui.setupDialogEditText(in, dlg);
         in.requestFocus();
@@ -1023,10 +1104,7 @@ public final class ButtonMapper {
                         } else if (keyCode == KeyEvent.KEYCODE_TV_INPUT) {
                             ControlPanelOverlay.openInputs(appCtx, null);
                         } else if (keyCode == KeyEvent.KEYCODE_SEARCH) {
-                            Intent s = new Intent(appCtx, MainActivity.class)
-                                    .putExtra("panel", "search")
-                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                            appCtx.startActivity(s);
+                            ControlPanelOverlay.showSearchOverlay(appCtx);
                         }
                     } catch (Throwable ignored) { }
                 });

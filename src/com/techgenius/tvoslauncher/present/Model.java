@@ -1,5 +1,11 @@
 package com.techgenius.tvoslauncher.present;
 
+import android.content.Context;
+import android.content.res.Configuration;
+
+import com.techgenius.tvoslauncher.I18n;
+import com.techgenius.tvoslauncher.R;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -208,36 +214,52 @@ public final class Model {
 
     // ------------------------------------------------------------------ rules
 
-    static List<String> validate(String name, List<Slide> slides) {
+    /**
+     * Playlist rules. Web messages use the launcher's language; internal errors remain English.
+     */
+    static List<String> validate(Context c, boolean localized, String name, List<Slide> slides) {
+        if (!localized) {
+            Configuration configuration = new Configuration(c.getResources().getConfiguration());
+            configuration.setLocale(Locale.US);
+            c = c.createConfigurationContext(configuration);
+        }
         List<String> errors = new ArrayList<>();
         String trimmed = name == null ? "" : name.trim();
-        if (trimmed.isEmpty()) errors.add("Playlist name is required");
-        if (trimmed.length() > 80) errors.add("Playlist name must be 80 characters or less");
+        if (trimmed.isEmpty()) errors.add(message(c, localized, R.string.presentation_name_required));
+        if (trimmed.length() > 80) errors.add(message(c, localized, R.string.presentation_name_too_long));
         Set<String> ids = new HashSet<>();
         for (int i = 0; i < slides.size(); i++) {
             Slide s = slides.get(i);
-            String label = "Slide " + (i + 1);
-            if (!ids.add(s.id)) errors.add(label + " has a duplicate id");
+            int n = i + 1;
+            if (!ids.add(s.id)) errors.add(fmt(c, localized, R.string.presentation_duplicate_id, n));
             if (!VIDEO.equals(s.type) && (s.durationSec < 1 || s.durationSec > 86_400)) {
-                errors.add(label + " duration must be between 1 second and 24 hours");
+                errors.add(fmt(c, localized, R.string.presentation_invalid_duration, n));
             }
-            if (s.order < 0) errors.add(label + " order must not be negative");
+            if (s.order < 0) errors.add(fmt(c, localized, R.string.presentation_negative_order, n));
             if (IMAGE.equals(s.type) || VIDEO.equals(s.type)) {
-                if (s.mediaId == null || s.mediaId.trim().isEmpty()) errors.add(label + " requires a media item");
+                if (s.mediaId == null || s.mediaId.trim().isEmpty()) errors.add(fmt(c, localized, R.string.presentation_media_required, n));
             } else {
                 String url = s.url == null ? "" : s.url;
                 if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                    errors.add(label + " webpage URL must start with http:// or https://");
+                    errors.add(fmt(c, localized, R.string.presentation_invalid_url, n));
                 }
                 if (s.webpageScrollSpeedPxPerSec < 5 || s.webpageScrollSpeedPxPerSec > 1000) {
-                    errors.add(label + " webpage scroll speed must be between 5 and 1000 pixels per second");
+                    errors.add(fmt(c, localized, R.string.presentation_invalid_scroll_speed, n));
                 }
                 if (s.webpageScrollPauseSec < 0 || s.webpageScrollPauseSec > 300) {
-                    errors.add(label + " webpage wait time must be between 0 and 300 seconds");
+                    errors.add(fmt(c, localized, R.string.presentation_invalid_wait, n));
                 }
             }
         }
         return errors;
+    }
+
+    private static String message(Context c, boolean localized, int resourceId) {
+        return localized ? I18n.resourceString(c, resourceId) : c.getString(resourceId);
+    }
+
+    private static String fmt(Context c, boolean localized, int resourceId, int n) {
+        return String.format(Locale.US, message(c, localized, resourceId), n);
     }
 
     static List<Slide> normalized(List<Slide> slides) {

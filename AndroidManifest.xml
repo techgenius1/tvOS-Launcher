@@ -17,6 +17,8 @@
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <!-- Search dictation: asked on screen the first time the mic is used. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Calendar widget: optional Google / device calendar sync. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
     <!-- Normal-level & TV listings permissions: lets us read apps' published Watch Next & Preview rows. -->
     <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA" />
     <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
@@ -32,6 +34,8 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER" />
     <uses-permission android:name="android.permission.DUMP" />
+    <!-- Optional fallback for ADB WiFi always-on-top pairing overlay when Accessibility isn't enabled yet. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <queries>
         <intent>
@@ -57,6 +61,7 @@
     </queries>
 
     <application
+        android:supportsRtl="true"
         android:label="tvOS Launcher"
         android:icon="@drawable/ic_launcher"
         android:banner="@drawable/banner"
@@ -88,7 +93,16 @@
         </activity>
 
         <receiver android:name=".SleepReceiver" android:exported="false" />
-        <receiver android:name=".AppUpdater$InstallStatusReceiver" android:exported="false" />
+        <receiver android:name=".AppUpdater$InstallStatusReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name=".UpdateFileProvider"
+            android:authorities="com.techgenius.tvoslauncher.updateprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <service
             android:name=".PowerService"
             android:exported="true"
@@ -130,11 +144,31 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
                 <action android:name="android.intent.action.USER_PRESENT" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
 
+        <!-- Now in Cinemas: full-screen trailer player (platform VideoView). -->
+        <activity
+            android:name=".TrailerActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
+        <!-- Search overlay: floats transparently over any running app when opened from Quick Settings or Button Mapper. -->
+        <activity
+            android:name=".SearchOverlayActivity"
+            android:exported="true"
+            android:taskAffinity=""
+            android:launchMode="singleInstance"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustNothing"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
         <activity
             android:name=".SetupActivity"
             android:exported="true"
@@ -146,6 +180,7 @@
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:excludeFromRecents="true"
             android:screenOrientation="landscape"
             android:windowSoftInputMode="adjustNothing"

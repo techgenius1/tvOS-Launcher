@@ -1,0 +1,1687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_dash_now_in_cinemas">İndi kinoteatrlarda</string>
+    <string name="cinema_loading">Filmlər yüklənir…</string>
+    <string name="cinema_unavailable">Film tapılmadı</string>
+    <string name="cinema_unavailable_detail">Bu ölkə üçün kino seansları mövcud deyil.</string>
+    <string name="cinema_failed_detail">Kino seanslarını yükləmək mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="cinema_trailer">Treyler</string>
+    <string name="cinema_trailer_error">Treyleri oynatmaq mümkün olmadı.</string>
+    <string name="text_12_hour" formatted="false">"12 saat"</string>
+    <string name="text_24_hour" formatted="false">"24 saat"</string>
+    <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Böyük şüşə saat, növbə ilə dəyişən səhnələr"</string>
+    <string name="text_about" formatted="false">"Haqqında"</string>
+    <string name="text_active_60b543" formatted="false">"Aktiv"</string>
+    <string name="text_add" formatted="false">"Əlavə et"</string>
+    <string name="text_add_custom_subreddit" formatted="false">"Xüsusi subreddit əlavə et…"</string>
+    <string name="text_add_new_wallpaper" formatted="false">"Yeni divar kağızı əlavə et…"</string>
+    <string name="text_advanced_e7d42a" formatted="false">"Təkmil"</string>
+    <string name="text_align_center" formatted="false">"Mərkəz"</string>
+    <string name="text_align_dynamic" formatted="false">"Dinamik"</string>
+    <string name="text_align_left" formatted="false">"Sol"</string>
+    <string name="text_align_right" formatted="false">"Sağ"</string>
+    <string name="text_always_on" formatted="false">"Həmişə aktiv"</string>
+    <string name="text_ambient_mode" formatted="false">"Mühit Rejimi"</string>
+    <string name="text_appearance_and_scenes" formatted="false">"Görünüş və səhnələr"</string>
+    <string name="text_applications" formatted="false">"Tətbiqlər"</string>
+    <string name="text_apps_825c0a" formatted="false">"Tətbiqlər"</string>
+    <string name="text_apps_using_nuvio" formatted="false">"Nuvio istifadə edən tətbiqlər"</string>
+    <string name="text_audio" formatted="false">"Səs"</string>
+    <string name="text_auto_change_interval" formatted="false">"Avtomatik dəyişmə müddəti"</string>
+    <string name="text_automatic_updates" formatted="false">"Avtomatik yeniləmələr"</string>
+    <string name="text_back" formatted="false">"Geri"</string>
+    <string name="text_big_clock_night_scene_style" formatted="false">"Böyük Saat (Gecə Səhnəsi üslubu)"</string>
+    <string name="text_bm_inputs_overlay" formatted="false">"TV Girişləri Paneli (Ekran Üstü)"</string>
+    <string name="text_button_mapper_7fa6e3" formatted="false">"Düymə Təyinatçısı"</string>
+    <string name="text_button_mapper_bed8af" formatted="false">"Düymə təyinatçısı"</string>
+    <string name="text_caffeine_desc" formatted="false">"Caffeine Android-in boşda qalma (idle) rejimini rədd edir və Android TV-nin avtomatik Mühit Rejiminin açılmasının qarşısını alaraq TV-ni oyaq saxlayır və yuxu rejiminə keçməsinə mane olur."</string>
+    <string name="text_caffeine_title" formatted="false">"Caffeine (Yuxu və Mühit Rejimini Əngəllə)"</string>
+    <string name="text_cancel" formatted="false">"Ləğv et"</string>
+    <string name="text_center" formatted="false">"Mərkəz"</string>
+    <string name="text_change_name_of_input" formatted="false">"Girişin adını dəyiş"</string>
+    <string name="text_check_for_updates" formatted="false">"Yeniləmələri yoxla"</string>
+    <string name="text_classic" formatted="false">"Klassik"</string>
+    <string name="text_classic_clock_weather" formatted="false">"KLASSİK SAAT VƏ HAVA PROQNOZU"</string>
+    <string name="text_clear_aeec76" formatted="false">"Açıq"</string>
+    <string name="text_clock_alignment" formatted="false">"Saat düzləndirilməsi"</string>
+    <string name="text_clock" formatted="false">"Saat"</string>
+    <string name="text_clock_font" formatted="false">"Saat şrifti"</string>
+    <string name="text_connected" formatted="false">"Qoşulub"</string>
+    <string name="text_continue" formatted="false">"Davam et"</string>
+    <string name="text_continue_watching" formatted="false">"İzləməyə Davam Et"</string>
+    <string name="text_control_panel" formatted="false">"İdarəetmə Paneli"</string>
+    <string name="text_control_panel_overlay" formatted="false">"İdarəetmə Paneli (Ekran Üstü)"</string>
+    <string name="text_cp_bg_blurry" formatted="false">"Bulanıq (Cari məzmun bulanıqlığı)"</string>
+    <string name="text_cp_bg_mode" formatted="false">"İdarəetmə Paneli fonu"</string>
+    <string name="text_cp_bg_transparent" formatted="false">"Şəffaf"</string>
+    <string name="text_current_version" formatted="false">"Cari versiya"</string>
+    <string name="text_custom" formatted="false">"Xüsusi"</string>
+    <string name="text_custom_label" formatted="false">"Xüsusi ad"</string>
+    <string name="text_custom_wallpaper_208136" formatted="false">"XÜSUSİ DİVAR KAĞIZI"</string>
+    <string name="text_custom_wallpaper_clock_alignment" formatted="false">"Xüsusi divar kağızı saat düzləndirilməsi"</string>
+    <string name="text_custom_wallpaper_mode_f2890b" formatted="false">"Xüsusi divar kağızı rejimi"</string>
+    <string name="text_custom_wallpaper_settings" formatted="false">"Xüsusi divar kağızı tənzimləmələri…"</string>
+    <string name="text_dash_football" formatted="false">"Futbol Oyunları"</string>
+    <string name="text_dash_latest_releases" formatted="false">"Çox İzlənənlər"</string>
+    <string name="text_dash_news" formatted="false">"Canlı Xəbərlər"</string>
+    <string name="text_dash_prayer_times" formatted="false">"Namaz Vaxtları"</string>
+    <string name="text_dash_top_media" formatted="false">"Ən Yaxşı Film və Seriallar"</string>
+    <string name="text_default" formatted="false">"Varsayılan"</string>
+    <string name="text_default_wallpaper_clock_alignment" formatted="false">"Varsayılan divar kağızı saat düzləndirilməsi"</string>
+    <string name="text_disable" formatted="false">"Deaktiv et"</string>
+    <string name="text_do_not_disturb" formatted="false">"Narahat Etməyin"</string>
+    <string name="text_dock_rows" formatted="false">"Dock sətirləri"</string>
+    <string name="text_dock_size" formatted="false">"Dock ölçüsü"</string>
+    <string name="text_download_cleanyourtv" formatted="false">"CleanYourTV yüklə"</string>
+    <string name="text_each_scene_stays" formatted="false">"Hər səhnənin müddəti"</string>
+    <string name="text_enable_home_dashboard" formatted="false">"Ana Ekran Panelini Aktivləşdir"</string>
+    <string name="text_football_fav_teams" formatted="false">"Sevimli Komandalar"</string>
+    <string name="text_football_loading" formatted="false">"Oyunlar yüklənir…"</string>
+    <string name="text_football_no_matches" formatted="false">"Hazırda planlaşdırılmış oyun yoxdur"</string>
+    <string name="text_github_release_latest_version" formatted="false">"GitHub son versiyası"</string>
+    <string name="text_good_afternoon" formatted="false">"Hər vaxtınız xeyir"</string>
+    <string name="text_good_evening" formatted="false">"Axşamınız xeyir"</string>
+    <string name="text_good_morning" formatted="false">"Sabahınız xeyir"</string>
+    <string name="text_good_night" formatted="false">"Gecəniz xeyrə qalsın"</string>
+    <string name="text_hide_input" formatted="false">"Girişi gizlət"</string>
+    <string name="text_home_screen_widget_settings" formatted="false">"Ana ekran vidcet tənzimləmələri"</string>
+    <string name="text_home_screen_widgets" formatted="false">"ANA EKRAN VİDCETLƏRİ"</string>
+    <string name="text_home_settings_2f49b8" formatted="false">"Ana ekran tənzimləmələri"</string>
+    <string name="text_home_settings_c5e57e" formatted="false">"Ana Ekran Tənzimləmələri"</string>
+    <string name="text_inputs" formatted="false">"Girişlər"</string>
+    <string name="text_language" formatted="false">"Dil"</string>
+    <string name="text_left" formatted="false">"Sol"</string>
+    <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Eyni Nuvio hesabı ilə daxil olan Nuvio versiyalarını (Nuvio Native Legacy kimi) əlaqələndirin. Onda onların dock plitəsi Nuvio-nun İzləməyə davam et siyahısını göstərəcək, Axtarış isə başlıqları onlarda açacaq."</string>
+    <string name="text_live_cricket_scores" formatted="false">"Canlı Kriket Xalları"</string>
+    <string name="text_location_eeea97" formatted="false">"Məkan"</string>
+    <string name="text_lock_screen" formatted="false">"Kilid Ekranı"</string>
+    <string name="text_look" formatted="false">"GÖRÜNÜŞ"</string>
+    <string name="text_memory" formatted="false">"Yaddaş"</string>
+    <string name="text_min_left" formatted="false">" min"</string>
+    <string name="text_minutes" formatted="false">" dəqiqə"</string>
+    <string name="text_next_9f81b4" formatted="false">"Növbəti"</string>
+    <string name="text_next_wallpaper_f38b4f" formatted="false">"Növbəti Divar Kağızı"</string>
+    <string name="text_night_scenes_6b95bc" formatted="false">"Gecə səhnələri"</string>
+    <string name="text_night_scenes_clock" formatted="false">"GECƏ SƏHNƏLƏRİ SAATI"</string>
+    <string name="text_not_connected_85d0dd" formatted="false">"Qoşulmayıb"</string>
+    <string name="text_not_installed" formatted="false">"Quraşdırılmayıb"</string>
+    <string name="status_off" formatted="false">"Bağlı"</string>
+    <string name="text_official_app" formatted="false">"Rəsmi tətbiq"</string>
+    <string name="status_on" formatted="false">"Açıq"</string>
+    <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"Tək şəkil və tətbiq afişaları şəbəkəsi"</string>
+    <string name="text_other_apps_5ccac2" formatted="false">"Digər tətbiqlər"</string>
+    <string name="text_people_3a2eb8" formatted="false">"Profillər"</string>
+    <string name="text_power_off" formatted="false">"Söndür"</string>
+    <string name="text_prayer_asr" formatted="false">"Əsr"</string>
+    <string name="text_prayer_dhuhr" formatted="false">"Zöhr"</string>
+    <string name="text_prayer_fajr" formatted="false">"Sübh"</string>
+    <string name="text_prayer_isha" formatted="false">"İşa"</string>
+    <string name="text_prayer_maghrib" formatted="false">"Məğrib"</string>
+    <string name="text_prayer_method_label" formatted="false">"Hesablama Metodu"</string>
+    <string name="text_prayer_remaining" formatted="false">"qaldı"</string>
+    <string name="text_prayer_sunrise" formatted="false">"Günəş"</string>
+    <string name="text_recent_apps_switcher_overlay" formatted="false">"Son Tətbiqlər (Ekran Üstü)"</string>
+    <string name="text_reddit_wallpapers" formatted="false">"Reddit Divar Kağızları"</string>
+    <string name="text_refresh" formatted="false">"Yenilə"</string>
+    <string name="text_releases_country_auto" formatted="false">"Avtomatik (İnterfeys dili ilə eyniləşdir)"</string>
+    <string name="text_releases_country_setting" formatted="false">"Çox İzlənənlər ölkələri"</string>
+    <string name="text_releases_loading" formatted="false">"Məzmunlar yüklənir…"</string>
+    <string name="text_reset_a1f27d" formatted="false">"Sıfırla"</string>
+    <string name="text_reset_to_default" formatted="false">"Varsayılana sıfırla"</string>
+    <string name="text_right" formatted="false">"Sağ"</string>
+    <string name="text_save" formatted="false">"Yadda saxla"</string>
+    <string name="text_scenes" formatted="false">"SƏHNƏLƏR"</string>
+    <string name="text_scroll_for_more" formatted="false">"Daha çox üçün sürüşdürün ›"</string>
+    <string name="text_search_946f53" formatted="false">"Axtar"</string>
+    <string name="text_seconds_ee379b" formatted="false">" saniyə"</string>
+    <string name="text_select_wallpaper_folder_9bea6b" formatted="false">"Divar kağızı qovluğunu seç…"</string>
+    <string name="text_settings" formatted="false">"Tənzimləmələr"</string>
+    <string name="text_show_app_names" formatted="false">"Tətbiq adlarını göstər"</string>
+    <string name="text_show_on_home_screen" formatted="false">"Ana ekranda göstər"</string>
+    <string name="text_show_widgets_when_selected_app_has_no_co" formatted="false">"Seçilmiş tətbiqdə İzləməyə Davam Et yoxdursa vidcetləri göstər"</string>
+    <string name="text_shuffle_folder_dc8ec3" formatted="false">"Qovluğu Qarışdır"</string>
+    <string name="text_single_multi_wallpapers" formatted="false">"Təkli / Çoxlu Divar Kağızı"</string>
+    <string name="text_sleep_timer_3ba051" formatted="false">"Yuxu Taymeri"</string>
+    <string name="text_sleep_timer_e034d8" formatted="false">"Yuxu taymeri"</string>
+    <string name="text_small_clock" formatted="false">"Kiçik saat"</string>
+    <string name="text_sound" formatted="false">"Səs"</string>
+    <string name="text_suggested" formatted="false">"Tövsiyə olunur"</string>
+    <string name="text_tomorrow_short" formatted="false">"Sabah"</string>
+    <string name="text_top_right_weather_shortcut" formatted="false">"Sağ üst hava proqnozu qısayolu"</string>
+    <string name="text_tv_settings_32ce87" formatted="false">"TV Tənzimləmələri"</string>
+    <string name="text_tv_settings_95b137" formatted="false">"TV tənzimləmələri"</string>
+    <string name="text_uninstall_f2f89e" formatted="false">"SİL"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"tvOS Launcher-i sil"</string>
+    <string name="text_updates_22906d" formatted="false">"YENİLƏMƏLƏR"</string>
+    <string name="text_updates_3c957c" formatted="false">"Yeniləmələr"</string>
+    <string name="text_used_recent_apps" formatted="false">"% · Recent Apps"</string>
+    <string name="text_weather" formatted="false">"Hava Proqnozu"</string>
+    <string name="text_weather_and_location" formatted="false">"Hava və məkan"</string>
+    <string name="text_weather_updating" formatted="false">"Yenilənir…"</string>
+    <string name="weather_condition_sunny">"Günəşli"</string>
+    <string name="weather_condition_clear">"Açıq"</string>
+    <string name="weather_condition_mostly_sunny">"Əsasən Günəşli"</string>
+    <string name="weather_condition_mostly_clear">"Əsasən Açıq"</string>
+    <string name="weather_condition_partly_cloudy">"Qismən Buludlu"</string>
+    <string name="weather_condition_cloudy">"Buludlu"</string>
+    <string name="weather_condition_foggy">"Dumanlı"</string>
+    <string name="weather_condition_drizzle">"Çiskin"</string>
+    <string name="weather_condition_rain">"Yağışlı"</string>
+    <string name="weather_condition_heavy_rain">"Güclü Yağış"</string>
+    <string name="weather_condition_sleet">"Sulopa"</string>
+    <string name="weather_condition_snow">"Qarlı"</string>
+    <string name="weather_condition_thunderstorms">"Şimşəkli Fırtına"</string>
+
+    <string name="remaining_minutes" formatted="false">"%1$s min"</string>
+    <string name="remaining_hours_minutes" formatted="false">"%1$s h %2$s min"</string>
+    <string name="unit_minute_one" formatted="false">"dəqiqə"</string>
+    <string name="unit_minute_other" formatted="false">"dəqiqə"</string>
+    <string name="scene_fog" formatted="false">"Duman"</string>
+    <string name="scene_golden_hour" formatted="false">"Qızıl saat"</string>
+    <string name="scene_night" formatted="false">"Gecə"</string>
+    <string name="scene_rainforest_dawn" formatted="false">"Tropik meşə şəfəqi"</string>
+    <string name="scene_waterline" formatted="false">"Su xətti"</string>
+    <string name="cyt_summary_done" formatted="false">"Done (%1$s apps)"</string>
+    <string name="cyt_summary_not_done" formatted="false">"Not done (%1$s/%2$s)"</string>
+    <string name="profile_switch_to" formatted="false">"Switch: %1$s"</string>
+    <string name="profile_switch_to_empty" formatted="false">"Switch: "</string>
+    <string name="profile_switch_to_manual_setup" formatted="false">"Switch: Manual Setup"</string>
+    <string name="profile_name_default" formatted="false">"Varsayılan"</string>
+    <string name="profile_name_kids" formatted="false">"Uşaqlar"</string>
+    <string name="profile_name_person" formatted="false">"Şəxs %1$s"</string>
+    <string name="language_option_title" formatted="false">"Azərbaycan dili"</string>
+    <string name="language_option_description" formatted="false">"tvOS Launcher-i Azərbaycan dilində istifadə edin"</string>
+    <string name="search_available_on">"%1$s vasitəsilə"</string>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — Simsiz Sazlama (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — Simsiz Sazlama (Port %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi Qoşulub (Port %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi Cütləşdirilməyib · Kodla cütləşdirmək üçün toxunun"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi Cütləşdirilib (Lazım olduqda Simsiz sazlamanı açın)"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi Cütləşdirilib · Simsiz Sazlama Açıqdır"</string>
+    <string name="adb_wifi_autopair_title">"ADB WiFi Avtomatik Cütləşdirmə"</string>
+    <string name="adb_wifi_autopairing">"Simsiz sazlama ilə avtomatik cütləşdirilir…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 Tərtibatçı seçimləri üzərində cütləşdirmək üçün “Avtomatik Cütləşdirməni Başlat” düyməsinə basın"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ Əlsiz Avtomatik Cütləşdirmə Hazırdır (ekrandakı Port və 6 rəqəmli Kodu avtomatik oxuyur)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ Həmişə Üstdə Ekran Üstü Hazırdır (Portu avtomatik aşkarlayır + ekranda rəqəm paneli göstərir)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"Digər tətbiqlərin üzərində göstər"</string>
+    <string name="adb_wifi_btn_grant_manual">"İcazə ver / Əl ilə cütləşdir"</string>
+    <string name="adb_wifi_btn_open_a11y">"Əlçatanlıq Tənzimləmələrini Aç"</string>
+    <string name="adb_wifi_btn_pair">"Cütləşdir"</string>
+    <string name="adb_wifi_btn_pair_manual">"Əl ilə cütləşdir"</string>
+    <string name="adb_wifi_btn_start_overlay">"Avtomatik Cütləşdirməni Başlat →"</string>
+    <string name="adb_wifi_btn_try_again">"Yenidən cəhd et"</string>
+    <string name="adb_wifi_connect_port_found">"✓ Simsiz Sazlama AÇIQDIR (Qoşulma Portu: %1$d) — Kodla cütləşdir bölməsini açın"</string>
+    <string name="adb_wifi_connected_granting_msg">"Cütləşdirmə uğurlu oldu! Simsiz sazlama portu aşkarlanır və icazələr verilir…"</string>
+    <string name="adb_wifi_connected_returning_settings">"%1$d portu ilə qoşuldu — Tənzimləmələrə qayıdılır…"</string>
+    <string name="adb_wifi_connected_returning_setup">"%1$d portu ilə qoşuldu — Quraşdırmaya qayıdılır…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi Qoşuldu"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ Cütləşdirmə Portu avtomatik aşkarlandı: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (Simsiz Sazlama)"</string>
+    <string name="adb_wifi_enter_6_digits">"Ekranda göstərilən bütün 6 rəqəmi daxil edin."</string>
+    <string name="adb_wifi_enter_port_and_code">"Cütləşdirmə Portunu və 6 rəqəmli Kodu daxil edin, ya da Avtomatik Cütləşdirməni Başlat seçimindən istifadə edin."</string>
+    <string name="adb_wifi_hint_code">"6 rəqəmli Kod (əl ilə ehtiyat)"</string>
+    <string name="adb_wifi_hint_connect_port">"Qoşulma Portu (avtomatik aşkarlanır)"</string>
+    <string name="adb_wifi_hint_ip">"IP Ünvanı (standart: 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"Cütləşdirmə Portu (əl ilə ehtiyat)"</string>
+    <string name="adb_wifi_instructions">"ADB WiFi Avtomatik Cütləşdirmə necə işləyir (Chromecast Google TV Android 14 / Android 11+):\n1. Tərtibatçı seçimlərini aktivləşdirin (Tənzimləmələr → Sistem → Haqqında → ƏS yığımına 7 dəfə toxunun).\n2. Aşağıdakı “Avtomatik Cütləşdirməni Başlat →” düyməsinə basın (Tərtibatçı seçimləri üzərində üzən köməkçi açılır).\n3. Simsiz sazlamanı AÇIN → “Cihazı cütləşdirmə kodu ilə cütləşdir” bölməsini açın.\n4. Həmin ekranda qalın! tvOS Launcher Cütləşdirmə Portunu avtomatik aşkarlayır, 6 rəqəmli Kodu birbaşa ekrandan oxuyur və avtomatik cütləşdirir."</string>
+    <string name="adb_wifi_invalid_pair_port">"Yanlış cütləşdirmə portu nömrəsi."</string>
+    <string name="adb_wifi_keypad_prompt">"Sağda göstərilən 6 rəqəmli kodu daxil edin (Paneli gizlətmək üçün Geri):"</string>
+    <string name="adb_wifi_listening">"🔍 Simsiz sazlama cütləşdirmə xidməti dinlənilir…"</string>
+    <string name="adb_wifi_overlay_failed">"Ekranüstü göstərilə bilmədi. Zəhmət olmasa Əlçatanlıq və ya Digər tətbiqlərin üzərində göstər icazəsini aktivləşdirin."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"Simsiz sazlama → “Cihazı cütləşdirmə kodu ilə cütləşdir” açın. Port və kod avtomatik oxunacaq."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"Simsiz sazlama → “Cihazı cütləşdirmə kodu ilə cütləşdir” açın. Port avtomatik doldurulacaq və rəqəm paneli açılacaq."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Android TV Tənzimləmələrdən çıxan kimi Simsiz sazlama cütləşdirmə kodunu bağladığına görə tvOS Launcher cütləşdirmə ekranının üzərində görünməlidir.\n\n• tvOS Launcher Əlçatanlıq Xidmətini aktivləşdirin (Tövsiyə olunur): cütləşdirmə portunu və 6 rəqəmli kodu heç nə yazmadan avtomatik oxuyur.\n• Və ya “Digər tətbiqlərin üzərində göstər” icazəsini verin: cütləşdirmə portunu mDNS vasitəsilə aşkarlayır və birbaşa kodun üzərində sürətli rəqəm paneli göstərir."</string>
+    <string name="adb_wifi_overlay_perm_title">"ADB WiFi Cütləşdirməsi üçün Ekran Üstü Lazımdır"</string>
+    <string name="adb_wifi_pair_failed_banner">"Cütləşdirmə uğursuz oldu — “Kodla cütləşdir” ekranını açıq saxlayın və ya yenidən cəhd edin."</string>
+    <string name="adb_wifi_pair_failed_msg">"Simsiz sazlama ilə cütləşdirilə bilmədi (%1$s).\n\nCütləşdirmə zamanı kodun ekranda açıq qalması üçün “Avtomatik Cütləşdirməni Başlat →” seçimindən istifadə edin."</string>
+    <string name="adb_wifi_pair_failed_title">"ADB WiFi Cütləşdirməsi Uğursuz Oldu"</string>
+    <string name="adb_wifi_pair_service_found">"✓ Cütləşdirmə xidməti tapıldı (Port %1$d) — kod oxunur…"</string>
+    <string name="adb_wifi_paired_granting">"✓ Cütləşdirildi! Qoşulur və icazələr verilir…"</string>
+    <string name="adb_wifi_paired_short">"✓ ADB WiFi ilə cütləşdirildi!"</string>
+    <string name="adb_wifi_paired_success_sub">"Simsiz sazlama uğurla cütləşdirildi"</string>
+    <string name="adb_wifi_pairing_progress_msg">"TLS / SPAKE2 Simsiz sazlama cütləşdirməsi tamamlanır…"</string>
+    <string name="adb_wifi_pairing_progress_title">"ADB WiFi Cütləşdirilir…"</string>
+    <string name="adb_wifi_port_code_detail">"Port: %1$d  ·  Kod: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi Hazırdır! Bütün icazələr verildi."</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi üçün Android 11 və ya daha yeni versiya tələb olunur."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ ADB WiFi üçün Android 11+ tələb olunur (bu cihaz Android %1$s işlədir)."</string>
+    <string name="adb_wifi_returning_settings">"Tənzimləmələrə qayıdılır…"</string>
+    <string name="adb_wifi_returning_setup">"Quraşdırmaya qayıdılır…"</string>
+    <string name="adb_wifi_toast_paired_granted">"ADB WiFi cütləşdirildi və bütün icazələr verildi!"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"Cütləşdirildi! İcazələr hələ verilməyibsə, Simsiz sazlamanı AÇIQ saxlayın və Qoşulma Portunu daxil edin."</string>
+    <string name="adb_wifi_waiting_mdns">"mDNS vasitəsilə cütləşdirmə portu gözlənilir…"</string>
+    <string name="bm_search_overlay">"Axtarış (Ekran Üstü)"</string>
+    <string name="bm_vol_fix_mode_3">"Rejim 3 (Onn TV Box / Sıfır Aşma)"</string>
+    <string name="cal_add_event">"Tədbir əlavə et"</string>
+    <string name="cal_add_event_dialog_title">"Təqvim tədbiri əlavə et"</string>
+    <string name="cal_all_day">"Bütün gün"</string>
+    <string name="cal_badge_today">"%1$d bu gün"</string>
+    <string name="cal_badge_upcoming">"%1$d yaxınlaşan"</string>
+    <string name="cal_empty_card">"Yaxınlaşan tədbir yoxdur · Əlavə etmək və ya sinxronlaşdırmaq üçün toxunun"</string>
+    <string name="cal_event_time_hint">"Vaxt HH:MM (istəyə bağlı, boş = Bütün gün)"</string>
+    <string name="cal_event_title_hint">"Tədbir başlığı (məs., Stomatoloq, Şam yeməyi)"</string>
+    <string name="cal_google_synced">"Google / Cihaz Sinxronizasiyası ✓"</string>
+    <string name="cal_header_today">"BU GÜN"</string>
+    <string name="cal_header_tomorrow">"SABAH"</string>
+    <string name="cal_ical_dialog_msg">"Google Təqvim, Apple iCloud və ya Nextcloud-dan şəxsi iCal (.ics) keçidinizi yapışdırın (təmizləmək üçün boş buraxın)."</string>
+    <string name="cal_ical_dialog_title">"Təqvim iCal (.ics) keçidi"</string>
+    <string name="cal_ical_synced">"iCal Sinxronlaşdırıldı ✓"</string>
+    <string name="cal_ical_url_btn">"iCal (.ics) keçidi"</string>
+    <string name="cal_loading">"Yaxınlaşan tədbirlər yüklənir…"</string>
+    <string name="cal_no_upcoming_14d">"Növbəti 14 gündə yaxınlaşan tədbir yoxdur.\nEv tədbiri əlavə edin, Google/Cihaz Təqvimini sinxronlaşdırın və ya Google Təqvim iCal (.ics) keçidini yapışdırın."</string>
+    <string name="cal_source_device">"Google / Cihaz Təqvimi"</string>
+    <string name="cal_source_local">"Yerli tədbir"</string>
+    <string name="cal_sync_google">"Google / Cihaz Təqvimini sinxronlaşdır"</string>
+    <string name="cal_synced_toast">"Təqvim sinxronlaşdırıldı."</string>
+    <string name="cal_today">"Bu gün"</string>
+    <string name="cal_tomorrow_short">"Sabah"</string>
+    <string name="notes_add_item_hint">"Alış-veriş elementi, tapşırıq və ya xatırlatma əlavə et…"</string>
+    <string name="notes_all_done">"Hamısı bitdi"</string>
+    <string name="notes_clear_done">"Bitənləri təmizlə"</string>
+    <string name="notes_empty_card">"Alış-veriş siyahısı, xatırlatma və ya paylaşılan qeyd əlavə etmək üçün toxunun…"</string>
+    <string name="notes_memo_header">"TEZ QEYD / XATIRLATMA"</string>
+    <string name="notes_memo_hint">"Paylaşılan ev qeydinizi buraya yazın…"</string>
+    <string name="notes_no_items">"Hələ siyahı elementi yoxdur. Yuxarıda yazıb Əlavə et düyməsinə basın."</string>
+    <string name="notes_remaining_count">"%1$d qalıb"</string>
+    <string name="notes_save_and_close">"Yadda saxla və Bağla"</string>
+    <string name="notes_widget_title_dialog">"Qeydlər Vidcet Başlığı"</string>
+    <string name="scene_dock_full">"Dock doludur (cari Dock ölçüsü üçün maks. %1$d tətbiq). Bir tətbiqi çıxarın və ya Dock ölçüsünü dəyişin."</string>
+    <string name="scene_move_dock_arrows">"%1$s köçürülür  ·  Ox düymələri, bitdikdə OK"</string>
+    <string name="scene_move_to_row">"%1$d. sətrə köçür"</string>
+    <string name="search_app_shortcut">"Tətbiq Axtarışı Qısayolu"</string>
+    <string name="search_empty_hint">"Klaviaturanı açmaq üçün axtarış qutusunda OK basın və ya mikrofonla axtarın."</string>
+    <string name="search_hint_click_to_type">"Yazmaq üçün toxunun — tətbiq, film, YouTube axtarın…"</string>
+    <string name="search_keep_typing_all">"Tətbiqlər, YouTube, filmlər və serialları axtarmaq üçün yazmağa davam edin"</string>
+    <string name="search_no_results_in_app">"Bu tətbiqdə nəticə tapılmadı"</string>
+    <string name="search_no_searchable_apps_tv">"Bu TV-də axtarıla bilən tətbiq tapılmadı."</string>
+    <string name="search_open_full_search_in_app">"%1$s tətbiqində tam axtarışı aç"</string>
+    <string name="search_open_in_other_apps">"Digər tətbiqlərdə axtarışı aç"</string>
+    <string name="search_open_search_in_app">"%1$s daxilində axtarışı aç"</string>
+    <string name="search_reset_defaults">"Standartlara sıfırla"</string>
+    <string name="search_sources_subtitle">"Axtarış vərəqlərində və tətbiq axtarışında görünə bilən tətbiqləri seçin."</string>
+    <string name="search_sources_title">"Axtarıla bilən tətbiqlər"</string>
+    <string name="search_tab_all">"Hamısı"</string>
+    <string name="settings_adb_mode_persistent_port">"Daimi ADB Rejimi — Şəbəkə ADB-ni açıq saxla (Port 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"ADB WiFi Rejimi — Simsiz Sazlama Cütləşdirməsi (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"Tətbiq Axtarışı"</string>
+    <string name="settings_calendar_ical_url">"Təqvim iCal (.ics) keçidi…"</string>
+    <string name="settings_configured_check">"Tənzimlənib ✓"</string>
+    <string name="settings_dock_larger_sub">"Daha böyük Dock — artıq tətbiqlər Digər tətbiqlərə köçürülür"</string>
+    <string name="settings_dock_max_apps">"Dock-da maks. %1$d tətbiq"</string>
+    <string name="settings_dock_size_set_max">"Dock ölçüsü %1$d%% olaraq təyin edildi (maks. %2$d tətbiq)."</string>
+    <string name="settings_in_app_tab_api">"Tətbiqdaxili Vərəq API"</string>
+    <string name="settings_installed_searchable_apps">"QURAŞDIRILMIŞ AXTARILA BİLƏN TƏTBİQLƏR"</string>
+    <string name="settings_no_searchable_apps">"Bu cihazda axtarıla bilən tətbiq tapılmadı."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"Cütləşdirilib · Yenidən cütləşdirin və ya Qoşulma Portunu daxil edin (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"6 rəqəmli kod və addım-addım təlimatlarla cütləşdirin (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"ADB WiFi Cütləşdir (Simsiz Sazlama)…"</string>
+    <string name="settings_reset_searchable_apps">"Axtarıla bilən tətbiqləri standartlara sıfırla"</string>
+    <string name="settings_reset_searchable_apps_done">"Axtarıla bilən tətbiqlər standartlara sıfırlandı."</string>
+    <string name="settings_searchable_apps_heading">"Axtarıla bilən tətbiqlər"</string>
+    <string name="settings_searchable_apps_info">"Axtarış vərəqlərində və tətbiq axtarışında hansı quraşdırılmış tətbiqlərin görünə biləcəyini seçin. Google Play Store, MX Player, Təqvim və App Manager kimi tətbiqlər standart olaraq deaktivdir."</string>
+    <string name="settings_searchable_apps_sub">"Axtarış vərəqlərində və nəticələrində görünəcək tətbiqləri seçin ›"</string>
+    <string name="settings_searchable_apps_title">"Axtarıla bilən tətbiqlər…"</string>
+    <string name="settings_show_greeting_line">"Salamlama sətrini göstər"</string>
+    <string name="setup_adb_mode_wifi_desc">"6 rəqəmli cütləşdirmə kodu ilə Simsiz sazlamadan istifadə edir — Android 14-də port 5555 deaktiv olduqda işləyir"</string>
+    <string name="setup_adb_mode_wifi_title">"Rejim: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"Təqvim"</string>
+    <string name="text_dash_notes">"Paylaşılan Qeydlər"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"ADB icazəsi tələb olunur və ya ləğv edilib. Parametrlər → Ətraflı → Yerli ADB bölməsində yenidən qoşulun və ya aşağıdan əl ilə quraşdırın."</string>
+    <string name="update_adb_fail_blocked">"TV avtomatik ADB quraşdırmasını blokladı (%1$s)."</string>
+    <string name="update_adb_fail_generic">"Avtomatik ADB quraşdırması tamamlana bilmədi (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"Bu TV-də ADB portuna qoşulmaq olmur."</string>
+    <string name="update_adb_fail_wifi_unavailable">"Simsiz sazlama söndürülüb və ya əlaqə kəsilib. Tərtibatçı seçimlərində aktivləşdirin və ya aşağıdan əl ilə quraşdırın."</string>
+    <string name="update_adb_failed_title">"ADB avtomatik yeniləmə alınmadı — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"Naməlum tətbiqlərə icazə ver"</string>
+    <string name="update_manual_btn_alt_installer">"Alternativ quraşdırıcı"</string>
+    <string name="update_manual_btn_install">"Əl ilə quraşdır"</string>
+    <string name="update_manual_file_hint">"TV tətbiqdaxili quraşdırıcıları bloklayırsa, yuxarıdakı saxlanılmış APK faylını istənilən Fayl Meneceri ilə açın."</string>
+    <string name="update_manual_installer_failed">"Quraşdırıcı xətası: %1$s"</string>
+    <string name="update_manual_perm_needed">"tvOS Launcher üçün \'Naməlum tətbiqləri quraşdır\' icazəsini aktivləşdirin, sonra quraşdırmaq üçün bura qayıdın."</string>
+    <string name="update_manual_saved_apk">"Yeniləmə APK faylı artıq endirilib və quraşdırmaya hazırdır:\n%1$s"</string>
+    <string name="update_manual_title">"Əl ilə quraşdırma — v%1$s"</string>
+
+    <!-- Full 100% locale coverage strings -->
+    <string name="button_remap_removed">"%1$s üçün düymə təyinatı silindi."</string>
+    <string name="button_remap_removed_empty">"Düymə təyinatı silindi."</string>
+    <string name="control_item_ambient">"Ambient rejimi / Kilid ekranı"</string>
+    <string name="control_item_audio">"Səs çıxışı"</string>
+    <string name="control_item_inputs">"TV girişləri qısayolu"</string>
+    <string name="control_item_mapper">"Düymə təyinatçısı qısayolu"</string>
+    <string name="control_item_memory">"Yaddaş / Son tətbiqlər"</string>
+    <string name="control_item_power">"Gücü söndür / Ekranı söndür"</string>
+    <string name="control_item_search">"Axtarış / Köməkçi qısayolu"</string>
+    <string name="control_item_settings">"Tənzimləmələr qısayolu"</string>
+    <string name="control_item_weather_panel">"Hava Proqnozu Paneli (Cari və Sabah)"</string>
+    <string name="cyt_all_count">"Hamısı (%1$s)"</string>
+    <string name="cyt_all_system_apps">"BÜTÜN SİSTEM TƏTBİQLƏRİ (%1$s — DEAKTİV / AKTİV ETMƏK ÜÇÜN TOXUNUN)"</string>
+    <string name="cyt_all_tv_models">"Bütün TV modelləri (%1$s)"</string>
+    <string name="cyt_brand_oem">"Brend/OEM: %1$s"</string>
+    <string name="cyt_checking_model">"%1$s üçün ADB üzərindən quraşdırılmış paketlər yoxlanılır…"</string>
+    <string name="cyt_checking_model_empty">"ADB üzərindən quraşdırılmış paketlər yoxlanılır…"</string>
+    <string name="cyt_checking_model_wifi">"%1$s üçün ADB üzərindən quraşdırılmış paketlər və Wi-Fi statusu yoxlanılır…"</string>
+    <string name="cyt_checking_model_wifi_empty">"ADB üzərindən quraşdırılmış paketlər və Wi-Fi statusu yoxlanılır…"</string>
+    <string name="cyt_closest_matches_scanned">"ƏN YAXIN UYĞUNLUQLAR (%1$s TƏTBİQ SKAN EDİLDİ)"</string>
+    <string name="cyt_core_package_warning">"%1$s (%2$s) əsas sistem paketidir.\n\nOnu deaktiv etmək sistem tənzimləmələrini, TV girişlərini poza və ya qeyri-sabitliyə səbəb ola bilər. Yenə də deaktiv edilsin?"</string>
+    <string name="cyt_core_package_warning_hebrew_fallback">"%1$s (%2$s) əsas sistem paketidir.\n\nOnu deaktiv etmək sistem tənzimləmələrini, TV girişlərini poza və ya qeyri-sabitliyə səbəb ola bilər. Yenə də deaktiv edilsin?"</string>
+    <string name="cyt_critical_service_warning">"%1$s (%2$s) TV pultunuz və Bluetooth bağlantısı üçün tələb olunan kritik sistem xidmətidir.\n\nHeç bir halda deaktiv edilə bilməz."</string>
+    <string name="cyt_critical_service_warning_hebrew_fallback">"%1$s (%2$s) TV pultunuz və Bluetooth bağlantısı üçün tələb olunan kritik sistem xidmətidir.\n\nHeç bir halda deaktiv edilə bilməz."</string>
+    <string name="cyt_disable_selected_packages">"✅ Seçilmiş paketləri deaktiv et (%1$s)"</string>
+    <string name="cyt_disabled_apps">"Deaktiv edilmiş tətbiqlər (%1$s — Yenidən aktiv etmək üçün toxunun)"</string>
+    <string name="cyt_disabled_for_model">"%2$s üçün %1$s paket uğurla deaktiv edildi.\n\n• Bir toxunuşla Bərpa üçün deaktiv edilmiş tətbiq siyahısı (%3$s tətbiq) yadda saxlanıldı.\n• Paket vəziyyəti diskə yazıldı (sync)."</string>
+    <string name="cyt_disabled_for_model_empty">"%1$s paket uğurla deaktiv edildi.\n\n• Bir toxunuşla Bərpa üçün deaktiv edilmiş tətbiq siyahısı (%3$s tətbiq) yadda saxlanıldı.\n• Paket vəziyyəti diskə yazıldı (sync)."</string>
+    <string name="cyt_disabling_progress">"Deaktiv edilir (%1$s/%2$s):\n%3$s"</string>
+    <string name="cyt_enabling_progress">"Aktiv edilir (%1$s/%2$s):\n%3$s"</string>
+    <string name="cyt_model_search">"Axtarış: \"%1$s\" (%2$s)"</string>
+    <string name="cyt_models_count">"MODELLƏR (%1$s)"</string>
+    <string name="cyt_no_direct_model">"%1$s üçün birbaşa model adı uyğunluğu tapılmadı. Ən yaxın TV profilini tapmaq üçün yuxarıdakı «ADB ilə quraşdırılmış sistem tətbiqlərini skan et» seçimindən istifadə edin."</string>
+    <string name="cyt_no_direct_model_empty">"Birbaşa model adı uyğunluğu tapılmadı. Ən yaxın TV profilini tapmaq üçün yuxarıdakı «ADB ilə quraşdırılmış sistem tətbiqlərini skan et» seçimindən istifadə edin."</string>
+    <string name="cyt_no_model_packages">"%1$s siyahısındakı paketlərin heç biri bu TV-də quraşdırılmayıb."</string>
+    <string name="cyt_no_model_packages_empty">"Siyahıdakı paketlərin heç biri bu TV-də quraşdırılmayıb."</string>
+    <string name="cyt_no_model_packages_scan">"%1$s (%2$s) siyahısındakı paketlərin heç biri bu TV-də quraşdırılmayıb.\n\nƏn yaxın uyğun TV modelini tapmaq üçün TV-də quraşdırılmış tətbiqləri ADB üzərindən skan etmək istəyirsiniz?"</string>
+    <string name="cyt_no_model_packages_scan_hebrew_fallback">"%1$s (%2$s) siyahısındakı paketlərin heç biri bu TV-də quraşdırılmayıb.\n\nƏn yaxın uyğun TV modelini tapmaq üçün TV-də quraşdırılmış tətbiqləri ADB üzərindən skan etmək istəyirsiniz?"</string>
+    <string name="cyt_oem_package_match">"%1$s/%2$s OEM paketi: %3$s"</string>
+    <string name="cyt_one_model_kept">"1 model saxlanıldı (%1$s) · Hamısını endirmək üçün toxunun"</string>
+    <string name="cyt_package_match_reason">"%1$s/%2$s tətbiq (%3$s)"</string>
+    <string name="cyt_packages_on_tv">"BU TV-DƏKİ PAKETLƏR (%1$s)"</string>
+    <string name="cyt_page_number">"Səhifə %1$s / %2$s"</string>
+    <string name="cyt_page_range">"SƏHİFƏ %1$s / %2$s (%3$s–%4$s / %5$s)"</string>
+    <string name="cyt_protected_package">"%1$s qorunan əsas sistem paketidir və avtomatik deaktiv edilə bilməz."</string>
+    <string name="cyt_reenable_model_packages">"%1$s siyahısındakı bütün paketləri yenidən aktiv et"</string>
+    <string name="cyt_reenable_model_packages_empty">"Bütün paketləri yenidən aktiv et"</string>
+    <string name="cyt_restore_all_saved_packages">"Yadda saxlanılmış bütün paketləri bərpa et (%1$s)"</string>
+    <string name="cyt_restore_model_confirmation">"Yadda saxlanılmış deaktiv tətbiq siyahısı tapılmadı.\n\nBərpa prosesi seçdiyiniz TV modelindən (%1$s) istifadə edəcək və ADB üzərindən onun %2$s paketini yenidən aktiv edəcək."</string>
+    <string name="cyt_restore_model_confirmation_empty">"Yadda saxlanılmış deaktiv tətbiq siyahısı tapılmadı.\n\nBərpa prosesi seçdiyiniz TV modelindən istifadə edəcək və ADB üzərindən onun %2$s paketini yenidən aktiv edəcək."</string>
+    <string name="cyt_restore_model_list">"Model siyahısını bərpa et (%1$s)"</string>
+    <string name="cyt_restore_package_count">"Bərpa et (%1$s paket)"</string>
+    <string name="cyt_restore_saved">"Yadda saxlanılanı bərpa et (%1$s)"</string>
+    <string name="cyt_restore_saved_confirmation">"Yadda saxlanılmış deaktiv tətbiq məlumatı tapıldı (%1$s paket).\n\nYadda saxlanılmış bütün %1$s paket ADB üzərindən yenidən aktiv edilsin?"</string>
+    <string name="cyt_restore_saved_disabled_apps">"Yadda saxlanılmış deaktiv tətbiqləri bərpa et (%1$s paket)"</string>
+    <string name="cyt_restore_selected_model">"Seçilmiş model profilini bərpa et (%1$s — %2$s paket)"</string>
+    <string name="cyt_restore_selected_model_empty">"Seçilmiş model profilini bərpa et (%2$s paket)"</string>
+    <string name="cyt_restore_success">"Bu TV-də %1$s paket yenidən aktiv edildi və vəziyyət diskə yazıldı (sync)."</string>
+    <string name="cyt_select_apps_for_model">"Deaktiv ediləcək tətbiqləri seçin — %1$s (%2$s tapıldı)"</string>
+    <string name="cyt_select_apps_for_model_empty">"Deaktiv ediləcək tətbiqləri seçin (%2$s tapıldı)"</string>
+    <string name="cyt_selected_model">"Seçilmiş model: %1$s"</string>
+    <string name="cyt_selected_model_empty">"Seçilmiş model: "</string>
+    <string name="cyt_similar_apps_scanned">"Oxşar sistem tətbiqləri olan modellər (%1$s tətbiq skan edildi)"</string>
+    <string name="cyt_starting_disable">"%1$s paket üçün ADB debloat başladılır…"</string>
+    <string name="cyt_starting_restore">"ADB üzərindən %1$s paket yenidən aktiv edilir…"</string>
+    <string name="dock_move_tooltip">"%1$s yerini dəyiş  ·  Sol/Sağ, bitdikdə OK"</string>
+    <string name="dock_move_tooltip_empty">"Yerini dəyiş  ·  Sol/Sağ, bitdikdə OK"</string>
+    <string name="folder_no_image_files">"Bu qovluqda şəkil faylı (%1$s) yoxdur"</string>
+    <string name="folder_select_shuffle_count">"Bu qovluğu seç və qarışdır (%1$s şəkil)"</string>
+    <string name="folder_shuffle_enabled">"Qovluq qarışdırması aktiv edildi: %1$s"</string>
+    <string name="folder_shuffle_enabled_empty">"Qovluq qarışdırması aktiv edildi: "</string>
+    <string name="football_favorite_team_added">"Sevimli komanda əlavə edildi: %1$s"</string>
+    <string name="launcher_desc_amazon_fire_os_home_button_interceptor">"Amazon Fire OS Əsas ekran düyməsi tutucusu"</string>
+    <string name="launcher_desc_amazon_oem_tv_home_screen">"Amazon OEM TV Əsas ekranı"</string>
+    <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some">"Amlogic OEM TV Box Əsas ekranı — Diqqət: deaktiv etmək bəzi cihazlarda bootloop-a səbəb ola bilər; əvvəlcə Standart təyin et + Başlanğıcda işə sal funksiyasını sınayın"</string>
+    <string name="launcher_desc_coocaa_oem_tv_home_screen">"Coocaa OEM TV Əsas ekranı"</string>
+    <string name="launcher_desc_ffalcon_oem_home_launcher">"FFALCON OEM Əsas başlatıcısı"</string>
+    <string name="launcher_desc_google_tv_launcher_watchdog_disable_together_with_launcherx">"Google TV başlatıcı nəzarətçisi (LauncherX ilə birlikdə deaktiv edin)"</string>
+    <string name="launcher_desc_haier_oem_tv_home_screen">"Haier OEM TV Əsas ekranı"</string>
+    <string name="launcher_desc_hisense_oem_tv_home_screen">"Hisense OEM TV Əsas ekranı"</string>
+    <string name="launcher_desc_philips_oem_home_launcher">"Philips OEM Əsas başlatıcısı"</string>
+    <string name="launcher_desc_philips_oem_home_screen">"Philips OEM Əsas ekranı"</string>
+    <string name="launcher_desc_sdmc_oem_tv_home_screen">"SDMC OEM TV Əsas ekranı"</string>
+    <string name="launcher_desc_skyworth_oem_tv_home_screen">"Skyworth OEM TV Əsas ekranı"</string>
+    <string name="launcher_desc_sony_oem_tv_home_menu">"Sony OEM TV Əsas menyusu"</string>
+    <string name="launcher_desc_stock_android_tv_home_screen">"Standart Android TV Əsas ekranı"</string>
+    <string name="launcher_desc_stock_android_tv_leanback_launcher">"Standart Android TV Leanback başlatıcısı"</string>
+    <string name="launcher_desc_stock_google_tv_home_screen_banner_ads">"Standart Google TV Əsas ekranı və banner reklamları"</string>
+    <string name="launcher_desc_tcl_iffalcon_oem_home_launcher">"TCL / iFFALCON OEM Əsas başlatıcısı"</string>
+    <string name="launcher_desc_tcl_oem_home_launcher">"TCL OEM Əsas başlatıcısı"</string>
+    <string name="launcher_desc_tcl_oem_home_screen">"TCL OEM Əsas ekranı"</string>
+    <string name="launcher_desc_tcl_oem_tv_home_launcher">"TCL OEM TV Əsas başlatıcısı"</string>
+    <string name="launcher_desc_xiaomi_oem_tv_home_screen">"Xiaomi OEM TV Əsas ekranı"</string>
+    <string name="launcher_desc_zeasn_oem_tv_home_screen">"Zeasn OEM TV Əsas ekranı"</string>
+    <string name="legacy_error_remove_from_dock_b27d77465c">"Dock-dan sil"</string>
+    <string name="lock_folder_shuffle_enabled">"Kilid ekranı qovluq qarışdırması aktiv edildi: %1$s"</string>
+    <string name="lock_folder_shuffle_enabled_empty">"Kilid ekranı qovluq qarışdırması aktiv edildi: "</string>
+    <string name="message_all_1_s_tv_models">"Bütün %1$s TV modelləri"</string>
+    <string name="message_app_back_home">"%1$s Əsas ekrana qaytarıldı"</string>
+    <string name="message_app_hidden">"%1$s gizlədildi (Tənzimləmələr &gt; Tətbiqlər &gt; Gizli tətbiqlər)"</string>
+    <string name="message_app_moved_to_other_apps">"%1$s Digər tətbiqlərə köçürüldü"</string>
+    <string name="message_app_not_installed">"%1$s bu TV-də quraşdırılmayıb"</string>
+    <string name="message_app_restored_home">"%1$s Əsas ekrana bərpa edildi."</string>
+    <string name="message_board_device_1_s">"Plata/Cihaz: %1$s"</string>
+    <string name="message_browse_search_all_1_s_tv_models">"📋 Bütün %1$s TV modellərinə bax / axtar"</string>
+    <string name="message_cannot_open_app">"%1$s açılmır"</string>
+    <string name="message_cannot_switch_input">"%1$s girişinə keçmək olmur"</string>
+    <string name="message_choose_closest_tv_model_1_s">"Ən yaxın TV modelini seçin — %1$s"</string>
+    <string name="message_cloud_sign_in">"%1$s hesabına daxil olun"</string>
+    <string name="message_cloud_sign_in_instructions">"Daxil olmaq üçün Əsas ekranda %1$s lövhəsinə fokuslanın və QR kodu skan edin."</string>
+    <string name="message_cloud_sign_out_details">"Dock-dakı İzləməyə Davam Et bölməsi artıq %1$s başlıqlarınızı göstərməyəcək. %1$s tətbiqinin özündəki hesab aktiv qalacaq."</string>
+    <string name="message_cloud_sign_out_question">"%1$s hesabından çıxılsın?"</string>
+    <string name="message_cloud_signed_out">"%1$s hesabından çıxıldı."</string>
+    <string name="message_cloud_unreachable">"%1$s ilə bağlantı qurulmadı"</string>
+    <string name="message_cloud_unreachable_retry">"%1$s ilə bağlantı qurulmadı. Yenidən cəhd etmək üçün lövhəyə yenidən fokuslanın."</string>
+    <string name="message_connected_paired_port_1_s_open">"Qoşuldu və qoşalaşdırıldı (Port %1$s açıqdır)"</string>
+    <string name="message_could_not_download_cleanyourtv_from_github_1_s">"CleanYourTV GitHub-dan endirilə bilmədi.\n\n%1$s"</string>
+    <string name="message_delete_profile">"“%1$s” silinsin?"</string>
+    <string name="message_deleting_unnecessary_model_files_1_s_2_s">"Lazımsız model faylları silinir… (%1$s / %2$s)"</string>
+    <string name="message_downloaded_1_s_tv_models_ready">"Endirildi (%1$s TV modeli hazırdır)"</string>
+    <string name="message_downloading_to_download_folder_1_s">"Download qovluğuna endirilir… (%1$s)"</string>
+    <string name="message_exact_tv_model_found_and_selected_automatically">"Dəqiq TV modeli tapıldı və avtomatik seçildi:\n\n• %1$s (%2$s)\n%3$s"</string>
+    <string name="message_keep_alive_monitors_the_accessibility_service_an">"Keep Alive Əlçatanlıq xidmətini izləyir və TV onu söndürərsə avtomatik bərpa edir.\n\n✓ Bu TV-də WRITE_SECURE_SETTINGS icazəsi verildiyi üçün Keep Alive Şəbəkə ADB-nin (port 5555) açıq qalmasına ehtiyac olmadan Əlçatanlığı birbaşa proses daxilində təmir edir."</string>
+    <string name="message_location_set">"Məkan %1$s olaraq təyin edildi."</string>
+    <string name="message_model_1_s">"Model: %1$s"</string>
+    <string name="message_no_disabled_app_list_has_been_saved_by_cleanyour">"CleanYourTV tərəfindən hələ heç bir deaktiv edilmiş tətbiq siyahısı yadda saxlanılmayıb.\n\nStart Debloat işlətdiyiniz zaman hər bir deaktiv edilmiş paket burada qeyd olunur ki, ayrı-ayrı tətbiqləri yoxlaya, yenidən aktiv edə və ya hamısını bərpa edə biləsiniz."</string>
+    <string name="message_no_place_found">"“%1$s” üçün yer tapılmadı."</string>
+    <string name="message_no_saved_disabled_app_backup_was_found_and_no_tv">"Yadda saxlanılmış deaktiv tətbiq nüsxəsi tapılmadı və heç bir TV modeli seçilməyib.\n\nBərpa funksiyasının hansı paketləri yenidən aktiv edəcəyini bilməsi üçün əvvəlcə TV modelinizi seçin."</string>
+    <string name="message_not_available_on_tv">"Bu TV-də mövcud deyil"</string>
+    <string name="message_oem_family_1_s">"OEM ailəsi: %1$s"</string>
+    <string name="message_on_google_tv_sets_wi_fi_networks_saved_during_in">"Google TV cihazlarında ilkin quraşdırma zamanı yadda saxlanılan Wi-Fi şəbəkələri com.google.android.tungsten.setupwraith paketinə məxsusdur. Standart Google TV başlatıcısının bağlı qalması üçün setupwraith-ı deaktiv etmək ona məxsus Wi-Fi şəbəkəsini siləcək.\n\nsetupwraith-ı deaktiv etməzdən əvvəl:\n1. Wi-Fi Tənzimləmələrini açın → Wi-Fi şəbəkənizi seçin → Şəbəkəni unut.\n2. Wi-Fi şəbəkənizə yenidən qoşulun (artıq com.android.tv.settings paketinə məxsus olacaq).\n3. Buraya qayıdın və \"Wi-Fi-ı unutdum və yenidən əlavə etdim — Davam et\" seçiminə toxunun."</string>
+    <string name="message_persistent_adb_mode_keep_port_1_s_open">"Daimi ADB rejimi (Port %1$s açıq saxlanılsın)"</string>
+    <string name="message_port_1_s_open_ready_to_pair">"Port %1$s açıqdır · Qoşalaşdırmaya hazırdır"</string>
+    <string name="message_product_1_s">"Məhsul: %1$s"</string>
+    <string name="message_refreshing">"Yenilənir"</string>
+    <string name="message_removed">"%1$s silindi"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and">"ADB üzərindən quraşdırılmış sistem paketləri skan edilir və %1$s TV modeli ilə müqayisə olunur…"</string>
+    <string name="message_security_warning_keep_alive_monitors_and_restore">"⚠️ Təhlükəsizlik xəbərdarlığı:\n\nKeep Alive TV onları arxa planda söndürərsə, icazələri izləyir və bərpa edir.\n\nWRITE_SECURE_SETTINGS olmadan Keep Alive ev şəbəkənizdə Şəbəkə Sazlamasının (port 5555-də ADB) aktiv qalmasını tələb edir. Daha yaxşı təhlükəsizlik üçün əvvəlcə Təhlükəsiz rejimdə ADB qoşalaşdır / təmir et əməliyyatını işlədin ki, WRITE_SECURE_SETTINGS verilsin və port 5555 bağlana bilsin.\n\nKeep Alive yenə də aktiv edilsin?"</string>
+    <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ Seçilmiş TV faylları əskikdir (%1$s) — CleanYourTV-ni yenidən endirin"</string>
+    <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"Seçilmiş TV modeli:\n%1$s\n\nYaddaş yerini təmizləmək üçün digər lazımsız CleanYourTV model fayllarını silmək istəyirsiniz?"</string>
+    <string name="message_sleep_off_in_minutes">"%1$s dəq sonra sönəcək"</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"Bu əməliyyat Yerli ADB üzərindən \'settings put global adb_enabled 0\' əmrini icra edir və ev şəbəkənizdə port 5555-in bağlı olduğunu yoxlayır.\n\nƏgər WRITE_SECURE_SETTINGS artıq verilibsə, tvOS Launcher ADB-yə ehtiyac olmadan Əlçatanlığı proses daxilində təmir etməyə davam edəcək!\n\nMəsləhət: Maksimum təhlükəsizlik üçün Tərtibatçı Seçimlərini açıb \'USB sazlama icazələrini ləğv et\' seçiminə də klikləyə bilərsiniz."</string>
+    <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"Download qovluğundakı TV modelləri arxivdən çıxarılır… (%1$s fayl)"</string>
+    <string name="message_update_available_details">"GitHub-da tvOS Launcher-in yeni versiyası mövcuddur.\nCari versiya: v%1$s  →  Yeni versiya: v%2$s\n\n%3$s"</string>
+    <string name="message_update_changelog">"Dəyişikliklər — v%1$s"</string>
+    <string name="message_update_current">"Ən son versiyadan istifadə edirsiniz (v%1$s)"</string>
+    <string name="message_update_downloading">"Yeniləmə endirilir v%1$s…"</string>
+    <string name="message_update_installing_adb">"Yeniləmə v%1$s ADB vasitəsilə avtomatik quraşdırılır…"</string>
+    <string name="message_update_signature_mismatch">"Endirilmiş yeniləmə (v%1$s) quraşdırılmış tətbiqinizdən fərqli açarla imzalanıb.\n\nAndroid imzanı dəyişməzdən əvvəl mövcud quraşdırmanın silinməsini tələb edir. Quraşdırmaq üçün Tənzimləmələr -&gt; Ehtiyat nüsxə və Bərpa bölməsində tənzimləmələrinizin nüsxəsini çıxarın, sonra yenidən quraşdırın."</string>
+    <string name="message_use_arrows_to_move">"Hərəkət etdirmək üçün oxlardan istifadə edin · Bitdikdə OK"</string>
+    <string name="message_warning_manual_debloat_lists_all_system_apps_ins">"XƏBƏRDARLIQ: Əl ilə Debloat TV-də quraşdırılmış BÜTÜN sistem tətbiqlərini siyahılayır.\n\n• Paketləri yalnız nə etdiyinizi dəqiq bilirsinizsə deaktiv edin.\n• Əsas Android sistem xidmətlərini, TV giriş/tüner xidmətlərini və ya Tənzimləmələr paketlərini deaktiv etmək HDMI girişlərini, Wi-Fi-ı, pult idarəetməsini poza və ya bootloop-a səbəb ola bilər.\n\nRiski öz üzərinizə götürərək davam edirsiniz?"</string>
+    <string name="message_write_secure_settings_and_all_launcher_permissio">"WRITE_SECURE_SETTINGS və bütün başlatıcı icazələri artıq aktivdir, təhlükəsizliyiniz üçün ADB (port 5555) bağlanıb.\n\nMəsləhət: Maksimum təhlükəsizlik üçün Tərtibatçı Seçimlərində “USB sazlama icazələrini ləğv et” seçimini də seçə bilərsiniz."</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"Cari tvOS Launcher tənzimləmələriniz buraya yadda saxlanıldı:\n\n%1$s"</string>
+    <string name="network_no_internet">"İnternet yoxdur"</string>
+    <string name="network_offline">"Oflayn"</string>
+    <string name="network_online">"Onlayn"</string>
+    <string name="news_age_hours">"%1$s s əvvəl"</string>
+    <string name="news_age_minutes">"%1$s dəq əvvəl"</string>
+    <string name="news_age_now">"İndicə"</string>
+    <string name="news_age_yesterday">"Dünən"</string>
+    <string name="power_service_desc">"techgenius tərəfindən hazırlanmış tvOS Launcher-ə pult düymələrini yenidən təyin etməyə, istənilən tətbiqin üzərində İdarəetmə Panelini açmağa, TV-ni yuxu rejiminə keçirməyə (Gücü söndür, Yuxu taymeri) və arxa plan tətbiqlərini bağlamağa imkan verir."</string>
+    <string name="presentation_duplicate_id">"Slayd %1$d təkrarlanan ID-yə malikdir"</string>
+    <string name="presentation_image_missing_media">"Şəkil slaydında media əskikdir"</string>
+    <string name="presentation_invalid_duration">"Slayd %1$d müddəti 1 saniyə ilə 24 saat arasında olmalıdır"</string>
+    <string name="presentation_invalid_scroll_speed">"Slayd %1$d veb-səhifə sürüşdürmə sürəti saniyədə 5 ilə 1000 piksel arasında olmalıdır"</string>
+    <string name="presentation_invalid_url">"Slayd %1$d veb-səhifə URL-i http:// və ya https:// ilə başlamalıdır"</string>
+    <string name="presentation_invalid_wait">"Slayd %1$d veb-səhifə gözləmə müddəti 0 ilə 300 saniyə arasında olmalıdır"</string>
+    <string name="presentation_media_required">"Slayd %1$d üçün media elementi tələb olunur"</string>
+    <string name="presentation_name_required">"Pleylist adı tələb olunur"</string>
+    <string name="presentation_name_too_long">"Pleylist adı 80 simvol və ya daha az olmalıdır"</string>
+    <string name="presentation_negative_order">"Slayd %1$d sırası mənfi olmamalıdır"</string>
+    <string name="presentation_type_required">"Slayd növü tələb olunur"</string>
+    <string name="presentation_video_missing_media">"Video slaydında media əskikdir"</string>
+    <string name="presentation_web_5_seconds_less_bccb7d2e">"5 saniyə az"</string>
+    <string name="presentation_web_5_seconds_more_0ff54420">"5 saniyə çox"</string>
+    <string name="presentation_web_add_from_library_e9a0efb1">"Kitabxanadan əlavə et"</string>
+    <string name="presentation_web_add_images_or_videos_from_your_library_or_a_w_78c8f641">"Kitabxananızdan şəkil və ya videolar, yaxud veb-səhifə əlavə edin. Slaydlar sıra ilə oxunur və dövr edir."</string>
+    <string name="presentation_web_add_slide_51dd24ab">"Slayd əlavə et"</string>
+    <string name="presentation_web_add_slides_in_playlist_then_save_to_tv_34d9de3a">"Pleylistə slaydlar əlavə edin, sonra TV-yə yadda saxlayın."</string>
+    <string name="presentation_web_add_to_playlist_f659f573">"Pleylistə əlavə et"</string>
+    <string name="presentation_web_add_webpage_fff7d0f1">"Veb-səhifə əlavə et"</string>
+    <string name="presentation_web_all_a52ace42">"Hamısı"</string>
+    <string name="presentation_web_auto_scroll_30fb5ec8">"Avtomatik sürüşdürmə"</string>
+    <string name="presentation_web_base_n_video_scroll_109344e2">"{base} + {n} video/sürüşdürmə"</string>
+    <string name="presentation_web_can_t_see_the_code_on_the_tv_open_presentatio_8ebb1347">"Kodu TV-də görmürsünüz? TV-də Təqdimatı açın və pultda ▲ düyməsinə basın."</string>
+    <string name="presentation_web_choose_another_file_for_this_slide_9084e548">"Bu slayd üçün başqa fayl seçin."</string>
+    <string name="presentation_web_choose_files_70deb128">"faylları seçin"</string>
+    <string name="presentation_web_connecting_72021eb7">"Qoşulur…"</string>
+    <string name="presentation_web_contain_e534a2c2">"Sığışdır"</string>
+    <string name="presentation_web_cover_fa8d8456">"Ört"</string>
+    <string name="presentation_web_delete_name_3cf8146e">"{name} sil"</string>
+    <string name="presentation_web_delete_name_8e13216a">"“{name}” silinsin?"</string>
+    <string name="presentation_web_deleted_b48ff39c">"Silindi"</string>
+    <string name="presentation_web_digit_1_ae93e575">"Rəqəm 1"</string>
+    <string name="presentation_web_digit_2_beadac2c">"Rəqəm 2"</string>
+    <string name="presentation_web_digit_3_f8b74e73">"Rəqəm 3"</string>
+    <string name="presentation_web_digit_4_c36fd656">"Rəqəm 4"</string>
+    <string name="presentation_web_digit_5_9d7fe2d6">"Rəqəm 5"</string>
+    <string name="presentation_web_digit_6_a4865e85">"Rəqəm 6"</string>
+    <string name="presentation_web_drag_to_reorder_ef86a0ed">"Sıralamaq üçün sürüşdürün"</string>
+    <string name="presentation_web_drop_images_or_videos_here_02e76e67">"Şəkilləri və ya videoları buraya buraxın"</string>
+    <string name="presentation_web_earlier_e10ae990">"Daha əvvəl"</string>
+    <string name="presentation_web_empty_c6c094bc">"Boş"</string>
+    <string name="presentation_web_enter_the_6_digit_code_shown_on_the_tv_5bdd16e7">"TV-də göstərilən 6 rəqəmli kodu daxil edin."</string>
+    <string name="presentation_web_file_50009ce1">"Fayl"</string>
+    <string name="presentation_web_fill_033955d4">"Doldur"</string>
+    <string name="presentation_web_fill_the_screen_cropping_edges_3c4d2350">"Kənarları kəsərək ekranı doldur"</string>
+    <string name="presentation_web_fit_9f872ed4">"Sığışdır"</string>
+    <string name="presentation_web_forget_this_browser_94e93346">"Bu brauzeri unut"</string>
+    <string name="presentation_web_from_library_b5e37739">"Kitabxanadan…"</string>
+    <string name="presentation_web_hidden_7e6fefff">"Gizli"</string>
+    <string name="presentation_web_image_1aa4cb0b">"Şəkil"</string>
+    <string name="presentation_web_image_d_a95fd646">"Şəkil · {d}"</string>
+    <string name="presentation_web_images_be7e2f20">"Şəkillər"</string>
+    <string name="presentation_web_it_will_be_removed_from_the_tv_along_with_any_f1383104">"Ondan istifadə edən bütün slaydlarla birlikdə TV-dən silinəcək."</string>
+    <string name="presentation_web_label_slide_n_of_count_4197ebe9">"{label} · Slayd {n} / {count}"</string>
+    <string name="presentation_web_later_73b6e48a">"Sonra"</string>
+    <string name="presentation_web_library_dc20b3d5">"Kitabxana"</string>
+    <string name="presentation_web_loop_d_af1a13c7">"Dövr {d}"</string>
+    <string name="presentation_web_m_m_79989309">"{m} dəq"</string>
+    <string name="presentation_web_m_m_s_s_53e20375">"{m} dəq {s} san"</string>
+    <string name="presentation_web_missing_file_693f5909">"Çatışmayan fayl"</string>
+    <string name="presentation_web_n_files_uploaded_862e4840">"{n} fayl yükləndi"</string>
+    <string name="presentation_web_n_of_count_03e1f091">"{n} / {count}"</string>
+    <string name="presentation_web_n_px_s_e1159729">"{n} px/san"</string>
+    <string name="presentation_web_n_s_8e6df4a0">"{n} san"</string>
+    <string name="presentation_web_n_uploads_failed_54a17745">"{n} yükləmə uğursuz oldu"</string>
+    <string name="presentation_web_name_uploaded_2ba2624a">"{name} yükləndi"</string>
+    <string name="presentation_web_next_slide_cdc93d1c">"Növbəti slayd"</string>
+    <string name="presentation_web_no_address_yet_7a908fce">"Hələ ünvan yoxdur"</string>
+    <string name="presentation_web_no_files_yet_drop_images_or_videos_above_3bfd937b">"Hələ fayl yoxdur. Şəkilləri və ya videoları yuxarı buraxın."</string>
+    <string name="presentation_web_no_images_yet_c397a5b4">"Hələ şəkil yoxdur."</string>
+    <string name="presentation_web_no_slides_yet_b0e09084">"Hələ slayd yoxdur"</string>
+    <string name="presentation_web_no_videos_yet_1151b358">"Hələ video yoxdur."</string>
+    <string name="presentation_web_not_on_screen_797f0f00">"Ekranda deyil"</string>
+    <string name="presentation_web_nothing_playing_05aed12e">"Heç nə oxudulmur"</string>
+    <string name="presentation_web_now_playing_on_tv_abe04c28">"İndi TV-də oxudulur"</string>
+    <string name="presentation_web_ok_uploaded_failed_failed_f434f81f">"{ok} yükləndi, {failed} uğursuz oldu"</string>
+    <string name="presentation_web_on_tv_7001d394">"TV-də"</string>
+    <string name="presentation_web_on_tv_now_4b481d71">"İndi TV-də"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_slides_11e3db96">"Yalnız şəkillər və videolar slayd ola bilər"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_uploaded_7cf8003d">"Yalnız şəkillər və videolar yüklənə bilər"</string>
+    <string name="presentation_web_open_presentation_on_the_tv_or_turn_on_start_09099f48">"TV-də Təqdimatı açın və ya Tənzimləmələrdə “Açılışda başlat” seçimini aktiv edin."</string>
+    <string name="presentation_web_or_link_uploads_go_straight_to_the_tv_80b3ef38">"və ya {link} · yükləmələr birbaşa TV-yə gedir"</string>
+    <string name="presentation_web_pair_989da04b">"Qoş"</string>
+    <string name="presentation_web_pair_this_browser_again_with_the_code_on_the_36a7b9e9">"TV-dəki kodla bu brauzeri yenidən qoşun."</string>
+    <string name="presentation_web_pair_with_your_tv_72e248d6">"TV-nizlə qoşun"</string>
+    <string name="presentation_web_paired_with_the_tv_2a24e68a">"TV ilə qoşuldu"</string>
+    <string name="presentation_web_pairing_code_1c5ea2f7">"Qoşulma kodu"</string>
+    <string name="presentation_web_pause_on_each_screen_d6a984d0">"Hər ekranda fasilə ver"</string>
+    <string name="presentation_web_pct_of_size_7b41a303" formatted="false">"{pct}% / {size}"</string>
+    <string name="presentation_web_play_sound_017e4fd8">"Səsi oxut"</string>
+    <string name="presentation_web_playback_2db1db07">"Oxutma"</string>
+    <string name="presentation_web_playlist_7af36c50">"Oxutma siyahısı"</string>
+    <string name="presentation_web_plays_to_the_end_194589fa">"Sona qədər oxudulur"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Təqdimat · tvOS Launcher"</string>
+    <string name="presentation_web_previous_slide_bfb54922">"Əvvəlki slayd"</string>
+    <string name="presentation_web_remove_slide_913ae394">"Slaydı sil"</string>
+    <string name="presentation_web_request_failed_status_d5f9abf9">"Sorğu uğursuz oldu ({status})"</string>
+    <string name="presentation_web_revert_0026c505">"Geri qaytar"</string>
+    <string name="presentation_web_s_043a7187">"san"</string>
+    <string name="presentation_web_s_s_07f67a15">"{s} san"</string>
+    <string name="presentation_web_save_to_tv_46bc0108">"TV-də saxla"</string>
+    <string name="presentation_web_saved_now_playing_on_the_tv_53e2afb1">"Saxlanıldı — indi TV-də oxudulur"</string>
+    <string name="presentation_web_saving_23e39291">"Saxlanılır…"</string>
+    <string name="presentation_web_scroll_291873e3">"Sürüşdürmə"</string>
+    <string name="presentation_web_scroll_speed_2632882d">"Sürüşdürmə sürəti"</string>
+    <string name="presentation_web_seconds_381a8e96">"Saniyə"</string>
+    <string name="presentation_web_sections_9bae918a">"Bölmələr"</string>
+    <string name="presentation_web_show_all_of_it_8b61252d">"Hamısını göstər"</string>
+    <string name="presentation_web_show_code_on_tv_4bb6f289">"Kodu TV-də göstər"</string>
+    <string name="presentation_web_show_the_address_and_code_on_the_tv_120c6380">"Ünvanı və kodu TV-də göstər"</string>
+    <string name="presentation_web_show_this_slide_47e42125">"Bu slaydı göstər"</string>
+    <string name="presentation_web_showing_the_address_and_code_on_the_tv_7b38bbb2">"Ünvan və kod TV-də göstərilir"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_84248c8b">"TV-də 1920 px enində səhifə kimi göstərilir"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_scroll_71ebcb30">"TV-də aşağı sürüşən 1920 px enində səhifə kimi göstərilir"</string>
+    <string name="presentation_web_skipping_dc5420d3">"Keçilir"</string>
+    <string name="presentation_web_slide_added_save_to_tv_when_ready_ac4d8f72">"Slayd əlavə edildi — hazır olduqda TV-də saxlayın"</string>
+    <string name="presentation_web_slide_n_choose_a_file_ce3b2b2e">"Slayd {n}: fayl seçin."</string>
+    <string name="presentation_web_slide_n_pause_must_be_between_0_and_300_secon_ee5928bf">"Slayd {n}: fasilə 0 ilə 300 saniyə arasında olmalıdır."</string>
+    <string name="presentation_web_slide_n_scroll_speed_must_be_between_5_and_10_7bf1f5cf">"Slayd {n}: sürüşdürmə sürəti 5 ilə 1000 arasında olmalıdır."</string>
+    <string name="presentation_web_slide_n_time_on_screen_must_be_at_least_1_sec_33e688bf">"Slayd {n}: ekranda qalma müddəti ən azı 1 saniyə olmalıdır."</string>
+    <string name="presentation_web_slide_n_title_beab46ed">"Slayd {n}: {title}"</string>
+    <string name="presentation_web_slide_n_uses_a_deleted_file_59410ac6">"Slayd {n}: silinmiş fayldan istifadə edir."</string>
+    <string name="presentation_web_slide_n_webpage_address_must_start_with_http_c20d1c1c">"Slayd {n}: veb-səhifə ünvanı http:// və ya https:// ilə başlamalıdır."</string>
+    <string name="presentation_web_slide_settings_430bbbc9">"Slayd tənzimləmələri"</string>
+    <string name="presentation_web_slides_a0ffe381">"Slaydlar"</string>
+    <string name="presentation_web_something_went_wrong_ab827e3f">"Xəta baş verdi"</string>
+    <string name="presentation_web_start_over_5eed7e9f">"Yenidən başla"</string>
+    <string name="presentation_web_starting_aeed4d26">"Başladılır"</string>
+    <string name="presentation_web_stretch_to_the_screen_0e4fa364">"Ekrana uzat"</string>
+    <string name="presentation_web_the_page_opens_full_screen_on_the_tv_and_scro_cd0e902c">"Səhifə TV-də tam ekranda açılır və yavaş-yavaş aşağı sürüşür. Sürüşdürməni slaydın tənzimləmələrindən dəyişə bilərsiniz."</string>
+    <string name="presentation_web_time_on_screen_9fa05c65">"Ekranda qalma müddəti"</string>
+    <string name="presentation_web_unpair_10be2fd8">"Əlaqəni kəs"</string>
+    <string name="presentation_web_unsaved_changes_a710c2b9">"Saxlanılmamış dəyişikliklər"</string>
+    <string name="presentation_web_until_it_reaches_the_bottom_f3c94373">"Aşağıya çatana qədər"</string>
+    <string name="presentation_web_upload_failed_6efc5d27">"Yükləmə uğursuz oldu"</string>
+    <string name="presentation_web_upload_failed_check_the_tv_is_on_and_on_the_s_5574c47b">"Yükləmə uğursuz oldu. TV-nin açıq olduğunu və eyni şəbəkədə olduğunu yoxlayın."</string>
+    <string name="presentation_web_upload_failed_status_08b501ad">"Yükləmə uğursuz oldu ({status})"</string>
+    <string name="presentation_web_uploaded_3cc3767e">"Yükləndi"</string>
+    <string name="presentation_web_video_d534be82">"Video"</string>
+    <string name="presentation_web_video_plays_to_the_end_d1317306">"Video · sona qədər oxudulur"</string>
+    <string name="presentation_web_videos_c9a96394">"Videolar"</string>
+    <string name="presentation_web_waiting_612ffc5c">"Gözlənilir…"</string>
+    <string name="presentation_web_webpage_address_c02cb87f">"Veb-səhifə ünvanı"</string>
+    <string name="presentation_web_webpage_address_must_start_with_http_or_https_10e086d4">"Veb-səhifə ünvanı http:// və ya https:// ilə başlamalıdır"</string>
+    <string name="presentation_web_webpage_auto_scroll_7b4685ed">"Veb-səhifə · avtomatik sürüşdürmə"</string>
+    <string name="presentation_web_webpage_b1c356d7">"Veb-səhifə…"</string>
+    <string name="presentation_web_webpage_d_5742e375">"Veb-səhifə · {d}"</string>
+    <string name="presentation_web_webpage_dccfc4ad">"Veb-səhifə"</string>
+    <string name="presentation_web_you_have_unsaved_playlist_changes_leave_anywa_794f9b62">"Oxutma siyahısında saxlanılmamış dəyişikliklər var. Yenə də çıxılsın?"</string>
+    <string name="presentation_web_your_library_is_empty_upload_images_or_videos_1b1e7e11">"Kitabxananız boşdur. Əvvəlcə şəkil və ya video yükləyin."</string>
+    <string name="profile_color_lavender">"Lavanda"</string>
+    <string name="profile_color_lemon">"Limon"</string>
+    <string name="profile_color_mint">"Nanə"</string>
+    <string name="profile_color_peach">"Şaftalı"</string>
+    <string name="profile_color_pink">"Çəhrayı"</string>
+    <string name="profile_color_silver">"Gümüşü"</string>
+    <string name="profile_color_sky">"Səma"</string>
+    <string name="profile_emoji_alien">"Yadplanetli"</string>
+    <string name="profile_emoji_bear">"Ayı"</string>
+    <string name="profile_emoji_bunny">"Dovşan"</string>
+    <string name="profile_emoji_cat">"Pişik"</string>
+    <string name="profile_emoji_cool">"Dəbli"</string>
+    <string name="profile_emoji_cowboy">"Kovboy"</string>
+    <string name="profile_emoji_dog">"İt"</string>
+    <string name="profile_emoji_fox">"Tülkü"</string>
+    <string name="profile_emoji_frog">"Qurbağa"</string>
+    <string name="profile_emoji_ghost">"Kabus"</string>
+    <string name="profile_emoji_grin">"Təbəssüm"</string>
+    <string name="profile_emoji_koala">"Koala"</string>
+    <string name="profile_emoji_lion">"Şir"</string>
+    <string name="profile_emoji_monkey">"Meymun"</string>
+    <string name="profile_emoji_panda">"Panda"</string>
+    <string name="profile_emoji_party">"Şənlik"</string>
+    <string name="profile_emoji_pumpkin">"Balqabaq"</string>
+    <string name="profile_emoji_robot">"Robot"</string>
+    <string name="profile_emoji_tiger">"Pələng"</string>
+    <string name="profile_emoji_unicorn">"Təkbuynuz"</string>
+    <string name="profile_name_profile">"Profil %1$s"</string>
+    <string name="scene_custom_lock_image">"Fərdi kilid şəkli"</string>
+    <string name="scene_custom_number">"Fərdi %1$s"</string>
+    <string name="scene_custom_number_fallback">"Fərdi %1$s"</string>
+    <string name="scene_folder_shuffle">"Qovluqdan qarışıq"</string>
+    <string name="scene_gradient_aurora">"@string/wallpaper_aurora"</string>
+    <string name="scene_photo_tessellated">"@string/wallpaper_tessellated_pavement"</string>
+    <string name="search_get_app">"%1$s əldə et"</string>
+    <string name="search_keywords_accessibility">"əlçatanlıq altyazılar"</string>
+    <string name="search_keywords_apps">"tətbiqlər proqramlar silmə yaddaş"</string>
+    <string name="search_keywords_bluetooth">"bluetooth pult kontroller qulaqlıq dinamik qoşulma"</string>
+    <string name="search_keywords_control_center">"idarəetmə güc yuxu"</string>
+    <string name="search_keywords_date_time">"tarix vaxt saat"</string>
+    <string name="search_keywords_display">"ekran icazə təsvir görüntü"</string>
+    <string name="search_keywords_home_settings">"tənzimləmələr başlatıcı seçimlər parametrlər"</string>
+    <string name="search_keywords_input">"giriş hdmi av tv mənbə"</string>
+    <string name="search_keywords_profile">"profil istifadəçi kim"</string>
+    <string name="search_keywords_refresh">"yeniləmə təzələmə xəbərlər tövsiyələr"</string>
+    <string name="search_keywords_screen_saver">"ekran qoruyucusu yuxu fon"</string>
+    <string name="search_keywords_sound">"səs audio səs səviyyəsi dinamik"</string>
+    <string name="search_keywords_storage">"yaddaş sahə yer"</string>
+    <string name="search_keywords_tv_settings">"tənzimləmələr sistem cihaz parametrlər"</string>
+    <string name="search_keywords_weather">"hava temperatur yağış"</string>
+    <string name="search_keywords_wifi">"wifi şəbəkə internet"</string>
+    <string name="search_offer_addons">"Əlavələr"</string>
+    <string name="search_offer_buy">"Al"</string>
+    <string name="search_offer_free">"Pulsuz"</string>
+    <string name="search_offer_free_with_ads">"Reklamlı pulsuz"</string>
+    <string name="search_offer_rent">"İcarəyə götür"</string>
+    <string name="search_offer_subscription">"Abunəlik"</string>
+    <string name="search_open_in">"▶  %1$s tətbiqində aç"</string>
+    <string name="settings_backup_write_failed">"Download/%2$s%1$s qovluğuna yazmaq mümkün olmadı\\n\\nZəhmət olmasa yaddaş icazəsi verin və yenidən cəhd edin."</string>
+    <string name="settings_restore_failed_from_path">"Tənzimləmələri buradan bərpa etmək mümkün olmadı:\\n%1$s"</string>
+    <string name="settings_restore_from_download">"Download/%1$s qovluğundan bərpa et"</string>
+    <string name="settings_restore_from_folder">"Bu qovluqdan bərpa et (%1$s)"</string>
+    <string name="settings_restored_from_path">"Tənzimləmələr buradan uğurla bərpa edildi:\\n%1$s"</string>
+    <string name="setup_adb_close_steps">"1. TV Tənzimləmələri → Sistem → Haqqında bölməsini açın və Tərtibatçı Seçimlərini açmaq üçün Quruluş nömrəsinə 7 dəfə basın.\\n2. Tənzimləmələr → Sistem → Tərtibatçı Seçimləri bölməsini açın və USB Sazlama / Şəbəkə Sazlamasını aktiv edin.\\n3. Buraya qayıdın və İndi İcazə Ver seçin (quraşdırmadan dərhal sonra ADB portu 5555 avtomatik bağlanacaq)."</string>
+    <string name="setup_adb_keep_steps">"1. TV Tənzimləmələri → Sistem → Haqqında bölməsini açın və Tərtibatçı Seçimlərini açmaq üçün Quruluş nömrəsinə 7 dəfə basın.\\n2. Tənzimləmələr → Sistem → Tərtibatçı Seçimləri bölməsini açın və USB Sazlama / Şəbəkə Sazlamasını aktiv edin.\\n3. Buraya qayıdın və İndi İcazə Ver seçin (CleanYourTV üçün ADB aktiv qalacaq)."</string>
+    <string name="text_1_set_tvos_launcher_as_default_via_local">"1. Yerli ADB ilə tvOS Launcher-i standart olaraq təyin et"</string>
+    <string name="text_2_disable_system_launchers_google_tv_and">"2. Sistem Başlatıcılarını deaktiv et (Google TV / Android TV / OEM)"</string>
+    <string name="text_3_days">"3 gün"</string>
+    <string name="text_3_fix_home_button_via_accessibility_butt">"3. Əlçatanlıq vasitəsilə Ana Ekran düyməsini düzəlt (Button Mapper)"</string>
+    <string name="text_4_open_android_system_home_settings">"4. Android Sistem Ana Ekran Tənzimləmələrini aç"</string>
+    <string name="text_5_day_forecast">"5 GÜNLÜK PROQNOZ"</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5">"Ana ekranda 5 günlük proqnozlu kiçik hava göstəricisi (həmçinin Namaz Vaxtları məkanını sinxronlaşdırır)."</string>
+    <string name="text_accessibility">"Əlçatanlıq"</string>
+    <string name="text_accessibility_service_a268b7">"ƏLÇATANLIQ XİDMƏTİ"</string>
+    <string name="text_accessibility_service_bb9182">"Əlçatanlıq Xidməti"</string>
+    <string name="text_account">"Hesab"</string>
+    <string name="text_actions">"ƏMƏLİYYATLAR"</string>
+    <string name="text_active_42209d">"aktiv"</string>
+    <string name="text_active_in_accessibility">"Əlçatanlıqda aktivdir"</string>
+    <string name="text_active_set_as_default_home_launcher">"Aktiv — Standart ana ekran başlatıcısı kimi təyin edilib"</string>
+    <string name="text_active_works_in_all_apps">"Aktiv (bütün tətbiqlərdə işləyir)"</string>
+    <string name="text_activities_in">"FƏALİYYƏTLƏR: "</string>
+    <string name="text_ad_blocking_private_dns_adguard">"Reklam bloklayan Şəxsi DNS (AdGuard)"</string>
+    <string name="text_adb_connection_required">"ADB Bağlantısı Tələb Olunur"</string>
+    <string name="text_adb_connection_status">"ADB bağlantı statusu"</string>
+    <string name="text_adb_debugging_enabled">"ADB sazlama aktiv edildi."</string>
+    <string name="text_adb_debugging_is_currently_turned_off_pe">"ADB sazlama hazırda söndürülüb. Davamlı ADB Rejimi üçün ADB-nin aktiv olması tələb olunur.\\n\\nADB-ni aktiv edib Davamlı ADB Rejiminə keçmək istəyirsiniz?"</string>
+    <string name="text_adb_debugging_needed">"ADB Sazlama Lazımdır"</string>
+    <string name="text_adb_enabled_and_switched_to_persistent_a">"ADB aktiv edildi və Daimi ADB Rejiminə keçildi."</string>
+    <string name="text_adb_enabled_not_paired">"ADB Aktivdir · Cütləşdirilməyib"</string>
+    <string name="text_adb_install_failed_opening_package_insta">"ADB ilə quraşdırma alınmadı, paket quraşdırıcısı açılır…"</string>
+    <string name="text_adb_is_active_selecting_install_will_dow">"ADB aktivdir — Quraşdır seçildikdə yeniləmə avtomatik endiriləcək və quraşdırılacaq."</string>
+    <string name="text_adb_is_turned_off_secure_mode_selecting">"ADB söndürülüb (Təhlükəsiz Rejim) — Quraşdır seçildikdə yeniləmə endiriləcək və sistemin paket quraşdırıcısı açılacaq."</string>
+    <string name="text_adb_mode_required">"ADB Rejimi Tələb Olunur"</string>
+    <string name="text_adb_operating_mode_01f44c">"ADB iş rejimi"</string>
+    <string name="text_adb_operating_mode_1c02d4">"ADB İş Rejimi"</string>
+    <string name="text_adb_paired_and_all_permissions_granted">"ADB cütləşdirildi və bütün icazələr verildi!"</string>
+    <string name="text_adb_security_mode">"ADB VƏ TƏHLÜKƏSİZLİK REJİMİ"</string>
+    <string name="text_add_a_person_ef7edb">"Şəxs əlavə et…"</string>
+    <string name="text_add_a_person_f14c89">"Şəxs əlavə et"</string>
+    <string name="text_add_as_many_custom_wallpapers_as_you_wan">"Heç bir məhdudiyyət olmadan istədiyiniz qədər fərdi divar kağızı əlavə edin"</string>
+    <string name="text_add_favorite_football_team_0ba5b6">"Sevimli futbol komandası əlavə et…"</string>
+    <string name="text_add_favorite_football_team_56b172">"Sevimli Futbol Komandası Əlavə Et"</string>
+    <string name="text_add_images_videos_or_webpages_from_a_pho">"Eyni Wi-Fi şəbəkəsindəki telefondan və ya kompüterdən şəkil, video və ya veb-səhifə əlavə edin."</string>
+    <string name="text_add_new_button_to_remap_7d8e68">"+ Yenidən Təyin Etmək Üçün Yeni Düymə Əlavə Et…"</string>
+    <string name="text_add_new_button_to_remap_e322f7">"Yenidən təyin etmək üçün yeni düymə əlavə et"</string>
+    <string name="text_add_subreddit">"Subreddit Əlavə Et"</string>
+    <string name="text_add_user">"İstifadəçi Əlavə Et"</string>
+    <string name="text_added_custom_wallpaper_s" formatted="false">"Fərdi divar kağızı #%s əlavə edildi."</string>
+    <string name="text_adds_a_presentation_card_to_home">"Əsas ekrana Təqdimat kartı əlavə edir"</string>
+    <string name="text_advanced_981d59">"Ətraflı ›"</string>
+    <string name="text_all_341_models">"Bütün 341 Model"</string>
+    <string name="text_all_button_mappings_cleared">"Bütün düymə təyinatları təmizləndi."</string>
+    <string name="text_all_disabled_s" formatted="false">"Hamısı deaktivdir (%s)"</string>
+    <string name="text_all_permissions_granted_automatically">"Bütün icazələr avtomatik verildi!"</string>
+    <string name="text_all_s" formatted="false">"Hamısı (%s)"</string>
+    <string name="text_allow">"İcazə ver…"</string>
+    <string name="text_allowed">"İcazə verilib"</string>
+    <string name="text_already_disabled">" [Artıq deaktivdir]"</string>
+    <string name="text_ambient_colour_themes_028289">"Mühit rəng mövzuları…"</string>
+    <string name="text_ambient_colour_themes_930057">"Mühit rəng mövzuları"</string>
+    <string name="text_ambient_mode_standby">"Mühit Rejimi / Gözləmə"</string>
+    <string name="text_ambient_themes">"MÜHİT MÖVZULARI"</string>
+    <string name="text_and_enter">" və daxil edin:"</string>
+    <string name="text_android_accessibility_suite_talkback_opt">"Android Əlçatanlıq Paketi / TalkBack (istəyə bağlı)"</string>
+    <string name="text_android_power_menu">"Android Güc Menyusu"</string>
+    <string name="text_android_power_menu_shutdown_reboot_stand">"Android Güc Menyusu (Söndür / Yenidən başlat / Gözləmə)"</string>
+    <string name="text_android_tv_remote_service_optional_keep">"Android TV Pult Xidməti (istəyə bağlı — Google TV telefon pultundan istifadə edirsinizsə saxlayın)"</string>
+    <string name="text_app_icon_editor">"Tətbiq İkonu Redaktoru"</string>
+    <string name="text_app_icon_reset_to_default">"Tətbiq ikonu ilkin vəziyyətə qaytarıldı"</string>
+    <string name="text_app_icon_updated">"Tətbiq ikonu yeniləndi"</string>
+    <string name="text_app_info_3cd62b">"Tətbiq haqqında"</string>
+    <string name="text_app_info_c575c9">"Tətbiq Məlumatı"</string>
+    <string name="text_app_layout_reset_to_default">"Tətbiq düzümü ilkin vəziyyətə qaytarıldı."</string>
+    <string name="text_app_name_or_package_name">"Tətbiq adı və ya paket adı…"</string>
+    <string name="text_app_switch_recents_187">"Tətbiq Dəyişdirici / Sonuncu (187)"</string>
+    <string name="text_appearance">"Görünüş"</string>
+    <string name="text_application">"TƏTBİQ"</string>
+    <string name="text_apply">"Tətbiq et"</string>
+    <string name="text_apps_ebb18e">"tətbiq"</string>
+    <string name="text_apps_settings">"Tətbiqlər və Tənzimləmələr"</string>
+    <string name="text_ask_who_is_watching_on_wake">"Oyananda kimin izlədiyini soruş"</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_and_t">"Hər pult düyməsi üçün Tək Basma (1x), İkiqat Basma (2x) və Üçqat Basma (3x) əməliyyatları təyin edin — məsələn, İdarəetmə Panelini, Son Tətbiqlər Dəyişdiricisini və ya istənilən quraşdırılmış tətbiqi açmaq."</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_tripl">"Tək (1x), İkiqat (2x) və Üçqat Basma (3x) əməliyyatlarını təyin et"</string>
+    <string name="text_audio_track_222">"Səs Cığırı (222)"</string>
+    <string name="text_auto">"Avtomatik"</string>
+    <string name="text_auto_changing_1080p_4k_wallpapers_from_y">"Seçilmiş subredditlərdən avtomatik dəyişən 1080p/4K divar kağızları"</string>
+    <string name="text_auto_launch_lock_screen_when_idle">"Boş qaldıqda Kilid Ekranını avtomatik aç"</string>
+    <string name="text_automatic_from_internet">"Avtomatik (internetdən)"</string>
+    <string name="text_automatic_launch_on_boot_disabled">"Açılışda avtomatik işə salma deaktiv edildi."</string>
+    <string name="text_automatic_updates_disabled">"Avtomatik yeniləmələr deaktiv edildi."</string>
+    <string name="text_automatic_updates_enabled">"Avtomatik yeniləmələr aktiv edildi."</string>
+    <string name="text_automatically_follows_your_weather_locat">"Hava Proqnozu məkanınızı avtomatik izləyir"</string>
+    <string name="text_back_4">"Geri (4)"</string>
+    <string name="text_back_to_apps">"Tətbiqlərə Qayıt"</string>
+    <string name="text_back_to_folders">"Qovluqlara qayıt"</string>
+    <string name="text_back_to_parent_folder">"Əsas qovluğa qayıt"</string>
+    <string name="text_back_to_return_hold_ok_for_options">"Qayıtmaq üçün Geri   ·   Seçimlər üçün OK düyməsini basılı saxlayın"</string>
+    <string name="text_back_to_usage_mode_selection">"İstifadə Rejimi Seçiminə Qayıt"</string>
+    <string name="text_background_color">"Arxa plan rəngi"</string>
+    <string name="text_background_mode">"ARXA PLAN REJİMİ"</string>
+    <string name="text_backup_failed">"Ehtiyat Nüsxə Alınmadı"</string>
+    <string name="text_backup_restore">"EHTİYAT NÜSXƏ VƏ BƏRPA"</string>
+    <string name="text_backup_settings_to_download">"Tənzimləmələri Download qovluğuna nüsxələ"</string>
+    <string name="text_black">"Qara"</string>
+    <string name="text_bloatware_background_service">"Lazımsız tətbiq / arxa plan xidməti"</string>
+    <string name="text_blue">"Mavi"</string>
+    <string name="text_blue_button">"Mavi Düymə"</string>
+    <string name="text_bluetooth">"Bluetooth"</string>
+    <string name="text_bookmark_favorite">"Əlfəcin / Sevimli"</string>
+    <string name="text_browse_all_341_tv_models">"📋 Bütün 341 TV Modelinə Bax"</string>
+    <string name="text_built_in_actions">"DAXİLİ ƏMƏLİYYATLAR"</string>
+    <string name="text_button_mapper_accessibility_service">"Düymə Təyinatçısı əlçatanlıq xidməti"</string>
+    <string name="text_button_mapper_control_panel">"Düymə Təyinatçısı və İdarəetmə Paneli"</string>
+    <string name="text_button_mapper_control_panel_accessibilit">"Düymə Təyinatçısı və İdarəetmə Paneli (Əlçatanlıq)"</string>
+    <string name="text_button_remapping">"DÜYMƏLƏRİN YENİDƏN TƏYİNİ"</string>
+    <string name="text_by_default_live_news_automatically_syncs">"Susmaya görə Canlı Xəbərlər seçilmiş başlatıcı dili ilə avtomatik sinxronlaşır. Yuxarıda ölkə seçmək Xəbərlər vidceti üçün bunu əvəz edir."</string>
+    <string name="text_by_default_most_watched_automatically_sy">"Susmaya görə Ən Çox İzlənilənlər seçilmiş interfeys dili ilə avtomatik sinxronlaşır. Yuxarıda istənilən ölkəni seçmək fərdi çoxölkəli rejimə keçirir."</string>
+    <string name="text_by_default_prayer_times_syncs_with_the_w">"Susmaya görə Namaz Vaxtları quraşdırma zamanı və ya Hava Proqnozu tənzimləmələrində seçilmiş məkanla sinxronlaşır. Namaz Vaxtları üçün ayrı məkan təyin etmək üçün yuxarıda istənilən şəhəri axtarın və ya seçin."</string>
+    <string name="text_caffeine_disabled">"Kofein rejimi deaktiv edildi."</string>
+    <string name="text_caffeine_enabled_tv_will_stay_awake_and">"Kofein rejimi aktivdir — TV oyaq qalacaq və avtomatik Mühit / yuxu rejimi bloklanacaq."</string>
+    <string name="text_can_t_reach_the_internet">"İnternetə qoşulmaq olmur"</string>
+    <string name="text_change_any_of_this_later_in_settings_fro">"Bunların istənilən birini daha sonra İdarəetmə Mərkəzindəki dişli çarx ikonundan Tənzimləmələrdə dəyişə bilərsiniz."</string>
+    <string name="text_change_app_icon">"Tətbiq ikonunu dəyiş"</string>
+    <string name="text_change_colour">"Rəngi Dəyiş"</string>
+    <string name="text_change_emoji">"Emojini Dəyiş"</string>
+    <string name="text_change_model">"Modeli Dəyiş…"</string>
+    <string name="text_changes_the_words_on_the_home_screen_dat">"Əsas ekrandakı yazıları, tarixi, hava proqnozunu və tənzimləmələri dəyişir."</string>
+    <string name="text_channel_down">"Kanal Aşağı"</string>
+    <string name="text_channel_up">"Kanal Yuxarı"</string>
+    <string name="text_channels">"Kanallar"</string>
+    <string name="text_check_now">"İndi yoxla ›"</string>
+    <string name="text_check_permissions">"İcazələri yoxla"</string>
+    <string name="text_checked_items_are_currently_disabled_dis">"İşarələnmiş elementlər hazırda DEAKTİVDİR. Standart sistem başlatıcısını (məsələn, Google TV Home / LauncherX + setupwraith, Android TV Home və ya TCL/Philips OEM Home) deaktiv etmək Ana səhifə düyməsinə basıldıqda Android-i tvOS Launcher-dən istifadə etməyə məcbur edir."</string>
+    <string name="text_checking">"Yoxlanılır…"</string>
+    <string name="text_checks_github_releases_techgenius1_tvos">"Ən son APK üçün GitHub Releases (techgenius1/tvOS-Launcher) bölməsini yoxlayır və yeniləmələri birbaşa TV-nizdə quraşdırır."</string>
+    <string name="text_choose_a_background">"Arxa Plan Seçin"</string>
+    <string name="text_choose_a_city">"Şəhər Seçin…"</string>
+    <string name="text_choose_a_photo_or_ambient_colour_theme_b">"Tətbiqlərinizin arxası üçün şəkil və ya mühit rəng mövzusu seçin."</string>
+    <string name="text_choose_action">"Əməliyyat Seçin"</string>
+    <string name="text_choose_activity">"Fəaliyyət Seçin"</string>
+    <string name="text_choose_background_folder_to_shuffle">"Qarışdırmaq üçün arxa plan qovluğu seçin"</string>
+    <string name="text_choose_city">"Şəhər Seçin"</string>
+    <string name="text_choose_custom_background_image">"Fərdi arxa plan şəkli seçin"</string>
+    <string name="text_choose_custom_scene_image">"Fərdi səhnə şəkli seçin"</string>
+    <string name="text_choose_folder_768e16">"Qovluq seç…"</string>
+    <string name="text_choose_folder_840d4f">"Qovluq seç ›"</string>
+    <string name="text_choose_folder_to_restore_settings">"Tənzimləmələri Bərpa Etmək Üçün Qovluq Seçin"</string>
+    <string name="text_choose_how_you_want_your_home_screen_to">"Əsas Ekranınızın necə görünməsini istədiyinizi seçin."</string>
+    <string name="text_choose_image_44c803">"Şəkil seç…"</string>
+    <string name="text_choose_image_d3f17f">"Şəkil seç ›"</string>
+    <string name="text_choose_lock_screen_folder_to_shuffle">"Qarışdırmaq üçün Kilid Ekranı qovluğu seçin"</string>
+    <string name="text_choose_lock_screen_image">"Kilid Ekranı şəkli seçin"</string>
+    <string name="text_choose_tv_model_6fead7">"TV modeli seç…"</string>
+    <string name="text_choose_tv_model_eb4b40">"TV modeli seç"</string>
+    <string name="text_choose_tv_model_fcb2e7">"TV Modeli Seçin…"</string>
+    <string name="text_choose_tvos_launcher_when_asked">"Soruşulduqda tvOS Launcher seçin"</string>
+    <string name="text_choose_wallpaper_folder_to_shuffle">"Qarışdırmaq üçün divar kağızı qovluğu seçin"</string>
+    <string name="text_choose_which_scenes_take_turns_behind_th">"Şüşə saatın arxasında hansı səhnələrin növbə ilə görünəcəyini seçin."</string>
+    <string name="text_choose_your_scenes">"Səhnələrinizi Seçin"</string>
+    <string name="text_chromecast_built_in_google_cast_receiver">"Daxili Chromecast / Google Cast qəbuledicisi (istəyə bağlı — telefondan yayım edirsinizsə saxlayın)"</string>
+    <string name="text_city_name_e_g_istanbul">"Şəhər adı, məs. İstanbul"</string>
+    <string name="text_city_or_country_e_g_istanbul_london">"Şəhər və ya ölkə, məs. İstanbul, London"</string>
+    <string name="text_classic_background">"KLASSİK ARXA PLAN"</string>
+    <string name="text_classic_custom_wallpaper">"Klassik Fərdi Divar Kağızı"</string>
+    <string name="text_classic_look">"Klassik görünüş"</string>
+    <string name="text_classic_photo">"Klassik foto"</string>
+    <string name="text_classic_top_shelf">"Klassik Üst Rəf"</string>
+    <string name="text_classic_wallpapers">"KLASSİK DİVAR KAĞIZLARI"</string>
+    <string name="text_clean_up_space">"Yer Təmizlənsin?"</string>
+    <string name="text_cleaning_up_files">"Fayllar Təmizlənir…"</string>
+    <string name="text_cleanyourtv_beta">"CLEANYOURTV (BETA)"</string>
+    <string name="text_cleanyourtv_beta_runs_the_cleanyourtv_de">"CleanYourTV (Beta) kompüterə ehtiyac olmadan Yerli ADB vasitəsilə birbaşa TV-nizdə CleanYourTV təmizləmə profillərini işə salır. TV modelinizi seçin (və ya quraşdırılmış sistem tətbiq paketlərinə görə skan edin), standart başlatıcıları və ya lazımsız tətbiqləri deaktiv edin və istənilən vaxt bir toxunuşla bərpa edin."</string>
+    <string name="text_cleanyourtv_downloaded_to_download_folde">"CleanYourTV Download qovluğuna endirildi."</string>
+    <string name="text_cleanyourtv_files_missing">"⚠️ CleanYourTV Faylları Çatışmır"</string>
+    <string name="text_clear_all_remapped_buttons">"Bütün yenidən təyin edilmiş düymələri təmizlə"</string>
+    <string name="text_clear_continue_watching_history">"İzləməyə Davam Et tarixçəsini təmizlə"</string>
+    <string name="text_clear_filter">"Filtri təmizlə"</string>
+    <string name="text_clear_filter_show_all">"Filtri təmizlə (Hamısını göstər)"</string>
+    <string name="text_clock_position">"Saatın mövqeyi"</string>
+    <string name="text_close">"Bağla"</string>
+    <string name="text_close_adb_disable_port_5555">"ADB-ni Bağla (5555 Portunu Deaktiv Et)"</string>
+    <string name="text_close_adb_now">"ADB-ni İndi Bağla"</string>
+    <string name="text_close_all">"Hamısını Bağla"</string>
+    <string name="text_closing_adb">"ADB bağlanır…"</string>
+    <string name="text_colour">"Rəng"</string>
+    <string name="text_connecting_to_local_adb_on_port_5555_and">"5555 portunda yerli ADB-yə qoşulur və icazələr verilir…\\n\\n“USB sazlamaya icazə verilsin?” sorğusu görünərsə, “Həmişə icazə ver” seçimini işarələyin və İcazə ver düyməsini basın."</string>
+    <string name="text_continue_watching_5df929">"İzləməyə davam et"</string>
+    <string name="text_continue_watching_cleared">"İzləməyə Davam Et təmizləndi."</string>
+    <string name="text_continue_watching_dnd_notification_acces">"İzləməyə Davam Et və Narahat Etməyin (Bildiriş İcazəsi)"</string>
+    <string name="text_continue_watching_dnd_permission">"İzləməyə Davam Et və Narahat Etməyin icazəsi"</string>
+    <string name="text_continue_watching_do_not_disturb">"İzləməyə Davam Et və Narahat Etməyin"</string>
+    <string name="text_continue_watching_isn_t_available_on_thi">"İzləməyə Davam Et bu TV-də mövcud deyil (Android bunu az yaddaşlı TV-lərdə məhdudlaşdırır)."</string>
+    <string name="text_continue_watching_on_dock">"Dock-da İzləməyə Davam Et"</string>
+    <string name="text_control_center">"İdarəetmə Mərkəzi"</string>
+    <string name="text_control_panel_actions_and_items_reset_to">"İdarəetmə Panelinin əməliyyatları və elementləri ilkin vəziyyətə qaytarıldı."</string>
+    <string name="text_control_panel_items_show_hide">"İDARƏETMƏ PANELİ ELEMENTLƏRİ (GÖSTƏR / GİZLƏT)"</string>
+    <string name="text_core_system_package">"⚠️ Əsas Sistem Paketi"</string>
+    <string name="text_core_system_package_disabling_may_affect">"⚠️ Əsas sistem paketi — deaktiv etmək sistemin sabitliyinə təsir edə bilər"</string>
+    <string name="text_could_not_check_for_updates">"Yeniləmələri yoxlamaq mümkün olmadı."</string>
+    <string name="text_could_not_connect_to_adb_enable_usb_netw">"ADB-yə qoşulmaq mümkün olmadı — USB/Şəbəkə Sazlamanı aktiv edin və ya 3-cü / 4-cü addımdan istifadə edin."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75">"5555 portunda yerli ADB-yə qoşulmaq mümkün olmadı.\\n\\nTərtibatçı Seçimlərində USB Sazlama / Şəbəkə Sazlamanın AÇIQ olduğundan əmin olun və yenidən cəhd edin — ya da Əl ilə Quraşdırmanı seçin."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7">"5555 portunda yerli ADB-yə qoşulmaq mümkün olmadı.\\n\\n1. Tənzimləmələr → Sistem → Haqqında bölməsini açın və Quruluş (Build) nömrəsinə 7 dəfə klikləyin.\\n2. Tərtibatçı Seçimlərini açın və USB Sazlama / Şəbəkə Sazlamanı aktiv edin.\\n3. Bura qayıdın və yenidən Cütləşdir / Yenidən Cütləşdir düyməsini basın."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_4d4bb1">"5555 portunda yerli ADB-yə qoşulmaq mümkün olmadı.\\nZəhmət olmasa əvvəlcə Tərtibatçı Seçimlərində USB / Şəbəkə Sazlamanı aktiv edin və ADB-ni Cütləşdir / Yenidən Cütləşdir düyməsini basın."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_58099e">"5555 portunda yerli ADB-yə qoşulmaq mümkün olmadı.\\nZəhmət olmasa əvvəlcə Tərtibatçı Seçimlərində USB / Şəbəkə Sazlamanın aktiv olduğundan əmin olun və ADB-ni Cütləşdir / Yenidən Cütləşdir düyməsini basın."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_ac5816">"5555 portunda yerli ADB-yə qoşulmaq mümkün olmadı."</string>
+    <string name="text_could_not_decode_image_file">"Şəkil faylını oxumaq mümkün olmadı."</string>
+    <string name="text_could_not_load_selected_image">"Seçilmiş şəkli yükləmək mümkün olmadı."</string>
+    <string name="text_could_not_start_installer">"Quraşdırıcını başlatmaq mümkün olmadı."</string>
+    <string name="text_couldn_t_search_check_the_internet_conne">"Axtarış aparmaq mümkün olmadı. İnternet bağlantısını yoxlayın."</string>
+    <string name="text_countries_select_one_or_multiple">"ÖLKƏLƏR (BİR VƏ YA BİR NEÇƏSİNİ SEÇİN)"</string>
+    <string name="text_country">"ÖLKƏ"</string>
+    <string name="text_create_your_profile">"Profilinizi Yaradın"</string>
+    <string name="text_critical_system_service">"🛑 Kritik Sistem Xidməti"</string>
+    <string name="text_critical_system_service_protected">" [Kritik Sistem Xidməti — Qorunur]"</string>
+    <string name="text_critical_system_service_protected_cannot">"🛑 Kritik sistem xidməti — qorunur (deaktiv edilə bilməz)"</string>
+    <string name="text_current_place">"Hazırkı məkan"</string>
+    <string name="text_currently_synced_to_d6cd7b">"Hazırda sinxronlaşdırılıb: "</string>
+    <string name="text_currently_synced_to_e6a065">"Hazırda sinxronlaşdırılıb: "</string>
+    <string name="text_custom_background_updated">"Fərdi arxa plan yeniləndi."</string>
+    <string name="text_custom_folder_shuffle">"FƏRDİ VƏ QOVLUQDAN QARIŞIQ"</string>
+    <string name="text_custom_image">"Fərdi şəkil"</string>
+    <string name="text_custom_key_code_enter_number">"Fərdi Düymə Kodu (Nömrə Daxil Edin…)"</string>
+    <string name="text_custom_lock_screen_image_updated">"Fərdi Kilid Ekranı şəkli yeniləndi."</string>
+    <string name="text_custom_scene_wallpaper_updated">"Fərdi səhnə divar kağızı yeniləndi."</string>
+    <string name="text_custom_wallpaper_1e4315">"Fərdi Divar Kağızı #"</string>
+    <string name="text_custom_wallpaper_mode_9acb13">"FƏRDİ DİVAR KAĞIZI REJİMİ"</string>
+    <string name="text_custom_wallpapers_unlimited">"FƏRDİ DİVAR KAĞIZLARI (LİMİTSİZ)"</string>
+    <string name="text_dark">"Qaranlıq"</string>
+    <string name="text_dashboard_widgets">"İDARƏ PANELİ VİDCETLƏRİ"</string>
+    <string name="text_date_time">"Tarix və Vaxt"</string>
+    <string name="text_debloat_complete">"Debloat tamamlandı"</string>
+    <string name="text_debloat_status">"Debloat statusu"</string>
+    <string name="text_debloat_tv_3ec289">"TV Debloat…"</string>
+    <string name="text_debloat_tv_af7d50">"TV Debloat — "</string>
+    <string name="text_debloating_tv">"TV Debloat edilir…"</string>
+    <string name="text_default_ambient_mode">"Standart (Ambient Mode)"</string>
+    <string name="text_default_app_launch_main_activity">"Standart tətbiq başlatma (Əsas fəaliyyət)"</string>
+    <string name="text_default_automatic">"Standart (Avtomatik)"</string>
+    <string name="text_default_home_launcher_set_via_adb">"Standart əsas başlatıcı ADB vasitəsilə təyin edildi!"</string>
+    <string name="text_default_home_screen_3e8523">"Standart Əsas Ekran"</string>
+    <string name="text_default_home_screen_57e442">"Standart əsas ekran"</string>
+    <string name="text_default_launcher_setup_tcl_philips_googl">"STANDART BAŞLATICI QURAŞDIRILMASI (TCL / PHILIPS / GOOGLE TV)"</string>
+    <string name="text_default_playlist_cannot_be_deleted">"Standart pleylist silinə bilməz"</string>
+    <string name="text_default_screen_off">"Standart (Ekran söndürülsün)"</string>
+    <string name="text_delete">"Sil"</string>
+    <string name="text_depth_effect_foreground_png">"Dərinlik effekti ön planı (PNG) #"</string>
+    <string name="text_depth_effect_foreground_removed">"Dərinlik effekti ön planı silindi."</string>
+    <string name="text_depth_effect_foreground_updated">"Dərinlik effekti ön planı yeniləndi."</string>
+    <string name="text_detected_automatically">"Avtomatik aşkarlandı"</string>
+    <string name="text_detected_your_current_wi_fi_network_is_o">"⚠️ Aşkarlandı: Cari Wi-Fi şəbəkəniz setupwraith tərəfindən idarə OLUNUR (cname=com.google.android.tungsten.setupwraith).\n\n"</string>
+    <string name="text_developer">"Tərtibatçı"</string>
+    <string name="text_developer_options">"Tərtibatçı Seçimləri…"</string>
+    <string name="text_didn_t_catch_that_press_the_mic_to_try_a">"Anlaşılmadı — yenidən cəhd etmək üçün mikrofona basın"</string>
+    <string name="text_disable_all">"Hamısını söndür ›"</string>
+    <string name="text_disable_all_stock_launchers">"Bütün standart başlatıcıları söndür"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau">"Bütün standart başlatıcıları söndür və tvOS Launcher-i Əsas kimi təyin et"</string>
+    <string name="text_disable_anyway">"Yenə də söndür"</string>
+    <string name="text_disable_selected">"Seçilənləri söndür"</string>
+    <string name="text_disable_stock_tv_launchers_tcl_philips_g">"Standart TV başlatıcılarını söndür (TCL / Philips / Google TV)"</string>
+    <string name="text_disable_system_launchers_072c87">"Sistem Başlatıcılarını Söndür"</string>
+    <string name="text_disable_system_launchers_13dcb9">"Sistem başlatıcılarını söndür"</string>
+    <string name="text_disable_system_launchers_e1810e">"Sistem başlatıcılarını söndür…"</string>
+    <string name="text_disabled_31f3e7">" [Söndürülüb]"</string>
+    <string name="text_disabled_62ff42">"Söndürülüb"</string>
+    <string name="text_disabled_a89c2a">" [Söndürülüb]"</string>
+    <string name="text_disabled_ae652f">"Söndürülüb"</string>
+    <string name="text_disabled_apps_backup">"Söndürülmüş tətbiqlərin ehtiyat nüsxəsi"</string>
+    <string name="text_disabled_apps_record">"Söndürülmüş Tətbiqlərin Qeydi"</string>
+    <string name="text_disabled_tap_to_enable_85233e">" [Söndürülüb — Aktiv etmək üçün toxunun]"</string>
+    <string name="text_disabled_tap_to_enable_ad587c">" [Söndürülüb — Aktiv etmək üçün toxunun]"</string>
+    <string name="text_disabling_package">"Paket söndürülür…"</string>
+    <string name="text_disconnected_adb_off">"Bağlantı kəsildi (ADB söndürülüb)"</string>
+    <string name="text_display">"Ekran"</string>
+    <string name="text_displayed_when_no_app_is_focused_when_fo">"Heç bir tətbiq fokuslanmadıqda, fokus Tənzimləmələr / qeyri-tətbiq elementlərində olduqda və ya fokuslanmış tətbiqdə İzləməyə Davam Et elementləri olmadıqda göstərilir."</string>
+    <string name="text_dock">"DOCK"</string>
+    <string name="text_dock_scale_50_to_50" formatted="false">"DOCK ÖLÇÜSÜ (-50%-DƏN +50%-Ə)"</string>
+    <string name="text_don_t_show_weather">"Hava proqnozunu göstərmə"</string>
+    <string name="text_done">"Hazırdır"</string>
+    <string name="text_double_tap_2x">"İkiqat toxunuş (2x)"</string>
+    <string name="text_down">"Aşağı"</string>
+    <string name="text_download">"Endir"</string>
+    <string name="text_download_all_tv_models_again">"Bütün TV modelləri yenidən endirilsin?"</string>
+    <string name="text_download_cleanyourtv_first">"Əvvəlcə CleanYourTV-ni endirin"</string>
+    <string name="text_download_cleanyourtv_now">"CleanYourTV-ni İndi Endir"</string>
+    <string name="text_download_cleanyourtv_required">"CleanYourTV Endirilməsi Tələb Olunur"</string>
+    <string name="text_download_failed">"Endirmə uğursuz oldu"</string>
+    <string name="text_downloading_cleanyourtv">"CleanYourTV endirilir…"</string>
+    <string name="text_downloading_to_download_folder">"Endirmələr qovluğuna endirilir…"</string>
+    <string name="text_e_g_85_play_pause_164_mute_178_tv_input">"məs. 85 (Oynat/Fasilə), 164 (Səssiz), 178 (TV Girişi)"</string>
+    <string name="text_e_g_tcl_philips_sony_hisense_xiaomi">"məs. tcl, philips, sony, hisense, xiaomi…"</string>
+    <string name="text_e_g_tcl_sony_hisense_xiaomi_philips_skyw">"məs. tcl, sony, hisense, xiaomi, philips, skyworth…"</string>
+    <string name="text_each_person_keeps_their_own_keep_watchin">"Hər kəs öz İzləməyə Davam Et sətrini və tətbiq sırasını saxlayır."</string>
+    <string name="text_each_tv_brand_uses_different_package_and">"Hər TV markası Wi-Fi, Bluetooth, Səs, Girişlər və Ambient Mode üçün fərqli paket və fəaliyyət adlarından istifadə edir. Ambient Mode üçün Kilid Ekranını da seçə bilər (daxili Ambient Mode olmayan TV-lər üçün) və İdarəetmə Panelinin ayrı-ayrı elementlərini yandırıb-söndürə bilərsiniz."</string>
+    <string name="text_each_wallpaper_stays">"Hər divar kağızı qalır"</string>
+    <string name="text_emoji">"Emoji"</string>
+    <string name="text_enable_accessibility_service_in_settings">"Android Güc Menyusunu açmaq üçün Tənzimləmələrdə Əlçatanlıq Xidmətini aktiv edin"</string>
+    <string name="text_enable_adb_debugging">"ADB Sazlamanı Aktiv Et"</string>
+    <string name="text_enable_adb_for_persistent_mode">"Daimi Rejim üçün ADB aktiv edilsin?"</string>
+    <string name="text_enable_adb_now">"ADB-ni İndi Aktiv Et"</string>
+    <string name="text_enable_adb_switch">"ADB-ni Aktiv Et və Keçid Et"</string>
+    <string name="text_enable_all">"Hamısını aktiv et ›"</string>
+    <string name="text_enable_button_mapper_in_accessibility">"Əlçatanlıqda Düymə Təyinedicisini aktiv et…"</string>
+    <string name="text_enable_home_button_fix_accessibility_rem">"Əsas Düymə Düzəlişini Aktiv Et (Əlçatanlıq Yenidən Təyini)"</string>
+    <string name="text_enable_in_accessibility">"Əlçatanlıqda aktiv et…"</string>
+    <string name="text_enable_in_accessibility_so_remapped_butt">"Yenidən təyin edilmiş düymələrin bütün tətbiqlərdə işləməsi üçün Əlçatanlıqda aktiv edin"</string>
+    <string name="text_enable_keep_alive_348093">"Keep Alive-ı Aktiv Et"</string>
+    <string name="text_enable_keep_alive_5ae818">"Keep Alive aktiv edilsin?"</string>
+    <string name="text_enable_usb_network_debugging_in_develope">"Tərtibatçı Seçimlərində USB / Şəbəkə Sazlamanı aktiv edin"</string>
+    <string name="text_enable_via_adb">"ADB ilə aktiv et"</string>
+    <string name="text_enabled">" [Aktivdir]"</string>
+    <string name="text_enabled_in_shuffle">"Qarışıq rejimdə aktivdir"</string>
+    <string name="text_enabled_tap_to_disable_046b6f">" [Aktivdir — Söndürmək üçün toxunun]"</string>
+    <string name="text_enabled_tap_to_disable_fff589">" [Aktivdir — Söndürmək üçün toxunun]"</string>
+    <string name="text_enabling_adb">"ADB aktiv edilir…"</string>
+    <string name="text_enabling_adb_debugging">"ADB sazlama aktiv edilir…"</string>
+    <string name="text_enabling_adb_debugging_and_switching_to">"ADB sazlama aktiv edilir və Daimi ADB Rejiminə keçilir…"</string>
+    <string name="text_enabling_package">"Paket aktiv edilir…"</string>
+    <string name="text_endpoint_not_found">"Son nöqtə tapılmadı"</string>
+    <string name="text_enter_android_key_code">"Android Düymə Kodunu Daxil Edin"</string>
+    <string name="text_enter_any_club_or_national_team">"İstənilən klub və ya milli komanda daxil edin…"</string>
+    <string name="text_exact_model_code_match">"Dəqiq model kodu uyğunluğu"</string>
+    <string name="text_exact_model_match">"Dəqiq model uyğunluğu"</string>
+    <string name="text_fast_forward">"İrəli sar"</string>
+    <string name="text_fetching_next_reddit_wallpaper">"Növbəti Reddit divar kağızı gətirilir…"</string>
+    <string name="text_filter_all_matches">"Filtr: Bütün uyğunluqlar"</string>
+    <string name="text_filter_b3bfd1">"Filtr"</string>
+    <string name="text_filter_bf262c">"Filtr ›"</string>
+    <string name="text_filter_favorites">"Filtr: ★ Sevimlilər"</string>
+    <string name="text_filter_system_apps_b26cf2">"🔍 Sistem tətbiqlərini süzgəcdən keçir…"</string>
+    <string name="text_filter_system_apps_f2c530">"Sistem Tətbiqlərini Süzgəcdən Keçir"</string>
+    <string name="text_filter_tv_models">"TV Modellərini Süzgəcdən Keçir"</string>
+    <string name="text_finish_setting_up">"Quraşdırmanı Tamamla"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher">"Əsas düyməni düzəlt (tvOS Launcher-i başlat)"</string>
+    <string name="text_folder_shuffle">"Qovluq qarışdırması"</string>
+    <string name="text_forecast_provider">"PROQNOZ TƏMİNATÇISI"</string>
+    <string name="text_found_from_your_internet_connection">"İnternet bağlantınızdan tapıldı"</string>
+    <string name="text_free_forecast_service_no_account_needed">"Pulsuz proqnoz xidməti, hesab tələb olunmur"</string>
+    <string name="text_generic_android_tv_google_tv_profile">"Ümumi Android TV / Google TV profili"</string>
+    <string name="text_get">"Əldə et"</string>
+    <string name="text_get_started">"Başlayın"</string>
+    <string name="text_getting_the_weather">"Hava proqnozu alınır…"</string>
+    <string name="text_go_to_home_screen">"Əsas Ekrana Keç"</string>
+    <string name="text_google_assistant_voice_search_optional">"Google Assistant / Səsli Axtarış (istəyə bağlı)"</string>
+    <string name="text_google_play_games_optional">"Google Play Games (istəyə bağlı)"</string>
+    <string name="text_google_telemetry_diagnostics">"Google telemetriya və diaqnostika"</string>
+    <string name="text_google_tv_notice_setupwraith_wi_fi_check">"ℹ️ Google TV Bildirişi (setupwraith Wi-Fi yoxlaması):\n\n"</string>
+    <string name="text_google_tv_setup_wizard_launcher_watchdog">"Google TV quraşdırma ustası və başlatıcı nəzarətçisi"</string>
+    <string name="text_google_tv_store_movies_tv">"Google TV mağazası / Filmlər və TV"</string>
+    <string name="text_google_tv_wi_fi_notice">"GOOGLE TV WI-FI BİLDİRİŞİ"</string>
+    <string name="text_google_tv_wi_fi_warning">"Google TV Wi-Fi Xəbərdarlığı"</string>
+    <string name="text_grant_all">"Hamısına icazə ver ›"</string>
+    <string name="text_grant_all_files_access">"Bütün Fayllara Giriş İcazəsi Ver…"</string>
+    <string name="text_grant_all_permissions_via_local_adb">"Yerli ADB ilə Bütün İcazələri Ver"</string>
+    <string name="text_grant_permissions_close_adb_now">"İcazələri Ver və ADB-ni İndi Bağla"</string>
+    <string name="text_grant_permissions_now_keep_adb_open">"İcazələri İndi Ver (ADB-ni Açıq Saxla)"</string>
+    <string name="text_grant_permissions_one_by_one_manually_th">"İcazələri Android TV Tənzimləmələri vasitəsilə əl ilə bir-bir verin"</string>
+    <string name="text_grant_storage_access">"Yaddaşa Giriş İcazəsi Ver…"</string>
+    <string name="text_granting_permissions_via_local_adb_if_an">"Yerli ADB ilə icazələr verilir…\n\nEkranda “USB sazlamaya icazə verilsin?” sorğusu görünərsə, “Həmişə icazə ver” seçimini işarələyin və İcazə ver düyməsini basın."</string>
+    <string name="text_grants_write_secure_settings_closes_port">"WRITE_SECURE_SETTINGS icazəsi verir və bitdikdə 5555 portunu bağlayır"</string>
+    <string name="text_grants_write_secure_settings_once_to_sel">"Əlçatanlığı özünü bərpa etmək üçün bir dəfə WRITE_SECURE_SETTINGS icazəsi verir, sonra 5555 portunu bağlayır"</string>
+    <string name="text_gray">"Boz"</string>
+    <string name="text_green">"Yaşıl"</string>
+    <string name="text_green_button">"Yaşıl Düymə"</string>
+    <string name="text_guide_button">"Bələdçi Düyməsi"</string>
+    <string name="text_h">"Y:"</string>
+    <string name="text_headlines_from_your_city_and_the_world">"Şəhərinizdən və dünyadan başlıqlar"</string>
+    <string name="text_hidden_apps">"Gizli tətbiqlər"</string>
+    <string name="text_hide">"Gizlət"</string>
+    <string name="text_hide_inputs_or_change_name_of_hdmi_tv_in">"Girişləri gizlədin və ya HDMI və TV girişlərinin adını dəyişin ›"</string>
+    <string name="text_home_3">"Əsas (3)"</string>
+    <string name="text_home_button_fix_accessibility_enabled">"Əsas Düymə Düzəlişi və Əlçatanlıq aktiv edildi!"</string>
+    <string name="text_home_button_fix_disabled">"Əsas düymə düzəlişi söndürüldü."</string>
+    <string name="text_home_button_fix_enabled_5232e5">"Əsas düymə düzəlişi aktiv edildi."</string>
+    <string name="text_home_button_fix_enabled_d7a9be">"Əsas Düymə Düzəlişi aktiv edildi!"</string>
+    <string name="text_home_button_fix_enabled_please_also_enab">"Əsas düymə düzəlişi aktiv edildi — Əsas düymənin tutulması üçün yuxarıdakı Əlçatanlıq xidmətini də aktiv edin."</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi">"Əsas düymə düzəlişi aktiv edildi — Əsas düyməyə basdıqda tvOS Launcher açılacaq."</string>
+    <string name="text_home_permissions">"ƏSAS EKRAN VƏ İCAZƏLƏR"</string>
+    <string name="text_home_screen">"Əsas ekran"</string>
+    <string name="text_home_screen_search_shortcut">"Əsas ekran axtarış qısayolu"</string>
+    <string name="text_home_screen_weather_shortcut">"Əsas ekran hava proqnozu qısayolu"</string>
+    <string name="text_hourly_forecast">"SAATLIQ PROQNOZ"</string>
+    <string name="text_how_to_watch">"NECƏ İZLƏMƏLİ"</string>
+    <string name="text_humidity">"Rütubət "</string>
+    <string name="text_i_understand_open_manual_debloat">"Anladım — Əl ilə Debloat-ı aç"</string>
+    <string name="text_images">"şəkil"</string>
+    <string name="text_images_videos_and_webpages_sent_from_any">"Eyni Wi-Fi şəbəkəsindəki istənilən telefon və ya kompüterdən göndərilən şəkillər, videolar və veb-səhifələr. Bu TV-dəki hər kəs üçün."</string>
+    <string name="text_in_control_center_needs_location_access">"Control Center-də (məkan girişi tələb edir)"</string>
+    <string name="text_included_in_rotation">"Dövriyyəyə daxildir"</string>
+    <string name="text_indigo">"İndiqo"</string>
+    <string name="text_info_button">"Məlumat Düyməsi"</string>
+    <string name="text_input">"Giriş"</string>
+    <string name="text_inputs_app_on_dock">"DOCK-DA GİRİŞLƏR TƏTBİQİ"</string>
+    <string name="text_inputs_control_panel_dock">"Girişlər (İdarəetmə Paneli və Dock)"</string>
+    <string name="text_install">"Quraşdır"</string>
+    <string name="text_installed_apps">"QURAŞDIRILMIŞ TƏTBİQLƏR"</string>
+    <string name="text_installed_system_launchers_on_this_tv_s" formatted="false">"BU TV-DƏ QURAŞDIRILMIŞ SİSTEM BAŞLATICILARI (%s)"</string>
+    <string name="text_internal_storage">"Daxili Yaddaş"</string>
+    <string name="text_iphone_duo">"iPhone Duo"</string>
+    <string name="text_iphone_rounded">"iPhone Rounded"</string>
+    <string name="text_its_layout_and_continue_watching_list_wi">"Onun düzümü və İzləməyə Davam Et siyahısı silinəcək."</string>
+    <string name="text_just_your_background_for_now">"Hələlik yalnız arxa fonunuz"</string>
+    <string name="text_keep_alive_auto_repair_accessibility">"Keep Alive (Əlçatanlığı avtomatik bərpa et)"</string>
+    <string name="text_keep_alive_disabled">"Keep Alive söndürüldü."</string>
+    <string name="text_keep_alive_enabled">"Keep Alive aktiv edildi."</string>
+    <string name="text_keep_screen_awake">"Ekranı Oyaq Saxla"</string>
+    <string name="text_keeps_network_adb_enabled_for_cleanyourt">"CleanYourTV debloatı üçün şəbəkə ADB-sini aktiv saxlayır (Qeyd: LAN-da 5555 portunu açıq saxlayır)"</string>
+    <string name="text_key">"Düymə: "</string>
+    <string name="text_l">"A:"</string>
+    <string name="text_language_weather_scenes_apps_and_people">"Dil, hava proqnozu, səhnələr, tətbiqlər və insanlar"</string>
+    <string name="text_last_channel">"Son Kanal"</string>
+    <string name="text_launch_automatically_on_system_boot">"Sistem açıldıqda avtomatik başlat"</string>
+    <string name="text_let_s_set_up_tvos_launcher">"Gəlin tvOS Launcher-i quraşdıraq."</string>
+    <string name="text_listening">"Dinlənilir…"</string>
+    <string name="text_live_news_headlines">"Canlı Xəbər Başlıqları"</string>
+    <string name="text_loading_cricket_scores">"Kriket hesabları yüklənir…"</string>
+    <string name="text_loading_imdb_top">"IMDb Top yüklənir…"</string>
+    <string name="text_loading_next_reddit_wallpaper">"Növbəti Reddit divar kağızı yüklənir…"</string>
+    <string name="text_loading_top_headlines">"Əsas başlıqlar yüklənir…"</string>
+    <string name="text_loading_tv_models">"TV modelləri yüklənir…"</string>
+    <string name="text_location_873ca7">"MƏKAN"</string>
+    <string name="text_location_mode">"MƏKAN REJİMİ"</string>
+    <string name="text_lock_now">"İndi Kilidlə"</string>
+    <string name="text_lock_screen_options">"KİLİD EKRANI SEÇİMLƏRİ"</string>
+    <string name="text_lock_screen_settings_8b5317">"Kilid ekranı tənzimləmələri…"</string>
+    <string name="text_lock_screen_settings_d4db1f">"Kilid ekranı tənzimləmələri"</string>
+    <string name="text_long_press_volume_button_fix">"Səs düyməsini uzun basma düzəlişi"</string>
+    <string name="text_long_press_volume_fix_disabled_using_nat">"Səs düyməsini uzun basma düzəlişi söndürüldü (TV-nin öz səsi istifadə olunur)."</string>
+    <string name="text_long_press_volume_fix_enabled_for_tvs_wh">"Uzun basma səs düzəlişi aktivdir (səs düyməsini basılı saxlayanda təkrarlanması dayanan TV-lər üçün)."</string>
+    <string name="text_looks_like">"Oxşayır: "</string>
+    <string name="text_m">"m"</string>
+    <string name="text_make_home_screen">"Əsas ekran et"</string>
+    <string name="text_make_tvos_launcher_default_home">"tvOS Launcher-i defolt əsas ekran et"</string>
+    <string name="text_make_tvos_launcher_the_home_screen">"tvOS Launcher-i əsas ekran et"</string>
+    <string name="text_make_tvos_launcher_your_home_screen">"tvOS Launcher əsas ekranınız edilsin?"</string>
+    <string name="text_manage_system_apps_in_tv_settings">"TV tənzimləmələrində sistem tətbiqlərini idarə et…"</string>
+    <string name="text_manual_debloat_all_system_apps_22aced">"Əl ilə təmizləmə (Bütün sistem tətbiqləri)"</string>
+    <string name="text_manual_debloat_all_system_apps_99b35c">"Əl ilə təmizləmə (Bütün sistem tətbiqləri)…"</string>
+    <string name="text_manual_debloat_warning">"⚠️ Əl ilə təmizləmə xəbərdarlığı"</string>
+    <string name="text_manual_setup">"Əl ilə quraşdırma"</string>
+    <string name="text_map_any_button_on_your_remote_with_singl">"Pultunuzdakı istənilən düyməyə Tək basma (1x), İkiqat basma (2x) və Üçqat basma (3x) əməlləri təyin edin — İdarəetmə Panelini, Son Tətbiqlər Keçiricisini və ya istənilən tətbiqi açın."</string>
+    <string name="text_matching_models_for">"UYĞUN MODELLƏR: "</string>
+    <string name="text_matching_places">"Uyğun yerlər"</string>
+    <string name="text_media_file_is_missing_for_slide">"Slayd üçün media faylı çatışmır"</string>
+    <string name="text_media_item_not_found">"Media elementi tapılmadı"</string>
+    <string name="text_menu_button">"Menyu düyməsi"</string>
+    <string name="text_min_0240eb">" dəq"</string>
+    <string name="text_min_938b57">"dəq"</string>
+    <string name="text_mode_1_standard_default">"Rejim 1 (Standart · Defolt)"</string>
+    <string name="text_mode_1_standard_default_for_most_android">"Rejim 1 — Standart (Defolt, əksər Android TV-lər və IR pultlar üçün)"</string>
+    <string name="text_mode_2_hy320_projector">"Rejim 2 (HY320 / Proyektor)"</string>
+    <string name="text_mode_2_hy320_projector_audioservice_ir_p">"Rejim 2 — HY320 / Proyektor (AudioService və IR impuls-paket rejimi)"</string>
+    <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"Rejim 3 — Onn TV Box (Buraxdıqda sürətli dayandırma, buraxmada 0 əlavə addım, ADB və Təhlükəsiz rejim)"</string>
+    <string name="text_mode_manual_setup_without_adb">"Rejim: Əl ilə quraşdırma (ADB olmadan)"</string>
+    <string name="text_mode_persistent_adb_setup_keep_adb_open">"Rejim: Daimi ADB quraşdırması (ADB açıq qalsın)"</string>
+    <string name="text_mode_secure_auto_setup_close_adb_recomme">"Rejim: Təhlükəsiz avtomatik quraşdırma və ADB-ni bağlama (Tövsiyə olunur)"</string>
+    <string name="text_models_by_system_app_similarity">"Sistem tətbiqlərinin oxşarlığına görə modellər"</string>
+    <string name="text_move">"Yerini dəyiş"</string>
+    <string name="text_move_icon">"İkonun yerini dəyiş"</string>
+    <string name="text_move_to_other_apps">"Digər tətbiqlərə köçür"</string>
+    <string name="text_movie">"Film"</string>
+    <string name="text_movies_tv">"Filmlər və TV"</string>
+    <string name="text_mute_unmute_164">"Səsi kəs / Aç (164)"</string>
+    <string name="text_my_location">"Mənim məkanım"</string>
+    <string name="text_name">"Ad"</string>
+    <string name="text_navigation_click_sounds">"Naviqasiya klik səsləri"</string>
+    <string name="text_new_profile">"Yeni profil"</string>
+    <string name="text_news">"Xəbərlər"</string>
+    <string name="text_news_country_auto">"Avtomatik (İnterfeys dili ilə sinxronlaşdır)"</string>
+    <string name="text_news_country_setting">"Canlı xəbərlər ölkəsi"</string>
+    <string name="text_next_b8f003">"Növbəti: "</string>
+    <string name="text_next_page">"Növbəti səhifə"</string>
+    <string name="text_next_track">"Növbəti trek"</string>
+    <string name="text_next_wallpaper_b7a1c2">"Növbəti divar kağızı"</string>
+    <string name="text_night_scenes_b6104d">"GECƏ SƏHNƏLƏRİ"</string>
+    <string name="text_night_scenes_custom_wallpaper">"Gecə Səhnələri Fərdi Divar Kağızı"</string>
+    <string name="text_no_apps_to_close">"Bağlanacaq tətbiq yoxdur"</string>
+    <string name="text_no_changelog_text_provided_for_this_rele">"Bu buraxılış üçün dəyişikliklər siyahısı təqdim edilməyib."</string>
+    <string name="text_no_disabled_packages_have_been_recorded">"CleanYourTV tərəfindən hələ heç bir deaktiv edilmiş paket qeydə alınmayıb."</string>
+    <string name="text_no_enabled_slides_in_the_active_playlist">"Aktiv pleylistdə aktiv slayd yoxdur"</string>
+    <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the">"Gizli tətbiq yoxdur. Əsas ekran dock-undakı istənilən tətbiqin üzərində OK düyməsini basılı saxlayıb Gizlət seçin."</string>
+    <string name="text_no_images_in_this_folder_open_a_subfolde">"Bu qovluqda şəkil yoxdur (aşağıdakı alt qovluğu açın)"</string>
+    <string name="text_no_keep_all">"Xeyr, hamısını saxla"</string>
+    <string name="text_no_matching_apps_found">"Uyğun tətbiq tapılmadı"</string>
+    <string name="text_no_matching_city_or_country_found">"Uyğun şəhər və ya ölkə tapılmadı."</string>
+    <string name="text_no_movies_or_shows_found">"Film və ya serial tapılmadı"</string>
+    <string name="text_no_recent_apps_yet">"Hələ son tətbiqlər yoxdur"</string>
+    <string name="text_no_results">"Nəticə yoxdur"</string>
+    <string name="text_no_saved_disabled_app_backup_was_found_a">"Deaktiv edilmiş tətbiqlərin yadda saxlanmış ehtiyat nüsxəsi tapılmadı və hələ TV modeli seçilməyib. Model profilinə görə bərpa etmək istəyirsinizsə, əvvəlcə TV modelini seçin."</string>
+    <string name="text_no_screensaver_or_sleep_while_presenting">"Təqdimat zamanı ekran qoruyucusu və ya yuxu rejimi olmasın"</string>
+    <string name="text_no_settings_backup_json_found_in_this_fo">"Bu qovluqda tənzimləmələrin ehtiyat nüsxəsi (.json) tapılmadı"</string>
+    <string name="text_no_stock_android_tv_google_tv_launcher_p">"Bu TV-də standart Android TV / Google TV launcher paketləri aşkar edilmədi."</string>
+    <string name="text_no_stock_android_tv_google_tv_oem_launch">"Bu TV-də standart Android TV / Google TV / OEM launcher paketləri aşkar edilmədi."</string>
+    <string name="text_no_system_file_picker_available_on_this">"Bu TV-də sistem fayl seçicisi mövcud deyil."</string>
+    <string name="text_no_upcoming_or_live_matches_found_for_yo">"Sevimli komandalarınız üçün qarşıdakı və ya canlı oyun tapılmadı."</string>
+    <string name="text_none">"Heç biri"</string>
+    <string name="text_none_choose_png">"Heç biri — PNG seç ›"</string>
+    <string name="text_none_clear_action">"Heç biri (Əməli təmizlə)"</string>
+    <string name="text_none_found">"Heç nə tapılmadı"</string>
+    <string name="text_none_no_action">"Heç biri (Əməl yoxdur)"</string>
+    <string name="text_none_saved">"Yadda saxlanmış yoxdur"</string>
+    <string name="text_not_allowed">"İcazə verilmir"</string>
+    <string name="text_not_connected_ebd8d2">"Qoşulmayıb"</string>
+    <string name="text_not_done">"Tamamlanmayıb"</string>
+    <string name="text_not_done_select_tv_model_first">"Tamamlanmayıb (Əvvəlcə TV modelini seçin)"</string>
+    <string name="text_not_downloaded_tap_to_download">"Endirilməyib · Endirmək üçün basın ›"</string>
+    <string name="text_not_now">"İndi yox"</string>
+    <string name="text_not_on_this_tv">"Bu TV-də deyil"</string>
+    <string name="text_not_selected">"Seçilməyib"</string>
+    <string name="text_not_set">"Təyin edilməyib"</string>
+    <string name="text_not_signed_in">"Daxil olunmayıb"</string>
+    <string name="text_not_streaming_right_now">"Hazırda yayım yoxdur."</string>
+    <string name="text_nothing_to_continue_yet">"Hələ davam ediləcək heç nə yoxdur"</string>
+    <string name="text_nothing_to_present_yet">"Hələ təqdim ediləcək heç nə yoxdur"</string>
+    <string name="text_notifications_83">"Bildirişlər (83)"</string>
+    <string name="text_now">"İndi"</string>
+    <string name="text_off_tap_to_enable_home_button_remap">"Sönülüdür — Əsas ekran düyməsinin yenidən təyinini aktivləşdirmək üçün basın"</string>
+    <string name="text_ok">"OK"</string>
+    <string name="text_ok_to_change_back_to_go_back">"Dəyişmək üçün OK, geri qayıtmaq üçün Geri"</string>
+    <string name="text_ok_to_change_hold_ok_to_move_back_to_go">"Dəyişmək üçün OK, yerini dəyişmək üçün OK-u basılı saxlayın, geri qayıtmaq üçün Geri"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore">"Açmaq üçün OK  ·  Bərpa etmək üçün OK-u basılı saxlayın"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore_back_to_go">"Açmaq üçün OK  ·  Bərpa etmək üçün OK-u basılı saxlayın  ·  Geri qayıtmaq üçün Geri"</string>
+    <string name="text_ok_to_switch_or_edit">"Keçid və ya redaktə üçün OK"</string>
+    <string name="text_on_default">"Açıq (Defolt)"</string>
+    <string name="text_on_google_tv_if_you_disable_setupwraith">"Google TV-də setupwraith-i deaktiv etsəniz, Wi-Fi şəbəkənizin Wi-Fi tənzimləmələrində yenidən əlavə edildiyinə əmin olun."</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher">"Aktivdir — Əsas ekran düyməsinə basdıqda tvOS Launcher açılır"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"TCL və Philips Android 11/12 TV-lərdə OEM proqram təminatı tez-tez Android Defolt Əsas Ekran interfeysini gizlədir və Əsas ekran düyməsinə basdıqda standart launcher-i məcburi açır. Standart launcher-i deaktiv etmək (Seçim 2) və ya Əsas Ekran Düyməsi Düzəlişini aktivləşdirmək (Seçim 3) düyməyə basdıqda həmişə tvOS Launcher-in açılmasını təmin edir."</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"TCL, Philips və Google TV-lərdə OEM proqram təminatı tez-tez Əsas ekran düyməsinə basdıqda standart launcher-i məcburi açır. Düyməyə basdıqda həmişə tvOS Launcher-in açılması üçün aşağıdakı addımları izləyin, sonra Davam et düyməsini basın."</string>
+    <string name="text_on_the_lock_screen_only_clock_date_and_g">"Kilid ekranında seçdiyiniz fonların üzərində yalnız Saat, Tarix və Salamlama göstərilir. Pultun istənilən düyməsinə basdıqda əvvəlki yerinizə qayıdırsınız."</string>
+    <string name="text_on_this_tv">"Bu TV-də"</string>
+    <string name="text_one_scene_has_to_stay_on">"Ən azı bir səhnə aktiv qalmalıdır."</string>
+    <string name="text_one_tap_actions">"TƏK BASMA ƏMƏLLƏRİ"</string>
+    <string name="text_one_wallpaper_has_to_stay_on">"Ən azı bir divar kağızı aktiv qalmalıdır."</string>
+    <string name="text_only_your_currently_selected_tv_model_is">"Download qovluğunda yalnız hazırda seçilmiş TV modeliniz saxlanılır.\\n\\nBaşqa TV modeli seçmək üçün bütün CleanYourTV modellərini yenidən endirmək istəyirsiniz?"</string>
+    <string name="text_open_4f0000">"Aç"</string>
+    <string name="text_open_55abf9">"Aç"</string>
+    <string name="text_open_android_default_home_settings">"Android Defolt Əsas Ekran Tənzimləmələrini aç"</string>
+    <string name="text_open_android_tv_settings">"Android TV Tənzimləmələrini aç…"</string>
+    <string name="text_open_developer_options">"Tərtibatçı Seçimlərini aç…"</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e">"Tərtibatçı Seçimlərini açın və USB Sazlama / Şəbəkə Sazlamanı aktiv edin."</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_c22f55">"Daimi ADB rejiminə keçidi tamamlamaq üçün Tərtibatçı Seçimlərini açın və USB Sazlama / Şəbəkə Sazlamanı aktiv edin."</string>
+    <string name="text_open_developer_options_tv_settings">"Tərtibatçı Seçimlərini / TV Tənzimləmələrini aç…"</string>
+    <string name="text_open_on_a_phone_or_computer_on_the_same">"Eyni Wi-Fi şəbəkəsindəki telefon və ya kompüterdə açın:\\n\\n"</string>
+    <string name="text_open_settings">"Tənzimləmələri aç"</string>
+    <string name="text_open_system_file_picker">"Sistem fayl seçicisini aç…"</string>
+    <string name="text_open_system_selector_if_supported_by_tv">"Sistem seçicisini aç (TV dəstəkləyirsə) ›"</string>
+    <string name="text_open_tv_ambient_mode_screensaver_or_buil">"TV Ambient Rejimini / Ekran Qoruyucusunu aç (və ya daxili ehtiyat variantı)"</string>
+    <string name="text_open_wi_fi_settings">"📶 Wi-Fi Tənzimləmələrini aç…"</string>
+    <string name="text_optional">" [İstəyə bağlı]"</string>
+    <string name="text_options">"SEÇİMLƏR"</string>
+    <string name="text_or_open">"Və ya açın: "</string>
+    <string name="text_orange">"Narıncı"</string>
+    <string name="text_other_apps_bdcc9c">"Digər Tətbiqlər"</string>
+    <string name="text_packages">"paket"</string>
+    <string name="text_page_navigation">"SƏHİFƏ NAVİQASİYASI"</string>
+    <string name="text_pair_now">"İndi cütləşdir"</string>
+    <string name="text_pair_repair_adb">"ADB cütləşdir / yenidən cütləşdir"</string>
+    <string name="text_pair_repair_adb_connection">"ADB bağlantısını cütləşdir / yenidən cütləşdir"</string>
+    <string name="text_pair_with_the_tv_pin_first">"Əvvəlcə TV PIN kodu ilə cütləşdirin"</string>
+    <string name="text_paired">" cütləşdirildi"</string>
+    <string name="text_paired_adb_enabled">"Cütləşdirildi · ADB aktivdir"</string>
+    <string name="text_pairing_code_146fc7">"Cütləşdirmə kodu\\n"</string>
+    <string name="text_pairing_code_216a41">"CÜTLƏŞDİRMƏ KODU"</string>
+    <string name="text_pause">"Fasilə"</string>
+    <string name="text_paused">"Fasilədə"</string>
+    <string name="text_people_c31d4d">"ŞƏXSLƏR"</string>
+    <string name="text_permission_status">"İCAZƏ STATUSU"</string>
+    <string name="text_permissions_granted_adb_closed">"İcazələr verildi və ADB bağlandı"</string>
+    <string name="text_persistent_adb_mode_required">"Daimi ADB rejimi tələb olunur"</string>
+    <string name="text_persistent_adb_mode_selected_port_5555_s">"Daimi ADB rejimi seçildi — 5555 portu CleanYourTV və ADB alətləri üçün açıq qalır."</string>
+    <string name="text_persistent_adb_setup">"Daimi ADB quraşdırması"</string>
+    <string name="text_pictures">"Şəkillər"</string>
+    <string name="text_pink">"Çəhrayı"</string>
+    <string name="text_play">"Oynat"</string>
+    <string name="text_play_as_soon_as_the_tv_turns_on_signage">"TV açılan kimi oynat (ekran lövhəsi)"</string>
+    <string name="text_play_pause">"Oynat / Fasilə"</string>
+    <string name="text_playing">"Oynadılır"</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv">"Zəhmət olmasa, tvOS Launcher üçün \'Naməlum tətbiqləri quraşdır\' icazəsini verin."</string>
+    <string name="text_please_download_cleanyourtv_first_it_wil">"Zəhmət olmasa, əvvəlcə CleanYourTV-ni endirin. O, ən son buraxılışı Download qovluğunuza endirəcək və TV profillərini çıxaracaq."</string>
+    <string name="text_please_enable_usb_debugging_network_debu">"Zəhmət olmasa, Tərtibatçı Seçimlərində USB Sazlama / Şəbəkə Sazlamanı aktiv edin, sonra bu addımı icra etmək üçün buraya qayıdın."</string>
+    <string name="text_popular_cities">"MƏŞHUR ŞƏHƏRLƏR"</string>
+    <string name="text_popular_movies_and_series_on_your_stream">"Yayım xidmətlərinizdə populyar filmlər və seriallar"</string>
+    <string name="text_power_menu">"Güc menyusu"</string>
+    <string name="text_power_off_screen_off">"Söndür (Ekranı söndür)"</string>
+    <string name="text_prayer_calculation_method_92d541">"Namaz vaxtlarının hesablama metodu"</string>
+    <string name="text_prayer_calculation_method_f4f921">"Namaz Vaxtlarının Hesablama Metodu"</string>
+    <string name="text_prayer_times_location_01fe75">"Namaz Vaxtları Məkanı"</string>
+    <string name="text_prayer_times_location_3a3188">"Namaz vaxtları məkanı"</string>
+    <string name="text_preparing_cleanyourtv">"CleanYourTV hazırlanır…"</string>
+    <string name="text_preparing_download_folder">"Download qovluğu hazırlanır…"</string>
+    <string name="text_preparing_qr_code">"QR kod hazırlanır…"</string>
+    <string name="text_preparing_to_clean_up_unnecessary_files">"Lazımsız faylların təmizlənməsinə hazırlanır…"</string>
+    <string name="text_preparing_uninstall">"Silinməyə hazırlanır…"</string>
+    <string name="text_presentation">"Təqdimat"</string>
+    <string name="text_presentation_address_qr_code">"Təqdimat ünvanı və QR kod"</string>
+    <string name="text_presentation_isn_t_on_screen">"Təqdimat ekranda deyil"</string>
+    <string name="text_presentation_isn_t_on_screen_start_it_fr">"Təqdimat ekranda deyil. Onu TV-dən başladın və ya “Açılışda başlat” seçimini aktivləşdirin."</string>
+    <string name="text_presentation_mode">"Təqdimat rejimi"</string>
+    <string name="text_presentation_system">"TƏQDİMAT VƏ SİSTEM"</string>
+    <string name="text_press_back_again_to_exit">"Çıxmaq üçün Geri düyməsini yenidən basın"</string>
+    <string name="text_press_ok_to_include_releases_from_this_c">"Bu ölkənin buraxılışlarını daxil etmək üçün OK basın"</string>
+    <string name="text_press_ok_to_select_this_city">"Bu şəhəri seçmək üçün OK basın"</string>
+    <string name="text_press_ok_to_select_this_country">"Bu ölkəni seçmək üçün OK basın"</string>
+    <string name="text_press_on_an_app_to_close_it">"Tətbiqi bağlamaq üçün üzərində ▲ basın"</string>
+    <string name="text_press_the_button_on_your_remote_that_you">"Pultunuzda yenidən təyin etmək istədiyiniz düyməni basın…\\n\\n(D-Pad naviqasiyası, OK və Geri düymələri normal naviqasiya üçün saxlanılır.)"</string>
+    <string name="text_preview">"Önizləmə"</string>
+    <string name="text_preview_lock_screen_now">"Kilid ekranına indi önizləmə et"</string>
+    <string name="text_previous_page">"Əvvəlki səhifə"</string>
+    <string name="text_previous_track">"Əvvəlki trek"</string>
+    <string name="text_proceed_to_the_next_setup_step_when_you">"Burada işinizi bitirdikdən sonra növbəti quraşdırma addımına keçin"</string>
+    <string name="text_profile">"Profil "</string>
+    <string name="text_protected_core_package">"Qorunan əsas paket"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_17de20">"ADB-dən tam tətbiq siyahısını çəkin və modelləri sistem/OEM paket adlarına görə uyğunlaşdırın"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_795599">"ADB-dən tam tətbiq siyahısını çəkin və modelləri OEM/sistem paketlərinə görə uyğunlaşdırın"</string>
+    <string name="text_pulling_full_package_list_from_adb_and_c">"ADB-dən tam paket siyahısı çəkilir və sistem/OEM paket adları 341 TV modeli arasında müqayisə edilir…"</string>
+    <string name="text_purple">"Bənövşəyi"</string>
+    <string name="text_quick_brand_filters">"CƏLD BREND FİLTRLƏRİ"</string>
+    <string name="text_quick_settings">"Cəld tənzimləmələr"</string>
+    <string name="text_ram_s_used_of_s" formatted="false">"RAM: %s / %s istifadə olunur"</string>
+    <string name="text_re_added_wi_fi_continue">"✅ Wi-Fi yenidən əlavə edildi (Davam et)"</string>
+    <string name="text_re_enable_all_packages_disabled_by_clean">"CleanYourTV tərəfindən ADB vasitəsilə deaktiv edilmiş bütün paketləri yenidən aktivləşdirin"</string>
+    <string name="text_re_enable_all_stock_launchers">"Bütün standart launcher-ləri yenidən aktivləşdir"</string>
+    <string name="text_recent_apps">"Son tətbiqlər"</string>
+    <string name="text_recent_apps_manager_cannot_clear_apps_wh">"Təhlükəsiz ADB rejimi aktiv ikən Son Tətbiqlər Meneceri tətbiqləri təmizləyə bilməz.\\n\\nSon tətbiqlər funksiyasından istifadə etmək üçün Tənzimləmələr › Qabaqcıl › ADB iş rejimi bölməsində Daimi ADB rejimini aktivləşdirin."</string>
+    <string name="text_recent_apps_switcher">"Son tətbiqlər keçiricisi"</string>
+    <string name="text_recent_searches">"Son axtarışlar"</string>
+    <string name="text_recommendations">"Tövsiyələr"</string>
+    <string name="text_recommendations_news">"Tövsiyələr və Xəbərlər"</string>
+    <string name="text_record_button">"Yazma Düyməsi"</string>
+    <string name="text_red">"Qırmızı"</string>
+    <string name="text_red_button">"Qırmızı Düymə"</string>
+    <string name="text_reddit_wallpaper_options">"REDDIT DİVAR KAĞIZI SEÇİMLƏRİ"</string>
+    <string name="text_reddit_wallpaper_updated">"Reddit divar kağızı yeniləndi."</string>
+    <string name="text_refresh_carousel">"Karuseli Yenilə"</string>
+    <string name="text_refresh_scores">"Hesabları Yenilə"</string>
+    <string name="text_refresh_system_app_list">"↻ Sistem tətbiqləri siyahısını yenilə"</string>
+    <string name="text_region_mode">"REGİON REJİMİ"</string>
+    <string name="text_remapped_buttons_1x_2x_3x_tap">"TƏYİN EDİLMİŞ DÜYMƏLƏR (1X / 2X / 3X BASMA)"</string>
+    <string name="text_remember_what_you_play_in_each_app">"Hər tətbiqdə nə oxutduğunuzu yadda saxla"</string>
+    <string name="text_remove_7e2800">"SİL"</string>
+    <string name="text_remove_8d75c6">"Sil"</string>
+    <string name="text_remove_button_remap">"Düymə təyinatını sil"</string>
+    <string name="text_remove_foreground_cutout">"Ön plan kəsimini sil"</string>
+    <string name="text_remove_from_continue_watching">"İzləməyə Davam Et-dən sil"</string>
+    <string name="text_remove_from_keep_watching">"İzləmə Siyahısından sil"</string>
+    <string name="text_remove_person">"Şəxsi sil"</string>
+    <string name="text_remove_revoke_all_permissions_0a9dac">"Bütün İcazələri Sil / Ləğv Et"</string>
+    <string name="text_remove_revoke_all_permissions_c108cc">"Bütün icazələri sil / ləğv et"</string>
+    <string name="text_remove_this_wallpaper">"Bu divar kağızını sil"</string>
+    <string name="text_remove_wallpaper">"Divar kağızını sil #"</string>
+    <string name="text_rename_app">"Tətbiqin Adını Dəyiş"</string>
+    <string name="text_rename_e8372b">"Adını dəyiş…"</string>
+    <string name="text_rename_f9a6a6">"Adını dəyiş"</string>
+    <string name="text_rename_person">"Şəxsin adını dəyiş"</string>
+    <string name="text_rename_profile">"Profilin Adını Dəyiş"</string>
+    <string name="text_repair">"Təmir et"</string>
+    <string name="text_replace_wallpaper">"Divar kağızını əvəz et #"</string>
+    <string name="text_required_so_mapped_buttons_work_over_eve">"Təyin edilmiş düymələrin bütün tətbiqlər üzərində işləməsi üçün tələb olunur"</string>
+    <string name="text_reset_043c3c">"SIFIRLA"</string>
+    <string name="text_reset_app_order_unhide_all">"Tətbiq sırasını sıfırla və hamısını göstər"</string>
+    <string name="text_reset_control_panel_actions_to_default">"İdarəetmə Paneli əməliyyatlarını ilkin vəziyyətə qaytar"</string>
+    <string name="text_reset_layout">"Düzülüşü Sıfırla"</string>
+    <string name="text_reset_settings">"Tənzimləmələr sıfırlansın?"</string>
+    <string name="text_reset_settings_to_defaults">"Tənzimləmələri ilkin vəziyyətə sıfırla"</string>
+    <string name="text_reset_to_default_icon">"İlkin nişana sıfırla"</string>
+    <string name="text_restore">"Bərpa et ›"</string>
+    <string name="text_restore_all_0aeae4">"Hamısını bərpa et ›"</string>
+    <string name="text_restore_all_9e718c">"Hamısını Bərpa Et"</string>
+    <string name="text_restore_apps_launchers_first">"Əvvəlcə Tətbiqləri və Başladıcıları Bərpa Et"</string>
+    <string name="text_restore_by_selected_tv_model">"Seçilmiş TV Modelinə Görə Bərpa Et"</string>
+    <string name="text_restore_complete">"Bərpa Tamamlandı"</string>
+    <string name="text_restore_debloated_apps_2f2301">"Silinmiş sistem tətbiqlərini bərpa et"</string>
+    <string name="text_restore_debloated_apps_3d05c1">"Silinmiş sistem tətbiqlərini bərpa et…"</string>
+    <string name="text_restore_debloated_apps_43153c">"Silinmiş Sistem Tətbiqlərini Bərpa Et"</string>
+    <string name="text_restore_debloated_apps_disabled_launcher">"Silinmiş sistem tətbiqlərini və deaktiv edilmiş başladıcıları bərpa et, icazələri ləğv et və sil ›"</string>
+    <string name="text_restore_failed">"Bərpa Baş Tutmadı"</string>
+    <string name="text_restore_options">"BƏRPA SEÇİMLƏRİ"</string>
+    <string name="text_restore_settings_from_folder">"Tənzimləmələri qovluqdan bərpa et…"</string>
+    <string name="text_restoring_apps">"Tətbiqlər bərpa olunur…"</string>
+    <string name="text_resume_06852b">"Davam et"</string>
+    <string name="text_resume_45e750">"Davam et"</string>
+    <string name="text_resume_playback">"Oxutmanı davam etdir"</string>
+    <string name="text_retry">"Yenidən cəhd et"</string>
+    <string name="text_revoke">"Ləğv et ›"</string>
+    <string name="text_revoke_all_permissions">"Bütün İcazələri Ləğv Et"</string>
+    <string name="text_revoking_all_permissions">"Bütün icazələr ləğv edilir…"</string>
+    <string name="text_revoking_all_permissions_and_opening_and">"Bütün icazələr ləğv edilir və Android silmə ekranı açılır…"</string>
+    <string name="text_revoking_permissions">"İcazələr Ləğv Edilir…"</string>
+    <string name="text_rewind">"Geri sar"</string>
+    <string name="text_rotating_nature_scenes_with_a_glass_cloc">"Şüşə saat və alt dock ilə dəyişən təbiət mənzərələri"</string>
+    <string name="text_run_first_time_setup_again">"İlkin quraşdırmanı yenidən başlat…"</string>
+    <string name="text_run_role_home_set_home_activity">"ROLE_HOME və set-home-activity icra et ›"</string>
+    <string name="text_run_role_home_set_home_activity_over_loc">"Yerli ADB üzərindən ROLE_HOME və set-home-activity icra et ›"</string>
+    <string name="text_run_via_adb">"ADB ilə icra et ›"</string>
+    <string name="text_running_settings_put_global_adb_enabled">"settings put global adb_enabled 0 icra edilir və 5555 portu yoxlanılır…"</string>
+    <string name="text_s_active_s_found" formatted="false">"%s aktiv / %s tapıldı ›"</string>
+    <string name="text_saved_disabled_packages_tap_to_re_enable">"SAXLANILMIŞ DEAKTİV PAKETLƏR (YENİDƏN AKTİVLƏŞDİRMƏK ÜÇÜN TOXUNUN)"</string>
+    <string name="text_say_a_movie_show_or_app">"Film, serial və ya tətbiq adı deyin"</string>
+    <string name="text_scan_apps_adb">"Tətbiqləri Skan Et (ADB)"</string>
+    <string name="text_scan_installed_apps">"Quraşdırılmış Tətbiqləri Skan Et"</string>
+    <string name="text_scan_installed_system_apps_to_find_match">"🔍 Uyğun Modeli Tapmaq üçün Quraşdırılmış Sistem Tətbiqlərini Skan Et"</string>
+    <string name="text_scan_installed_system_apps_via_adb">"🔍 Quraşdırılmış Sistem Tətbiqlərini ADB ilə Skan Et"</string>
+    <string name="text_scan_the_code_or_open_this_address_on_a">"Kodu skan edin və ya eyni Wi-Fi şəbəkəsindəki telefon və ya kompüterdə bu ünvanı açın."</string>
+    <string name="text_scan_with_your_phone_and_approve">"Telefonunuzla skan edin və təsdiqləyin."</string>
+    <string name="text_scanning_tv_system_apps">"TV Sistem Tətbiqləri Skan Edilir…"</string>
+    <string name="text_screen_off">"Ekranı Söndür"</string>
+    <string name="text_screen_saver">"Ekran Qoruyucu"</string>
+    <string name="text_screensaver">"Ekran qoruyucu"</string>
+    <string name="text_search_button">"Axtarış Düyməsi"</string>
+    <string name="text_search_by_name">"Ada görə axtar"</string>
+    <string name="text_search_city_or_country_65bcc6">"Şəhər və ya Ölkə Axtar"</string>
+    <string name="text_search_city_or_country_96234e">"Şəhər və ya ölkə axtar…"</string>
+    <string name="text_search_city_or_country_e_g_istanbul_lond">"Şəhər və ya ölkə axtar (məs. İstanbul, London)…"</string>
+    <string name="text_search_def46e">"🔍 Axtar…"</string>
+    <string name="text_search_failed_check_internet_connection">"Axtarış baş tutmadı. İnternet bağlantısını yoxlayın."</string>
+    <string name="text_search_filter_by_brand_or_model">"🔍 Marka və ya modelə görə axtar / filtrlə…"</string>
+    <string name="text_search_for_a_city_or_town">"Şəhər və ya qəsəbə axtar…"</string>
+    <string name="text_search_tv_model_or_brand">"TV Modeli və ya Markası Axtar"</string>
+    <string name="text_searching">"Axtarılır…"</string>
+    <string name="text_seconds_344f8a">"saniyə"</string>
+    <string name="text_secure_mode_active_adb_not_used_self_rep">"Təhlükəsiz Rejim Aktivdir (ADB İstifadə Edilmir · Özünübərpa Hazırdır)"</string>
+    <string name="text_secure_mode_grant_write_secure_settings">"Təhlükəsiz Rejim — WRITE_SECURE_SETTINGS Ver və ADB-ni Bağla (Tövsiyə olunur)"</string>
+    <string name="text_secure_mode_needs_one_time_pair_to_grant">"Təhlükəsiz Rejim (İcazələri Vermək üçün Birdəfəlik Qoşulma Lazımdır)"</string>
+    <string name="text_secure_mode_selected_adb_will_grant_writ">"Təhlükəsiz Rejim seçildi — qoşulduqda ADB WRITE_SECURE_SETTINGS icazəsini verəcək və 5555 portunu bağlayacaq."</string>
+    <string name="text_secure_mode_write_secure_settings_close">"Təhlükəsiz Rejim — WRITE_SECURE_SETTINGS və ADB-ni Bağla (Tövsiyə olunur)"</string>
+    <string name="text_secure_setup_adb">"Təhlükəsiz Quraşdırma (ADB)"</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d">"Təhlükəsizlik Qeydi: Aktiv Saxlama ilkin olaraq aktivdir. Təhlükəsiz Rejimdə tvOS Launcher, TV-də ADB aktiv olsa belə ADB-yə toxunmadan Əlçatanlığı birbaşa proses daxilində bərpa etmək üçün WRITE_SECURE_SETTINGS istifadə edir. Daimi ADB Rejimində Aktiv Saxlama 5555 portunda Yerli ADB-dən də istifadə edə bilər."</string>
+    <string name="text_select_a_folder_and_enable_or_disable_in">"Qovluq seçin və içindəki ayrı-ayrı divar kağızlarını aktiv və ya deaktiv edin"</string>
+    <string name="text_select_a_usage_mode_for_permissions_butt">"İcazələr üçün istifadə rejimini seçin (Düymə Təyinatı Əlçatanlığı, İzləməyə Davam Et və Wi-Fi). Aşağıdan BİR istifadə rejimi seçin:"</string>
+    <string name="text_select_all_none">"Hamısını Seç / Seçmə"</string>
+    <string name="text_select_all_select_none">"Hamısını Seç / Seçimi Ləğv Et"</string>
+    <string name="text_select_at_least_one_package_first">"Əvvəlcə ən azı bir paket seçin."</string>
+    <string name="text_select_home_app">"Əsas Ekran Tətbiqini Seç"</string>
+    <string name="text_select_transparent_png_foreground">"Şəffaf PNG Ön Plan Seç"</string>
+    <string name="text_select_tv_model_first">"Əvvəlcə TV Modelini Seçin"</string>
+    <string name="text_select_wallpaper_folder_0c14ac">"Divar Kağızı Qovluğunu Seç"</string>
+    <string name="text_select_wallpaper_image">"Divar Kağızı Şəklini Seç"</string>
+    <string name="text_selected">"Seçildi"</string>
+    <string name="text_selected_press_ok_to_toggle">"Seçildi — dəyişdirmək üçün OK düyməsini basın"</string>
+    <string name="text_send_any_android_keyevent_keycode_withou">"3-cü tərəf tətbiqləri olmadan istənilən Android KeyEvent düymə kodunu göndərin"</string>
+    <string name="text_send_key_code_566257">"Düymə Kodu Göndər…"</string>
+    <string name="text_send_key_code_fb16e1">"Düymə Kodu Göndər"</string>
+    <string name="text_send_key_code_remote_media_system">"Düymə Kodu Göndər (Pult / Media / Sistem)…"</string>
+    <string name="text_send_to_this_tv_535246">"Bu TV-yə göndər"</string>
+    <string name="text_send_to_this_tv_f2720f">"Bu TV-yə göndər"</string>
+    <string name="text_series">"Seriallar"</string>
+    <string name="text_set_as_default">"İlkin olaraq təyin et…"</string>
+    <string name="text_set_default_home_launcher">"İlkin Əsas Başladıcını Təyin Et"</string>
+    <string name="text_set_default_via_local_adb_recommended">"Yerli ADB ilə İlkin Təyin Et (Tövsiyə olunur)"</string>
+    <string name="text_set_manually">"Əl ilə təyin et"</string>
+    <string name="text_set_png_cutout">"Təyin et (PNG kəsimi) ›"</string>
+    <string name="text_setting_default_launcher">"İlkin Başladıcı Təyin Edilir…"</string>
+    <string name="text_setting_role_home_and_default_home_activ">"Yerli ADB üzərindən ROLE_HOME və ilkin əsas fəaliyyət təyin edilir…"</string>
+    <string name="text_settings_602_scan_641">"Tənzimləmələr (#602 · Scan 641)"</string>
+    <string name="text_settings_backed_up">"Tənzimləmələrin Ehtiyat Nüsxəsi Yaradıldı"</string>
+    <string name="text_settings_button">"Tənzimləmələr Düyməsi"</string>
+    <string name="text_settings_kept">"Tənzimləmələr saxlanıldı"</string>
+    <string name="text_settings_restored">"Tənzimləmələr Bərpa Edildi"</string>
+    <string name="text_show_changelog">"Dəyişikliklər Jurnalını Göstər"</string>
+    <string name="text_show_clock_date_greeting_over_your_chose">"Seçdiyiniz divar kağızının üzərində Saat, Tarix və Salamlama göstər (qayıtmaq üçün istənilən düyməni basın)"</string>
+    <string name="text_show_continue_watching_on_home">"Əsas ekranda İzləməyə Davam Et-i göstər"</string>
+    <string name="text_show_inputs_app_on_dock">"Dock-da Girişlər tətbiqini göstər"</string>
+    <string name="text_show_native_android_shutdown_reboot_and">"Android-in öz söndürmə, yenidən başlatma və gözləmə menyusunu göstər"</string>
+    <string name="text_show_the_wi_fi_name">"Wi-Fi Adını Göstər"</string>
+    <string name="text_shows_and_movies_you_play_will_appear_he">"Oxutduğunuz serial və filmlər burada görünəcək."</string>
+    <string name="text_shuffle_folder_86fcb0">"QOVLUĞU QARIŞDIR"</string>
+    <string name="text_sign_out">"Çıxış et"</string>
+    <string name="text_signed_in_sign_out">"Daxil olunub · Çıxış et"</string>
+    <string name="text_similar_model_name">"Oxşar model adı"</string>
+    <string name="text_single_tap_1x">"Tək Basma (1x)"</string>
+    <string name="text_skip_now">"İndi ötür ›"</string>
+    <string name="text_skip_restore_continue">"Bərpanı Ötür və Davam Et"</string>
+    <string name="text_skip_setup">"Quraşdırmanı Ötür"</string>
+    <string name="text_skip_setupwraith">"🛡️ setupwraith-i ötür"</string>
+    <string name="text_skip_this_step">"Bu Addımı Ötür"</string>
+    <string name="text_skip_to_the_next_reddit_wallpaper">"Növbəti Reddit divar kağızına keç"</string>
+    <string name="text_skipping_this_slide">"Bu slayd ötürülür"</string>
+    <string name="text_sleep_standby_223">"Yuxu / Gözləmə (223)"</string>
+    <string name="text_smaller_more_compact_dock">"Daha kiçik, daha yığcam dock"</string>
+    <string name="text_sources_input_602_scan_757">"Mənbələr / Giriş (#602 · Scan 757)"</string>
+    <string name="text_standard_apple_tvos_dock_size">"Standart Apple tvOS dock ölçüsü"</string>
+    <string name="text_start">"Başla ›"</string>
+    <string name="text_start_with_the_tv">"TV ilə birlikdə başlat"</string>
+    <string name="text_startup_keep_alive">"BAŞLANĞIC VƏ AKTİV SAXLAMA"</string>
+    <string name="text_step_1_complete_default_home_launcher_se">"Addım 1 tamamlandı: İlkin əsas başladıcı ADB ilə təyin edildi!"</string>
+    <string name="text_step_1_set_tvos_launcher_as_default_via">"Addım 1: Yerli ADB ilə tvOS Launcher-i İlkin Təyin Et"</string>
+    <string name="text_step_2_disable_system_launchers_google_t">"Addım 2: Sistem Başladıcılarını Deaktiv Et (Google TV / Android TV / OEM)"</string>
+    <string name="text_step_3_fix_home_button_via_accessibility">"Addım 3: Əlçatanlıq (Düymə Təyinatı) ilə Əsas Ekran Düyməsini Düzəlt"</string>
+    <string name="text_step_4_open_android_system_home_settings">"Addım 4: Android Sistem Əsas Ekran Tənzimləmələrini Aç"</string>
+    <string name="text_stock_android_tv_home_sponsored_rows">"Orijinal Android TV Əsas Ekranı və sponsorlu sətirlər"</string>
+    <string name="text_stock_google_tv_home_banner_ads">"Orijinal Google TV Əsas Ekranı və banner reklamları"</string>
+    <string name="text_stop">"Dayandır"</string>
+    <string name="text_storage">"Yaddaş"</string>
+    <string name="text_subreddits_select_single_or_multiple">"SUBREDDİT-LƏR (BİR VƏ YA BİR NEÇƏ SEÇİN)"</string>
+    <string name="text_subtitles_cc">"Altyazılar / CC"</string>
+    <string name="text_suggestions">"Təkliflər"</string>
+    <string name="text_switch_between_secure_auto_setup_persist">"Təhlükəsiz Avtomatik Quraşdırma, Daimi ADB və ya Əl ilə Quraşdırma arasında keçid et"</string>
+    <string name="text_switch_profile">"Profili Dəyiş"</string>
+    <string name="text_switch_tv_hdmi_inputs_on_screen_even_if">"Google TV Launcher deaktiv olsa belə, ekranda TV / HDMI girişlərini dəyişin"</string>
+    <string name="text_sync_with_weather">"Hava Proqnozu ilə sinxronlaşdır"</string>
+    <string name="text_sync_with_weather_location">"Hava Proqnozu məkanı ilə sinxronlaşdır"</string>
+    <string name="text_system_home_launcher_detected_on_this_tv">"Bu TV-də sistem əsas başladıcısı aşkarlandı"</string>
+    <string name="text_system_launchers_83a49b">"Sistem Başladıcıları"</string>
+    <string name="text_system_launchers_d659b5">"Sistem Başladıcıları"</string>
+    <string name="text_tall_glass">"Hündür Şüşə"</string>
+    <string name="text_tap_actions">"BASMA ƏMƏLİYYATLARI"</string>
+    <string name="text_tap_check_for_updates">"Yeniləmələri yoxla düyməsinə toxunun"</string>
+    <string name="text_tap_to_detect_select">"Aşkarlamaq / seçmək üçün toxunun…"</string>
+    <string name="text_tap_to_include">"Əlavə etmək üçün toxunun"</string>
+    <string name="text_tap_to_set_as_active_wallpaper">"Aktiv divar kağızı kimi təyin etmək üçün toxunun"</string>
+    <string name="text_tap_to_toggle_in_scene_rotation_long_pre">"Səhnə dövriyyəsində dəyişdirmək üçün toxunun · Uzun basın və ya aşağıdakı əməliyyatlardan istifadə edin"</string>
+    <string name="text_target_action_application">"HƏDƏF ƏMƏLİYYAT / TƏTBİQ"</string>
+    <string name="text_teal">"Firuzəyi"</string>
+    <string name="text_temperature">"Temperatur"</string>
+    <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"Bu PIN TV-dəki PIN ilə uyğun gəlmir."</string>
+    <string name="text_the_home_button_on_the_remote_will_open">"Pultdakı Əsas Ekran düyməsi tvOS Launcher-i açacaq."</string>
+    <string name="text_the_home_button_opens_tvos_launcher">"Əsas Ekran düyməsi tvOS Launcher-i açır"</string>
+    <string name="text_this_resets_look_scenes_clock_and_langua">"Bu, görünüş, səhnələr, saat və dil tənzimləmələrini ilkin vəziyyətə qaytarır."</string>
+    <string name="text_this_tv_does_not_have_a_built_in_accessi">"Bu TV-də daxili Əlçatanlıq Tənzimləmələri ekranı yoxdur. Düymə Təyinatı və İdarəetmə Paneli xidmətini Yerli ADB vasitəsilə avtomatik aktivləşdirə bilərsiniz."</string>
+    <string name="text_this_tv_s_settings_have_no_switch_for_th">"Bu TV-nin tənzimləmələrində bu icazə üçün açar yoxdur. TV-ni quraşdıran şəxs eyni şəbəkədəki kompüterdən bunu bir dəfə aktivləşdirə bilər:\\n\\n"</string>
+    <string name="text_this_will_disable_keep_alive_and_remove">"Bu, Aktiv Saxlamanı deaktiv edəcək və Əlçatanlıq Xidmətini, Bildiriş Girişini, İlkin Əsas Ekran Rolunu və başladıcı icazələrini (həm yerli, həm də ADB vasitəsilə) siləcək."</string>
+    <string name="text_tip_blur_can_t_be_shown_while_a_video_is">"Məsləhət: Video oxudularkən bulanıqlıq göstərilə bilmir. Android canlı videonu bulanıqlaşdıra bilmir (və DRM videosu tutula bilmir), buna görə video panelin arxasında yüngül kölgə ilə oxumağa davam edir."</string>
+    <string name="text_tip_hold_ok_on_any_app_on_the_home_scree">"Məsləhət: Əsas ekran dock-undakı istənilən tətbiqi köçürmək və ya gizlətmək üçün OK düyməsini basıb saxlayın."</string>
+    <string name="text_tip_press_and_hold_ok_on_any_widget_on_t">"Məsləhət: Əsas ekrandakı istənilən vidceti köçürmək (sırasını dəyişmək) və ya deaktiv etmək menyusunu açmaq üçün OK düyməsini basıb saxlayın."</string>
+    <string name="text_tmdb_connected">"TMDB qoşuldu"</string>
+    <string name="text_to_see_what_you_watch_here_allow_it_in_s">"İzlədiklərinizi burada görmək üçün Tənzimləmələr → İcazələr bölməsindən icazə verin."</string>
+    <string name="text_today">"Bu gün"</string>
+    <string name="text_top_movies_web_series">"Ən Yaxşı Filmlər və Veb Seriallar"</string>
+    <string name="text_top_right_search_shortcut">"Yuxarı sağda axtarış qısayolu"</string>
+    <string name="text_top_shelf_6_column_app_grid_and_custom_w">"Üst rəf, 6 sütunlu tətbiq şəbəkəsi və fərdi divar kağızları"</string>
+    <string name="text_top_shelf_content">"ÜST RƏF MƏZMUNU"</string>
+    <string name="text_trending">"Trenddə olanlar"</string>
+    <string name="text_triple_tap_3x">"Üç dəfə basma (3x)"</string>
+    <string name="text_turn_off_custom_image">"Fərdi şəkli söndür"</string>
+    <string name="text_turn_off_custom_scene">"Fərdi səhnəni söndür"</string>
+    <string name="text_turn_off_folder_shuffle">"Qovluq qarışdırmanı söndür"</string>
+    <string name="text_turn_off_screen_put_tv_to_sleep">"Ekranı söndür / TV-ni yuxu rejiminə keçir"</string>
+    <string name="text_turn_on_adb_debugging">"ADB sazlamanı yandır"</string>
+    <string name="text_turn_on_custom_image">"Fərdi şəkli yandır"</string>
+    <string name="text_turn_on_custom_scene">"Fərdi səhnəni yandır"</string>
+    <string name="text_turn_on_first">"Əvvəlcə yandırın"</string>
+    <string name="text_turn_on_folder_shuffle">"Qovluq qarışdırmanı yandır"</string>
+    <string name="text_turn_on_off_adb">"ADB-ni Yandır / Söndür"</string>
+    <string name="text_turn_on_presentation_mode_first">"Əvvəlcə Təqdimat rejimini yandırın"</string>
+    <string name="text_turn_the_tv_off_after">"TV-ni bu müddətdən sonra söndür"</string>
+    <string name="text_turning_on_adb">"ADB yandırılır…"</string>
+    <string name="text_turning_on_adb_debugging_for_this_troubl">"Bu nasazlığın aradan qaldırılması addımı üçün ADB sazlama yandırılır…"</string>
+    <string name="text_tv_input_source">"TV Girişi / Mənbə"</string>
+    <string name="text_tv_model_matched">"TV modeli uyğunlaşdırıldı"</string>
+    <string name="text_tv_speakers">"TV dinamikləri"</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on">"tvOS Launcher sistem açıldıqda dərhal işə düşəcək."</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr">"tvOS Launcher əsas ekran kimi ən yaxşı işləyir. Bunlara bir dəfə icazə verin; bu TV-nin dəstəkləmədiyi funksiyalar ötürüləcək."</string>
+    <string name="text_unexpected_server_error">"Gözlənilməz server xətası"</string>
+    <string name="text_uninstall_3fd78c">"Sil"</string>
+    <string name="text_universal_shortcut_actions">"ÜNİVERSAL QISAYOL ƏMƏLLƏRİ"</string>
+    <string name="text_unsupported_playback_command">"Dəstəklənməyən oxutma əmri"</string>
+    <string name="text_up">"Yuxarı"</string>
+    <string name="text_up_and_down_to_browse_ok_to_change_back">"Gəzmək üçün Yuxarı və Aşağı, dəyişmək üçün OK, bağlamaq üçün Geri"</string>
+    <string name="text_up_and_down_to_move_ok_when_done">"Hərəkət etdirmək üçün Yuxarı və Aşağı, bitdikdə OK"</string>
+    <string name="text_up_next">"Növbəti"</string>
+    <string name="text_update_available">"Yeniləmə mövcuddur"</string>
+    <string name="text_update_download_failed">"Yeniləmənin endirilməsi uğursuz oldu."</string>
+    <string name="text_update_every">"Yeniləmə intervalı"</string>
+    <string name="text_update_installed">"Yeniləmə quraşdırıldı!"</string>
+    <string name="text_update_signature_mismatch">"Yeniləmə imzası uyğun gəlmir"</string>
+    <string name="text_update_signature_mismatch_cannot_update">"Yeniləmə imzası uyğun gəlmir: üzərindən yeniləmək mümkün deyil."</string>
+    <string name="text_updated">"Yeniləndi "</string>
+    <string name="text_upload_form_field_named_file_is_required">"file adlı yükləmə form sahəsi tələb olunur"</string>
+    <string name="text_usb_storage">"USB / Yaddaş"</string>
+    <string name="text_use_automatic_location">"Avtomatik məkandan istifadə et"</string>
+    <string name="text_use_built_in_android_tv_shortcut">"Daxili Android TV qısayolundan istifadə et"</string>
+    <string name="text_use_custom_background">"Fərdi arxa fondan istifadə et"</string>
+    <string name="text_use_folder_shuffle_background">"Qovluqdan qarışıq arxa fondan istifadə et"</string>
+    <string name="text_use_my_location">"Məkanımı istifadə et"</string>
+    <string name="text_use_presentation">"Təqdimatdan istifadə et"</string>
+    <string name="text_used_clean" formatted="false">"% istifadə  ·  Təmizlə"</string>
+    <string name="text_used_for_the_weather_on_the_home_screen">"Əsas ekranda hava proqnozu və yerli xəbər başlıqları üçün istifadə olunur."</string>
+    <string name="text_uses_local_adb_to_grant_permissions_and">"İcazələr vermək üçün yerli ADB-dən istifadə edir və ADB-ni açıq saxlayır"</string>
+    <string name="text_version">"Versiya"</string>
+    <string name="text_version_info">"VERSİYA MƏLUMATI"</string>
+    <string name="text_video_failed_1_s_2_s">"Video açılmadı: %1$s\\n%2$s"</string>
+    <string name="text_video_failed_1_s_media_error_2_d_3_d">"Video açılmadı: %1$s\\nMedia xətası %2$d (%3$d)"</string>
+    <string name="text_view_or_filter_the_complete_list_of_supp">"Dəstəklənən TV modellərinin tam siyahısına baxın və ya süzgəcdən keçirin"</string>
+    <string name="text_voice_input_isn_t_available_on_this_tv">"Bu TV-də səsli daxiletmə mövcud deyil"</string>
+    <string name="text_voice_needs_the_internet">"Səsli funksiya üçün internet lazımdır"</string>
+    <string name="text_volume_button_fix_mode_28c643">"Səs düyməsi düzəliş rejimi"</string>
+    <string name="text_volume_button_fix_mode_87cb31">"Səs Düyməsi Düzəliş Rejimi"</string>
+    <string name="text_volume_down_25">"Səsi azalt (25)"</string>
+    <string name="text_volume_fix_mode_1_standard_selected">"Səs Düzəliş Rejimi 1 (Standart) seçildi."</string>
+    <string name="text_volume_fix_mode_2_hy320_projector_select">"Səs Düzəliş Rejimi 2 (HY320 / Proyektor) seçildi."</string>
+    <string name="text_volume_fix_mode_3_onn_tv_box_selected">"Səs Düzəliş Rejimi 3 (Onn TV Box) seçildi."</string>
+    <string name="text_volume_up_24">"Səsi artır (24)"</string>
+    <string name="text_waiting_for_approval">"Təsdiq gözlənilir…"</string>
+    <string name="text_wallpapers_in_folder_tap_to_enable_disab">"QOVLUQDAKI DİVAR KAĞIZLARI (YANDIRMAQ / SÖNDÜRMƏK ÜÇÜN BASIN)"</string>
+    <string name="text_watching_now_ok_to_switch_or_rename">"İndi izlənilir · Dəyişmək və ya adını dəyişmək üçün OK"</string>
+    <string name="text_weather_a5c8c4">"HAVA PROQNOZU"</string>
+    <string name="text_weather_forecast_0d1601">"Hava Proqnozu"</string>
+    <string name="text_weather_forecast_1f637b">"Hava Proqnozu"</string>
+    <string name="text_weather_from">"Hava mənbəyi"</string>
+    <string name="text_weather_on_the_home_screen">"Əsas ekranda hava proqnozu"</string>
+    <string name="text_weather_source">"Hava proqnozu mənbəyi"</string>
+    <string name="text_web_series">"Veb seriallar"</string>
+    <string name="text_webpage_failed_to_load_1_s">"Veb səhifə yüklənmədi: %1$s"</string>
+    <string name="text_webpage_slide_is_missing_a_url">"Veb səhifə slaydında URL yoxdur"</string>
+    <string name="text_welcome">"Xoş gəlmisiniz"</string>
+    <string name="text_what_appears_at_the_top_of_home_behind_y">"Əsas ekranın yuxarısında, tətbiqlərin arxasında görünənlər. İstədiyinizi, hamısını seçin və ya heç birini seçməyin."</string>
+    <string name="text_what_you_were_watching_mixed_into_the_ca">"İzlədikləriniz karuselə qarışdırılmış şəkildə"</string>
+    <string name="text_white">"Ağ"</string>
+    <string name="text_who_s_watching">"Kim izləyir?"</string>
+    <string name="text_wi_fi">"Wi-Fi"</string>
+    <string name="text_wi_fi_name_location">"Wi-Fi Adı (Məkan)"</string>
+    <string name="text_wi_fi_picture_sound_and_the_rest_of_the">"Wi-Fi, görüntü, səs və digər TV tənzimləmələri"</string>
+    <string name="text_wi_fi_settings">"📶 Wi-Fi Tənzimləmələri…"</string>
+    <string name="text_widget_settings">"VİDCET TƏNZİMLƏMƏLƏRİ"</string>
+    <string name="text_wind">"Külək "</string>
+    <string name="text_yellow">"Sarı"</string>
+    <string name="text_yellow_button">"Sarı Düymə"</string>
+    <string name="text_yes_delete_unnecessary_files">"Bəli, lazımsız faylları sil"</string>
+    <string name="text_you_can_also_configure_buttons_later_in">"Düymələri daha sonra Tənzimləmələrdə də quraşdıra bilərsiniz"</string>
+    <string name="text_you_need_the_adb_mode_enabled_for_this_t">"Bu nasazlığın aradan qaldırılması addımı üçün ADB rejimi aktiv olmalıdır. ADB rejimini daha sonra Tənzimləmələrdən istənilən vaxt dəyişə bilərsiniz.\\n\\nADB-ni indi aktivləşdirmək istəyirsiniz, yoxsa bu addımı ötürək?"</string>
+    <string name="text_you_re_all_set">"Hər şey hazırdır"</string>
+    <string name="text_your_home_screen">"Əsas Ekranınız"</string>
+    <string name="text_your_name">"Adınız"</string>
+    <string name="text_your_name_and_an_avatar_each_profile_kee">"Adınız və avatar. Hər profil öz tətbiqlərini, arxa fonunu və Əsas Ekranını saxlayır. Üç nəfərə qədər profil yaradıla bilər."</string>
+    <string name="text_your_selected_tv_model_s_files_in_the_do">"Seçilmiş TV modelinizə aid Download qovluğundakı fayllar silinib.\\n\\nDavam etmək üçün CleanYourTV-ni yenidən endirmək istəyirsiniz?"</string>
+    <string name="text_your_wi_fi_network_is_currently_owned_by">"⚠️ Wi-Fi şəbəkəniz hazırda setupwraith tərəfindən idarə olunur. setupwraith-i söndürməzdən əvvəl Wi-Fi Tənzimləmələrini açın, Wi-Fi şəbəkənizi Unut seçin və Wi-Fi-nin yadda saxlanılması üçün yenidən qoşulun."</string>
+    <string name="text_youtube_music_optional">"YouTube Music (istəyə bağlı)"</string>
+    <string name="text_zoom">"Miqyas"</string>
+    <string name="text_zoom_in">"Yaxınlaşdır"</string>
+    <string name="text_zoom_out">"Uzaqlaşdır"</string>
+    <string name="uninstall_restore_permissions_explanation">"tvOS Launcher-i silməzdən əvvəl:\\n\\n1. TV-nizin işlək standart əsas ekranı olması üçün təmizlənmiş tətbiqləri və söndürülmüş sistem başlatıcılarını yenidən aktivləşdirin.\\n2. Android-in tətbiqi təmiz silə bilməsi üçün tvOS Launcher-in bütün xüsusi icazələrini (Əlçatanlıq, Aktiv saxlama, Defolt Əsas ekran rolu) avtomatik ləğv edin.\\n3. tvOS Launcher üçün Android tətbiq silmə ekranını açın.\\n\\nNecə davam etmək istəyirsiniz?"</string>
+    <string name="unit_hour_one">"saat"</string>
+    <string name="unit_hour_other">"saat"</string>
+    <string name="unit_row_one">"sətir"</string>
+    <string name="unit_row_other">"sətir"</string>
+    <string name="wallpaper_albury_storm">"Albury Fırtınası"</string>
+    <string name="wallpaper_aresquiers_beach">"Aresquiers Çimərliyi"</string>
+    <string name="wallpaper_aurora">"Avrora"</string>
+    <string name="wallpaper_graphite">"Qrafit"</string>
+    <string name="wallpaper_grose_valley">"Grose Vadisi"</string>
+    <string name="wallpaper_midnight">"Gecəyarısı"</string>
+    <string name="wallpaper_ocean">"Okean"</string>
+    <string name="wallpaper_sunset">"Gün batımı"</string>
+    <string name="wallpaper_tessellated_pavement">"Tessellated Döşəmə"</string>
+    <string name="wallpaper_vang_vieng_sunset">"Vang Vieng Gün batımı"</string>
+    <string name="widget_cleanup_cleaning">"Təmizlənir…"</string>
+    <string name="widget_cleanup_free_short">"%1$s boş"</string>
+    <string name="widget_cleanup_freed_mb">"%1$d MB azad edildi"</string>
+    <string name="widget_cleanup_optimized">"Yaddaş optimallaşdırıldı"</string>
+    <string name="widget_cleanup_tap_clean">"Yaddaşı təmizləmək üçün OK düyməsinə basın"</string>
+    <string name="widget_cleanup_title">"Yaddaş Təmizliyi"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <!-- Plurals -->
+    <plurals name="message_closed_apps">
+        <item quantity="one">"%1$s tətbiq bağlandı"</item>
+        <item quantity="other">"%1$s tətbiq bağlandı"</item>
+    </plurals>
+    <plurals name="message_closed_apps_freed">
+        <item quantity="one">"%1$s tətbiq bağlandı · %2$s MB boşaldıldı"</item>
+        <item quantity="other">"%1$s tətbiq bağlandı · %2$s MB boşaldıldı"</item>
+    </plurals>
+    <plurals name="news_age_days">
+        <item quantity="one">"%1$s gün əvvəl"</item>
+        <item quantity="other">"%1$s gün əvvəl"</item>
+    </plurals>
+</resources>

@@ -1,0 +1,1687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_dash_now_in_cinemas">À l’affiche</string>
+    <string name="cinema_loading">Chargement des films…</string>
+    <string name="cinema_unavailable">Aucun film disponible</string>
+    <string name="cinema_unavailable_detail">Aucune programmation disponible pour ce pays.</string>
+    <string name="cinema_failed_detail">Impossible de charger la programmation. Réessayez.</string>
+    <string name="cinema_trailer">Bande-annonce</string>
+    <string name="cinema_trailer_error">Impossible de lire la bande-annonce.</string>
+    <string name="text_12_hour" formatted="false">"12 heures"</string>
+    <string name="text_24_hour" formatted="false">"24 heures"</string>
+    <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Une grande horloge en verre et des scènes qui défilent"</string>
+    <string name="text_about" formatted="false">"À propos"</string>
+    <string name="text_accessibility_service_a268b7" formatted="false">"SERVICE D'ACCESSIBILITÉ"</string>
+    <string name="text_active_42209d" formatted="false">"actifs"</string>
+    <string name="text_active_60b543" formatted="false">"Actif"</string>
+    <string name="text_active_in_accessibility" formatted="false">"Actif dans Accessibilité"</string>
+    <string name="text_ad_blocking_private_dns_adguard" formatted="false">"DNS privé bloqueur de pubs (AdGuard)"</string>
+    <string name="text_adb_connection_status" formatted="false">"État de la connexion ADB"</string>
+    <string name="text_add_a_person_f14c89" formatted="false">"Ajouter un profil"</string>
+    <string name="text_add" formatted="false">"Ajouter"</string>
+    <string name="text_add_new_button_to_remap_7d8e68" formatted="false">"+ Ajouter un bouton à réattribuer…"</string>
+    <string name="text_add_new_button_to_remap_e322f7" formatted="false">"Ajouter un bouton à réattribuer"</string>
+    <string name="text_advanced_e7d42a" formatted="false">"Avancé"</string>
+    <string name="text_align_center" formatted="false">"Centre"</string>
+    <string name="text_align_left" formatted="false">"Gauche"</string>
+    <string name="text_align_right" formatted="false">"Droite"</string>
+    <string name="text_all_341_models" formatted="false">"Les 341 modèles"</string>
+    <string name="text_allow" formatted="false">"Autoriser…"</string>
+    <string name="text_allowed" formatted="false">"Autorisé"</string>
+    <string name="text_already_disabled" formatted="false">" [Déjà désactivé]"</string>
+    <string name="text_always_on" formatted="false">"Toujours activé"</string>
+    <string name="text_ambient_colour_themes_028289" formatted="false">"Thèmes de couleur d'ambiance…"</string>
+    <string name="text_ambient_mode" formatted="false">"Mode ambiant"</string>
+    <string name="text_app_info_3cd62b" formatted="false">"Infos sur l'application"</string>
+    <string name="text_appearance_and_scenes" formatted="false">"Apparence et scènes"</string>
+    <string name="text_apps_825c0a" formatted="false">"Applications"</string>
+    <string name="text_apps_ebb18e" formatted="false">"applications"</string>
+    <string name="text_apps_using_nuvio" formatted="false">"Applis utilisant Nuvio"</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_and_t" formatted="false">"Attribuez des actions d'appui simple (1x), double (2x) et triple (3x) à chaque bouton pour ouvrir le Centre de contrôle, les Applications récentes ou n'importe quelle application."</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_tripl" formatted="false">"Attribuer des actions d'appui simple (1x), double (2x) et triple (3x)"</string>
+    <string name="text_automatic_from_internet" formatted="false">"Automatique (via Internet)"</string>
+    <string name="text_automatic_updates" formatted="false">"Mises à jour automatiques"</string>
+    <string name="text_back_to_apps" formatted="false">"Retour aux Applications"</string>
+    <string name="text_button_mapper_7fa6e3" formatted="false">"Boutons télécommande"</string>
+    <string name="text_button_mapper_bed8af" formatted="false">"Boutons télécommande"</string>
+    <string name="text_button_mapper_control_panel" formatted="false">"Boutons télécommande et Centre de contrôle"</string>
+    <string name="text_cancel" formatted="false">"Annuler"</string>
+    <string name="text_center" formatted="false">"Centre"</string>
+    <string name="text_change_app_icon" formatted="false">"Changer l'icône de l'application"</string>
+    <string name="text_change_name_of_input" formatted="false">"Renommer l'entrée"</string>
+    <string name="text_changes_the_words_on_the_home_screen_dat" formatted="false">"Change la langue de l'écran d'accueil, de la date, de la météo et des réglages."</string>
+    <string name="text_check_for_updates" formatted="false">"Rechercher des mises à jour"</string>
+    <string name="text_check_now" formatted="false">"Vérifier maintenant ›"</string>
+    <string name="text_check_permissions" formatted="false">"Vérifier les autorisations"</string>
+    <string name="text_checking" formatted="false">"Vérification…"</string>
+    <string name="text_choose_a_background" formatted="false">"Choisissez un fond d'écran"</string>
+    <string name="text_choose_a_city" formatted="false">"Choisir une ville…"</string>
+    <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"Choisissez une photo ou un thème coloré derrière vos applications."</string>
+    <string name="text_choose_how_you_want_your_home_screen_to" formatted="false">"Choisissez l'apparence de votre écran d'accueil."</string>
+    <string name="text_choose_image_44c803" formatted="false">"Choisir une image…"</string>
+    <string name="text_choose_tv_model_eb4b40" formatted="false">"Choisir le modèle de TV"</string>
+    <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"Choisissez les scènes qui défilent derrière l'horloge en verre."</string>
+    <string name="text_choose_your_scenes" formatted="false">"Choisissez vos scènes"</string>
+    <string name="text_classic" formatted="false">"Classique"</string>
+    <string name="text_classic_background" formatted="false">"ARRIÈRE-PLAN CLASSIQUE"</string>
+    <string name="text_cleanyourtv_beta" formatted="false">"CLEANYOURTV (BÊTA)"</string>
+    <string name="text_clear_aeec76" formatted="false">"Dégagé"</string>
+    <string name="text_clock" formatted="false">"Horloge"</string>
+    <string name="text_clock_font" formatted="false">"Police de l'horloge"</string>
+    <string name="text_clock_position" formatted="false">"Position de l'horloge"</string>
+    <string name="text_close_all" formatted="false">"Tout fermer"</string>
+    <string name="text_close" formatted="false">"Fermer"</string>
+    <string name="text_connected" formatted="false">"Connecté"</string>
+    <string name="text_continue" formatted="false">"Continuer"</string>
+    <string name="text_continue_watching" formatted="false">"Continuer à regarder"</string>
+    <string name="text_continue_watching_dnd_permission" formatted="false">"Autorisation Continuer à regarder et Ne pas déranger"</string>
+    <string name="text_control_panel" formatted="false">"Centre de contrôle"</string>
+    <string name="text_control_panel_overlay" formatted="false">"Centre de contrôle (superposition)"</string>
+    <string name="text_current_place" formatted="false">"Lieu actuel"</string>
+    <string name="text_current_version" formatted="false">"Version actuelle"</string>
+    <string name="text_custom" formatted="false">"Personnalisé"</string>
+    <string name="text_custom_label" formatted="false">"Nom personnalisé"</string>
+    <string name="text_dash_latest_releases" formatted="false">"Les plus regardés"</string>
+    <string name="text_dash_news" formatted="false">"Actualités en Direct"</string>
+    <string name="text_dash_top_media" formatted="false">"Meilleurs Films et Séries"</string>
+    <string name="text_debloat_complete" formatted="false">"Nettoyage terminé"</string>
+    <string name="text_debloat_status" formatted="false">"État du nettoyage (Debloat)"</string>
+    <string name="text_debloat_tv_3ec289" formatted="false">"Nettoyer la TV (Debloat)…"</string>
+    <string name="text_default_home_screen_57e442" formatted="false">"Écran d'accueil par défaut"</string>
+    <string name="text_detected_automatically" formatted="false">"Détecté automatiquement"</string>
+    <string name="text_developer" formatted="false">"Développeur"</string>
+    <string name="text_disable" formatted="false">"Désactiver"</string>
+    <string name="text_disable_selected" formatted="false">"Désactiver la sélection"</string>
+    <string name="text_disabled_31f3e7" formatted="false">" [Désactivé]"</string>
+    <string name="text_disabled_a89c2a" formatted="false">" [Désactivé]"</string>
+    <string name="text_disabled_apps_backup" formatted="false">"Sauvegarde des applis désactivées"</string>
+    <string name="text_do_not_disturb" formatted="false">"Ne pas déranger"</string>
+    <string name="text_dock_rows" formatted="false">"Lignes du dock"</string>
+    <string name="text_don_t_show_weather" formatted="false">"Ne pas afficher la météo"</string>
+    <string name="text_done" formatted="false">"Terminé"</string>
+    <string name="text_double_tap_2x" formatted="false">"Double appui (2x)"</string>
+    <string name="text_download_cleanyourtv" formatted="false">"Télécharger CleanYourTV"</string>
+    <string name="text_each_scene_stays" formatted="false">"Durée de chaque scène"</string>
+    <string name="text_enable_adb_debugging" formatted="false">"Activer le débogage ADB"</string>
+    <string name="text_enable_in_accessibility" formatted="false">"Activer dans Accessibilité…"</string>
+    <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"Activer dans Accessibilité pour que les boutons fonctionnent partout"</string>
+    <string name="text_enabled" formatted="false">" [Activé]"</string>
+    <string name="text_finish_setting_up" formatted="false">"Terminer la configuration"</string>
+    <string name="text_get_started" formatted="false">"Commencer"</string>
+    <string name="text_github_release_latest_version" formatted="false">"Dernière version GitHub"</string>
+    <string name="text_go_to_home_screen" formatted="false">"Aller à l'écran d'accueil"</string>
+    <string name="text_good_afternoon" formatted="false">"Bon après-midi"</string>
+    <string name="text_good_evening" formatted="false">"Bonsoir"</string>
+    <string name="text_good_morning" formatted="false">"Bonjour"</string>
+    <string name="text_good_night" formatted="false">"Bonne nuit"</string>
+    <string name="text_google_tv_wi_fi_warning" formatted="false">"Avertissement Wi-Fi Google TV"</string>
+    <string name="text_hidden_apps" formatted="false">"Applications masquées"</string>
+    <string name="text_hide_input" formatted="false">"Masquer l'entrée"</string>
+    <string name="text_home_permissions" formatted="false">"ACCUEIL ET AUTORISATIONS"</string>
+    <string name="text_home_screen" formatted="false">"Écran d'accueil"</string>
+    <string name="text_home_settings_2f49b8" formatted="false">"Réglages de l'accueil"</string>
+    <string name="text_home_settings_c5e57e" formatted="false">"Réglages de l'accueil"</string>
+    <string name="text_inputs_app_on_dock" formatted="false">"APPLI ENTRÉES SUR LE DOCK"</string>
+    <string name="text_inputs" formatted="false">"Entrées"</string>
+    <string name="text_inputs_control_panel_dock" formatted="false">"Entrées (Centre de contrôle et Dock)"</string>
+    <string name="text_language" formatted="false">"Langue"</string>
+    <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Langue, météo, scènes, applications et profils"</string>
+    <string name="text_left" formatted="false">"Gauche"</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Configurons tvOS Launcher."</string>
+    <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Associez les versions de Nuvio (comme Nuvio Native Legacy) connectées au même compte Nuvio. Leur tuile du dock affichera Reprendre de Nuvio, et la Recherche y ouvrira les titres."</string>
+    <string name="text_live_cricket_scores" formatted="false">"Scores de Cricket en Direct"</string>
+    <string name="text_location_873ca7" formatted="false">"POSITION"</string>
+    <string name="text_location_eeea97" formatted="false">"Position"</string>
+    <string name="text_long_press_volume_button_fix" formatted="false">"Correctif d'appui long sur le volume"</string>
+    <string name="text_look" formatted="false">"APPARENCE"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Définir tvOS Launcher comme écran d'accueil"</string>
+    <string name="text_manual_setup" formatted="false">"Configuration manuelle"</string>
+    <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"Attribuez n'importe quel bouton avec un appui simple (1x), double (2x) ou triple (3x) pour ouvrir le Centre de contrôle, les Applications récentes ou une application."</string>
+    <string name="text_memory" formatted="false">"Mémoire"</string>
+    <string name="text_min_left" formatted="false">" min"</string>
+    <string name="text_move" formatted="false">"Déplacer"</string>
+    <string name="text_move_icon" formatted="false">"Déplacer icon"</string>
+    <string name="text_move_to_other_apps" formatted="false">"Déplacer vers Autres applis"</string>
+    <string name="text_name" formatted="false">"Nom"</string>
+    <string name="text_navigation_click_sounds" formatted="false">"Sons de navigation"</string>
+    <string name="text_news" formatted="false">"Actualités"</string>
+    <string name="text_news_country_auto" formatted="false">"Automatique (synchroniser avec la langue)"</string>
+    <string name="text_news_country_setting" formatted="false">"Pays des Actualités en Direct"</string>
+    <string name="text_next_9f81b4" formatted="false">"Suivant"</string>
+    <string name="text_night_scenes_6b95bc" formatted="false">"Scènes nocturnes"</string>
+    <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the" formatted="false">"Aucune application masquée. Maintenez OK sur une application du dock et choisissez Masquer."</string>
+    <string name="text_no_recent_apps_yet" formatted="false">"Aucune application récente pour le moment"</string>
+    <string name="text_none" formatted="false">"Aucun"</string>
+    <string name="text_none_clear_action" formatted="false">"Aucun (effacer l'action)"</string>
+    <string name="text_none_saved" formatted="false">"Aucune enregistrée"</string>
+    <string name="text_not_done" formatted="false">"Non effectué"</string>
+    <string name="text_not_done_select_tv_model_first" formatted="false">"Non effectué (choisissez d'abord le modèle)"</string>
+    <string name="text_not_installed" formatted="false">"Non installée"</string>
+    <string name="text_not_on_this_tv" formatted="false">"Non disponible sur ce téléviseur"</string>
+    <string name="status_off" formatted="false">"Désactivé"</string>
+    <string name="text_official_app" formatted="false">"Appli officielle"</string>
+    <string name="text_ok_to_change_back_to_go_back" formatted="false">"OK pour modifier, Retour pour revenir"</string>
+    <string name="text_ok_to_change_hold_ok_to_move_back_to_go" formatted="false">"OK pour modifier, maintenir OK pour déplacer, Retour pour revenir"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OK pour ouvrir  ·  Maintenir OK pour restaurer"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"OK pour ouvrir  ·  Maintenir OK pour restaurer  ·  Retour pour revenir"</string>
+    <string name="status_on" formatted="false">"Activé"</string>
+    <string name="text_on_this_tv" formatted="false">"Sur ce téléviseur"</string>
+    <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"Une photo et une grille d'applications"</string>
+    <string name="text_one_scene_has_to_stay_on" formatted="false">"Au moins une scène doit rester activée."</string>
+    <string name="text_open_4f0000" formatted="false">"Ouvrir"</string>
+    <string name="text_open_55abf9" formatted="false">"Ouvrir"</string>
+    <string name="text_open_android_tv_settings" formatted="false">"Ouvrir les paramètres Android TV…"</string>
+    <string name="text_optional" formatted="false">" [Optionnel]"</string>
+    <string name="text_other_apps_5ccac2" formatted="false">"Autres applis"</string>
+    <string name="text_other_apps_bdcc9c" formatted="false">"Autres applis"</string>
+    <string name="text_packages" formatted="false">"paquets"</string>
+    <string name="text_pair_now" formatted="false">"Jumeler maintenant"</string>
+    <string name="text_pair_repair_adb_connection" formatted="false">" Jumeler / Réparer la connexion ADB"</string>
+    <string name="text_people_3a2eb8" formatted="false">"Profils"</string>
+    <string name="text_power_off" formatted="false">"Éteindre"</string>
+    <string name="text_presentation" formatted="false">"Présentation"</string>
+    <string name="text_presentation_address_qr_code" formatted="false">"Adresse de présentation et QR code"</string>
+    <string name="text_presentation_mode" formatted="false">"Mode présentation"</string>
+    <string name="text_press_on_an_app_to_close_it" formatted="false">"Appuyez sur ▲ sur une application pour la fermer"</string>
+    <string name="text_press_the_button_on_your_remote_that_you" formatted="false">"Appuyez sur le bouton de la télécommande à réattribuer…\n\n(Les flèches, OK et Retour restent réservés à la navigation.)"</string>
+    <string name="text_quick_settings" formatted="false">"Réglages rapides"</string>
+    <string name="text_re_added_wi_fi_continue" formatted="false">"✅ Wi-Fi rajouté (Continuer)"</string>
+    <string name="text_recent_apps" formatted="false">"Applications récentes"</string>
+    <string name="text_recent_apps_switcher" formatted="false">"Sélecteur d'applis récentes"</string>
+    <string name="text_recent_apps_switcher_overlay" formatted="false">"Sélecteur d'applis récentes (superposition)"</string>
+    <string name="text_recommendations" formatted="false">"Recommandations"</string>
+    <string name="text_recommendations_news" formatted="false">"Recommandations et actualités"</string>
+    <string name="text_refresh" formatted="false">"Actualiser"</string>
+    <string name="text_releases_country_auto" formatted="false">"Automatique (synchroniser avec la langue)"</string>
+    <string name="text_releases_country_setting" formatted="false">"Pays des plus regardés"</string>
+    <string name="text_releases_loading" formatted="false">"Chargement des titres…"</string>
+    <string name="text_remove_button_remap" formatted="false">"Supprimer l'attribution"</string>
+    <string name="text_rename_app" formatted="false">"Renommer l'application"</string>
+    <string name="text_rename_e8372b" formatted="false">"Renommer…"</string>
+    <string name="text_rename_f9a6a6" formatted="false">"Renommer"</string>
+    <string name="text_rename_profile" formatted="false">"Renommer le profil"</string>
+    <string name="text_repair" formatted="false">"Réparer"</string>
+    <string name="text_reset_043c3c" formatted="false">"RÉINITIALISER"</string>
+    <string name="text_reset_a1f27d" formatted="false">"Réinitialiser"</string>
+    <string name="text_reset_control_panel_actions_to_default" formatted="false">"Réinitialiser les actions du Centre de contrôle"</string>
+    <string name="text_reset_settings" formatted="false">"Réinitialiser les réglages ?"</string>
+    <string name="text_reset_settings_to_defaults" formatted="false">"Réinitialiser les réglages par défaut"</string>
+    <string name="text_reset_to_default" formatted="false">"Réinitialiser par défaut"</string>
+    <string name="text_reset_to_default_icon" formatted="false">"Réinitialiser l'icône par défaut"</string>
+    <string name="text_restore" formatted="false">"Restaurer ›"</string>
+    <string name="text_restore_all_9e718c" formatted="false">"Tout restaurer"</string>
+    <string name="text_restore_complete" formatted="false">"Restauration terminée"</string>
+    <string name="text_restore_debloated_apps_3d05c1" formatted="false">"Restaurer les applications désactivées…"</string>
+    <string name="text_right" formatted="false">"Droite"</string>
+    <string name="text_run_first_time_setup_again" formatted="false">"Relancer la configuration initiale…"</string>
+    <string name="text_save" formatted="false">"Enregistrer"</string>
+    <string name="text_scan_apps_adb" formatted="false">"Scanner les applis (ADB)"</string>
+    <string name="text_scenes" formatted="false">"SCÈNES"</string>
+    <string name="text_screensaver" formatted="false">"Économiseur d'écran"</string>
+    <string name="text_scroll_for_more" formatted="false">"Faites défiler pour plus ›"</string>
+    <string name="text_search_946f53" formatted="false">"Rechercher"</string>
+    <string name="text_search_by_name" formatted="false">"Rechercher par nom"</string>
+    <string name="text_search_def46e" formatted="false">"🔍 Rechercher…"</string>
+    <string name="text_search_for_a_city_or_town" formatted="false">"Rechercher une ville…"</string>
+    <string name="text_select_all_none" formatted="false">"Tout sélectionner / désélectionner"</string>
+    <string name="text_set_as_default" formatted="false">"Définir par défaut…"</string>
+    <string name="text_set_manually" formatted="false">"Défini manuellement"</string>
+    <string name="text_settings" formatted="false">"Réglages"</string>
+    <string name="text_settings_kept" formatted="false">"Réglages conservés"</string>
+    <string name="text_show_inputs_app_on_dock" formatted="false">"Afficher l'appli Entrées sur le Dock"</string>
+    <string name="text_show_on_home_screen" formatted="false">"Afficher sur l'écran d'accueil"</string>
+    <string name="text_single_tap_1x" formatted="false">"Appui simple (1x)"</string>
+    <string name="text_skip_setup" formatted="false">"Ignorer la configuration"</string>
+    <string name="text_skip_setupwraith" formatted="false">"🛡️ Ignorer setupwraith"</string>
+    <string name="text_sleep_timer_3ba051" formatted="false">"Minuteur de veille"</string>
+    <string name="text_sleep_timer_e034d8" formatted="false">"Minuteur de veille"</string>
+    <string name="text_small_clock" formatted="false">"Petite horloge"</string>
+    <string name="text_sound" formatted="false">"Son"</string>
+    <string name="text_start" formatted="false">"Démarrer ›"</string>
+    <string name="text_suggested" formatted="false">"Suggérée"</string>
+    <string name="text_tap_to_detect_select" formatted="false">"Appuyez pour détecter / choisir…"</string>
+    <string name="text_temperature" formatted="false">"Température"</string>
+    <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"Cela réinitialise l'apparence, les scènes, l'horloge et la langue aux valeurs par défaut."</string>
+    <string name="text_triple_tap_3x" formatted="false">"Triple appui (3x)"</string>
+    <string name="text_turn_off_custom_scene" formatted="false">"Désactiver la scène personnalisée"</string>
+    <string name="text_turn_on_custom_scene" formatted="false">"Activer la scène personnalisée"</string>
+    <string name="text_turn_on_first" formatted="false">"Activez d'abord"</string>
+    <string name="text_turn_the_tv_off_after" formatted="false">"Éteindre le téléviseur après"</string>
+    <string name="text_tv_settings_32ce87" formatted="false">"Réglages du téléviseur"</string>
+    <string name="text_tv_settings_95b137" formatted="false">"Réglages du téléviseur"</string>
+    <string name="text_uninstall_3fd78c" formatted="false">"Désinstaller"</string>
+    <string name="text_uninstall_f2f89e" formatted="false">"DÉSINSTALLER"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"Désinstaller tvOS Launcher"</string>
+    <string name="text_universal_shortcut_actions" formatted="false">"ACTIONS DE RACCOURCI UNIVERSELLES"</string>
+    <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"Haut et bas pour parcourir, OK pour modifier, Retour pour fermer"</string>
+    <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"Haut et bas pour déplacer, OK pour valider"</string>
+    <string name="text_update_available" formatted="false">"Mise à jour disponible"</string>
+    <string name="text_update_every" formatted="false">"Actualiser toutes les"</string>
+    <string name="text_updates_22906d" formatted="false">"MISES À JOUR"</string>
+    <string name="text_updates_3c957c" formatted="false">"Mises à jour"</string>
+    <string name="text_use_automatic_location" formatted="false">"Utiliser la position automatique"</string>
+    <string name="text_use_custom_background" formatted="false">"Utiliser l'arrière-plan personnalisé"</string>
+    <string name="text_use_my_location" formatted="false">"Utiliser ma position"</string>
+    <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"Utilisé pour la météo sur l'écran d'accueil et les actualités locales."</string>
+    <string name="text_used_recent_apps" formatted="false">"% · Applications récentes"</string>
+    <string name="text_version_info" formatted="false">"INFORMATIONS DE VERSION"</string>
+    <string name="text_weather" formatted="false">"Météo"</string>
+    <string name="text_weather_a5c8c4" formatted="false">"MÉTÉO"</string>
+    <string name="text_weather_and_location" formatted="false">"Météo et position"</string>
+    <string name="text_weather_on_the_home_screen" formatted="false">"Météo sur l'écran d'accueil"</string>
+    <string name="text_weather_source" formatted="false">"Source météo"</string>
+    <string name="text_weather_updating" formatted="false">"Actualisation…"</string>
+    <string name="text_welcome" formatted="false">"Bienvenue"</string>
+    <string name="text_wi_fi_picture_sound_and_the_rest_of_the" formatted="false">"Wi-Fi, image, son et autres réglages du téléviseur"</string>
+    <string name="text_wi_fi_settings" formatted="false">"📶 Paramètres Wi-Fi…"</string>
+    <string name="text_you_re_all_set" formatted="false">"Tout est prêt"</string>
+    <string name="weather_condition_sunny">"Ensoleillé"</string>
+    <string name="weather_condition_clear">"Dégagé"</string>
+    <string name="weather_condition_mostly_sunny">"Plutôt ensoleillé"</string>
+    <string name="weather_condition_mostly_clear">"Plutôt dégagé"</string>
+    <string name="weather_condition_partly_cloudy">"Partiellement nuageux"</string>
+    <string name="weather_condition_cloudy">"Nuageux"</string>
+    <string name="weather_condition_foggy">"Brouillard"</string>
+    <string name="weather_condition_drizzle">"Bruine"</string>
+    <string name="weather_condition_rain">"Pluie"</string>
+    <string name="weather_condition_heavy_rain">"Forte pluie"</string>
+    <string name="weather_condition_sleet">"Pluie verglaçante"</string>
+    <string name="weather_condition_snow">"Neige"</string>
+    <string name="weather_condition_thunderstorms">"Orages"</string>
+
+    <string name="remaining_minutes" formatted="false">"%1$s min"</string>
+    <string name="remaining_hours_minutes" formatted="false">"%1$s h %2$s min"</string>
+    <string name="scene_fog" formatted="false">"Brouillard"</string>
+    <string name="scene_golden_hour" formatted="false">"Heure dorée"</string>
+    <string name="scene_night" formatted="false">"Nuit"</string>
+    <string name="scene_rainforest_dawn" formatted="false">"Aube tropicale"</string>
+    <string name="scene_waterline" formatted="false">"Ligne d'eau"</string>
+    <string name="cyt_summary_done" formatted="false">"Terminé (%1$s applications)"</string>
+    <string name="cyt_summary_not_done" formatted="false">"Non effectué (%1$s/%2$s)"</string>
+    <string name="dock_move_tooltip" formatted="false">"Déplacer %1$s  ·  Left/Right, OK when done"</string>
+    <string name="dock_move_tooltip_empty" formatted="false">"Déplacer   ·  Left/Right, OK when done"</string>
+    <string name="profile_switch_to" formatted="false">"Changer: %1$s"</string>
+    <string name="profile_switch_to_empty" formatted="false">"Changer: "</string>
+    <string name="profile_switch_to_manual_setup" formatted="false">"Passer à la configuration manuelle"</string>
+    <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Retirer du dock"</string>
+    <string name="language_option_title" formatted="false">"Français"</string>
+    <string name="language_option_description" formatted="false">"Utiliser tvOS Launcher en français"</string>
+    <string name="search_available_on">"Sur %1$s"</string>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — Débogage sans fil (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — Débogage sans fil (Port %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi connecté (Port %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi non jumelé · Appuyez pour jumeler avec un code"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi jumelé (Activez le débogage sans fil au besoin)"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi jumelé · Débogage sans fil activé"</string>
+    <string name="adb_wifi_autopair_title">"Jumelage auto ADB WiFi"</string>
+    <string name="adb_wifi_autopairing">"Jumelage automatique avec le débogage sans fil…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍 Cliquez sur « Lancer la superposition auto » pour jumeler dans les Options pour les développeurs"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ Jumelage mains libres prêt (lit automatiquement le port et le code à 6 chiffres à l’écran)"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ Superposition prête (détecte le port automatiquement + affiche un clavier à l’écran)"</string>
+    <string name="adb_wifi_btn_display_over_apps">"Afficher par-dessus d’autres applis"</string>
+    <string name="adb_wifi_btn_grant_manual">"Accorder / Jumeler manuellement"</string>
+    <string name="adb_wifi_btn_open_a11y">"Ouvrir les réglages d’accessibilité"</string>
+    <string name="adb_wifi_btn_pair">"Jumeler"</string>
+    <string name="adb_wifi_btn_pair_manual">"Jumeler manuellement"</string>
+    <string name="adb_wifi_btn_start_overlay">"Lancer la superposition auto →"</string>
+    <string name="adb_wifi_btn_try_again">"Réessayer"</string>
+    <string name="adb_wifi_connect_port_found">"✓ Débogage sans fil ACTIVÉ (Port de connexion : %1$d) — ouvrez « Associer avec un code »"</string>
+    <string name="adb_wifi_connected_granting_msg">"Jumelage réussi ! Détection du port de débogage sans fil et attribution des autorisations…"</string>
+    <string name="adb_wifi_connected_returning_settings">"Connecté sur le port %1$d — retour aux Réglages…"</string>
+    <string name="adb_wifi_connected_returning_setup">"Connecté sur le port %1$d — retour à la Configuration…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi connecté"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ Port de jumelage détecté automatiquement : %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi (Débogage sans fil)"</string>
+    <string name="adb_wifi_enter_6_digits">"Saisissez les 6 chiffres affichés à l’écran."</string>
+    <string name="adb_wifi_enter_port_and_code">"Saisissez le port de jumelage et le code à 6 chiffres, ou utilisez « Lancer la superposition auto »."</string>
+    <string name="adb_wifi_hint_code">"Code à 6 chiffres (manuel)"</string>
+    <string name="adb_wifi_hint_connect_port">"Port de connexion (automatique)"</string>
+    <string name="adb_wifi_hint_ip">"Adresse IP (par défaut : 127.0.0.1)"</string>
+    <string name="adb_wifi_hint_pair_port">"Port de jumelage (manuel)"</string>
+    <string name="adb_wifi_instructions">"Fonctionnement du jumelage auto ADB WiFi (Chromecast Google TV Android 14 / Android 11+) :\n1. Activez les Options pour les développeurs (Paramètres → Système → À propos → appuyez 7 fois sur le Build du système).\n2. Cliquez sur « Lancer la superposition auto → » ci-dessous (ouvre les Options pour les développeurs avec un assistant flottant).\n3. Activez le Débogage sans fil → ouvrez « Associer l’appareil avec un code d’association ».\n4. Restez sur cet écran ! tvOS Launcher détecte le port, lit le code à 6 chiffres à l’écran et jumelle automatiquement."</string>
+    <string name="adb_wifi_invalid_pair_port">"Numéro de port de jumelage invalide."</string>
+    <string name="adb_wifi_keypad_prompt">"Saisissez le code à 6 chiffres affiché à droite (Retour pour masquer le clavier) :"</string>
+    <string name="adb_wifi_listening">"🔍 Recherche du service de jumelage de débogage sans fil…"</string>
+    <string name="adb_wifi_overlay_failed">"Impossible d’afficher la superposition. Veuillez activer l’Accessibilité ou « Afficher par-dessus d’autres applis »."</string>
+    <string name="adb_wifi_overlay_instr_a11y">"Ouvrez Débogage sans fil → « Associer l’appareil avec un code d’association ». Le port et le code seront lus automatiquement."</string>
+    <string name="adb_wifi_overlay_instr_keypad">"Ouvrez Débogage sans fil → « Associer l’appareil avec un code d’association ». Le port sera rempli et le clavier s’affichera."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Comme Android TV ferme le code de débogage sans fil dès que vous quittez les Paramètres, tvOS Launcher doit s’afficher par-dessus l’écran de jumelage.\n\n• Activez le Service d’accessibilité de tvOS Launcher (Recommandé) : lit le port et le code à 6 chiffres automatiquement sans rien saisir.\n• Ou autorisez « Afficher par-dessus d’autres applis » : détecte le port via mDNS et affiche un pavé numérique rapide sur le code."</string>
+    <string name="adb_wifi_overlay_perm_title">"Superposition requise pour ADB WiFi"</string>
+    <string name="adb_wifi_pair_failed_banner">"Échec du jumelage — laissez « Associer avec un code » ouvert ou réessayez."</string>
+    <string name="adb_wifi_pair_failed_msg">"Impossible de jumeler avec le débogage sans fil (%1$s).\n\nUtilisez « Lancer la superposition auto → » afin que le code reste affiché à l’écran pendant le jumelage."</string>
+    <string name="adb_wifi_pair_failed_title">"Échec du jumelage ADB WiFi"</string>
+    <string name="adb_wifi_pair_service_found">"✓ Service de jumelage trouvé (Port %1$d) — lecture du code…"</string>
+    <string name="adb_wifi_paired_granting">"✓ Jumelé ! Connexion et attribution des autorisations…"</string>
+    <string name="adb_wifi_paired_short">"✓ Jumelé via ADB WiFi !"</string>
+    <string name="adb_wifi_paired_success_sub">"Débogage sans fil jumelé avec succès"</string>
+    <string name="adb_wifi_pairing_progress_msg">"Finalisation du jumelage TLS / SPAKE2 du débogage sans fil…"</string>
+    <string name="adb_wifi_pairing_progress_title">"Jumelage ADB WiFi…"</string>
+    <string name="adb_wifi_port_code_detail">"Port : %1$d  ·  Code : %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi prêt ! Toutes les autorisations sont accordées."</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi nécessite Android 11 ou une version ultérieure."</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ Android 11+ est requis pour ADB WiFi (cet appareil utilise Android %1$s)."</string>
+    <string name="adb_wifi_returning_settings">"Retour aux Réglages…"</string>
+    <string name="adb_wifi_returning_setup">"Retour à la Configuration…"</string>
+    <string name="adb_wifi_toast_paired_granted">"ADB WiFi jumelé et toutes les autorisations accordées !"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"Jumelé ! Gardez le débogage sans fil ACTIVÉ et saisissez le port de connexion si les autorisations ne sont pas encore accordées."</string>
+    <string name="adb_wifi_waiting_mdns">"En attente du port de jumelage via mDNS…"</string>
+    <string name="bm_search_overlay">"Recherche (superposition)"</string>
+    <string name="bm_vol_fix_mode_3">"Mode 3 (Onn TV Box / Sans dépassement)"</string>
+    <string name="cal_add_event">"Ajouter un événement"</string>
+    <string name="cal_add_event_dialog_title">"Ajouter un événement"</string>
+    <string name="cal_all_day">"Toute la journée"</string>
+    <string name="cal_badge_today">"%1$d aujourd’hui"</string>
+    <string name="cal_badge_upcoming">"%1$d à venir"</string>
+    <string name="cal_empty_card">"Aucun événement à venir · Appuyez pour ajouter ou synchroniser"</string>
+    <string name="cal_event_time_hint">"Heure HH:MM (facultatif, vide = Toute la journée)"</string>
+    <string name="cal_event_title_hint">"Titre de l’événement (ex. Dentiste, Dîner)"</string>
+    <string name="cal_google_synced">"Google / Appareil synchronisé ✓"</string>
+    <string name="cal_header_today">"AUJOURD’HUI"</string>
+    <string name="cal_header_tomorrow">"DEMAIN"</string>
+    <string name="cal_ical_dialog_msg">"Collez votre URL privée iCal (.ics) depuis Google Agenda, Apple iCloud ou Nextcloud (laissez vide pour effacer)."</string>
+    <string name="cal_ical_dialog_title">"URL iCal (.ics) du calendrier"</string>
+    <string name="cal_ical_synced">"iCal synchronisé ✓"</string>
+    <string name="cal_ical_url_btn">"URL iCal (.ics)"</string>
+    <string name="cal_loading">"Chargement des événements à venir…"</string>
+    <string name="cal_no_upcoming_14d">"Aucun événement prévu dans les 14 prochains jours.\nAjoutez un événement familial, synchronisez votre calendrier Google/Appareil ou collez une URL iCal (.ics) de Google Agenda."</string>
+    <string name="cal_source_device">"Calendrier Google / Appareil"</string>
+    <string name="cal_source_local">"Événement local"</string>
+    <string name="cal_sync_google">"Synchroniser le calendrier Google / Appareil"</string>
+    <string name="cal_synced_toast">"Calendrier synchronisé."</string>
+    <string name="cal_today">"Aujourd’hui"</string>
+    <string name="cal_tomorrow_short">"Dem."</string>
+    <string name="notes_add_item_hint">"Ajouter une course, tâche ou rappel…"</string>
+    <string name="notes_all_done">"Tout est terminé"</string>
+    <string name="notes_clear_done">"Effacer terminés"</string>
+    <string name="notes_empty_card">"Appuyez pour ajouter une liste de courses, un rappel ou une note partagée…"</string>
+    <string name="notes_memo_header">"NOTE RAPIDE / MÉMO"</string>
+    <string name="notes_memo_hint">"Écrivez une note partagée pour la maison ici…"</string>
+    <string name="notes_no_items">"Aucun élément pour l’instant. Saisissez ci-dessus et cliquez sur Ajouter."</string>
+    <string name="notes_remaining_count">"%1$d restant(s)"</string>
+    <string name="notes_save_and_close">"Enregistrer et fermer"</string>
+    <string name="notes_widget_title_dialog">"Titre du widget Notes"</string>
+    <string name="scene_dock_full">"Le dock est plein (max. %1$d applis pour la taille actuelle). Retirez une appli ou changez la taille du dock."</string>
+    <string name="scene_move_dock_arrows">"Déplacer %1$s  ·  Flèches, OK pour valider"</string>
+    <string name="scene_move_to_row">"Déplacer à la ligne %1$d"</string>
+    <string name="search_app_shortcut">"Raccourci de recherche d’appli"</string>
+    <string name="search_empty_hint">"Appuyez sur OK dans la barre de recherche pour ouvrir le clavier, ou utilisez le micro."</string>
+    <string name="search_hint_click_to_type">"Cliquez pour écrire — rechercher applis, films, YouTube…"</string>
+    <string name="search_keep_typing_all">"Continuez à saisir pour rechercher applis, YouTube, films et séries"</string>
+    <string name="search_no_results_in_app">"Aucun résultat dans cette appli"</string>
+    <string name="search_no_searchable_apps_tv">"Aucune appli recherchable trouvée sur ce téléviseur."</string>
+    <string name="search_open_full_search_in_app">"Ouvrir la recherche complète dans %1$s"</string>
+    <string name="search_open_in_other_apps">"Rechercher dans d’autres applis"</string>
+    <string name="search_open_search_in_app">"Ouvrir la recherche dans %1$s"</string>
+    <string name="search_reset_defaults">"Réinitialiser par défaut"</string>
+    <string name="search_sources_subtitle">"Choisissez les applis affichées dans les onglets et la recherche d’applis."</string>
+    <string name="search_sources_title">"Applis recherchables"</string>
+    <string name="search_tab_all">"Tout"</string>
+    <string name="settings_adb_mode_persistent_port">"Mode ADB persistant — Garder ADB réseau ouvert (Port 5555)"</string>
+    <string name="settings_adb_mode_wifi_opt">"Mode ADB WiFi — Jumelage débogage sans fil (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"Recherche d’applis"</string>
+    <string name="settings_calendar_ical_url">"URL iCal (.ics) du calendrier…"</string>
+    <string name="settings_configured_check">"Configuré ✓"</string>
+    <string name="settings_dock_larger_sub">"Dock plus grand — les applis en trop passent dans Autres applis"</string>
+    <string name="settings_dock_max_apps">"Max. %1$d applis sur le dock"</string>
+    <string name="settings_dock_size_set_max">"Taille du dock définie sur %1$d%% (max. %2$d applis)."</string>
+    <string name="settings_in_app_tab_api">"API d’onglet intégré"</string>
+    <string name="settings_installed_searchable_apps">"APPLIS RECHERCHABLES INSTALLÉES"</string>
+    <string name="settings_no_searchable_apps">"Aucune appli recherchable trouvée sur cet appareil."</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"Jumelé · Jumeler à nouveau ou saisir le port de connexion (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"Jumeler avec un code à 6 chiffres et des instructions étape par étape (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"Jumeler ADB WiFi (Débogage sans fil)…"</string>
+    <string name="settings_reset_searchable_apps">"Réinitialiser les applis recherchables"</string>
+    <string name="settings_reset_searchable_apps_done">"Applis recherchables réinitialisées par défaut."</string>
+    <string name="settings_searchable_apps_heading">"Applis recherchables"</string>
+    <string name="settings_searchable_apps_info">"Choisissez quelles applis installées peuvent apparaître dans les onglets et résultats de recherche. Des applis comme Google Play Store, MX Player, Calendrier et App Manager sont désactivées par défaut."</string>
+    <string name="settings_searchable_apps_sub">"Choisir les applis visibles dans les onglets et résultats ›"</string>
+    <string name="settings_searchable_apps_title">"Applis recherchables…"</string>
+    <string name="settings_show_greeting_line">"Afficher la ligne de bienvenue"</string>
+    <string name="setup_adb_mode_wifi_desc">"Utilise le débogage sans fil avec un code à 6 chiffres — fonctionne lorsque le port 5555 est désactivé sur Android 14"</string>
+    <string name="setup_adb_mode_wifi_title">"Mode : ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"Calendrier"</string>
+    <string name="text_dash_notes">"Notes partagées"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"Autorisation ADB requise ou révoquée. Réassociez ADB dans Paramètres → Avancé → ADB local, ou installez manuellement ci-dessous."</string>
+    <string name="update_adb_fail_blocked">"Le téléviseur a bloqué l\'installation automatique par ADB (%1$s)."</string>
+    <string name="update_adb_fail_generic">"L\'installation automatique par ADB n\'a pas pu aboutir (%1$s)."</string>
+    <string name="update_adb_fail_port_closed">"Le port ADB n\'est pas accessible sur ce téléviseur."</string>
+    <string name="update_adb_fail_wifi_unavailable">"Le débogage sans fil est désactivé ou déconnecté. Activez-le dans les Options pour les développeurs, ou installez manuellement ci-dessous."</string>
+    <string name="update_adb_failed_title">"Échec de la mise à jour ADB — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"Autoriser sources inconnues"</string>
+    <string name="update_manual_btn_alt_installer">"Autre installeur"</string>
+    <string name="update_manual_btn_install">"Installer manuellement"</string>
+    <string name="update_manual_file_hint">"Si votre téléviseur bloque l\'installation depuis une appli, ouvrez l\'APK ci-dessus avec un gestionnaire de fichiers."</string>
+    <string name="update_manual_installer_failed">"Erreur de l\'installeur : %1$s"</string>
+    <string name="update_manual_perm_needed">"Activez « Installer des applis inconnues » pour tvOS Launcher, puis revenez ici pour installer."</string>
+    <string name="update_manual_saved_apk">"L\'APK de mise à jour est déjà téléchargé et prêt à être installé :\n%1$s"</string>
+    <string name="update_manual_title">"Installation manuelle — v%1$s"</string>
+
+    <!-- Full 100% locale coverage strings -->
+    <string name="button_remap_removed">"Réaffectation supprimée pour %1$s."</string>
+    <string name="button_remap_removed_empty">"Réaffectation supprimée pour ."</string>
+    <string name="control_item_ambient">"Mode Ambiant / Écran de verrouillage"</string>
+    <string name="control_item_audio">"Sortie audio"</string>
+    <string name="control_item_inputs">"Raccourci Entrées TV"</string>
+    <string name="control_item_mapper">"Raccourci Réaffectation des boutons"</string>
+    <string name="control_item_memory">"Mémoire / Applis récentes"</string>
+    <string name="control_item_power">"Éteindre / Écran éteint"</string>
+    <string name="control_item_search">"Raccourci Recherche / Assistant"</string>
+    <string name="control_item_settings">"Raccourci Réglages"</string>
+    <string name="control_item_weather_panel">"Panneau Météo (Actuelle et demain)"</string>
+    <string name="cyt_all_count">"Tout (%1$s)"</string>
+    <string name="cyt_all_system_apps">"TOUTES LES APPLIS SYSTÈME (%1$s — APPUYER POUR DÉSACTIVER / ACTIVER)"</string>
+    <string name="cyt_all_tv_models">"Tous les modèles de TV (%1$s)"</string>
+    <string name="cyt_brand_oem">"Marque/OEM : %1$s"</string>
+    <string name="cyt_checking_model">"Vérification des paquets installés via ADB pour %1$s…"</string>
+    <string name="cyt_checking_model_empty">"Vérification des paquets installés via ADB pour …"</string>
+    <string name="cyt_checking_model_wifi">"Vérification des paquets installés et de l\'état Wi-Fi via ADB pour %1$s…"</string>
+    <string name="cyt_checking_model_wifi_empty">"Vérification des paquets installés et de l\'état Wi-Fi via ADB pour …"</string>
+    <string name="cyt_closest_matches_scanned">"CORRESPONDANCES LES PLUS PROCHES (%1$s APPLIS ANALYSÉES)"</string>
+    <string name="cyt_core_package_warning">"%1$s (%2$s) est un paquet système essentiel.\\n\\nLe désactiver peut perturber les réglages système, les entrées TV ou causer une instabilité. Désactiver quand même ?"</string>
+    <string name="cyt_core_package_warning_hebrew_fallback">"%1$s (%2$s) est un paquet système essentiel.\\n\\nLe désactiver peut perturber les réglages système, les entrées TV ou causer une instabilité. Désactiver quand même ?"</string>
+    <string name="cyt_critical_service_warning">"%1$s (%2$s) est un service système critique requis pour votre télécommande TV et la connectivité Bluetooth.\\n\\nIl ne peut en aucun cas être désactivé."</string>
+    <string name="cyt_critical_service_warning_hebrew_fallback">"%1$s (%2$s) est un service système critique requis pour votre télécommande TV et la connectivité Bluetooth.\\n\\nIl ne peut en aucun cas être désactivé."</string>
+    <string name="cyt_disable_selected_packages">"✅ Désactiver les paquets sélectionnés (%1$s)"</string>
+    <string name="cyt_disabled_apps">"Applis désactivées (%1$s — Appuyez sur une appli pour la réactiver)"</string>
+    <string name="cyt_disabled_for_model">"%1$s paquets désactivés avec succès pour %2$s.\\n\\n• Liste des applis désactivées enregistrée (%3$s applis) pour une restauration en un clic.\\n• État des paquets enregistré sur le disque (sync)."</string>
+    <string name="cyt_disabled_for_model_empty">"%1$s paquets désactivés avec succès pour .\\n\\n• Liste des applis désactivées enregistrée (%3$s applis) pour une restauration en un clic.\\n• État des paquets enregistré sur le disque (sync)."</string>
+    <string name="cyt_disabling_progress">"Désactivation (%1$s/%2$s) :\\n%3$s"</string>
+    <string name="cyt_enabling_progress">"Activation (%1$s/%2$s) :\\n%3$s"</string>
+    <string name="cyt_model_search">"Recherche : \"%1$s\" (%2$s)"</string>
+    <string name="cyt_models_count">"MODÈLES (%1$s)"</string>
+    <string name="cyt_no_direct_model">"Aucune correspondance directe de nom de modèle pour %1$s. Utilisez « Analyser les applis système installées via ADB » ci-dessus pour trouver le profil TV le plus proche."</string>
+    <string name="cyt_no_direct_model_empty">"Aucune correspondance directe de nom de modèle pour . Utilisez « Analyser les applis système installées via ADB » ci-dessus pour trouver le profil TV le plus proche."</string>
+    <string name="cyt_no_model_packages">"Aucun des paquets listés dans %1$s n\'est installé sur cette TV."</string>
+    <string name="cyt_no_model_packages_empty">"Aucun des paquets listés dans  n\'est installé sur cette TV."</string>
+    <string name="cyt_no_model_packages_scan">"Aucun des paquets listés dans %1$s (%2$s) n\'est installé sur cette TV.\\n\\nVoulez-vous analyser les applis installées sur votre TV via ADB pour trouver le modèle de TV le plus proche ?"</string>
+    <string name="cyt_no_model_packages_scan_hebrew_fallback">"Aucun des paquets listés dans %1$s (%2$s) n\'est installé sur cette TV.\\n\\nVoulez-vous analyser les applis installées sur votre TV via ADB pour trouver le modèle de TV le plus proche ?"</string>
+    <string name="cyt_oem_package_match">"%1$s/%2$s paquets OEM : %3$s"</string>
+    <string name="cyt_one_model_kept">"1 modèle conservé (%1$s) · Appuyez pour tout télécharger"</string>
+    <string name="cyt_package_match_reason">"%1$s/%2$s applis (%3$s)"</string>
+    <string name="cyt_packages_on_tv">"PAQUETS SUR CETTE TV (%1$s)"</string>
+    <string name="cyt_page_number">"Page %1$s sur %2$s"</string>
+    <string name="cyt_page_range">"PAGE %1$s SUR %2$s (%3$s–%4$s SUR %5$s)"</string>
+    <string name="cyt_protected_package">"%1$s est un paquet système essentiel protégé et ne peut pas être désactivé automatiquement."</string>
+    <string name="cyt_reenable_model_packages">"Réactiver tous les paquets de %1$s"</string>
+    <string name="cyt_reenable_model_packages_empty">"Réactiver tous les paquets de "</string>
+    <string name="cyt_restore_all_saved_packages">"Restaurer tous les paquets enregistrés (%1$s)"</string>
+    <string name="cyt_restore_model_confirmation">"Aucune liste d\'applis désactivées enregistrée n\'a été trouvée.\\n\\nLa restauration utilisera votre modèle de TV sélectionné (%1$s) et réactivera ses %2$s paquets via ADB."</string>
+    <string name="cyt_restore_model_confirmation_empty">"Aucune liste d\'applis désactivées enregistrée n\'a été trouvée.\\n\\nLa restauration utilisera votre modèle de TV sélectionné () et réactivera ses %2$s paquets via ADB."</string>
+    <string name="cyt_restore_model_list">"Restaurer la liste du modèle (%1$s)"</string>
+    <string name="cyt_restore_package_count">"Restaurer (%1$s paquets)"</string>
+    <string name="cyt_restore_saved">"Restaurer l\'enregistrement (%1$s)"</string>
+    <string name="cyt_restore_saved_confirmation">"Données d\'applis désactivées enregistrées trouvées (%1$s paquets).\\n\\nRéactiver les %1$s paquets enregistrés via ADB ?"</string>
+    <string name="cyt_restore_saved_disabled_apps">"Restaurer les applis désactivées enregistrées (%1$s paquets)"</string>
+    <string name="cyt_restore_selected_model">"Restaurer le profil du modèle sélectionné (%1$s — %2$s paquets)"</string>
+    <string name="cyt_restore_selected_model_empty">"Restaurer le profil du modèle sélectionné ( — %2$s paquets)"</string>
+    <string name="cyt_restore_success">"%1$s paquets réactivés sur cette TV et état enregistré sur le disque (sync)."</string>
+    <string name="cyt_select_apps_for_model">"Sélectionner les applis à désactiver — %1$s (%2$s trouvées)"</string>
+    <string name="cyt_select_apps_for_model_empty">"Sélectionner les applis à désactiver —  (%2$s trouvées)"</string>
+    <string name="cyt_selected_model">"Modèle sélectionné : %1$s"</string>
+    <string name="cyt_selected_model_empty">"Modèle sélectionné : "</string>
+    <string name="cyt_similar_apps_scanned">"Modèles avec des applis système similaires (%1$s applis analysées)"</string>
+    <string name="cyt_starting_disable">"Démarrage du nettoyage ADB pour %1$s paquets…"</string>
+    <string name="cyt_starting_restore">"Réactivation de %1$s paquets via ADB…"</string>
+    <string name="folder_no_image_files">"Aucun fichier image (%1$s) dans ce dossier"</string>
+    <string name="folder_select_shuffle_count">"Sélectionner ce dossier et mélanger (%1$s images)"</string>
+    <string name="folder_shuffle_enabled">"Lecture aléatoire du dossier activée : %1$s"</string>
+    <string name="folder_shuffle_enabled_empty">"Lecture aléatoire du dossier activée : "</string>
+    <string name="football_favorite_team_added">"Équipe favorite ajoutée : %1$s"</string>
+    <string name="launcher_desc_amazon_fire_os_home_button_interceptor">"Intercepteur du bouton Accueil Amazon Fire OS"</string>
+    <string name="launcher_desc_amazon_oem_tv_home_screen">"Écran d\'accueil TV OEM Amazon"</string>
+    <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some">"Accueil TV Box OEM Amlogic — Attention : la désactivation peut provoquer un bootloop sur certains boîtiers ; essayez d\'abord Définir par défaut + Lancer au démarrage"</string>
+    <string name="launcher_desc_coocaa_oem_tv_home_screen">"Écran d\'accueil TV OEM Coocaa"</string>
+    <string name="launcher_desc_ffalcon_oem_home_launcher">"Lanceur d\'accueil OEM FFALCON"</string>
+    <string name="launcher_desc_google_tv_launcher_watchdog_disable_together_with_launcherx">"Service de surveillance du lanceur Google TV (à désactiver avec LauncherX)"</string>
+    <string name="launcher_desc_haier_oem_tv_home_screen">"Écran d\'accueil TV OEM Haier"</string>
+    <string name="launcher_desc_hisense_oem_tv_home_screen">"Écran d\'accueil TV OEM Hisense"</string>
+    <string name="launcher_desc_philips_oem_home_launcher">"Lanceur d\'accueil OEM Philips"</string>
+    <string name="launcher_desc_philips_oem_home_screen">"Écran d\'accueil OEM Philips"</string>
+    <string name="launcher_desc_sdmc_oem_tv_home_screen">"Écran d\'accueil TV OEM SDMC"</string>
+    <string name="launcher_desc_skyworth_oem_tv_home_screen">"Écran d\'accueil TV OEM Skyworth"</string>
+    <string name="launcher_desc_sony_oem_tv_home_menu">"Menu d\'accueil TV OEM Sony"</string>
+    <string name="launcher_desc_stock_android_tv_home_screen">"Écran d\'accueil Android TV d\'origine"</string>
+    <string name="launcher_desc_stock_android_tv_leanback_launcher">"Lanceur Leanback Android TV d\'origine"</string>
+    <string name="launcher_desc_stock_google_tv_home_screen_banner_ads">"Écran d\'accueil Google TV d\'origine et bannières publicitaires"</string>
+    <string name="launcher_desc_tcl_iffalcon_oem_home_launcher">"Lanceur d\'accueil OEM TCL / iFFALCON"</string>
+    <string name="launcher_desc_tcl_oem_home_launcher">"Lanceur d\'accueil OEM TCL"</string>
+    <string name="launcher_desc_tcl_oem_home_screen">"Écran d\'accueil OEM TCL"</string>
+    <string name="launcher_desc_tcl_oem_tv_home_launcher">"Lanceur d\'accueil TV OEM TCL"</string>
+    <string name="launcher_desc_xiaomi_oem_tv_home_screen">"Écran d\'accueil TV OEM Xiaomi"</string>
+    <string name="launcher_desc_zeasn_oem_tv_home_screen">"Écran d\'accueil TV OEM Zeasn"</string>
+    <string name="lock_folder_shuffle_enabled">"Lecture aléatoire du dossier de l\'écran de verrouillage activée : %1$s"</string>
+    <string name="lock_folder_shuffle_enabled_empty">"Lecture aléatoire du dossier de l\'écran de verrouillage activée : "</string>
+    <string name="message_all_1_s_tv_models">"Tous les %1$s modèles de TV"</string>
+    <string name="message_app_back_home">"%1$s est de retour sur l\'accueil"</string>
+    <string name="message_app_hidden">"%1$s masquée (Réglages &gt; Applis &gt; Applis masquées)"</string>
+    <string name="message_app_moved_to_other_apps">"%1$s déplacée vers Autres applis"</string>
+    <string name="message_app_not_installed">"%1$s n\'est pas installée sur cette TV"</string>
+    <string name="message_app_restored_home">"%1$s restaurée sur l\'écran d\'accueil."</string>
+    <string name="message_board_device_1_s">"Carte/Appareil : %1$s"</string>
+    <string name="message_browse_search_all_1_s_tv_models">"📋 Parcourir / Rechercher parmi les %1$s modèles de TV"</string>
+    <string name="message_cannot_open_app">"Impossible d\'ouvrir %1$s"</string>
+    <string name="message_cannot_switch_input">"Impossible de basculer vers %1$s"</string>
+    <string name="message_choose_closest_tv_model_1_s">"Choisir le modèle de TV le plus proche — %1$s"</string>
+    <string name="message_cloud_sign_in">"Se connecter à %1$s"</string>
+    <string name="message_cloud_sign_in_instructions">"Pour vous connecter, sélectionnez la vignette %1$s sur l\'écran d\'accueil et scannez le code QR."</string>
+    <string name="message_cloud_sign_out_details">"Continuer à regarder sur le dock n\'affichera plus vos titres %1$s. L\'appli %1$s elle-même reste connectée."</string>
+    <string name="message_cloud_sign_out_question">"Se déconnecter de %1$s ?"</string>
+    <string name="message_cloud_signed_out">"Déconnecté de %1$s."</string>
+    <string name="message_cloud_unreachable">"Impossible de joindre %1$s"</string>
+    <string name="message_cloud_unreachable_retry">"Impossible de joindre %1$s. Sélectionnez à nouveau la vignette pour réessayer."</string>
+    <string name="message_connected_paired_port_1_s_open">"Connecté et appairé (port %1$s ouvert)"</string>
+    <string name="message_could_not_download_cleanyourtv_from_github_1_s">"Impossible de télécharger CleanYourTV depuis GitHub.\\n\\n%1$s"</string>
+    <string name="message_delete_profile">"Supprimer « %1$s » ?"</string>
+    <string name="message_deleting_unnecessary_model_files_1_s_2_s">"Suppression des fichiers de modèles inutiles… (%1$s / %2$s)"</string>
+    <string name="message_downloaded_1_s_tv_models_ready">"Téléchargé (%1$s modèles de TV prêts)"</string>
+    <string name="message_downloading_to_download_folder_1_s">"Téléchargement dans le dossier Download… (%1$s)"</string>
+    <string name="message_exact_tv_model_found_and_selected_automatically">"Modèle de TV exact trouvé et sélectionné automatiquement :\\n\\n• %1$s (%2$s)\\n%3$s"</string>
+    <string name="message_keep_alive_monitors_the_accessibility_service_an">"Keep Alive surveille le service d\'accessibilité et le restaure automatiquement si votre TV le désactive.\\n\\n✓ Comme WRITE_SECURE_SETTINGS est accordé sur cette TV, Keep Alive répare l\'accessibilité directement en interne sans avoir besoin de garder ADB réseau (port 5555) ouvert."</string>
+    <string name="message_location_set">"Lieu défini sur %1$s."</string>
+    <string name="message_model_1_s">"Modèle : %1$s"</string>
+    <string name="message_no_disabled_app_list_has_been_saved_by_cleanyour">"Aucune liste d\'applis désactivées n\'a encore été enregistrée par CleanYourTV.\\n\\nLorsque vous lancez le nettoyage (Start Debloat), chaque paquet désactivé est enregistré ici afin que vous puissiez consulter ou réactiver chaque appli individuellement ou tout restaurer."</string>
+    <string name="message_no_place_found">"Aucun lieu trouvé pour « %1$s »."</string>
+    <string name="message_no_saved_disabled_app_backup_was_found_and_no_tv">"Aucune sauvegarde d\'applis désactivées n\'a été trouvée et aucun modèle de TV n\'est sélectionné.\\n\\nVeuillez d\'abord sélectionner votre modèle de TV afin que la restauration sache quels paquets réactiver."</string>
+    <string name="message_not_available_on_tv">"Indisponible sur cette TV"</string>
+    <string name="message_oem_family_1_s">"Famille OEM : %1$s"</string>
+    <string name="message_on_google_tv_sets_wi_fi_networks_saved_during_in">"Sur les appareils Google TV, les réseaux Wi-Fi enregistrés lors de la configuration initiale appartiennent à com.google.android.tungsten.setupwraith. Désactiver setupwraith pour empêcher le lanceur Google TV d\'origine de redémarrer supprimera tout réseau Wi-Fi appartenant à setupwraith.\\n\\nAvant de désactiver setupwraith :\\n1. Ouvrez les Réglages Wi-Fi → sélectionnez votre réseau Wi-Fi → Oublier le réseau.\\n2. Reconnectez-vous à votre réseau Wi-Fi (il appartiendra désormais à com.android.tv.settings).\\n3. Revenez ici et appuyez sur « J\'ai oublié et rajouté le Wi-Fi — Continuer »."</string>
+    <string name="message_persistent_adb_mode_keep_port_1_s_open">"Mode ADB persistant (garder le port %1$s ouvert)"</string>
+    <string name="message_port_1_s_open_ready_to_pair">"Port %1$s ouvert · Prêt pour l\'appairage"</string>
+    <string name="message_product_1_s">"Produit : %1$s"</string>
+    <string name="message_refreshing">"Actualisation"</string>
+    <string name="message_removed">"%1$s supprimé"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and">"Analyse des paquets système installés via ADB et comparaison avec %1$s modèles de TV…"</string>
+    <string name="message_security_warning_keep_alive_monitors_and_restore">"⚠️ Avertissement de sécurité :\\n\\nKeep Alive surveille et restaure les autorisations si votre TV les désactive en arrière-plan.\\n\\nSans WRITE_SECURE_SETTINGS, Keep Alive nécessite que le débogage réseau (ADB sur le port 5555) reste activé sur votre réseau domestique. Pour plus de sécurité, exécutez d\'abord Appairer / Réparer ADB en mode sécurisé afin d\'accorder WRITE_SECURE_SETTINGS et de pouvoir fermer le port 5555.\\n\\nActiver Keep Alive quand même ?"</string>
+    <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ Fichiers de la TV sélectionnée manquants (%1$s) — Téléchargez à nouveau CleanYourTV"</string>
+    <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"Modèle de TV sélectionné :\\n%1$s\\n\\nVoulez-vous supprimer les autres fichiers de modèles CleanYourTV inutiles pour libérer de l\'espace de stockage ?"</string>
+    <string name="message_sleep_off_in_minutes">"Extinction dans %1$s min"</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"Ceci exécute \'settings put global adb_enabled 0\' via ADB local et vérifie que le port 5555 est fermé sur votre réseau domestique.\\n\\nSi WRITE_SECURE_SETTINGS est déjà accordé, tvOS Launcher continuera de réparer l\'accessibilité en interne sans avoir besoin d\'ADB !\\n\\nAstuce : pour une sécurité maximale, vous pouvez aussi ouvrir les Options pour les développeurs et cliquer sur « Révoquer les autorisations relatives au débogage USB »."</string>
+    <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"Décompression des modèles de TV dans le dossier Download… (%1$s fichiers)"</string>
+    <string name="message_update_available_details">"Une nouvelle version de tvOS Launcher est disponible sur GitHub.\\nVersion actuelle : v%1$s  →  Nouvelle version : v%2$s\\n\\n%3$s"</string>
+    <string name="message_update_changelog">"Notes de version — v%1$s"</string>
+    <string name="message_update_current">"Vous êtes à jour (v%1$s)"</string>
+    <string name="message_update_downloading">"Téléchargement de la mise à jour v%1$s…"</string>
+    <string name="message_update_installing_adb">"Installation automatique de la mise à jour v%1$s via ADB…"</string>
+    <string name="message_update_signature_mismatch">"La mise à jour téléchargée (v%1$s) est signée avec une clé différente de celle de votre appli installée.\\n\\nAndroid exige la désinstallation des versions existantes avant de changer de signature. Pour l\'installer, sauvegardez vos réglages dans Réglages -&gt; Sauvegarde et restauration, puis réinstallez."</string>
+    <string name="message_use_arrows_to_move">"Flèches pour déplacer · OK pour valider"</string>
+    <string name="message_warning_manual_debloat_lists_all_system_apps_ins">"ATTENTION : le nettoyage manuel liste TOUTES les applis système installées sur votre TV.\\n\\n• Ne désactivez des paquets que si vous savez exactement ce que vous faites.\\n• Désactiver des services système Android essentiels, des services d\'entrée/tuner TV ou des paquets Réglages peut bloquer les entrées HDMI, le Wi-Fi, la télécommande ou provoquer un bootloop.\\n\\nContinuer à vos risques et périls ?"</string>
+    <string name="message_write_secure_settings_and_all_launcher_permissio">"WRITE_SECURE_SETTINGS et toutes les autorisations du lanceur sont désormais actifs, et ADB (port 5555) a été fermé pour votre sécurité.\\n\\nAstuce : pour une sécurité maximale, vous pouvez aussi sélectionner « Révoquer les autorisations relatives au débogage USB » dans les Options pour les développeurs."</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"Vos réglages actuels de tvOS Launcher ont été enregistrés dans :\\n\\n%1$s"</string>
+    <string name="network_no_internet">"Pas d\'Internet"</string>
+    <string name="network_offline">"Hors ligne"</string>
+    <string name="network_online">"En ligne"</string>
+    <string name="news_age_hours">"Il y a %1$s h"</string>
+    <string name="news_age_minutes">"Il y a %1$s min"</string>
+    <string name="news_age_now">"À l\'instant"</string>
+    <string name="news_age_yesterday">"Hier"</string>
+    <string name="power_service_desc">"Permet à tvOS Launcher par techgenius de réaffecter les boutons de la télécommande, d\'ouvrir le panneau de contrôle par-dessus n\'importe quelle appli, de mettre la TV en veille (Éteindre, Minuterie de veille) et de fermer les applis en arrière-plan."</string>
+    <string name="presentation_duplicate_id">"La diapositive %1$d a un identifiant en double"</string>
+    <string name="presentation_image_missing_media">"Média manquant pour la diapositive image"</string>
+    <string name="presentation_invalid_duration">"La durée de la diapositive %1$d doit être comprise entre 1 seconde et 24 heures"</string>
+    <string name="presentation_invalid_scroll_speed">"La vitesse de défilement de la page web de la diapositive %1$d doit être comprise entre 5 et 1000 pixels par seconde"</string>
+    <string name="presentation_invalid_url">"L\'URL de la page web de la diapositive %1$d doit commencer par http:// ou https://"</string>
+    <string name="presentation_invalid_wait">"Le temps d\'attente de la page web de la diapositive %1$d doit être compris entre 0 et 300 secondes"</string>
+    <string name="presentation_media_required">"La diapositive %1$d nécessite un élément média"</string>
+    <string name="presentation_name_required">"Le nom de la liste de lecture est requis"</string>
+    <string name="presentation_name_too_long">"Le nom de la liste de lecture doit contenir 80 caractères maximum"</string>
+    <string name="presentation_negative_order">"L\'ordre de la diapositive %1$d ne doit pas être négatif"</string>
+    <string name="presentation_type_required">"Le type de diapositive est requis"</string>
+    <string name="presentation_video_missing_media">"Média manquant pour la diapositive vidéo"</string>
+    <string name="presentation_web_5_seconds_less_bccb7d2e">"5 secondes de moins"</string>
+    <string name="presentation_web_5_seconds_more_0ff54420">"5 secondes de plus"</string>
+    <string name="presentation_web_add_from_library_e9a0efb1">"Ajouter depuis la bibliothèque"</string>
+    <string name="presentation_web_add_images_or_videos_from_your_library_or_a_w_78c8f641">"Ajoutez des images ou vidéos depuis votre bibliothèque, ou une page web. Les diapositives défilent dans l\'ordre et en boucle."</string>
+    <string name="presentation_web_add_slide_51dd24ab">"Ajouter une diapositive"</string>
+    <string name="presentation_web_add_slides_in_playlist_then_save_to_tv_34d9de3a">"Ajoutez des diapositives à la liste de lecture, puis enregistrez sur la TV."</string>
+    <string name="presentation_web_add_to_playlist_f659f573">"Ajouter à la liste de lecture"</string>
+    <string name="presentation_web_add_webpage_fff7d0f1">"Ajouter une page web"</string>
+    <string name="presentation_web_all_a52ace42">"Tout"</string>
+    <string name="presentation_web_auto_scroll_30fb5ec8">"Défilement automatique"</string>
+    <string name="presentation_web_base_n_video_scroll_109344e2">"{base} + {n} vidéo/défilement"</string>
+    <string name="presentation_web_can_t_see_the_code_on_the_tv_open_presentatio_8ebb1347">"Vous ne voyez pas le code ? Sur la TV, ouvrez Présentation et appuyez sur ▲ sur la télécommande."</string>
+    <string name="presentation_web_choose_another_file_for_this_slide_9084e548">"Choisir un autre fichier pour cette diapositive."</string>
+    <string name="presentation_web_choose_files_70deb128">"choisir des fichiers"</string>
+    <string name="presentation_web_connecting_72021eb7">"Connexion…"</string>
+    <string name="presentation_web_contain_e534a2c2">"Contenir"</string>
+    <string name="presentation_web_cover_fa8d8456">"Couvrir"</string>
+    <string name="presentation_web_delete_name_3cf8146e">"Supprimer {name}"</string>
+    <string name="presentation_web_delete_name_8e13216a">"Supprimer « {name} » ?"</string>
+    <string name="presentation_web_deleted_b48ff39c">"Supprimé"</string>
+    <string name="presentation_web_digit_1_ae93e575">"Chiffre 1"</string>
+    <string name="presentation_web_digit_2_beadac2c">"Chiffre 2"</string>
+    <string name="presentation_web_digit_3_f8b74e73">"Chiffre 3"</string>
+    <string name="presentation_web_digit_4_c36fd656">"Chiffre 4"</string>
+    <string name="presentation_web_digit_5_9d7fe2d6">"Chiffre 5"</string>
+    <string name="presentation_web_digit_6_a4865e85">"Chiffre 6"</string>
+    <string name="presentation_web_drag_to_reorder_ef86a0ed">"Glisser pour réorganiser"</string>
+    <string name="presentation_web_drop_images_or_videos_here_02e76e67">"Déposez des images ou vidéos ici"</string>
+    <string name="presentation_web_earlier_e10ae990">"Plus tôt"</string>
+    <string name="presentation_web_empty_c6c094bc">"Vide"</string>
+    <string name="presentation_web_enter_the_6_digit_code_shown_on_the_tv_5bdd16e7">"Saisissez le code à 6 chiffres affiché sur la TV."</string>
+    <string name="presentation_web_file_50009ce1">"Fichier"</string>
+    <string name="presentation_web_fill_033955d4">"Remplir"</string>
+    <string name="presentation_web_fill_the_screen_cropping_edges_3c4d2350">"Remplir l\'écran en rognant les bords"</string>
+    <string name="presentation_web_fit_9f872ed4">"Ajuster"</string>
+    <string name="presentation_web_forget_this_browser_94e93346">"Oublier ce navigateur"</string>
+    <string name="presentation_web_from_library_b5e37739">"Depuis la bibliothèque…"</string>
+    <string name="presentation_web_hidden_7e6fefff">"Masqué"</string>
+    <string name="presentation_web_image_1aa4cb0b">"Image"</string>
+    <string name="presentation_web_image_d_a95fd646">"Image · {d}"</string>
+    <string name="presentation_web_images_be7e2f20">"Images"</string>
+    <string name="presentation_web_it_will_be_removed_from_the_tv_along_with_any_f1383104">"Il sera supprimé de la TV, ainsi que toutes les diapositives qui l\'utilisent."</string>
+    <string name="presentation_web_label_slide_n_of_count_4197ebe9">"{label} · Diapositive {n} sur {count}"</string>
+    <string name="presentation_web_later_73b6e48a">"Plus tard"</string>
+    <string name="presentation_web_library_dc20b3d5">"Bibliothèque"</string>
+    <string name="presentation_web_loop_d_af1a13c7">"Boucle {d}"</string>
+    <string name="presentation_web_m_m_79989309">"{m} min"</string>
+    <string name="presentation_web_m_m_s_s_53e20375">"{m} min {s} s"</string>
+    <string name="presentation_web_missing_file_693f5909">"Fichier manquant"</string>
+    <string name="presentation_web_n_files_uploaded_862e4840">"{n} fichiers envoyés"</string>
+    <string name="presentation_web_n_of_count_03e1f091">"{n} sur {count}"</string>
+    <string name="presentation_web_n_px_s_e1159729">"{n} px/s"</string>
+    <string name="presentation_web_n_s_8e6df4a0">"{n} s"</string>
+    <string name="presentation_web_n_uploads_failed_54a17745">"{n} envois ont échoué"</string>
+    <string name="presentation_web_name_uploaded_2ba2624a">"{name} envoyé"</string>
+    <string name="presentation_web_next_slide_cdc93d1c">"Diapositive suivante"</string>
+    <string name="presentation_web_no_address_yet_7a908fce">"Aucune adresse pour l\'instant"</string>
+    <string name="presentation_web_no_files_yet_drop_images_or_videos_above_3bfd937b">"Aucun fichier pour l\'instant. Déposez des images ou des vidéos ci-dessus."</string>
+    <string name="presentation_web_no_images_yet_c397a5b4">"Aucune image pour l\'instant."</string>
+    <string name="presentation_web_no_slides_yet_b0e09084">"Aucune diapositive pour l\'instant"</string>
+    <string name="presentation_web_no_videos_yet_1151b358">"Aucune vidéo pour l\'instant."</string>
+    <string name="presentation_web_not_on_screen_797f0f00">"Hors écran"</string>
+    <string name="presentation_web_nothing_playing_05aed12e">"Aucune lecture en cours"</string>
+    <string name="presentation_web_now_playing_on_tv_abe04c28">"En lecture sur la TV"</string>
+    <string name="presentation_web_ok_uploaded_failed_failed_f434f81f">"{ok} envoyé(s), {failed} échoué(s)"</string>
+    <string name="presentation_web_on_tv_7001d394">"Sur la TV"</string>
+    <string name="presentation_web_on_tv_now_4b481d71">"Actuellement sur la TV"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_slides_11e3db96">"Seules les images et les vidéos peuvent être des diapositives"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_uploaded_7cf8003d">"Seules les images et les vidéos peuvent être envoyées"</string>
+    <string name="presentation_web_open_presentation_on_the_tv_or_turn_on_start_09099f48">"Ouvrez Présentation sur la TV ou activez « Démarrer au lancement » dans Réglages."</string>
+    <string name="presentation_web_or_link_uploads_go_straight_to_the_tv_80b3ef38">"ou {link} · les fichiers vont directement sur la TV"</string>
+    <string name="presentation_web_pair_989da04b">"Associer"</string>
+    <string name="presentation_web_pair_this_browser_again_with_the_code_on_the_36a7b9e9">"Associez à nouveau ce navigateur avec le code affiché sur la TV."</string>
+    <string name="presentation_web_pair_with_your_tv_72e248d6">"Associer à votre TV"</string>
+    <string name="presentation_web_paired_with_the_tv_2a24e68a">"Associé à la TV"</string>
+    <string name="presentation_web_pairing_code_1c5ea2f7">"Code d\'association"</string>
+    <string name="presentation_web_pause_on_each_screen_d6a984d0">"Pause sur chaque écran"</string>
+    <string name="presentation_web_pct_of_size_7b41a303" formatted="false">"{pct} % de {size}"</string>
+    <string name="presentation_web_play_sound_017e4fd8">"Lire le son"</string>
+    <string name="presentation_web_playback_2db1db07">"Lecture"</string>
+    <string name="presentation_web_playlist_7af36c50">"Liste de lecture"</string>
+    <string name="presentation_web_plays_to_the_end_194589fa">"Lit jusqu\'à la fin"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Présentation · tvOS Launcher"</string>
+    <string name="presentation_web_previous_slide_bfb54922">"Diapositive précédente"</string>
+    <string name="presentation_web_remove_slide_913ae394">"Supprimer la diapositive"</string>
+    <string name="presentation_web_request_failed_status_d5f9abf9">"Échec de la requête ({status})"</string>
+    <string name="presentation_web_revert_0026c505">"Rétablir"</string>
+    <string name="presentation_web_s_043a7187">"s"</string>
+    <string name="presentation_web_s_s_07f67a15">"{s} s"</string>
+    <string name="presentation_web_save_to_tv_46bc0108">"Enregistrer sur la TV"</string>
+    <string name="presentation_web_saved_now_playing_on_the_tv_53e2afb1">"Enregistré — en lecture sur la TV"</string>
+    <string name="presentation_web_saving_23e39291">"Enregistrement…"</string>
+    <string name="presentation_web_scroll_291873e3">"Défilement"</string>
+    <string name="presentation_web_scroll_speed_2632882d">"Vitesse de défilement"</string>
+    <string name="presentation_web_seconds_381a8e96">"Secondes"</string>
+    <string name="presentation_web_sections_9bae918a">"Sections"</string>
+    <string name="presentation_web_show_all_of_it_8b61252d">"Tout afficher"</string>
+    <string name="presentation_web_show_code_on_tv_4bb6f289">"Afficher le code sur la TV"</string>
+    <string name="presentation_web_show_the_address_and_code_on_the_tv_120c6380">"Afficher l\'adresse et le code sur la TV"</string>
+    <string name="presentation_web_show_this_slide_47e42125">"Afficher cette diapositive"</string>
+    <string name="presentation_web_showing_the_address_and_code_on_the_tv_7b38bbb2">"Affichage de l\'adresse et du code sur la TV"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_84248c8b">"Affiché sur la TV comme une page de 1920 px de large"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_scroll_71ebcb30">"Affiché sur la TV comme une page de 1920 px de large, défilant vers le bas"</string>
+    <string name="presentation_web_skipping_dc5420d3">"Ignoré"</string>
+    <string name="presentation_web_slide_added_save_to_tv_when_ready_ac4d8f72">"Diapositive ajoutée — Enregistrez sur la TV une fois prêt"</string>
+    <string name="presentation_web_slide_n_choose_a_file_ce3b2b2e">"Diapositive {n} : choisissez un fichier."</string>
+    <string name="presentation_web_slide_n_pause_must_be_between_0_and_300_secon_ee5928bf">"Diapositive {n} : la pause doit être comprise entre 0 et 300 secondes."</string>
+    <string name="presentation_web_slide_n_scroll_speed_must_be_between_5_and_10_7bf1f5cf">"Diapositive {n} : la vitesse de défilement doit être comprise entre 5 et 1000."</string>
+    <string name="presentation_web_slide_n_time_on_screen_must_be_at_least_1_sec_33e688bf">"Diapositive {n} : la durée d\'affichage doit être d\'au moins 1 seconde."</string>
+    <string name="presentation_web_slide_n_title_beab46ed">"Diapositive {n} : {title}"</string>
+    <string name="presentation_web_slide_n_uses_a_deleted_file_59410ac6">"Diapositive {n} : utilise un fichier supprimé."</string>
+    <string name="presentation_web_slide_n_webpage_address_must_start_with_http_c20d1c1c">"Diapositive {n} : l\'adresse de la page web doit commencer par http:// ou https://."</string>
+    <string name="presentation_web_slide_settings_430bbbc9">"Réglages de la diapositive"</string>
+    <string name="presentation_web_slides_a0ffe381">"Diapositives"</string>
+    <string name="presentation_web_something_went_wrong_ab827e3f">"Une erreur est survenue"</string>
+    <string name="presentation_web_start_over_5eed7e9f">"Recommencer"</string>
+    <string name="presentation_web_starting_aeed4d26">"Démarrage"</string>
+    <string name="presentation_web_stretch_to_the_screen_0e4fa364">"Étirer à l\'écran"</string>
+    <string name="presentation_web_the_page_opens_full_screen_on_the_tv_and_scro_cd0e902c">"La page s\'ouvre en plein écran sur la TV et défile lentement vers le bas. Vous pouvez modifier le défilement dans les réglages de la diapositive."</string>
+    <string name="presentation_web_time_on_screen_9fa05c65">"Durée d\'affichage"</string>
+    <string name="presentation_web_unpair_10be2fd8">"Dissocier"</string>
+    <string name="presentation_web_unsaved_changes_a710c2b9">"Modifications non enregistrées"</string>
+    <string name="presentation_web_until_it_reaches_the_bottom_f3c94373">"Jusqu\'en bas de la page"</string>
+    <string name="presentation_web_upload_failed_6efc5d27">"Échec de l\'envoi"</string>
+    <string name="presentation_web_upload_failed_check_the_tv_is_on_and_on_the_s_5574c47b">"Échec de l\'envoi. Vérifiez que la TV est allumée et sur le même réseau."</string>
+    <string name="presentation_web_upload_failed_status_08b501ad">"Échec de l\'envoi ({status})"</string>
+    <string name="presentation_web_uploaded_3cc3767e">"Envoyé"</string>
+    <string name="presentation_web_video_d534be82">"Vidéo"</string>
+    <string name="presentation_web_video_plays_to_the_end_d1317306">"Vidéo · lit jusqu\'à la fin"</string>
+    <string name="presentation_web_videos_c9a96394">"Vidéos"</string>
+    <string name="presentation_web_waiting_612ffc5c">"En attente…"</string>
+    <string name="presentation_web_webpage_address_c02cb87f">"Adresse de la page web"</string>
+    <string name="presentation_web_webpage_address_must_start_with_http_or_https_10e086d4">"L\'adresse de la page web doit commencer par http:// ou https://"</string>
+    <string name="presentation_web_webpage_auto_scroll_7b4685ed">"Page web · défilement auto"</string>
+    <string name="presentation_web_webpage_b1c356d7">"Page web…"</string>
+    <string name="presentation_web_webpage_d_5742e375">"Page web · {d}"</string>
+    <string name="presentation_web_webpage_dccfc4ad">"Page web"</string>
+    <string name="presentation_web_you_have_unsaved_playlist_changes_leave_anywa_794f9b62">"Vous avez des modifications non enregistrées dans la liste de lecture. Quitter quand même ?"</string>
+    <string name="presentation_web_your_library_is_empty_upload_images_or_videos_1b1e7e11">"Votre bibliothèque est vide. Envoyez d\'abord des images ou des vidéos."</string>
+    <string name="profile_color_lavender">"Lavande"</string>
+    <string name="profile_color_lemon">"Citron"</string>
+    <string name="profile_color_mint">"Menthe"</string>
+    <string name="profile_color_peach">"Pêche"</string>
+    <string name="profile_color_pink">"Rose"</string>
+    <string name="profile_color_silver">"Argent"</string>
+    <string name="profile_color_sky">"Ciel"</string>
+    <string name="profile_emoji_alien">"Extraterrestre"</string>
+    <string name="profile_emoji_bear">"Ours"</string>
+    <string name="profile_emoji_bunny">"Lapin"</string>
+    <string name="profile_emoji_cat">"Chat"</string>
+    <string name="profile_emoji_cool">"Cool"</string>
+    <string name="profile_emoji_cowboy">"Cowboy"</string>
+    <string name="profile_emoji_dog">"Chien"</string>
+    <string name="profile_emoji_fox">"Renard"</string>
+    <string name="profile_emoji_frog">"Grenouille"</string>
+    <string name="profile_emoji_ghost">"Fantôme"</string>
+    <string name="profile_emoji_grin">"Sourire"</string>
+    <string name="profile_emoji_koala">"Koala"</string>
+    <string name="profile_emoji_lion">"Lion"</string>
+    <string name="profile_emoji_monkey">"Singe"</string>
+    <string name="profile_emoji_panda">"Panda"</string>
+    <string name="profile_emoji_party">"Fête"</string>
+    <string name="profile_emoji_pumpkin">"Citrouille"</string>
+    <string name="profile_emoji_robot">"Robot"</string>
+    <string name="profile_emoji_tiger">"Tigre"</string>
+    <string name="profile_emoji_unicorn">"Licorne"</string>
+    <string name="profile_name_default">"Par défaut"</string>
+    <string name="profile_name_kids">"Enfants"</string>
+    <string name="profile_name_person">"Personne %1$s"</string>
+    <string name="profile_name_profile">"Profil %1$s"</string>
+    <string name="scene_custom_lock_image">"Image verrouillée personnalisée"</string>
+    <string name="scene_custom_number">"Personnalisé %1$s"</string>
+    <string name="scene_custom_number_fallback">"Personnalisé %1$s"</string>
+    <string name="scene_folder_shuffle">"Dossier aléatoire"</string>
+    <string name="scene_gradient_aurora">"@string/wallpaper_aurora"</string>
+    <string name="scene_photo_tessellated">"@string/wallpaper_tessellated_pavement"</string>
+    <string name="search_get_app">"Obtenir %1$s"</string>
+    <string name="search_keywords_accessibility">"accessibilité sous-titres"</string>
+    <string name="search_keywords_apps">"applis applications désinstaller stockage"</string>
+    <string name="search_keywords_bluetooth">"bluetooth télécommande manette casque enceinte associer"</string>
+    <string name="search_keywords_control_center">"contrôles alimentation veille"</string>
+    <string name="search_keywords_date_time">"date heure horloge"</string>
+    <string name="search_keywords_display">"affichage résolution écran image"</string>
+    <string name="search_keywords_home_settings">"réglages lanceur préférences"</string>
+    <string name="search_keywords_input">"entrée hdmi av tv source"</string>
+    <string name="search_keywords_profile">"profil utilisateur qui"</string>
+    <string name="search_keywords_refresh">"actualiser recharger actualités recommandations"</string>
+    <string name="search_keywords_screen_saver">"écran de veille veille ambiance"</string>
+    <string name="search_keywords_sound">"son audio volume haut-parleur"</string>
+    <string name="search_keywords_storage">"stockage espace mémoire"</string>
+    <string name="search_keywords_tv_settings">"réglages système appareil"</string>
+    <string name="search_keywords_weather">"météo température pluie"</string>
+    <string name="search_keywords_wifi">"wifi réseau internet"</string>
+    <string name="search_offer_addons">"Extensions"</string>
+    <string name="search_offer_buy">"Acheter"</string>
+    <string name="search_offer_free">"Gratuit"</string>
+    <string name="search_offer_free_with_ads">"Gratuit avec pub"</string>
+    <string name="search_offer_rent">"Louer"</string>
+    <string name="search_offer_subscription">"Abonnement"</string>
+    <string name="search_open_in">"▶  Ouvrir dans %1$s"</string>
+    <string name="settings_backup_write_failed">"Impossible d\'écrire dans Download/%2$s%1$s\\n\\nVeuillez autoriser l\'accès au stockage et réessayer."</string>
+    <string name="settings_restore_failed_from_path">"Impossible de restaurer les réglages depuis :\\n%1$s"</string>
+    <string name="settings_restore_from_download">"Restaurer depuis Download/%1$s"</string>
+    <string name="settings_restore_from_folder">"Restaurer depuis ce dossier (%1$s)"</string>
+    <string name="settings_restored_from_path">"Les réglages ont bien été restaurés depuis :\\n%1$s"</string>
+    <string name="setup_adb_close_steps">"1. Ouvrez Paramètres TV → Système → À propos et cliquez 7 fois sur Numéro de build pour débloquer les Options pour les développeurs.\\n2. Ouvrez Paramètres → Système → Options pour les développeurs et activez Débogage USB / Débogage réseau.\\n3. Revenez ici et sélectionnez Accorder les autorisations maintenant (le port ADB 5555 sera fermé automatiquement juste après la configuration)."</string>
+    <string name="setup_adb_keep_steps">"1. Ouvrez Paramètres TV → Système → À propos et cliquez 7 fois sur Numéro de build pour débloquer les Options pour les développeurs.\\n2. Ouvrez Paramètres → Système → Options pour les développeurs et activez Débogage USB / Débogage réseau.\\n3. Revenez ici et sélectionnez Accorder les autorisations maintenant (ADB restera activé pour CleanYourTV)."</string>
+    <string name="text_1_set_tvos_launcher_as_default_via_local">"1. Définir tvOS Launcher par défaut via ADB local"</string>
+    <string name="text_2_disable_system_launchers_google_tv_and">"2. Désactiver les lanceurs système (Google TV / Android TV / OEM)"</string>
+    <string name="text_3_days">"3 jours"</string>
+    <string name="text_3_fix_home_button_via_accessibility_butt">"3. Corriger le bouton Accueil via Accessibilité (Button Mapper)"</string>
+    <string name="text_4_open_android_system_home_settings">"4. Ouvrir les réglages d\'accueil du système Android"</string>
+    <string name="text_5_day_forecast">"PRÉVISIONS À 5 JOURS"</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5">"Un petit affichage météo sur l\'accueil avec prévisions à 5 jours (synchronise aussi la localisation des heures de prière)."</string>
+    <string name="text_accessibility">"Accessibilité"</string>
+    <string name="text_accessibility_service_bb9182">"Service d\'accessibilité"</string>
+    <string name="text_account">"Compte"</string>
+    <string name="text_actions">"ACTIONS"</string>
+    <string name="text_active_set_as_default_home_launcher">"Actif — Défini comme lanceur d\'accueil par défaut"</string>
+    <string name="text_active_works_in_all_apps">"Actif (fonctionne dans toutes les applis)"</string>
+    <string name="text_activities_in">"ACTIVITÉS DANS "</string>
+    <string name="text_adb_connection_required">"Connexion ADB requise"</string>
+    <string name="text_adb_debugging_enabled">"Débogage ADB activé."</string>
+    <string name="text_adb_debugging_is_currently_turned_off_pe">"Le débogage ADB est actuellement désactivé. Le mode ADB persistant nécessite l\'activation d\'ADB.\\n\\nVoulez-vous activer ADB et passer en mode ADB persistant ?"</string>
+    <string name="text_adb_debugging_needed">"Débogage ADB requis"</string>
+    <string name="text_adb_enabled_and_switched_to_persistent_a">"ADB activé et passé en mode ADB persistant."</string>
+    <string name="text_adb_enabled_not_paired">"ADB activé · Non associé"</string>
+    <string name="text_adb_install_failed_opening_package_insta">"Échec de l\'installation ADB, ouverture de l\'installateur de paquets…"</string>
+    <string name="text_adb_is_active_selecting_install_will_dow">"ADB est actif — sélectionner Installer téléchargera et installera la mise à jour automatiquement."</string>
+    <string name="text_adb_is_turned_off_secure_mode_selecting">"ADB est désactivé (Mode sécurisé) — sélectionner Installer téléchargera la mise à jour et ouvrira l\'installateur système."</string>
+    <string name="text_adb_mode_required">"Mode ADB requis"</string>
+    <string name="text_adb_operating_mode_01f44c">"Mode de fonctionnement ADB"</string>
+    <string name="text_adb_operating_mode_1c02d4">"Mode de fonctionnement ADB"</string>
+    <string name="text_adb_paired_and_all_permissions_granted">"ADB appairé et toutes les autorisations accordées !"</string>
+    <string name="text_adb_security_mode">"ADB ET MODE DE SÉCURITÉ"</string>
+    <string name="text_add_a_person_ef7edb">"Ajouter une personne…"</string>
+    <string name="text_add_as_many_custom_wallpapers_as_you_wan">"Ajoutez autant de fonds d’écran personnalisés que vous le souhaitez, sans limite"</string>
+    <string name="text_add_custom_subreddit">"Ajouter un subreddit personnalisé…"</string>
+    <string name="text_add_favorite_football_team_0ba5b6">"Ajouter une équipe de football favorite…"</string>
+    <string name="text_add_favorite_football_team_56b172">"Ajouter une équipe de football favorite"</string>
+    <string name="text_add_images_videos_or_webpages_from_a_pho">"Ajoutez des images, vidéos ou pages web depuis un téléphone ou ordinateur sur le même Wi-Fi."</string>
+    <string name="text_add_new_wallpaper">"Ajouter un nouveau fond d’écran…"</string>
+    <string name="text_add_subreddit">"Ajouter un subreddit"</string>
+    <string name="text_add_user">"Ajouter un utilisateur"</string>
+    <string name="text_added_custom_wallpaper_s" formatted="false">"Fond d’écran personnalisé #%s ajouté."</string>
+    <string name="text_adds_a_presentation_card_to_home">"Ajoute une carte de présentation à l’accueil"</string>
+    <string name="text_advanced_981d59">"Avancé ›"</string>
+    <string name="text_align_dynamic">"Dynamique"</string>
+    <string name="text_all_button_mappings_cleared">"Tous les mappages de boutons ont été effacés."</string>
+    <string name="text_all_disabled_s" formatted="false">"Tous désactivés (%s)"</string>
+    <string name="text_all_permissions_granted_automatically">"Toutes les autorisations ont été accordées automatiquement !"</string>
+    <string name="text_all_s" formatted="false">"Tout (%s)"</string>
+    <string name="text_ambient_colour_themes_930057">"Thèmes de couleur ambiante"</string>
+    <string name="text_ambient_mode_standby">"Mode Ambiant / Veille"</string>
+    <string name="text_ambient_themes">"THÈMES AMBIANTS"</string>
+    <string name="text_and_enter">" et saisissez :"</string>
+    <string name="text_android_accessibility_suite_talkback_opt">"Android Accessibility Suite / TalkBack (facultatif)"</string>
+    <string name="text_android_power_menu">"Menu d’alimentation Android"</string>
+    <string name="text_android_power_menu_shutdown_reboot_stand">"Menu d’alimentation Android (Éteindre / Redémarrer / Veille)"</string>
+    <string name="text_android_tv_remote_service_optional_keep">"Android TV Remote Service (facultatif — à conserver si vous utilisez la télécommande Google TV sur téléphone)"</string>
+    <string name="text_app_icon_editor">"Éditeur d’icône d’appli"</string>
+    <string name="text_app_icon_reset_to_default">"Icône d’appli rétablie par défaut"</string>
+    <string name="text_app_icon_updated">"Icône d’appli mise à jour"</string>
+    <string name="text_app_info_c575c9">"Infos sur l’appli"</string>
+    <string name="text_app_layout_reset_to_default">"Disposition des applis rétablie par défaut."</string>
+    <string name="text_app_name_or_package_name">"Nom de l’appli ou du package…"</string>
+    <string name="text_app_switch_recents_187">"Sélecteur d’applis / Récents (187)"</string>
+    <string name="text_appearance">"Apparence"</string>
+    <string name="text_application">"APPLICATION"</string>
+    <string name="text_applications">"Applications"</string>
+    <string name="text_apply">"Appliquer"</string>
+    <string name="text_apps_settings">"Applis et Réglages"</string>
+    <string name="text_ask_who_is_watching_on_wake">"Demander qui regarde au réveil"</string>
+    <string name="text_audio">"Audio"</string>
+    <string name="text_audio_track_222">"Piste audio (222)"</string>
+    <string name="text_auto">"Auto"</string>
+    <string name="text_auto_change_interval">"Intervalle de changement auto"</string>
+    <string name="text_auto_changing_1080p_4k_wallpapers_from_y">"Fonds d’écran 1080p/4K changeant automatiquement depuis vos subreddits sélectionnés"</string>
+    <string name="text_auto_launch_lock_screen_when_idle">"Lancer l’écran de verrouillage en cas d’inactivité"</string>
+    <string name="text_automatic_launch_on_boot_disabled">"Lancement automatique au démarrage désactivé."</string>
+    <string name="text_automatic_updates_disabled">"Mises à jour automatiques désactivées."</string>
+    <string name="text_automatic_updates_enabled">"Mises à jour automatiques activées."</string>
+    <string name="text_automatically_follows_your_weather_locat">"Suit automatiquement votre localisation Météo"</string>
+    <string name="text_back">"Retour"</string>
+    <string name="text_back_4">"Retour (4)"</string>
+    <string name="text_back_to_folders">"Retour aux dossiers"</string>
+    <string name="text_back_to_parent_folder">"Retour au dossier parent"</string>
+    <string name="text_back_to_return_hold_ok_for_options">"Retour pour revenir   ·   Maintenir OK pour les options"</string>
+    <string name="text_back_to_usage_mode_selection">"Retour au choix du mode d’utilisation"</string>
+    <string name="text_background_color">"Couleur d’arrière-plan"</string>
+    <string name="text_background_mode">"MODE D’ARRIÈRE-PLAN"</string>
+    <string name="text_backup_failed">"Échec de la sauvegarde"</string>
+    <string name="text_backup_restore">"SAUVEGARDE ET RESTAURATION"</string>
+    <string name="text_backup_settings_to_download">"Sauvegarder les réglages dans Download"</string>
+    <string name="text_big_clock_night_scene_style">"Grande horloge (style Scène nocturne)"</string>
+    <string name="text_black">"Noir"</string>
+    <string name="text_bloatware_background_service">"Bloatware / service en arrière-plan"</string>
+    <string name="text_blue">"Bleu"</string>
+    <string name="text_blue_button">"Bouton bleu"</string>
+    <string name="text_bluetooth">"Bluetooth"</string>
+    <string name="text_bm_inputs_overlay">"Panneau des entrées TV (Superposition)"</string>
+    <string name="text_bookmark_favorite">"Signet / Favori"</string>
+    <string name="text_browse_all_341_tv_models">"📋 Parcourir les 341 modèles de TV"</string>
+    <string name="text_built_in_actions">"ACTIONS INTÉGRÉES"</string>
+    <string name="text_button_mapper_accessibility_service">"Service d’accessibilité de mappage des boutons"</string>
+    <string name="text_button_mapper_control_panel_accessibilit">"Mappage des boutons et Centre de contrôle (Accessibilité)"</string>
+    <string name="text_button_remapping">"REMAPPAGE DES BOUTONS"</string>
+    <string name="text_by_default_live_news_automatically_syncs">"Par défaut, Actualités en direct se synchronise avec la langue du lanceur. Sélectionner un pays ci-dessus remplace ce choix pour le widget Actualités."</string>
+    <string name="text_by_default_most_watched_automatically_sy">"Par défaut, Les plus regardés se synchronise avec la langue de l’interface. Sélectionner un pays ci-dessus active le mode multi-pays personnalisé."</string>
+    <string name="text_by_default_prayer_times_syncs_with_the_w">"Par défaut, Horaires de prière se synchronise avec la localisation Météo choisie lors de la configuration ou dans les réglages Météo. Recherchez ou choisissez une ville ci-dessus pour définir un lieu distinct."</string>
+    <string name="text_caffeine_desc">"Caféine bloque le mode inactif d’Android et empêche l’activation automatique du Mode Ambiant d’Android TV, gardant votre TV éveillée sans mise en veille."</string>
+    <string name="text_caffeine_disabled">"Caféine désactivée."</string>
+    <string name="text_caffeine_enabled_tv_will_stay_awake_and">"Caféine activée — la TV restera éveillée et bloquera le Mode Ambiant / la mise en veille automatique."</string>
+    <string name="text_caffeine_title">"Caféine (Empêcher la veille et le Mode Ambiant)"</string>
+    <string name="text_can_t_reach_the_internet">"Connexion Internet inaccessible"</string>
+    <string name="text_change_any_of_this_later_in_settings_fro">"Modifiez ces choix plus tard dans Réglages, via l’engrenage du Centre de contrôle."</string>
+    <string name="text_change_colour">"Changer la couleur"</string>
+    <string name="text_change_emoji">"Changer l’émoji"</string>
+    <string name="text_change_model">"Changer de modèle…"</string>
+    <string name="text_channel_down">"Chaîne précédente"</string>
+    <string name="text_channel_up">"Chaîne suivante"</string>
+    <string name="text_channels">"Chaînes"</string>
+    <string name="text_checked_items_are_currently_disabled_dis">"Les éléments cochés sont actuellement DÉSACTIVÉS. Désactiver le lanceur système d’origine (ex. Google TV Home / LauncherX + setupwraith, Android TV Home ou l’accueil TCL/Philips) force Android à utiliser tvOS Launcher lors de l’appui sur Accueil."</string>
+    <string name="text_checks_github_releases_techgenius1_tvos">"Vérifie GitHub Releases (techgenius1/tvOS-Launcher) pour obtenir le dernier APK et installe les mises à jour directement sur votre TV."</string>
+    <string name="text_choose_action">"Choisir une action"</string>
+    <string name="text_choose_activity">"Choisir une activité"</string>
+    <string name="text_choose_background_folder_to_shuffle">"Choisir un dossier d’arrière-plan aléatoire"</string>
+    <string name="text_choose_city">"Choisir une ville"</string>
+    <string name="text_choose_custom_background_image">"Choisir une image d’arrière-plan personnalisée"</string>
+    <string name="text_choose_custom_scene_image">"Choisir une image de scène personnalisée"</string>
+    <string name="text_choose_folder_768e16">"Choisir un dossier…"</string>
+    <string name="text_choose_folder_840d4f">"Choisir un dossier ›"</string>
+    <string name="text_choose_folder_to_restore_settings">"Choisir le dossier pour restaurer les réglages"</string>
+    <string name="text_choose_image_d3f17f">"Choisir une image ›"</string>
+    <string name="text_choose_lock_screen_folder_to_shuffle">"Choisir un dossier aléatoire pour l’écran de verrouillage"</string>
+    <string name="text_choose_lock_screen_image">"Choisir une image pour l’écran de verrouillage"</string>
+    <string name="text_choose_tv_model_6fead7">"Choisir un modèle de TV…"</string>
+    <string name="text_choose_tv_model_fcb2e7">"Choisir un modèle de TV…"</string>
+    <string name="text_choose_tvos_launcher_when_asked">"Choisissez tvOS Launcher lorsque demandé"</string>
+    <string name="text_choose_wallpaper_folder_to_shuffle">"Choisir un dossier aléatoire de fonds d’écran"</string>
+    <string name="text_chromecast_built_in_google_cast_receiver">"Chromecast intégré / Récepteur Google Cast (facultatif — à conserver si vous diffusez depuis un téléphone)"</string>
+    <string name="text_city_name_e_g_istanbul">"Nom de la ville, ex. Istanbul"</string>
+    <string name="text_city_or_country_e_g_istanbul_london">"Ville ou pays, ex. Istanbul, Londres"</string>
+    <string name="text_classic_clock_weather">"HORLOGE ET MÉTÉO CLASSIQUES"</string>
+    <string name="text_classic_custom_wallpaper">"Fond d’écran personnalisé classique"</string>
+    <string name="text_classic_look">"Aspect classique"</string>
+    <string name="text_classic_photo">"Photo classique"</string>
+    <string name="text_classic_top_shelf">"Bandeau supérieur classique"</string>
+    <string name="text_classic_wallpapers">"FONDS D’ÉCRAN CLASSIQUES"</string>
+    <string name="text_clean_up_space">"Libérer de l’espace ?"</string>
+    <string name="text_cleaning_up_files">"Nettoyage des fichiers…"</string>
+    <string name="text_cleanyourtv_beta_runs_the_cleanyourtv_de">"CleanYourTV (Bêta) exécute les profils de nettoyage CleanYourTV directement sur votre TV via ADB local sans PC. Choisissez votre modèle de TV (ou analysez les packages système installés), désactivez les lanceurs d’origine ou bloatwares et restaurez-les à tout moment en un clic."</string>
+    <string name="text_cleanyourtv_downloaded_to_download_folde">"CleanYourTV téléchargé dans le dossier Download."</string>
+    <string name="text_cleanyourtv_files_missing">"⚠️ Fichiers CleanYourTV manquants"</string>
+    <string name="text_clear_all_remapped_buttons">"Effacer tous les boutons remappés"</string>
+    <string name="text_clear_continue_watching_history">"Effacer l’historique Continuer à regarder"</string>
+    <string name="text_clear_filter">"Effacer le filtre"</string>
+    <string name="text_clear_filter_show_all">"Effacer le filtre (Tout afficher)"</string>
+    <string name="text_clock_alignment">"Alignement de l’horloge"</string>
+    <string name="text_close_adb_disable_port_5555">"Fermer ADB (Désactiver le port 5555)"</string>
+    <string name="text_close_adb_now">"Fermer ADB maintenant"</string>
+    <string name="text_closing_adb">"Fermeture d’ADB…"</string>
+    <string name="text_colour">"Couleur"</string>
+    <string name="text_connecting_to_local_adb_on_port_5555_and">"Connexion à ADB local sur le port 5555 et attribution des autorisations…\\n\\nSi la fenêtre « Autoriser le débogage USB ? » apparaît, cochez « Toujours autoriser » puis appuyez sur Autoriser."</string>
+    <string name="text_continue_watching_5df929">"Continuer à regarder"</string>
+    <string name="text_continue_watching_cleared">"Continuer à regarder effacé."</string>
+    <string name="text_continue_watching_dnd_notification_acces">"Continuer à regarder et Ne pas déranger (Accès aux notifications)"</string>
+    <string name="text_continue_watching_do_not_disturb">"Continuer à regarder et Ne pas déranger"</string>
+    <string name="text_continue_watching_isn_t_available_on_thi">"Continuer à regarder n’est pas disponible sur cette TV (Android le limite sur les TV à faible mémoire)."</string>
+    <string name="text_continue_watching_on_dock">"Continuer à regarder sur le dock"</string>
+    <string name="text_control_center">"Centre de contrôle"</string>
+    <string name="text_control_panel_actions_and_items_reset_to">"Actions et éléments du Centre de contrôle rétablis par défaut."</string>
+    <string name="text_control_panel_items_show_hide">"ÉLÉMENTS DU CENTRE DE CONTRÔLE (AFFICHER / MASQUER)"</string>
+    <string name="text_core_system_package">"⚠️ Package système principal"</string>
+    <string name="text_core_system_package_disabling_may_affect">"⚠️ Package système principal — sa désactivation peut affecter la stabilité du système"</string>
+    <string name="text_could_not_check_for_updates">"Impossible de vérifier les mises à jour."</string>
+    <string name="text_could_not_connect_to_adb_enable_usb_netw">"Connexion à ADB impossible — activez le débogage USB/réseau ou utilisez l’étape 3 / l’étape 4."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75">"Connexion à ADB local impossible sur le port 5555.\\n\\nVérifiez que le débogage USB / réseau est activé dans les Options pour les développeurs, puis réessayez — ou choisissez la configuration manuelle."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7">"Connexion à ADB local impossible sur le port 5555.\\n\\n1. Ouvrez Paramètres → Système → À propos et cliquez 7 fois sur Numéro de build.\\n2. Ouvrez Options pour les développeurs et activez Débogage USB / Débogage réseau.\\n3. Revenez ici et appuyez de nouveau sur Appairer / Réparer."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_4d4bb1">"Connexion à ADB local impossible sur le port 5555.\\nVeuillez d’abord activer le débogage USB / réseau dans les Options pour les développeurs et appuyer sur Appairer / Réparer ADB."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_58099e">"Connexion à ADB local impossible sur le port 5555.\\nAssurez-vous d’abord que le débogage USB / réseau est activé dans les Options pour les développeurs et appuyez sur Appairer / Réparer ADB."</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_ac5816">"Connexion à ADB local impossible sur le port 5555."</string>
+    <string name="text_could_not_decode_image_file">"Impossible de décoder le fichier image."</string>
+    <string name="text_could_not_load_selected_image">"Impossible de charger l’image sélectionnée."</string>
+    <string name="text_could_not_start_installer">"Impossible de lancer l’installateur."</string>
+    <string name="text_couldn_t_search_check_the_internet_conne">"Recherche impossible. Vérifiez la connexion Internet."</string>
+    <string name="text_countries_select_one_or_multiple">"PAYS (SÉLECTIONNER UN OU PLUSIEURS)"</string>
+    <string name="text_country">"PAYS"</string>
+    <string name="text_cp_bg_blurry">"Flouté (flou du contenu actuel)"</string>
+    <string name="text_cp_bg_mode">"Arrière-plan du Centre de contrôle"</string>
+    <string name="text_cp_bg_transparent">"Transparent"</string>
+    <string name="text_create_your_profile">"Créer votre profil"</string>
+    <string name="text_critical_system_service">"🛑 Service système critique"</string>
+    <string name="text_critical_system_service_protected">" [Service système critique — Protégé]"</string>
+    <string name="text_critical_system_service_protected_cannot">"🛑 Service système critique — protégé (désactivation impossible)"</string>
+    <string name="text_currently_synced_to_d6cd7b">"Synchronisé avec : "</string>
+    <string name="text_currently_synced_to_e6a065">"Synchronisé avec : "</string>
+    <string name="text_custom_background_updated">"Arrière-plan personnalisé mis à jour."</string>
+    <string name="text_custom_folder_shuffle">"PERSONNALISÉ ET DOSSIER ALÉATOIRE"</string>
+    <string name="text_custom_image">"Image personnalisée"</string>
+    <string name="text_custom_key_code_enter_number">"Code de touche personnalisé (Saisir un numéro…)"</string>
+    <string name="text_custom_lock_screen_image_updated">"Image d’écran de verrouillage personnalisée mise à jour."</string>
+    <string name="text_custom_scene_wallpaper_updated">"Fond d’écran de scène personnalisé mis à jour."</string>
+    <string name="text_custom_wallpaper_1e4315">"Fond d’écran personnalisé #"</string>
+    <string name="text_custom_wallpaper_208136">"FOND D’ÉCRAN PERSONNALISÉ"</string>
+    <string name="text_custom_wallpaper_clock_alignment">"Alignement de l’horloge sur fond personnalisé"</string>
+    <string name="text_custom_wallpaper_mode_9acb13">"MODE FOND D’ÉCRAN PERSONNALISÉ"</string>
+    <string name="text_custom_wallpaper_mode_f2890b">"Mode fond d’écran personnalisé"</string>
+    <string name="text_custom_wallpaper_settings">"Réglages du fond d’écran personnalisé…"</string>
+    <string name="text_custom_wallpapers_unlimited">"FONDS D’ÉCRAN PERSONNALISÉS (ILLIMITÉS)"</string>
+    <string name="text_dark">"Sombre"</string>
+    <string name="text_dash_football">"Matchs de football"</string>
+    <string name="text_dash_prayer_times">"Horaires de prière"</string>
+    <string name="text_dashboard_widgets">"WIDGETS DU TABLEAU DE BORD"</string>
+    <string name="text_date_time">"Date et heure"</string>
+    <string name="text_debloat_tv_af7d50">"Nettoyer la TV — "</string>
+    <string name="text_debloating_tv">"Nettoyage de la TV…"</string>
+    <string name="text_default">"Par défaut"</string>
+    <string name="text_default_ambient_mode">"Par défaut (Mode Ambiant)"</string>
+    <string name="text_default_app_launch_main_activity">"Lancement d’appli par défaut (Activité principale)"</string>
+    <string name="text_default_automatic">"Par défaut (Automatique)"</string>
+    <string name="text_default_home_launcher_set_via_adb">"Lanceur d’accueil par défaut défini via ADB !"</string>
+    <string name="text_default_home_screen_3e8523">"Écran d’accueil par défaut"</string>
+    <string name="text_default_launcher_setup_tcl_philips_googl">"CONFIGURATION DU LANCEUR PAR DÉFAUT (TCL / PHILIPS / GOOGLE TV)"</string>
+    <string name="text_default_playlist_cannot_be_deleted">"La liste de lecture par défaut ne peut pas être supprimée"</string>
+    <string name="text_default_screen_off">"Par défaut (Écran éteint)"</string>
+    <string name="text_default_wallpaper_clock_alignment">"Alignement de l’horloge sur fond par défaut"</string>
+    <string name="text_delete">"Supprimer"</string>
+    <string name="text_depth_effect_foreground_png">"Avant-plan effet de profondeur (PNG) #"</string>
+    <string name="text_depth_effect_foreground_removed">"Avant-plan effet de profondeur supprimé."</string>
+    <string name="text_depth_effect_foreground_updated">"Premier plan de l’effet de profondeur mis à jour."</string>
+    <string name="text_detected_your_current_wi_fi_network_is_o">"⚠️ Détecté : votre réseau Wi-Fi actuel EST géré par setupwraith (cname=com.google.android.tungsten.setupwraith).\n\n"</string>
+    <string name="text_developer_options">"Options pour les développeurs…"</string>
+    <string name="text_didn_t_catch_that_press_the_mic_to_try_a">"Je n’ai pas compris — appuyez sur le micro pour réessayer"</string>
+    <string name="text_disable_all">"Tout désactiver ›"</string>
+    <string name="text_disable_all_stock_launchers">"Désactiver tous les lanceurs d’origine"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau">"Désactiver les lanceurs d’origine et définir tvOS Launcher comme accueil"</string>
+    <string name="text_disable_anyway">"Désactiver quand même"</string>
+    <string name="text_disable_stock_tv_launchers_tcl_philips_g">"Désactiver les lanceurs TV d’origine (TCL / Philips / Google TV)"</string>
+    <string name="text_disable_system_launchers_072c87">"Désactiver les lanceurs système"</string>
+    <string name="text_disable_system_launchers_13dcb9">"Désactiver les lanceurs système"</string>
+    <string name="text_disable_system_launchers_e1810e">"Désactiver les lanceurs système…"</string>
+    <string name="text_disabled_62ff42">"Désactivé"</string>
+    <string name="text_disabled_ae652f">"Désactivé"</string>
+    <string name="text_disabled_apps_record">"Historique des applis désactivées"</string>
+    <string name="text_disabled_tap_to_enable_85233e">" [Désactivé — Appuyer pour activer]"</string>
+    <string name="text_disabled_tap_to_enable_ad587c">" [Désactivé — Appuyer pour activer]"</string>
+    <string name="text_disabling_package">"Désactivation du paquet…"</string>
+    <string name="text_disconnected_adb_off">"Déconnecté (ADB désactivé)"</string>
+    <string name="text_display">"Affichage"</string>
+    <string name="text_displayed_when_no_app_is_focused_when_fo">"Affiché lorsqu’aucune appli n’est sélectionnée, que la sélection est sur Réglages / d’autres éléments, ou que l’appli n’a aucun élément dans Continuer à regarder."</string>
+    <string name="text_dock">"DOCK"</string>
+    <string name="text_dock_scale_50_to_50" formatted="false">"ÉCHELLE DU DOCK (-50 % À +50 %)"</string>
+    <string name="text_dock_size">"Taille du dock"</string>
+    <string name="text_down">"Bas"</string>
+    <string name="text_download">"Télécharger"</string>
+    <string name="text_download_all_tv_models_again">"Retélécharger tous les modèles de TV ?"</string>
+    <string name="text_download_cleanyourtv_first">"Téléchargez d’abord CleanYourTV"</string>
+    <string name="text_download_cleanyourtv_now">"Télécharger CleanYourTV"</string>
+    <string name="text_download_cleanyourtv_required">"Téléchargement de CleanYourTV requis"</string>
+    <string name="text_download_failed">"Échec du téléchargement"</string>
+    <string name="text_downloading_cleanyourtv">"Téléchargement de CleanYourTV…"</string>
+    <string name="text_downloading_to_download_folder">"Téléchargement dans le dossier Download…"</string>
+    <string name="text_e_g_85_play_pause_164_mute_178_tv_input">"ex. 85 (Lecture/Pause), 164 (Muet), 178 (Entrée TV)"</string>
+    <string name="text_e_g_tcl_philips_sony_hisense_xiaomi">"ex. tcl, philips, sony, hisense, xiaomi…"</string>
+    <string name="text_e_g_tcl_sony_hisense_xiaomi_philips_skyw">"ex. tcl, sony, hisense, xiaomi, philips, skyworth…"</string>
+    <string name="text_each_person_keeps_their_own_keep_watchin">"Chaque personne conserve sa propre rangée Continuer à regarder et son ordre d’applis."</string>
+    <string name="text_each_tv_brand_uses_different_package_and">"Chaque marque de TV utilise des noms de paquets et d’activités différents pour le Wi-Fi, le Bluetooth, le Son, les Entrées et le Mode Ambiant. Vous pouvez aussi choisir l’Écran de verrouillage pour le Mode Ambiant (pour les TV sans Mode Ambiant intégré) et activer ou désactiver chaque élément du Panneau de contrôle."</string>
+    <string name="text_each_wallpaper_stays">"Durée de chaque fond d’écran"</string>
+    <string name="text_emoji">"Émoji"</string>
+    <string name="text_enable_accessibility_service_in_settings">"Activez le service d’accessibilité dans Réglages pour ouvrir le menu d’alimentation Android"</string>
+    <string name="text_enable_adb_for_persistent_mode">"Activer ADB pour le mode persistant ?"</string>
+    <string name="text_enable_adb_now">"Activer ADB maintenant"</string>
+    <string name="text_enable_adb_switch">"Activer ADB et basculer"</string>
+    <string name="text_enable_all">"Tout activer ›"</string>
+    <string name="text_enable_button_mapper_in_accessibility">"Activer le mappage de touches dans Accessibilité…"</string>
+    <string name="text_enable_home_button_fix_accessibility_rem">"Activer le correctif du bouton Accueil (remappage d’accessibilité)"</string>
+    <string name="text_enable_home_dashboard">"Activer le tableau de bord d’accueil"</string>
+    <string name="text_enable_keep_alive_348093">"Activer le maintien actif"</string>
+    <string name="text_enable_keep_alive_5ae818">"Activer le maintien actif ?"</string>
+    <string name="text_enable_usb_network_debugging_in_develope">"Activez le débogage USB / réseau dans les Options pour les développeurs"</string>
+    <string name="text_enable_via_adb">"Activer via ADB"</string>
+    <string name="text_enabled_in_shuffle">"Inclus dans la lecture aléatoire"</string>
+    <string name="text_enabled_tap_to_disable_046b6f">" [Activé — Appuyer pour désactiver]"</string>
+    <string name="text_enabled_tap_to_disable_fff589">" [Activé — Appuyer pour désactiver]"</string>
+    <string name="text_enabling_adb">"Activation d’ADB…"</string>
+    <string name="text_enabling_adb_debugging">"Activation du débogage ADB…"</string>
+    <string name="text_enabling_adb_debugging_and_switching_to">"Activation du débogage ADB et passage en mode ADB persistant…"</string>
+    <string name="text_enabling_package">"Activation du paquet…"</string>
+    <string name="text_endpoint_not_found">"Point de terminaison introuvable"</string>
+    <string name="text_enter_android_key_code">"Saisir le code touche Android"</string>
+    <string name="text_enter_any_club_or_national_team">"Saisir un club ou une équipe nationale…"</string>
+    <string name="text_exact_model_code_match">"Correspondance exacte du code modèle"</string>
+    <string name="text_exact_model_match">"Correspondance exacte du modèle"</string>
+    <string name="text_fast_forward">"Avance rapide"</string>
+    <string name="text_fetching_next_reddit_wallpaper">"Récupération du fond d’écran Reddit suivant…"</string>
+    <string name="text_filter_all_matches">"Filtre : Tous les matchs"</string>
+    <string name="text_filter_b3bfd1">"Filtrer"</string>
+    <string name="text_filter_bf262c">"Filtrer ›"</string>
+    <string name="text_filter_favorites">"Filtre : ★ Favoris"</string>
+    <string name="text_filter_system_apps_b26cf2">"🔍 Filtrer les applis système…"</string>
+    <string name="text_filter_system_apps_f2c530">"Filtrer les applis système"</string>
+    <string name="text_filter_tv_models">"Filtrer les modèles de TV"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher">"Corriger le bouton Accueil (Lancer tvOS Launcher)"</string>
+    <string name="text_folder_shuffle">"Dossier aléatoire"</string>
+    <string name="text_football_fav_teams">"Équipes favorites"</string>
+    <string name="text_football_loading">"Chargement des matchs…"</string>
+    <string name="text_football_no_matches">"Aucun match prévu pour le moment"</string>
+    <string name="text_forecast_provider">"FOURNISSEUR MÉTÉO"</string>
+    <string name="text_found_from_your_internet_connection">"Détecté depuis votre connexion Internet"</string>
+    <string name="text_free_forecast_service_no_account_needed">"Service météo gratuit, aucun compte requis"</string>
+    <string name="text_generic_android_tv_google_tv_profile">"Profil générique Android TV / Google TV"</string>
+    <string name="text_get">"Obtenir"</string>
+    <string name="text_getting_the_weather">"Récupération de la météo…"</string>
+    <string name="text_google_assistant_voice_search_optional">"Assistant Google / Recherche vocale (facultatif)"</string>
+    <string name="text_google_play_games_optional">"Google Play Jeux (facultatif)"</string>
+    <string name="text_google_telemetry_diagnostics">"Télémétrie et diagnostics Google"</string>
+    <string name="text_google_tv_notice_setupwraith_wi_fi_check">"ℹ️ Avis Google TV (vérification Wi-Fi setupwraith) :\n\n"</string>
+    <string name="text_google_tv_setup_wizard_launcher_watchdog">"Assistant de configuration et surveillance du lanceur Google TV"</string>
+    <string name="text_google_tv_store_movies_tv">"Boutique Google TV / Films et TV"</string>
+    <string name="text_google_tv_wi_fi_notice">"AVIS WI-FI GOOGLE TV"</string>
+    <string name="text_grant_all">"Tout accorder ›"</string>
+    <string name="text_grant_all_files_access">"Accorder l’accès à tous les fichiers…"</string>
+    <string name="text_grant_all_permissions_via_local_adb">"Accorder toutes les autorisations via ADB local"</string>
+    <string name="text_grant_permissions_close_adb_now">"Accorder les autorisations et fermer ADB"</string>
+    <string name="text_grant_permissions_now_keep_adb_open">"Accorder les autorisations (garder ADB ouvert)"</string>
+    <string name="text_grant_permissions_one_by_one_manually_th">"Accorder les autorisations une par une manuellement dans les réglages Android TV"</string>
+    <string name="text_grant_storage_access">"Accorder l’accès au stockage…"</string>
+    <string name="text_granting_permissions_via_local_adb_if_an">"Attribution des autorisations via ADB local…\n\nSi la fenêtre « Autoriser le débogage USB ? » s’affiche, cochez « Toujours autoriser » puis appuyez sur Autoriser."</string>
+    <string name="text_grants_write_secure_settings_closes_port">"Accorde WRITE_SECURE_SETTINGS et ferme le port 5555 une fois terminé"</string>
+    <string name="text_grants_write_secure_settings_once_to_sel">"Accorde WRITE_SECURE_SETTINGS une fois pour auto-réparer l’Accessibilité, puis ferme le port 5555"</string>
+    <string name="text_gray">"Gris"</string>
+    <string name="text_green">"Vert"</string>
+    <string name="text_green_button">"Bouton vert"</string>
+    <string name="text_guide_button">"Bouton Guide"</string>
+    <string name="text_h">"Max :"</string>
+    <string name="text_headlines_from_your_city_and_the_world">"À la une de votre ville et du monde"</string>
+    <string name="text_hide">"Masquer"</string>
+    <string name="text_hide_inputs_or_change_name_of_hdmi_tv_in">"Masquer ou renommer les entrées HDMI et TV ›"</string>
+    <string name="text_home_3">"Accueil (3)"</string>
+    <string name="text_home_button_fix_accessibility_enabled">"Correctif du bouton Accueil et Accessibilité activés !"</string>
+    <string name="text_home_button_fix_disabled">"Correctif du bouton Accueil désactivé."</string>
+    <string name="text_home_button_fix_enabled_5232e5">"Correctif du bouton Accueil activé."</string>
+    <string name="text_home_button_fix_enabled_d7a9be">"Correctif du bouton Accueil activé !"</string>
+    <string name="text_home_button_fix_enabled_please_also_enab">"Correctif du bouton Accueil activé — veuillez aussi activer le service d’accessibilité ci-dessus pour intercepter la touche Accueil."</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi">"Correctif du bouton Accueil activé — appuyer sur Accueil lancera tvOS Launcher."</string>
+    <string name="text_home_screen_search_shortcut">"Raccourci de recherche sur l’écran d’accueil"</string>
+    <string name="text_home_screen_weather_shortcut">"Raccourci météo sur l’écran d’accueil"</string>
+    <string name="text_home_screen_widget_settings">"Réglages des widgets de l’écran d’accueil"</string>
+    <string name="text_home_screen_widgets">"WIDGETS DE L’ÉCRAN D’ACCUEIL"</string>
+    <string name="text_hourly_forecast">"PRÉVISIONS HORAIRES"</string>
+    <string name="text_how_to_watch">"OÙ REGARDER"</string>
+    <string name="text_humidity">"Humidité "</string>
+    <string name="text_i_understand_open_manual_debloat">"Je comprends — Ouvrir le nettoyage manuel"</string>
+    <string name="text_images">"images"</string>
+    <string name="text_images_videos_and_webpages_sent_from_any">"Images, vidéos et pages web envoyées depuis un téléphone ou un ordinateur sur le même Wi-Fi. Pour tous sur cette TV."</string>
+    <string name="text_in_control_center_needs_location_access">"Dans le Centre de contrôle (accès à la position requis)"</string>
+    <string name="text_included_in_rotation">"Inclus dans la rotation"</string>
+    <string name="text_indigo">"Indigo"</string>
+    <string name="text_info_button">"Bouton Info"</string>
+    <string name="text_input">"Entrée"</string>
+    <string name="text_install">"Installer"</string>
+    <string name="text_installed_apps">"APPLIS INSTALLÉES"</string>
+    <string name="text_installed_system_launchers_on_this_tv_s" formatted="false">"LANCEURS SYSTÈME INSTALLÉS SUR CETTE TV (%s)"</string>
+    <string name="text_internal_storage">"Stockage interne"</string>
+    <string name="text_iphone_duo">"iPhone Duo"</string>
+    <string name="text_iphone_rounded">"iPhone Arrondi"</string>
+    <string name="text_its_layout_and_continue_watching_list_wi">"Sa disposition et sa liste Continuer à regarder seront supprimées."</string>
+    <string name="text_just_your_background_for_now">"Uniquement votre fond d’écran pour l’instant"</string>
+    <string name="text_keep_alive_auto_repair_accessibility">"Maintien actif (Réparation auto d’Accessibilité)"</string>
+    <string name="text_keep_alive_disabled">"Maintien actif désactivé."</string>
+    <string name="text_keep_alive_enabled">"Maintien actif activé."</string>
+    <string name="text_keep_screen_awake">"Garder l’écran allumé"</string>
+    <string name="text_keeps_network_adb_enabled_for_cleanyourt">"Garde ADB réseau activé pour le nettoyage CleanYourTV (Note : laisse le port 5555 ouvert sur le réseau local)"</string>
+    <string name="text_key">"Touche : "</string>
+    <string name="text_l">"Min :"</string>
+    <string name="text_last_channel">"Chaîne précédente"</string>
+    <string name="text_launch_automatically_on_system_boot">"Lancer automatiquement au démarrage du système"</string>
+    <string name="text_listening">"Écoute…"</string>
+    <string name="text_live_news_headlines">"Titres d’actualité en direct"</string>
+    <string name="text_loading_cricket_scores">"Chargement des scores de cricket…"</string>
+    <string name="text_loading_imdb_top">"Chargement du Top IMDb…"</string>
+    <string name="text_loading_next_reddit_wallpaper">"Chargement du fond d’écran Reddit suivant…"</string>
+    <string name="text_loading_top_headlines">"Chargement des gros titres…"</string>
+    <string name="text_loading_tv_models">"Chargement des modèles de TV…"</string>
+    <string name="text_location_mode">"MODE DE LOCALISATION"</string>
+    <string name="text_lock_now">"Verrouiller maintenant"</string>
+    <string name="text_lock_screen">"Écran de verrouillage"</string>
+    <string name="text_lock_screen_options">"OPTIONS DE L’ÉCRAN DE VERROUILLAGE"</string>
+    <string name="text_lock_screen_settings_8b5317">"Réglages de l’écran de verrouillage…"</string>
+    <string name="text_lock_screen_settings_d4db1f">"Réglages de l’écran de verrouillage"</string>
+    <string name="text_long_press_volume_fix_disabled_using_nat">"Correctif d’appui long sur le volume désactivé (volume TV natif utilisé)."</string>
+    <string name="text_long_press_volume_fix_enabled_for_tvs_wh">"Correctif d’appui long sur le volume activé (pour les TV où maintenir le volume s’arrête)."</string>
+    <string name="text_looks_like">"Semble être "</string>
+    <string name="text_m">"m"</string>
+    <string name="text_make_home_screen">"Définir comme écran d’accueil"</string>
+    <string name="text_make_tvos_launcher_default_home">"Définir tvOS Launcher comme accueil par défaut"</string>
+    <string name="text_make_tvos_launcher_your_home_screen">"Définir tvOS Launcher comme écran d’accueil ?"</string>
+    <string name="text_manage_system_apps_in_tv_settings">"Gérer les applis système dans les réglages TV…"</string>
+    <string name="text_manual_debloat_all_system_apps_22aced">"Nettoyage manuel (Toutes les applis système)"</string>
+    <string name="text_manual_debloat_all_system_apps_99b35c">"Nettoyage manuel (Toutes les applis système)…"</string>
+    <string name="text_manual_debloat_warning">"⚠️ Avertissement de nettoyage manuel"</string>
+    <string name="text_matching_models_for">"MODÈLES CORRESPONDANT À "</string>
+    <string name="text_matching_places">"Lieux correspondants"</string>
+    <string name="text_media_file_is_missing_for_slide">"Fichier média manquant pour la diapositive"</string>
+    <string name="text_media_item_not_found">"Élément média introuvable"</string>
+    <string name="text_menu_button">"Bouton Menu"</string>
+    <string name="text_min_0240eb">" min"</string>
+    <string name="text_min_938b57">"min"</string>
+    <string name="text_minutes">" minutes"</string>
+    <string name="text_mode_1_standard_default">"Mode 1 (Standard · Par défaut)"</string>
+    <string name="text_mode_1_standard_default_for_most_android">"Mode 1 — Standard (Par défaut, pour la plupart des Android TV et télécommandes IR)"</string>
+    <string name="text_mode_2_hy320_projector">"Mode 2 (HY320 / Projecteur)"</string>
+    <string name="text_mode_2_hy320_projector_audioservice_ir_p">"Mode 2 — HY320 / Projecteur (AudioService et mode rafale d’impulsions IR)"</string>
+    <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"Mode 3 — Onn TV Box (Arrêt rapide au relâchement, 0 palier supplémentaire, mode ADB et Sécurisé)"</string>
+    <string name="text_mode_manual_setup_without_adb">"Mode : Configuration manuelle (Sans ADB)"</string>
+    <string name="text_mode_persistent_adb_setup_keep_adb_open">"Mode : Configuration ADB persistante (Garder ADB ouvert)"</string>
+    <string name="text_mode_secure_auto_setup_close_adb_recomme">"Mode : Config. auto sécurisée et fermer ADB (Recommandé)"</string>
+    <string name="text_models_by_system_app_similarity">"Modèles par similarité d’applis système"</string>
+    <string name="text_movie">"Film"</string>
+    <string name="text_movies_tv">"Films et TV"</string>
+    <string name="text_mute_unmute_164">"Muet / Activer le son (164)"</string>
+    <string name="text_my_location">"Ma position"</string>
+    <string name="text_new_profile">"Nouveau profil"</string>
+    <string name="text_next_b8f003">"Suivant : "</string>
+    <string name="text_next_page">"Page suivante"</string>
+    <string name="text_next_track">"Piste suivante"</string>
+    <string name="text_next_wallpaper_b7a1c2">"Fond d’écran suivant"</string>
+    <string name="text_next_wallpaper_f38b4f">"Fond d’écran suivant"</string>
+    <string name="text_night_scenes_b6104d">"SCÈNES NOCTURNES"</string>
+    <string name="text_night_scenes_clock">"HORLOGE SCÈNES DE NUIT"</string>
+    <string name="text_night_scenes_custom_wallpaper">"Fond d’écran personnalisé Scènes de nuit"</string>
+    <string name="text_no_apps_to_close">"Aucune appli à fermer"</string>
+    <string name="text_no_changelog_text_provided_for_this_rele">"Aucune note de version fournie pour cette version."</string>
+    <string name="text_no_disabled_packages_have_been_recorded">"Aucun paquet désactivé n’a encore été enregistré par CleanYourTV."</string>
+    <string name="text_no_enabled_slides_in_the_active_playlist">"Aucune diapositive activée dans la liste de lecture active"</string>
+    <string name="text_no_images_in_this_folder_open_a_subfolde">"Aucune image dans ce dossier (ouvrez un sous-dossier ci-dessous)"</string>
+    <string name="text_no_keep_all">"Non, tout conserver"</string>
+    <string name="text_no_matching_apps_found">"Aucune appli correspondante trouvée"</string>
+    <string name="text_no_matching_city_or_country_found">"Aucune ville ni aucun pays correspondant trouvé."</string>
+    <string name="text_no_movies_or_shows_found">"Aucun film ni série trouvé"</string>
+    <string name="text_no_results">"Aucun résultat"</string>
+    <string name="text_no_saved_disabled_app_backup_was_found_a">"Aucune sauvegarde d’applis désactivées n’a été trouvée et aucun modèle de TV n’est encore sélectionné. Choisissez d’abord un modèle de TV pour restaurer selon le profil."</string>
+    <string name="text_no_screensaver_or_sleep_while_presenting">"Pas d’écran de veille ni de mise en veille pendant la présentation"</string>
+    <string name="text_no_settings_backup_json_found_in_this_fo">"Aucune sauvegarde des réglages (.json) trouvée dans ce dossier"</string>
+    <string name="text_no_stock_android_tv_google_tv_launcher_p">"Aucun paquet de lanceur Android TV / Google TV d’origine n’a été détecté sur cette TV."</string>
+    <string name="text_no_stock_android_tv_google_tv_oem_launch">"Aucun paquet de lanceur Android TV / Google TV / fabricant d’origine n’a été détecté sur cette TV."</string>
+    <string name="text_no_system_file_picker_available_on_this">"Aucun sélecteur de fichiers système disponible sur cette TV."</string>
+    <string name="text_no_upcoming_or_live_matches_found_for_yo">"Aucun match à venir ou en direct trouvé pour vos équipes favorites."</string>
+    <string name="text_none_choose_png">"Aucun — Choisir un PNG ›"</string>
+    <string name="text_none_found">"Aucun trouvé"</string>
+    <string name="text_none_no_action">"Aucune (Aucune action)"</string>
+    <string name="text_not_allowed">"Non autorisé"</string>
+    <string name="text_not_connected_85d0dd">"Non connecté"</string>
+    <string name="text_not_connected_ebd8d2">"Non connecté"</string>
+    <string name="text_not_downloaded_tap_to_download">"Non téléchargé · Appuyez pour télécharger ›"</string>
+    <string name="text_not_now">"Pas maintenant"</string>
+    <string name="text_not_selected">"Non sélectionné"</string>
+    <string name="text_not_set">"Non défini"</string>
+    <string name="text_not_signed_in">"Non connecté"</string>
+    <string name="text_not_streaming_right_now">"Aucune diffusion en cours."</string>
+    <string name="text_nothing_to_continue_yet">"Rien à reprendre pour le moment"</string>
+    <string name="text_nothing_to_present_yet">"Rien à présenter pour le moment"</string>
+    <string name="text_notifications_83">"Notifications (83)"</string>
+    <string name="text_now">"Maintenant"</string>
+    <string name="text_off_tap_to_enable_home_button_remap">"Désactivé — Appuyez pour réaffecter le bouton Accueil"</string>
+    <string name="text_ok">"OK"</string>
+    <string name="text_ok_to_switch_or_edit">"OK pour changer ou modifier"</string>
+    <string name="text_on_default">"Activé (Par défaut)"</string>
+    <string name="text_on_google_tv_if_you_disable_setupwraith">"Sur Google TV, si vous désactivez setupwraith, vérifiez que votre réseau Wi-Fi a bien été rajouté dans les réglages Wi-Fi."</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher">"Activé — Appuyer sur Accueil ouvre tvOS Launcher"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"Sur les TV TCL et Philips sous Android 11/12, le firmware du fabricant masque souvent l’interface d’accueil par défaut d’Android et force le lanceur d’origine lors d’un appui sur Accueil. Désactiver le lanceur d’origine (Option 2) ou activer le correctif du bouton Accueil (Option 3) garantit qu’un appui sur Accueil ouvre toujours tvOS Launcher."</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"Sur les TV TCL, Philips et Google TV, le firmware du fabricant force souvent le lanceur d’origine lors d’un appui sur Accueil. Suivez les étapes ci-dessous pour qu’un appui sur Accueil ouvre toujours tvOS Launcher, puis cliquez sur Continuer."</string>
+    <string name="text_on_the_lock_screen_only_clock_date_and_g">"Sur l’écran de verrouillage, seuls l’horloge, la date et le message d’accueil s’affichent au-dessus de vos arrière-plans. Appuyez sur n’importe quel bouton de la télécommande pour revenir là où vous étiez."</string>
+    <string name="text_one_tap_actions">"ACTIONS EN UN APPUI"</string>
+    <string name="text_one_wallpaper_has_to_stay_on">"Un fond d’écran doit rester activé."</string>
+    <string name="text_only_your_currently_selected_tv_model_is">"Seul le modèle de TV actuellement sélectionné est conservé dans le dossier Download.\\n\\nVoulez-vous retélécharger tous les modèles CleanYourTV pour choisir un autre modèle de TV ?"</string>
+    <string name="text_open_android_default_home_settings">"Ouvrir les réglages d’accueil par défaut Android"</string>
+    <string name="text_open_developer_options">"Ouvrir les options pour les développeurs…"</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e">"Ouvrez les options pour les développeurs et activez le débogage USB / débogage réseau."</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_c22f55">"Ouvrez les options pour les développeurs et activez le débogage USB / débogage réseau pour finaliser le passage en mode ADB persistant."</string>
+    <string name="text_open_developer_options_tv_settings">"Ouvrir les options pour les développeurs / Réglages TV…"</string>
+    <string name="text_open_on_a_phone_or_computer_on_the_same">"Ouvrez sur un téléphone ou un ordinateur connecté au même Wi-Fi :\\n\\n"</string>
+    <string name="text_open_settings">"Ouvrir les réglages"</string>
+    <string name="text_open_system_file_picker">"Ouvrir le sélecteur de fichiers système…"</string>
+    <string name="text_open_system_selector_if_supported_by_tv">"Ouvrir le sélecteur système (si pris en charge par la TV) ›"</string>
+    <string name="text_open_tv_ambient_mode_screensaver_or_buil">"Ouvrir le mode Ambiant / Économiseur d’écran de la TV (ou solution intégrée)"</string>
+    <string name="text_open_wi_fi_settings">"📶 Ouvrir les réglages Wi-Fi…"</string>
+    <string name="text_options">"OPTIONS"</string>
+    <string name="text_or_open">"Ou ouvrez "</string>
+    <string name="text_orange">"Orange"</string>
+    <string name="text_page_navigation">"NAVIGATION DES PAGES"</string>
+    <string name="text_pair_repair_adb">"Appairer / Réappairer ADB"</string>
+    <string name="text_pair_with_the_tv_pin_first">"Appairer d’abord avec le code PIN de la TV"</string>
+    <string name="text_paired">" appairé"</string>
+    <string name="text_paired_adb_enabled">"Appairé · ADB activé"</string>
+    <string name="text_pairing_code_146fc7">"Code d’appairage\\n"</string>
+    <string name="text_pairing_code_216a41">"CODE D’APPAIRAGE"</string>
+    <string name="text_pause">"Pause"</string>
+    <string name="text_paused">"En pause"</string>
+    <string name="text_people_c31d4d">"PERSONNES"</string>
+    <string name="text_permission_status">"ÉTAT DES AUTORISATIONS"</string>
+    <string name="text_permissions_granted_adb_closed">"Autorisations accordées et ADB fermé"</string>
+    <string name="text_persistent_adb_mode_required">"Mode ADB persistant requis"</string>
+    <string name="text_persistent_adb_mode_selected_port_5555_s">"Mode ADB persistant sélectionné — Le port 5555 reste ouvert pour CleanYourTV et les outils ADB."</string>
+    <string name="text_persistent_adb_setup">"Configuration ADB persistant"</string>
+    <string name="text_pictures">"Images"</string>
+    <string name="text_pink">"Rose"</string>
+    <string name="text_play">"Lecture"</string>
+    <string name="text_play_as_soon_as_the_tv_turns_on_signage">"Lire dès l’allumage de la TV (affichage dynamique)"</string>
+    <string name="text_play_pause">"Lecture / Pause"</string>
+    <string name="text_playing">"En cours de lecture"</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv">"Veuillez autoriser « Installer des applis inconnues » pour tvOS Launcher."</string>
+    <string name="text_please_download_cleanyourtv_first_it_wil">"Veuillez d’abord télécharger CleanYourTV. Cela téléchargera la dernière version dans votre dossier Download et extraira les profils TV."</string>
+    <string name="text_please_enable_usb_debugging_network_debu">"Veuillez activer le débogage USB / débogage réseau dans les options pour les développeurs, puis revenez ici pour exécuter cette étape."</string>
+    <string name="text_popular_cities">"VILLES POPULAIRES"</string>
+    <string name="text_popular_movies_and_series_on_your_stream">"Films et séries populaires sur vos services de streaming"</string>
+    <string name="text_power_menu">"Menu d’alimentation"</string>
+    <string name="text_power_off_screen_off">"Éteindre (Écran éteint)"</string>
+    <string name="text_prayer_asr">"Asr"</string>
+    <string name="text_prayer_calculation_method_92d541">"Méthode de calcul des prières"</string>
+    <string name="text_prayer_calculation_method_f4f921">"Méthode de calcul des prières"</string>
+    <string name="text_prayer_dhuhr">"Dhuhr"</string>
+    <string name="text_prayer_fajr">"Fajr"</string>
+    <string name="text_prayer_isha">"Isha"</string>
+    <string name="text_prayer_maghrib">"Maghrib"</string>
+    <string name="text_prayer_method_label">"Méthode de calcul"</string>
+    <string name="text_prayer_remaining">"restant"</string>
+    <string name="text_prayer_sunrise">"Lever du soleil"</string>
+    <string name="text_prayer_times_location_01fe75">"Lieu des horaires de prière"</string>
+    <string name="text_prayer_times_location_3a3188">"Lieu des horaires de prière"</string>
+    <string name="text_preparing_cleanyourtv">"Préparation de CleanYourTV…"</string>
+    <string name="text_preparing_download_folder">"Préparation du dossier Download…"</string>
+    <string name="text_preparing_qr_code">"Préparation du code QR…"</string>
+    <string name="text_preparing_to_clean_up_unnecessary_files">"Préparation du nettoyage des fichiers inutiles…"</string>
+    <string name="text_preparing_uninstall">"Préparation de la désinstallation…"</string>
+    <string name="text_presentation_isn_t_on_screen">"La présentation n’est pas à l’écran"</string>
+    <string name="text_presentation_isn_t_on_screen_start_it_fr">"La présentation n’est pas à l’écran. Lancez-la depuis la TV ou activez « Lancer au démarrage »."</string>
+    <string name="text_presentation_system">"PRÉSENTATION ET SYSTÈME"</string>
+    <string name="text_press_back_again_to_exit">"Appuyez encore sur Retour pour quitter"</string>
+    <string name="text_press_ok_to_include_releases_from_this_c">"Appuyez sur OK pour inclure les sorties de ce pays"</string>
+    <string name="text_press_ok_to_select_this_city">"Appuyez sur OK pour sélectionner cette ville"</string>
+    <string name="text_press_ok_to_select_this_country">"Appuyez sur OK pour sélectionner ce pays"</string>
+    <string name="text_preview">"Aperçu"</string>
+    <string name="text_preview_lock_screen_now">"Aperçu de l’écran de verrouillage"</string>
+    <string name="text_previous_page">"Page précédente"</string>
+    <string name="text_previous_track">"Piste précédente"</string>
+    <string name="text_proceed_to_the_next_setup_step_when_you">"Passez à l’étape suivante de configuration lorsque vous avez terminé ici"</string>
+    <string name="text_profile">"Profil "</string>
+    <string name="text_protected_core_package">"Paquet système protégé"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_17de20">"Récupérer la liste complète des applis via ADB et identifier les modèles par noms de paquets système/fabricant"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_795599">"Récupérer la liste complète des applis via ADB et identifier les modèles par paquets fabricant/système"</string>
+    <string name="text_pulling_full_package_list_from_adb_and_c">"Récupération de la liste complète des paquets via ADB et comparaison des paquets système/fabricant sur 341 modèles de TV…"</string>
+    <string name="text_purple">"Violet"</string>
+    <string name="text_quick_brand_filters">"FILTRES RAPIDES DE MARQUE"</string>
+    <string name="text_ram_s_used_of_s" formatted="false">"RAM %s utilisée sur %s"</string>
+    <string name="text_re_enable_all_packages_disabled_by_clean">"Réactiver tous les paquets désactivés par CleanYourTV via ADB"</string>
+    <string name="text_re_enable_all_stock_launchers">"Réactiver tous les lanceurs d’origine"</string>
+    <string name="text_recent_apps_manager_cannot_clear_apps_wh">"Le gestionnaire d’applis récentes ne peut pas fermer les applis lorsque le mode ADB sécurisé est actif.\\n\\nActivez le mode ADB persistant dans Réglages › Avancé › Mode de fonctionnement ADB pour utiliser la fonction Applis récentes."</string>
+    <string name="text_recent_searches">"Recherches récentes"</string>
+    <string name="text_record_button">"Bouton Enregistrer"</string>
+    <string name="text_red">"Rouge"</string>
+    <string name="text_red_button">"Bouton rouge"</string>
+    <string name="text_reddit_wallpaper_options">"OPTIONS DES FONDS D’ÉCRAN REDDIT"</string>
+    <string name="text_reddit_wallpaper_updated">"Fond d’écran Reddit mis à jour."</string>
+    <string name="text_reddit_wallpapers">"Fonds d’écran Reddit"</string>
+    <string name="text_refresh_carousel">"Actualiser le carrousel"</string>
+    <string name="text_refresh_scores">"Actualiser les scores"</string>
+    <string name="text_refresh_system_app_list">"↻ Actualiser la liste des applis système"</string>
+    <string name="text_region_mode">"MODE RÉGION"</string>
+    <string name="text_remapped_buttons_1x_2x_3x_tap">"BOUTONS RÉAFFECTÉS (1X / 2X / 3X APPUI)"</string>
+    <string name="text_remember_what_you_play_in_each_app">"Mémoriser ce que vous lisez dans chaque appli"</string>
+    <string name="text_remove_7e2800">"SUPPRIMER"</string>
+    <string name="text_remove_8d75c6">"Supprimer"</string>
+    <string name="text_remove_foreground_cutout">"Supprimer la découpe de premier plan"</string>
+    <string name="text_remove_from_continue_watching">"Retirer de Continuer à regarder"</string>
+    <string name="text_remove_from_keep_watching">"Retirer de À suivre"</string>
+    <string name="text_remove_person">"Supprimer la personne"</string>
+    <string name="text_remove_revoke_all_permissions_0a9dac">"Supprimer / Révoquer toutes les autorisations"</string>
+    <string name="text_remove_revoke_all_permissions_c108cc">"Supprimer / révoquer toutes les autorisations"</string>
+    <string name="text_remove_this_wallpaper">"Supprimer ce fond d’écran"</string>
+    <string name="text_remove_wallpaper">"Supprimer le fond d’écran #"</string>
+    <string name="text_rename_person">"Renommer la personne"</string>
+    <string name="text_replace_wallpaper">"Remplacer le fond d’écran #"</string>
+    <string name="text_required_so_mapped_buttons_work_over_eve">"Requis pour que les boutons réaffectés fonctionnent dans toutes les applis"</string>
+    <string name="text_reset_app_order_unhide_all">"Réinitialiser l’ordre des applis et tout afficher"</string>
+    <string name="text_reset_layout">"Réinitialiser la disposition"</string>
+    <string name="text_restore_all_0aeae4">"Tout restaurer ›"</string>
+    <string name="text_restore_apps_launchers_first">"Restaurer d’abord les applis et lanceurs"</string>
+    <string name="text_restore_by_selected_tv_model">"Restaurer selon le modèle de TV sélectionné"</string>
+    <string name="text_restore_debloated_apps_2f2301">"Restaurer les applis nettoyées"</string>
+    <string name="text_restore_debloated_apps_43153c">"Restaurer les applis nettoyées"</string>
+    <string name="text_restore_debloated_apps_disabled_launcher">"Restaurer les applis nettoyées et les lanceurs désactivés, révoquer les autorisations et désinstaller ›"</string>
+    <string name="text_restore_failed">"Échec de la restauration"</string>
+    <string name="text_restore_options">"OPTIONS DE RESTAURATION"</string>
+    <string name="text_restore_settings_from_folder">"Restaurer les réglages depuis un dossier…"</string>
+    <string name="text_restoring_apps">"Restauration des applis…"</string>
+    <string name="text_resume_06852b">"Reprendre"</string>
+    <string name="text_resume_45e750">"Reprendre"</string>
+    <string name="text_resume_playback">"Reprendre la lecture"</string>
+    <string name="text_retry">"Réessayer"</string>
+    <string name="text_revoke">"Révoquer ›"</string>
+    <string name="text_revoke_all_permissions">"Révoquer toutes les autorisations"</string>
+    <string name="text_revoking_all_permissions">"Révocation de toutes les autorisations…"</string>
+    <string name="text_revoking_all_permissions_and_opening_and">"Révocation de toutes les autorisations et ouverture de l’écran de désinstallation Android…"</string>
+    <string name="text_revoking_permissions">"Révocation des autorisations…"</string>
+    <string name="text_rewind">"Retour rapide"</string>
+    <string name="text_rotating_nature_scenes_with_a_glass_cloc">"Scènes de nature en rotation avec horloge en verre et dock inférieur"</string>
+    <string name="text_run_role_home_set_home_activity">"Exécuter ROLE_HOME et set-home-activity ›"</string>
+    <string name="text_run_role_home_set_home_activity_over_loc">"Exécuter ROLE_HOME et set-home-activity via ADB local ›"</string>
+    <string name="text_run_via_adb">"Exécuter via ADB ›"</string>
+    <string name="text_running_settings_put_global_adb_enabled">"Exécution de settings put global adb_enabled 0 et vérification du port 5555…"</string>
+    <string name="text_s_active_s_found" formatted="false">"%s actif(s) / %s trouvé(s) ›"</string>
+    <string name="text_saved_disabled_packages_tap_to_re_enable">"PAQUETS DÉSACTIVÉS ENREGISTRÉS (APPUYER POUR RÉACTIVER)"</string>
+    <string name="text_say_a_movie_show_or_app">"Dites un film, une série ou une appli"</string>
+    <string name="text_scan_installed_apps">"Analyser les applis installées"</string>
+    <string name="text_scan_installed_system_apps_to_find_match">"🔍 Analyser les applis système installées pour trouver le modèle correspondant"</string>
+    <string name="text_scan_installed_system_apps_via_adb">"🔍 Analyser les applis système installées via ADB"</string>
+    <string name="text_scan_the_code_or_open_this_address_on_a">"Scannez le code ou ouvrez cette adresse sur un téléphone ou un ordinateur connecté au même Wi-Fi."</string>
+    <string name="text_scan_with_your_phone_and_approve">"Scannez avec votre téléphone et approuvez."</string>
+    <string name="text_scanning_tv_system_apps">"Analyse des applis système de la TV…"</string>
+    <string name="text_screen_off">"Écran éteint"</string>
+    <string name="text_screen_saver">"Économiseur d’écran"</string>
+    <string name="text_search_button">"Bouton Recherche"</string>
+    <string name="text_search_city_or_country_65bcc6">"Rechercher une ville ou un pays"</string>
+    <string name="text_search_city_or_country_96234e">"Rechercher une ville ou un pays…"</string>
+    <string name="text_search_city_or_country_e_g_istanbul_lond">"Rechercher une ville ou un pays (ex. Istanbul, Londres)…"</string>
+    <string name="text_search_failed_check_internet_connection">"Échec de la recherche. Vérifiez la connexion Internet."</string>
+    <string name="text_search_filter_by_brand_or_model">"🔍 Rechercher / Filtrer par marque ou modèle…"</string>
+    <string name="text_search_tv_model_or_brand">"Rechercher un modèle ou une marque de TV"</string>
+    <string name="text_searching">"Recherche…"</string>
+    <string name="text_seconds_344f8a">"secondes"</string>
+    <string name="text_seconds_ee379b">" secondes"</string>
+    <string name="text_secure_mode_active_adb_not_used_self_rep">"Mode sécurisé actif (ADB non utilisé · Auto-réparation prête)"</string>
+    <string name="text_secure_mode_grant_write_secure_settings">"Mode sécurisé — Accorder WRITE_SECURE_SETTINGS et fermer ADB (Recommandé)"</string>
+    <string name="text_secure_mode_needs_one_time_pair_to_grant">"Mode sécurisé (Appairage unique requis pour accorder les autorisations)"</string>
+    <string name="text_secure_mode_selected_adb_will_grant_writ">"Mode sécurisé sélectionné — ADB accordera WRITE_SECURE_SETTINGS et fermera le port 5555 après l\'appairage."</string>
+    <string name="text_secure_mode_write_secure_settings_close">"Mode sécurisé — WRITE_SECURE_SETTINGS et fermer ADB (Recommandé)"</string>
+    <string name="text_secure_setup_adb">"Configuration sécurisée (ADB)"</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d">"Note de sécurité : Keep Alive est activé par défaut. En mode sécurisé, tvOS Launcher utilise WRITE_SECURE_SETTINGS pour restaurer l\'accessibilité directement en interne sans toucher à ADB (même si ADB est activé sur le téléviseur). En mode ADB persistant, Keep Alive peut aussi utiliser ADB local sur le port 5555."</string>
+    <string name="text_select_a_folder_and_enable_or_disable_in">"Sélectionner un dossier et activer ou désactiver des fonds d\'écran individuels à l\'intérieur"</string>
+    <string name="text_select_a_usage_mode_for_permissions_butt">"Sélectionnez un mode d\'utilisation pour les autorisations (accessibilité Button Mapper, Continuer à regarder et Wi-Fi). Choisissez UN mode ci-dessous :"</string>
+    <string name="text_select_all_select_none">"Tout sélectionner / Tout désélectionner"</string>
+    <string name="text_select_at_least_one_package_first">"Sélectionnez d\'abord au moins un paquet."</string>
+    <string name="text_select_home_app">"Sélectionner l\'application d\'accueil"</string>
+    <string name="text_select_transparent_png_foreground">"Sélectionner un premier plan PNG transparent"</string>
+    <string name="text_select_tv_model_first">"Sélectionnez d\'abord le modèle de TV"</string>
+    <string name="text_select_wallpaper_folder_0c14ac">"Sélectionner le dossier de fonds d\'écran"</string>
+    <string name="text_select_wallpaper_folder_9bea6b">"Sélectionner un dossier de fonds d\'écran…"</string>
+    <string name="text_select_wallpaper_image">"Sélectionner une image de fond d\'écran"</string>
+    <string name="text_selected">"Sélectionné"</string>
+    <string name="text_selected_press_ok_to_toggle">"Sélectionné — appuyez sur OK pour basculer"</string>
+    <string name="text_send_any_android_keyevent_keycode_withou">"Envoyer n\'importe quel code de touche Android KeyEvent sans appli tierce"</string>
+    <string name="text_send_key_code_566257">"Envoyer un code de touche…"</string>
+    <string name="text_send_key_code_fb16e1">"Envoyer un code de touche"</string>
+    <string name="text_send_key_code_remote_media_system">"Envoyer un code de touche (Télécommande / Média / Système)…"</string>
+    <string name="text_send_to_this_tv_535246">"Envoyer vers ce téléviseur"</string>
+    <string name="text_send_to_this_tv_f2720f">"Envoyer vers ce téléviseur"</string>
+    <string name="text_series">"Séries"</string>
+    <string name="text_set_default_home_launcher">"Définir le lanceur d\'accueil par défaut"</string>
+    <string name="text_set_default_via_local_adb_recommended">"Définir par défaut via ADB local (Recommandé)"</string>
+    <string name="text_set_png_cutout">"Défini (découpe PNG) ›"</string>
+    <string name="text_setting_default_launcher">"Définition du lanceur par défaut…"</string>
+    <string name="text_setting_role_home_and_default_home_activ">"Définition de ROLE_HOME et de l\'activité d\'accueil par défaut via ADB local…"</string>
+    <string name="text_settings_602_scan_641">"Réglages (#602 · Scan 641)"</string>
+    <string name="text_settings_backed_up">"Réglages sauvegardés"</string>
+    <string name="text_settings_button">"Bouton Réglages"</string>
+    <string name="text_settings_restored">"Réglages restaurés"</string>
+    <string name="text_show_app_names">"Afficher le nom des applis"</string>
+    <string name="text_show_changelog">"Afficher le journal des modifications"</string>
+    <string name="text_show_clock_date_greeting_over_your_chose">"Afficher l\'horloge, la date et le message d\'accueil sur votre fond d\'écran (appuyez sur une touche pour revenir)"</string>
+    <string name="text_show_continue_watching_on_home">"Afficher Continuer à regarder sur l\'accueil"</string>
+    <string name="text_show_native_android_shutdown_reboot_and">"Afficher le menu natif Android d\'arrêt, redémarrage et veille"</string>
+    <string name="text_show_the_wi_fi_name">"Afficher le nom du Wi-Fi"</string>
+    <string name="text_show_widgets_when_selected_app_has_no_co">"Afficher les widgets quand l\'appli sélectionnée n\'a rien dans Continuer à regarder"</string>
+    <string name="text_shows_and_movies_you_play_will_appear_he">"Les séries et films que vous regardez apparaîtront ici."</string>
+    <string name="text_shuffle_folder_86fcb0">"DOSSIER ALÉATOIRE"</string>
+    <string name="text_shuffle_folder_dc8ec3">"Dossier aléatoire"</string>
+    <string name="text_sign_out">"Se déconnecter"</string>
+    <string name="text_signed_in_sign_out">"Connecté · Se déconnecter"</string>
+    <string name="text_similar_model_name">"Nom de modèle similaire"</string>
+    <string name="text_single_multi_wallpapers">"Fonds d\'écran uniques / multiples"</string>
+    <string name="text_skip_now">"Ignorer ›"</string>
+    <string name="text_skip_restore_continue">"Ignorer la restauration et continuer"</string>
+    <string name="text_skip_this_step">"Ignorer cette étape"</string>
+    <string name="text_skip_to_the_next_reddit_wallpaper">"Passer au fond d\'écran Reddit suivant"</string>
+    <string name="text_skipping_this_slide">"Diapositive ignorée"</string>
+    <string name="text_sleep_standby_223">"Mise en veille (223)"</string>
+    <string name="text_smaller_more_compact_dock">"Dock plus petit et compact"</string>
+    <string name="text_sources_input_602_scan_757">"Sources / Entrée (#602 · Scan 757)"</string>
+    <string name="text_standard_apple_tvos_dock_size">"Taille de dock Apple tvOS standard"</string>
+    <string name="text_start_with_the_tv">"Démarrer avec le téléviseur"</string>
+    <string name="text_startup_keep_alive">"DÉMARRAGE ET KEEP ALIVE"</string>
+    <string name="text_step_1_complete_default_home_launcher_se">"Étape 1 terminée : lanceur d\'accueil par défaut défini via ADB !"</string>
+    <string name="text_step_1_set_tvos_launcher_as_default_via">"Étape 1 : Définir tvOS Launcher par défaut via ADB local"</string>
+    <string name="text_step_2_disable_system_launchers_google_t">"Étape 2 : Désactiver les lanceurs système (Google TV / Android TV / OEM)"</string>
+    <string name="text_step_3_fix_home_button_via_accessibility">"Étape 3 : Corriger le bouton Accueil via l\'accessibilité (Button Mapper)"</string>
+    <string name="text_step_4_open_android_system_home_settings">"Étape 4 : Ouvrir les réglages d\'accueil système Android"</string>
+    <string name="text_stock_android_tv_home_sponsored_rows">"Accueil Android TV d\'origine et rangées sponsorisées"</string>
+    <string name="text_stock_google_tv_home_banner_ads">"Accueil Google TV d\'origine et bannières publicitaires"</string>
+    <string name="text_stop">"Arrêter"</string>
+    <string name="text_storage">"Stockage"</string>
+    <string name="text_subreddits_select_single_or_multiple">"SUBREDDITS (SÉLECTION UNIQUE OU MULTIPLE)"</string>
+    <string name="text_subtitles_cc">"Sous-titres / CC"</string>
+    <string name="text_suggestions">"Suggestions"</string>
+    <string name="text_switch_between_secure_auto_setup_persist">"Basculer entre Configuration auto sécurisée, ADB persistant ou Configuration manuelle"</string>
+    <string name="text_switch_profile">"Changer de profil"</string>
+    <string name="text_switch_tv_hdmi_inputs_on_screen_even_if">"Changer d\'entrée TV / HDMI à l\'écran même si le lanceur Google TV est désactivé"</string>
+    <string name="text_sync_with_weather">"Synchroniser avec Météo"</string>
+    <string name="text_sync_with_weather_location">"Synchroniser avec le lieu Météo"</string>
+    <string name="text_system_home_launcher_detected_on_this_tv">"Lanceur d\'accueil système détecté sur ce téléviseur"</string>
+    <string name="text_system_launchers_83a49b">"Lanceurs système"</string>
+    <string name="text_system_launchers_d659b5">"Lanceurs système"</string>
+    <string name="text_tall_glass">"Verre haut"</string>
+    <string name="text_tap_actions">"ACTIONS D\'APPUI"</string>
+    <string name="text_tap_check_for_updates">"Appuyez sur Rechercher des mises à jour"</string>
+    <string name="text_tap_to_include">"Appuyer pour inclure"</string>
+    <string name="text_tap_to_set_as_active_wallpaper">"Appuyer pour définir comme fond d\'écran actif"</string>
+    <string name="text_tap_to_toggle_in_scene_rotation_long_pre">"Appuyer pour basculer dans la rotation · Appui long ou actions ci-dessous"</string>
+    <string name="text_target_action_application">"ACTION / APPLICATION CIBLE"</string>
+    <string name="text_teal">"Sarcelle"</string>
+    <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"Ce code PIN ne correspond pas à celui affiché sur le téléviseur."</string>
+    <string name="text_the_home_button_on_the_remote_will_open">"Le bouton Accueil de la télécommande ouvrira tvOS Launcher."</string>
+    <string name="text_the_home_button_opens_tvos_launcher">"Le bouton Accueil ouvre tvOS Launcher"</string>
+    <string name="text_this_tv_does_not_have_a_built_in_accessi">"Ce téléviseur ne dispose pas d\'écran intégré des réglages d\'accessibilité. Vous pouvez activer le service Button Mapper et Panneau de contrôle automatiquement via ADB local."</string>
+    <string name="text_this_tv_s_settings_have_no_switch_for_th">"Les réglages de ce téléviseur n\'ont pas d\'option pour cette autorisation. La personne ayant configuré le téléviseur peut l\'activer une fois depuis un ordinateur sur le même réseau :\\n\\n"</string>
+    <string name="text_this_will_disable_keep_alive_and_remove">"Cela désactivera Keep Alive et supprimera le service d\'accessibilité, l\'accès aux notifications, le rôle d\'accueil par défaut et les autorisations du lanceur (localement et via ADB)."</string>
+    <string name="text_tip_blur_can_t_be_shown_while_a_video_is">"Astuce : Le flou ne peut pas être affiché pendant la lecture d\'une vidéo. Android ne peut pas flouter une vidéo en direct (et les vidéos DRM ne peuvent pas être capturées) ; la vidéo continue donc derrière le panneau avec une légère ombre."</string>
+    <string name="text_tip_hold_ok_on_any_app_on_the_home_scree">"Astuce : Maintenez OK sur une appli du dock de l\'écran d\'accueil pour la déplacer ou la masquer."</string>
+    <string name="text_tip_press_and_hold_ok_on_any_widget_on_t">"Astuce : Maintenez OK sur n\'importe quel widget de l\'écran d\'accueil pour ouvrir son menu afin de le déplacer (réorganiser) ou de le désactiver."</string>
+    <string name="text_tmdb_connected">"TMDB connecté"</string>
+    <string name="text_to_see_what_you_watch_here_allow_it_in_s">"Pour voir ce que vous regardez ici, autorisez-le dans Réglages → Autorisations."</string>
+    <string name="text_today">"Aujourd\'hui"</string>
+    <string name="text_tomorrow_short">"Demain"</string>
+    <string name="text_top_movies_web_series">"Meilleurs films et séries Web"</string>
+    <string name="text_top_right_search_shortcut">"Raccourci de recherche en haut à droite"</string>
+    <string name="text_top_right_weather_shortcut">"Raccourci météo en haut à droite"</string>
+    <string name="text_top_shelf_6_column_app_grid_and_custom_w">"Étagère supérieure, grille d\'applis à 6 colonnes et fonds d\'écran personnalisés"</string>
+    <string name="text_top_shelf_content">"CONTENU DE L\'ÉTAGÈRE SUPÉRIEURE"</string>
+    <string name="text_trending">"Tendances"</string>
+    <string name="text_turn_off_custom_image">"Désactiver l\'image personnalisée"</string>
+    <string name="text_turn_off_folder_shuffle">"Désactiver le dossier aléatoire"</string>
+    <string name="text_turn_off_screen_put_tv_to_sleep">"Éteindre l\'écran / mettre le téléviseur en veille"</string>
+    <string name="text_turn_on_adb_debugging">"Activer le débogage ADB"</string>
+    <string name="text_turn_on_custom_image">"Activer l\'image personnalisée"</string>
+    <string name="text_turn_on_folder_shuffle">"Activer le dossier aléatoire"</string>
+    <string name="text_turn_on_off_adb">"Activer / Désactiver ADB"</string>
+    <string name="text_turn_on_presentation_mode_first">"Activez d\'abord le mode Présentation"</string>
+    <string name="text_turning_on_adb">"Activation d\'ADB…"</string>
+    <string name="text_turning_on_adb_debugging_for_this_troubl">"Activation du débogage ADB pour cette étape de dépannage…"</string>
+    <string name="text_tv_input_source">"Entrée TV / Source"</string>
+    <string name="text_tv_model_matched">"Modèle de TV correspondant"</string>
+    <string name="text_tv_speakers">"Haut-parleurs du téléviseur"</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on">"tvOS Launcher se lancera immédiatement au démarrage du système."</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr">"tvOS Launcher fonctionne de façon optimale comme écran d\'accueil. Accordez ces autorisations une seule fois ; ce que ce téléviseur ne prend pas en charge est ignoré."</string>
+    <string name="text_unexpected_server_error">"Erreur serveur inattendue"</string>
+    <string name="text_unsupported_playback_command">"Commande de lecture non prise en charge"</string>
+    <string name="text_up">"Haut"</string>
+    <string name="text_up_next">"À suivre"</string>
+    <string name="text_update_download_failed">"Échec du téléchargement de la mise à jour."</string>
+    <string name="text_update_installed">"Mise à jour installée !"</string>
+    <string name="text_update_signature_mismatch">"Incompatibilité de signature de mise à jour"</string>
+    <string name="text_update_signature_mismatch_cannot_update">"Incompatibilité de signature de mise à jour : impossible de mettre à jour sur place."</string>
+    <string name="text_updated">"Mis à jour "</string>
+    <string name="text_upload_form_field_named_file_is_required">"Le champ de formulaire nommé file est requis"</string>
+    <string name="text_usb_storage">"USB / Stockage"</string>
+    <string name="text_use_built_in_android_tv_shortcut">"Utiliser le raccourci Android TV intégré"</string>
+    <string name="text_use_folder_shuffle_background">"Utiliser un arrière-plan de dossier aléatoire"</string>
+    <string name="text_use_presentation">"Utiliser Présentation"</string>
+    <string name="text_used_clean" formatted="false">"% utilisé  ·  Propre"</string>
+    <string name="text_uses_local_adb_to_grant_permissions_and">"Utilise ADB local pour accorder les autorisations et garde ADB ouvert"</string>
+    <string name="text_version">"Version"</string>
+    <string name="text_video_failed_1_s_2_s">"Échec de la vidéo : %1$s\\n%2$s"</string>
+    <string name="text_video_failed_1_s_media_error_2_d_3_d">"Échec de la vidéo : %1$s\\nErreur média %2$d (%3$d)"</string>
+    <string name="text_view_or_filter_the_complete_list_of_supp">"Voir ou filtrer la liste complète des modèles de TV pris en charge"</string>
+    <string name="text_voice_input_isn_t_available_on_this_tv">"La saisie vocale n\'est pas disponible sur ce téléviseur"</string>
+    <string name="text_voice_needs_the_internet">"La commande vocale nécessite Internet"</string>
+    <string name="text_volume_button_fix_mode_28c643">"Mode de correction des boutons de volume"</string>
+    <string name="text_volume_button_fix_mode_87cb31">"Mode de correction des boutons de volume"</string>
+    <string name="text_volume_down_25">"Baisser le volume (25)"</string>
+    <string name="text_volume_fix_mode_1_standard_selected">"Mode de correction du volume 1 (Standard) sélectionné."</string>
+    <string name="text_volume_fix_mode_2_hy320_projector_select">"Mode de correction du volume 2 (HY320 / Projecteur) sélectionné."</string>
+    <string name="text_volume_fix_mode_3_onn_tv_box_selected">"Mode de correction du volume 3 (Onn TV Box) sélectionné."</string>
+    <string name="text_volume_up_24">"Monter le volume (24)"</string>
+    <string name="text_waiting_for_approval">"En attente d\'approbation…"</string>
+    <string name="text_wallpapers_in_folder_tap_to_enable_disab">"FONDS D\'ÉCRAN DU DOSSIER (APPUYER POUR ACTIVER / DÉSACTIVER)"</string>
+    <string name="text_watching_now_ok_to_switch_or_rename">"En cours de visionnage · OK pour changer ou renommer"</string>
+    <string name="text_weather_forecast_0d1601">"Prévisions météo"</string>
+    <string name="text_weather_forecast_1f637b">"Prévisions météo"</string>
+    <string name="text_weather_from">"Météo via"</string>
+    <string name="text_web_series">"Séries Web"</string>
+    <string name="text_webpage_failed_to_load_1_s">"Échec du chargement de la page Web : %1$s"</string>
+    <string name="text_webpage_slide_is_missing_a_url">"Il manque une URL à la diapositive Web"</string>
+    <string name="text_what_appears_at_the_top_of_home_behind_y">"Ce qui s\'affiche en haut de l\'accueil, derrière vos applis. Choisissez un, plusieurs ou aucun élément."</string>
+    <string name="text_what_you_were_watching_mixed_into_the_ca">"Ce que vous regardiez, intégré au carrousel"</string>
+    <string name="text_white">"Blanc"</string>
+    <string name="text_who_s_watching">"Qui regarde ?"</string>
+    <string name="text_wi_fi">"Wi-Fi"</string>
+    <string name="text_wi_fi_name_location">"Nom du Wi-Fi (Lieu)"</string>
+    <string name="text_widget_settings">"RÉGLAGES DES WIDGETS"</string>
+    <string name="text_wind">"Vent "</string>
+    <string name="text_yellow">"Jaune"</string>
+    <string name="text_yellow_button">"Bouton jaune"</string>
+    <string name="text_yes_delete_unnecessary_files">"Oui, supprimer les fichiers inutiles"</string>
+    <string name="text_you_can_also_configure_buttons_later_in">"Vous pouvez aussi configurer les boutons plus tard dans Réglages"</string>
+    <string name="text_you_need_the_adb_mode_enabled_for_this_t">"Le mode ADB doit être activé pour cette étape de dépannage. Vous pourrez toujours modifier le mode ADB dans Réglages plus tard.\\n\\nSouhaitez-vous activer ADB maintenant ou ignorer cette étape ?"</string>
+    <string name="text_your_home_screen">"Votre écran d\'accueil"</string>
+    <string name="text_your_name">"Votre nom"</string>
+    <string name="text_your_name_and_an_avatar_each_profile_kee">"Votre nom et un avatar. Chaque profil conserve ses propres applis, son arrière-plan et son écran d\'accueil. Jusqu\'à trois personnes peuvent en avoir un."</string>
+    <string name="text_your_selected_tv_model_s_files_in_the_do">"Les fichiers du modèle de TV sélectionné dans le dossier Download ont été supprimés.\\n\\nSouhaitez-vous télécharger à nouveau CleanYourTV pour continuer ?"</string>
+    <string name="text_your_wi_fi_network_is_currently_owned_by">"⚠️ Votre réseau Wi-Fi appartient actuellement à setupwraith. Avant de désactiver setupwraith, ouvrez les réglages Wi-Fi, oubliez votre réseau Wi-Fi et reconnectez-vous pour qu\'il reste enregistré."</string>
+    <string name="text_youtube_music_optional">"YouTube Music (facultatif)"</string>
+    <string name="text_zoom">"Zoom"</string>
+    <string name="text_zoom_in">"Zoom avant"</string>
+    <string name="text_zoom_out">"Zoom arrière"</string>
+    <string name="uninstall_restore_permissions_explanation">"Avant de désinstaller tvOS Launcher :\\n\\n1. Recharger / réactiver toutes les applis supprimées et les lanceurs système désactivés afin que votre téléviseur dispose d\'un écran d\'accueil d\'origine fonctionnel.\\n2. Révoquer automatiquement toutes les autorisations spéciales de tvOS Launcher (Accessibilité, Keep Alive, Rôle d\'accueil par défaut) pour qu\'Android puisse désinstaller proprement.\\n3. Ouvrir l\'écran de désinstallation d\'application Android pour tvOS Launcher.\\n\\nComment souhaitez-vous procéder ?"</string>
+    <string name="unit_hour_one">"heure"</string>
+    <string name="unit_hour_other">"heures"</string>
+    <string name="unit_minute_one">"minute"</string>
+    <string name="unit_minute_other">"minutes"</string>
+    <string name="unit_row_one">"ligne"</string>
+    <string name="unit_row_other">"lignes"</string>
+    <string name="wallpaper_albury_storm">"Orage à Albury"</string>
+    <string name="wallpaper_aresquiers_beach">"Plage des Aresquiers"</string>
+    <string name="wallpaper_aurora">"Aurore"</string>
+    <string name="wallpaper_graphite">"Graphite"</string>
+    <string name="wallpaper_grose_valley">"Vallée de Grose"</string>
+    <string name="wallpaper_midnight">"Minuit"</string>
+    <string name="wallpaper_ocean">"Océan"</string>
+    <string name="wallpaper_sunset">"Coucher de soleil"</string>
+    <string name="wallpaper_tessellated_pavement">"Pavage en mosaïque"</string>
+    <string name="wallpaper_vang_vieng_sunset">"Coucher de soleil à Vang Vieng"</string>
+    <string name="widget_cleanup_cleaning">"Nettoyage…"</string>
+    <string name="widget_cleanup_free_short">"%1$s libre"</string>
+    <string name="widget_cleanup_freed_mb">"%1$d MB libérés"</string>
+    <string name="widget_cleanup_optimized">"Mémoire optimisée"</string>
+    <string name="widget_cleanup_tap_clean">"Appuyez sur OK pour nettoyer la mémoire"</string>
+    <string name="widget_cleanup_title">"Nettoyage mémoire"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <!-- Plurals -->
+    <plurals name="message_closed_apps">
+        <item quantity="one">"%1$s appli fermée"</item>
+        <item quantity="other">"%1$s applis fermées"</item>
+    </plurals>
+    <plurals name="message_closed_apps_freed">
+        <item quantity="one">"%1$s appli fermée · %2$s Mo libérés"</item>
+        <item quantity="other">"%1$s applis fermées · %2$s Mo libérés"</item>
+    </plurals>
+    <plurals name="news_age_days">
+        <item quantity="one">"Il y a %1$s jour"</item>
+        <item quantity="other">"Il y a %1$s jours"</item>
+    </plurals>
+</resources>

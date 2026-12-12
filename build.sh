@@ -21,13 +21,22 @@ command -v javac >/dev/null || { echo "javac not found — install JDK 17+ or se
 rm -rf build && mkdir -p build/gen build/classes build/dex
 
 "$BT/aapt2" compile --dir res -o build/res.zip
-"$BT/aapt2" link -o build/unsigned.apk -I "$JAR" --manifest AndroidManifest.xml \
-    -A assets --java build/gen --min-sdk-version 24 --target-sdk-version 34 \
-    --version-code "${VERSION_CODE:-15}" --version-name "${VERSION_NAME:-2.1.5}" build/res.zip
+"$BT/aapt2" link -o build/linked.apk -I "$JAR" --manifest AndroidManifest.xml \
+    -A assets --java build/gen --min-sdk-version 23 --target-sdk-version 34 \
+    --version-code "${VERSION_CODE:-18}" --version-name "${VERSION_NAME:-2.3.0}" build/res.zip
+
+find res -type f -name 'provider_*' | while read -r f; do
+    base="$(basename "$f")"
+    echo "drawable/${base%.*}#no_collapse"
+done > build/aapt2_keep.cfg
+
+"$BT/aapt2" optimize -o build/unsigned.apk \
+    --collapse-resource-names --shorten-resource-paths \
+    --resources-config-path build/aapt2_keep.cfg build/linked.apk
 
 javac -encoding UTF-8 --release 11 -classpath "$JAR" \
     -d build/classes $(find src build/gen -name '*.java')
-"$BT/d8" --release --min-api 24 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
+"$BT/d8" --release --min-api 23 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
 (cd build/dex && zip -q ../unsigned.apk classes.dex)
 
 "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk

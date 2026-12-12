@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -180,8 +181,21 @@ public final class CleanYourTv {
 
     private CleanYourTv() {}
 
-    private static String tr(Context c, String en, String tr) {
-        return I18n.s(c, en, tr);
+    private static final Pattern LEGACY_LABEL_AND_PACKAGE = Pattern.compile("(.+) \\((.+)\\)", Pattern.DOTALL);
+
+    static String labelAndPackageMessage(Context c, int resourceId, int hebrewFallbackId,
+                                         String label, String pkg) {
+        if (I18n.LANG_HE.equals(I18n.getLang(c))) {
+            Matcher match = LEGACY_LABEL_AND_PACKAGE.matcher(String.valueOf(label) + " (" + pkg + ")");
+            if (!match.matches()) return I18n.resourceString(c, hebrewFallbackId, label, pkg);
+            return I18n.resourceString(c, resourceId, match.group(1), match.group(2));
+        }
+        return I18n.resourceString(c, resourceId, label, pkg);
+    }
+
+    static String packageMatchReason(Context c, int matched, int total, String detail) {
+        String label = String.valueOf(detail);
+        return I18n.resourceString(c, R.string.cyt_package_match_reason, matched, total, label);
     }
 
     private static SharedPreferences prefs(Context c) {
@@ -193,37 +207,204 @@ public final class CleanYourTv {
                 .setTitle(title);
     }
 
-    // ================================================================ Model Index & Parsing
+    // ================================================================ Model Index, Download & Parsing
 
-    public static synchronized List<ModelEntry> loadIndex(Context c) {
-        if (cachedModels != null) return cachedModels;
-        List<ModelEntry> list = new ArrayList<>();
-        try (InputStream is = c.getAssets().open("cleanyourtv/index.txt");
-             BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                if (line.isEmpty()) continue;
-                String[] parts = line.split("\t", -1);
-                if (parts.length < 4) continue;
-                String slug = parts[0].trim();
-                String title = parts[1].trim();
-                String meta = parts[2].trim();
-                String[] pkgArr = parts[3].split(",");
-                List<String> pkgs = new ArrayList<>(pkgArr.length);
-                for (String p : pkgArr) {
-                    String pt = p.trim();
-                    if (!pt.isEmpty()) pkgs.add(pt);
+    public static File getCleanYourTvDir(Context c) {
+        File pub = new File("/storage/emulated/0/Download/cleanyourtv");
+        try {
+            File parent = pub.getParentFile();
+            if (parent != null && (parent.exists() || parent.mkdirs())) {
+                if (pub.exists() || pub.mkdirs()) {
+                    if (pub.canWrite()) return pub;
                 }
-                list.add(new ModelEntry(slug, title.isEmpty() ? slug : title, meta, pkgs));
             }
         } catch (Throwable ignored) {
+        }
+        return new File(c.getFilesDir(), "cleanyourtv");
+    }
+
+    public static File findExamplesDir(File baseDir) {
+        if (baseDir == null || !baseDir.exists() || !baseDir.isDirectory()) return null;
+        File direct = new File(baseDir, "examples");
+        if (direct.isDirectory()) return direct;
+        File[] children = baseDir.listFiles();
+        if (children != null) {
+            for (File ch : children) {
+                if (ch.isDirectory() && ch.getName().toLowerCase(Locale.US).startsWith("cleanyourtv")) {
+                    File ex = new File(ch, "examples");
+                    if (ex.isDirectory()) return ex;
+                }
+            }
+            for (File ch : children) {
+                if (ch.isDirectory()) {
+                    File ex = new File(ch, "examples");
+                    if (ex.isDirectory()) return ex;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static int getExtractedModelCountOnDisk(Context c) {
+        File baseDir = getCleanYourTvDir(c);
+        File ex = findExamplesDir(baseDir);
+        if (ex != null && ex.isDirectory()) {
+            File[] dirs = ex.listFiles();
+            if (dirs != null) {
+                int count = 0;
+                for (File d : dirs) {
+                    if (d.isDirectory()) count++;
+                }
+                return count;
+            }
+        }
+        if (new File(baseDir, "debloat.txt").isFile()) return 1;
+        return 0;
+    }
+
+    public static boolean hasFullExamplesExtracted(Context c) {
+        return getExtractedModelCountOnDisk(c) > 1;
+    }
+
+    public static boolean hasSelectedModelFileOnDisk(Context c) {
+        String slug = getSelectedModelSlug(c);
+        if (slug.isEmpty()) return false;
+        File f = resolveDebloatFileForModel(c, slug);
+        return f != null && f.isFile();
+    }
+
+    public static boolean hasCleanYourTvFiles(Context c) {
+        File dir = getCleanYourTvDir(c);
+        if (!dir.exists() || !dir.isDirectory()) return false;
+        String sel = getSelectedModelSlug(c);
+        if (!sel.isEmpty()) {
+            return hasSelectedModelFileOnDisk(c);
+        }
+        return getExtractedModelCountOnDisk(c) > 0;
+    }
+
+    public static String getDownloadStatusSummary(Context c) {
+        int n = getExtractedModelCountOnDisk(c);
+        if (n > 1) {
+            return I18n.resourceString(c, R.string.message_downloaded_1_s_tv_models_ready, n);
+        }
+        if (n == 1 && hasCleanYourTvFiles(c)) {
+            String slug = getSelectedModelSlug(c);
+            return I18n.resourceString(c, R.string.cyt_one_model_kept, slug.isEmpty() ? "selected-tv" : slug);
+        }
+        return I18n.resourceString(c, R.string.text_not_downloaded_tap_to_download);
+    }
+
+    private static void deleteRecursive(File f) {
+        if (f == null || !f.exists()) return;
+        if (f.isDirectory()) {
+            File[] children = f.listFiles();
+            if (children != null) {
+                for (File c : children) {
+                    deleteRecursive(c);
+                }
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        f.delete();
+    }
+
+    private static ModelEntry parseDebloatTxtToModelEntry(String slug, File debloatFile) {
+        if (debloatFile == null || !debloatFile.isFile()) return null;
+        String title = "";
+        StringBuilder metaSb = new StringBuilder();
+        List<String> pkgs = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new java.io.InputStreamReader(
+                new java.io.FileInputStream(debloatFile), StandardCharsets.UTF_8))) {
+            String raw;
+            int commentLineIdx = 0;
+            while ((raw = br.readLine()) != null) {
+                String line = raw.trim();
+                if (line.isEmpty()) continue;
+                if (line.startsWith("#")) {
+                    String after = line.substring(1).trim();
+                    if (!after.isEmpty()) {
+                        commentLineIdx++;
+                        if (commentLineIdx == 1) {
+                            title = after;
+                        } else if (commentLineIdx <= 6 && !after.startsWith("Apply:") && !after.startsWith("Undo:")) {
+                            if (metaSb.length() > 0) metaSb.append(" ");
+                            metaSb.append(after);
+                        }
+                    }
+                    continue;
+                }
+                int h = line.indexOf('#');
+                String pkg = (h >= 0 ? line.substring(0, h) : line).trim();
+                if (looksLikePackageName(pkg) && !pkgs.contains(pkg)) {
+                    pkgs.add(pkg);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        if (title.isEmpty()) title = slug;
+        return new ModelEntry(slug, title, metaSb.toString(), pkgs);
+    }
+
+    public static synchronized List<ModelEntry> loadIndex(Context c) {
+        if (cachedModels != null && !cachedModels.isEmpty()) return cachedModels;
+        List<ModelEntry> list = new ArrayList<>();
+        File baseDir = getCleanYourTvDir(c);
+        File examplesDir = findExamplesDir(baseDir);
+        if (examplesDir != null && examplesDir.isDirectory()) {
+            File[] modelDirs = examplesDir.listFiles();
+            if (modelDirs != null) {
+                for (File md : modelDirs) {
+                    if (!md.isDirectory()) continue;
+                    File deb = new File(md, "debloat.txt");
+                    if (deb.isFile()) {
+                        ModelEntry entry = parseDebloatTxtToModelEntry(md.getName(), deb);
+                        if (entry != null) list.add(entry);
+                    }
+                }
+            }
+            Collections.sort(list, (a, b) -> a.slug.compareToIgnoreCase(b.slug));
+        }
+        if (baseDir.isDirectory()) {
+            File rootDeb = new File(baseDir, "debloat.txt");
+            String slug = getSelectedModelSlug(c);
+            if (!slug.isEmpty() && rootDeb.isFile()) {
+                boolean alreadyInList = false;
+                for (ModelEntry m : list) {
+                    if (m.slug.equalsIgnoreCase(slug)) {
+                        alreadyInList = true;
+                        break;
+                    }
+                }
+                if (!alreadyInList) {
+                    ModelEntry entry = parseDebloatTxtToModelEntry(slug, rootDeb);
+                    if (entry != null) list.add(0, entry);
+                }
+            } else if (list.isEmpty() && rootDeb.isFile()) {
+                ModelEntry entry = parseDebloatTxtToModelEntry(slug.isEmpty() ? "selected-tv" : slug, rootDeb);
+                if (entry != null) list.add(entry);
+            }
         }
         cachedModels = list;
         return list;
     }
 
+    public static synchronized void invalidateModelCache() {
+        cachedModels = null;
+    }
+
     public static ModelEntry findModelBySlug(Context c, String slug) {
         if (slug == null || slug.isEmpty()) return null;
+        List<ModelEntry> cached = cachedModels;
+        if (cached != null) {
+            for (ModelEntry m : cached) {
+                if (m.slug.equalsIgnoreCase(slug)) return m;
+            }
+        }
+        File f = resolveDebloatFileForModel(c, slug);
+        if (f != null && f.isFile()) {
+            return parseDebloatTxtToModelEntry(slug, f);
+        }
         for (ModelEntry m : loadIndex(c)) {
             if (m.slug.equalsIgnoreCase(slug)) return m;
         }
@@ -236,23 +417,322 @@ public final class CleanYourTv {
 
     public static String getSelectedModelSummary(Context c) {
         String slug = getSelectedModelSlug(c);
-        if (slug.isEmpty()) {
-            return tr(c, "Tap to detect / select…", "Algılamak / seçmek için dokunun…");
+        if (!slug.isEmpty() && !hasSelectedModelFileOnDisk(c)) {
+            return I18n.resourceString(c, R.string.message_selected_tv_files_missing_1_s_download_cleanyour, slug);
         }
-        ModelEntry entry = findModelBySlug(c, slug);
-        if (entry != null) {
-            return entry.title + " (" + entry.slug + ")";
+        if (!hasCleanYourTvFiles(c)) {
+            return I18n.resourceString(c, R.string.text_download_cleanyourtv_first);
+        }
+        if (slug.isEmpty()) {
+            return I18n.resourceString(c, R.string.text_tap_to_detect_select);
         }
         String savedTitle = prefs(c).getString(KEY_MODEL_TITLE, slug);
+        if (savedTitle == null || savedTitle.isEmpty()) savedTitle = slug;
         return savedTitle + " (" + slug + ")";
     }
 
-    public static void setSelectedModel(Context c, ModelEntry entry) {
+    public static synchronized void setSelectedModel(Context c, ModelEntry entry) {
         if (entry == null) return;
         prefs(c).edit()
                 .putString(KEY_MODEL_SLUG, entry.slug)
                 .putString(KEY_MODEL_TITLE, entry.title)
                 .apply();
+    }
+
+    /**
+     * Asks the user if they want to delete unnecessary CleanYourTV model files to save space.
+     * If Yes, shows a progress popup while moving the selected model's files and deleting the rest on a background thread.
+     */
+    public static void promptCleanUpUnnecessaryFiles(final Activity activity, final ModelEntry selectedEntry, final Runnable onDone) {
+        if (selectedEntry == null || !hasFullExamplesExtracted(activity)) {
+            if (onDone != null) onDone.run();
+            return;
+        }
+        dialog(activity, I18n.resourceString(activity, R.string.text_clean_up_space))
+                .setMessage(I18n.resourceString(activity, R.string.message_selected_tv_model_1_s_would_you_like_to_delete_t, selectedEntry.title))
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_yes_delete_unnecessary_files), (d, w) -> {
+                    final AlertDialog delProgress = dialog(activity, I18n.resourceString(activity, R.string.text_cleaning_up_files))
+                            .setMessage(I18n.resourceString(activity, R.string.text_preparing_to_clean_up_unnecessary_files))
+                            .setCancelable(false)
+                            .create();
+                    delProgress.show();
+
+                    new Thread(() -> {
+                        try {
+                            File baseDir = getCleanYourTvDir(activity);
+                            File examplesDir = findExamplesDir(baseDir);
+                            if (examplesDir != null && examplesDir.isDirectory()) {
+                                File modelDir = new File(examplesDir, selectedEntry.slug);
+                                if (modelDir.isDirectory()) {
+                                    // 1. Copy selected model's files directly into baseDir FIRST so they are safe
+                                    File[] mFiles = modelDir.listFiles();
+                                    if (mFiles != null) {
+                                        for (File mf : mFiles) {
+                                            if (mf.isFile()) {
+                                                File dst = new File(baseDir, mf.getName());
+                                                try (java.io.FileInputStream fis = new java.io.FileInputStream(mf);
+                                                     FileOutputStream fos = new FileOutputStream(dst)) {
+                                                    byte[] buf = new byte[8192];
+                                                    int r;
+                                                    while ((r = fis.read(buf)) != -1) {
+                                                        fos.write(buf, 0, r);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    try (FileOutputStream sfos = new FileOutputStream(new File(baseDir, ".selected_slug"))) {
+                                        sfos.write(selectedEntry.slug.getBytes(StandardCharsets.UTF_8));
+                                    }
+                                }
+
+                                // 2. Delete all model folders in examplesDir with live progress
+                                File[] allDirs = examplesDir.listFiles();
+                                if (allDirs != null) {
+                                    final int total = allDirs.length;
+                                    long lastUi = 0L;
+                                    for (int i = 0; i < total; i++) {
+                                        deleteRecursive(allDirs[i]);
+                                        long now = System.currentTimeMillis();
+                                        if (now - lastUi > 120L || i == total - 1) {
+                                            lastUi = now;
+                                            final int done = i + 1;
+                                            activity.runOnUiThread(() -> {
+                                                if (!activity.isFinishing() && delProgress.isShowing()) {
+                                                    delProgress.setMessage(I18n.resourceString(activity, R.string.message_deleting_unnecessary_model_files_1_s_2_s, done, total));
+                                                }
+                                            });
+                                        }
+                                    }
+                                }
+
+                                // 3. Delete the empty cleanyourtv-x.x.x wrapper directory
+                                File[] topChildren = baseDir.listFiles();
+                                if (topChildren != null) {
+                                    for (File ch : topChildren) {
+                                        if (ch.isDirectory()) {
+                                            deleteRecursive(ch);
+                                        }
+                                    }
+                                }
+                            }
+                            synchronized (CleanYourTv.class) {
+                                cachedModels = Collections.singletonList(selectedEntry);
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                        activity.runOnUiThread(() -> {
+                            if (activity.isFinishing()) return;
+                            try {
+                                delProgress.dismiss();
+                            } catch (Throwable ignored) {
+                            }
+                            if (onDone != null) onDone.run();
+                        });
+                    }, "cyt-cleanup").start();
+                })
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_no_keep_all), (d, w) -> {
+                    if (onDone != null) onDone.run();
+                })
+                .setCancelable(false)
+                .show();
+    }
+
+    public static void downloadAndExtractLatestRelease(final Activity activity, final Runnable onDone) {
+        final AlertDialog progress = dialog(activity, I18n.resourceString(activity, R.string.text_downloading_cleanyourtv))
+                .setMessage(I18n.resourceString(activity, R.string.text_downloading_to_download_folder))
+                .setCancelable(false)
+                .create();
+        progress.show();
+
+        new Thread(() -> {
+            boolean ok = false;
+            int modelCount = 0;
+            String errMsg = "";
+            File baseDir = getCleanYourTvDir(activity);
+            File tempZip = new File(baseDir, "cleanyourtv-latest.zip");
+            try {
+                if (!baseDir.exists()) baseDir.mkdirs();
+                File[] existing = baseDir.listFiles();
+                if (existing != null && existing.length > 0) {
+                    activity.runOnUiThread(() -> {
+                        if (!activity.isFinishing() && progress.isShowing()) {
+                            progress.setMessage(I18n.resourceString(activity, R.string.text_preparing_download_folder));
+                        }
+                    });
+                    for (File f : existing) {
+                        deleteRecursive(f);
+                    }
+                }
+
+                // 1. Resolve latest release zip URL from https://api.github.com/repos/Gathin23/cleanyourtv/releases/latest
+                String zipUrl = null;
+                try {
+                    java.net.HttpURLConnection apiConn = (java.net.HttpURLConnection)
+                            new java.net.URL("https://api.github.com/repos/Gathin23/cleanyourtv/releases/latest").openConnection();
+                    apiConn.setConnectTimeout(8000);
+                    apiConn.setReadTimeout(8000);
+                    apiConn.setRequestProperty("User-Agent", "tvOS-Launcher");
+                    apiConn.setRequestProperty("Accept", "application/vnd.github+json");
+                    if (apiConn.getResponseCode() == 200) {
+                        StringBuilder sb = new StringBuilder();
+                        try (BufferedReader br = new BufferedReader(new InputStreamReader(apiConn.getInputStream(), StandardCharsets.UTF_8))) {
+                            String line;
+                            while ((line = br.readLine()) != null) sb.append(line);
+                        }
+                        org.json.JSONObject json = new org.json.JSONObject(sb.toString());
+                        String tag = json.optString("tag_name", "").trim();
+                        if (!tag.isEmpty()) {
+                            zipUrl = "https://codeload.github.com/Gathin23/cleanyourtv/zip/refs/tags/" + tag;
+                        } else {
+                            zipUrl = json.optString("zipball_url", null);
+                        }
+                    }
+                    apiConn.disconnect();
+                } catch (Throwable ignored) {
+                }
+                if (zipUrl == null || zipUrl.isEmpty()) {
+                    zipUrl = "https://codeload.github.com/Gathin23/cleanyourtv/zip/refs/heads/main";
+                }
+
+                // 2. Download source code zip to Download folder with live progress
+                java.net.HttpURLConnection dlConn = (java.net.HttpURLConnection) new java.net.URL(zipUrl).openConnection();
+                dlConn.setInstanceFollowRedirects(true);
+                dlConn.setConnectTimeout(12000);
+                dlConn.setReadTimeout(25000);
+                dlConn.setRequestProperty("User-Agent", "tvOS-Launcher");
+                final int contentLen = dlConn.getContentLength();
+                long totalRead = 0L;
+                long lastUiUpdate = 0L;
+                try (InputStream in = dlConn.getInputStream();
+                     FileOutputStream fos = new FileOutputStream(tempZip)) {
+                    byte[] buf = new byte[16384];
+                    int r;
+                    while ((r = in.read(buf)) != -1) {
+                        fos.write(buf, 0, r);
+                        totalRead += r;
+                        long now = System.currentTimeMillis();
+                        if (now - lastUiUpdate > 120L) {
+                            lastUiUpdate = now;
+                            final long kb = totalRead / 1024L;
+                            final int pct = contentLen > 0 ? (int) Math.min(100L, (totalRead * 100L) / contentLen) : -1;
+                            activity.runOnUiThread(() -> {
+                                if (!activity.isFinishing() && progress.isShowing()) {
+                                    String progStr = pct >= 0 ? (pct + "% · " + kb + " KB") : (kb + " KB");
+                                    progress.setMessage(I18n.resourceString(activity, R.string.message_downloading_to_download_folder_1_s, progStr));
+                                }
+                            });
+                        }
+                    }
+                } finally {
+                    dlConn.disconnect();
+                }
+
+                // 3. Unzip cleanyourtv-x.x.x/examples/... with live progress
+                String canonicalBase = baseDir.getCanonicalPath();
+                int extractedFiles = 0;
+                long lastUnzipUi = 0L;
+                try (java.util.zip.ZipInputStream zis = new java.util.zip.ZipInputStream(
+                        new java.io.BufferedInputStream(new java.io.FileInputStream(tempZip)))) {
+                    java.util.zip.ZipEntry ze;
+                    byte[] buf = new byte[16384];
+                    while ((ze = zis.getNextEntry()) != null) {
+                        String name = ze.getName();
+                        if (!ze.isDirectory() && name.contains("/examples/")) {
+                            File outFile = new File(baseDir, name);
+                            if (outFile.getCanonicalPath().startsWith(canonicalBase)) {
+                                File parent = outFile.getParentFile();
+                                if (parent != null && !parent.exists()) parent.mkdirs();
+                                try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                                    int r;
+                                    while ((r = zis.read(buf)) != -1) {
+                                        fos.write(buf, 0, r);
+                                    }
+                                }
+                                extractedFiles++;
+                                long now = System.currentTimeMillis();
+                                if (now - lastUnzipUi > 120L) {
+                                    lastUnzipUi = now;
+                                    final int extCount = extractedFiles;
+                                    activity.runOnUiThread(() -> {
+                                        if (!activity.isFinishing() && progress.isShowing()) {
+                                            progress.setMessage(I18n.resourceString(activity, R.string.message_unzipping_tv_models_in_download_folder_1_s_files, extCount));
+                                        }
+                                    });
+                                }
+                            }
+                        }
+                        zis.closeEntry();
+                    }
+                }
+
+                // 4. Delete the temporary zip file so no zip leftover remains
+                if (tempZip.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    tempZip.delete();
+                }
+
+                // 5. Load models from cleanyourtv-x.x.x/examples
+                activity.runOnUiThread(() -> {
+                    if (!activity.isFinishing() && progress.isShowing()) {
+                        progress.setMessage(I18n.resourceString(activity, R.string.text_loading_tv_models));
+                    }
+                });
+                invalidateModelCache();
+                List<ModelEntry> loaded = loadIndex(activity);
+                modelCount = loaded.size();
+                ok = modelCount > 0;
+            } catch (Throwable t) {
+                errMsg = t.getMessage() != null ? t.getMessage() : t.toString();
+            } finally {
+                if (tempZip.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    tempZip.delete();
+                }
+            }
+
+            final boolean finalOk = ok;
+            final int finalCount = modelCount;
+            final String finalErr = errMsg;
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing()) return;
+                try {
+                    progress.dismiss();
+                } catch (Throwable ignored) {
+                }
+                if (finalOk) {
+                    if (onDone != null) onDone.run();
+                } else {
+                    dialog(activity, I18n.resourceString(activity, R.string.text_download_failed))
+                            .setMessage(I18n.resourceString(activity, R.string.message_could_not_download_cleanyourtv_from_github_1_s, finalErr))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_retry),
+                                    (d, w) -> downloadAndExtractLatestRelease(activity, onDone))
+                            .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
+                            .show();
+                }
+            });
+        }, "cyt-download").start();
+    }
+
+    public static void promptDownloadRequired(final Activity activity, final boolean deletedWarning, final Runnable onDownloaded) {
+        int count = loadIndex(activity).size();
+        boolean onlyOneKept = !deletedWarning && count == 1;
+        String title = deletedWarning
+                ? I18n.resourceString(activity, R.string.text_cleanyourtv_files_missing)
+                : (onlyOneKept
+                        ? I18n.resourceString(activity, R.string.text_download_all_tv_models_again)
+                        : I18n.resourceString(activity, R.string.text_download_cleanyourtv_required));
+        String msg = deletedWarning
+                ? I18n.resourceString(activity, R.string.text_your_selected_tv_model_s_files_in_the_do)
+                : (onlyOneKept
+                        ? I18n.resourceString(activity, R.string.text_only_your_currently_selected_tv_model_is)
+                        : I18n.resourceString(activity, R.string.text_please_download_cleanyourtv_first_it_wil));
+        dialog(activity, title)
+                .setMessage(msg)
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_download_cleanyourtv_now),
+                        (d, w) -> downloadAndExtractLatestRelease(activity, onDownloaded))
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
+                .show();
     }
 
     // ================================================================ Status & Saved Disabled Data
@@ -357,7 +837,7 @@ public final class CleanYourTv {
     public static String getDebloatStatusSummary(Context c) {
         String slug = getSelectedModelSlug(c);
         if (slug.isEmpty()) {
-            return tr(c, "Not done (Select TV model first)", "Yapılmadı (Önce TV modelini seçin)");
+            return I18n.resourceString(c, R.string.text_not_done_select_tv_model_first);
         }
         ModelEntry entry = findModelBySlug(c, slug);
         PackageManager pm = c.getPackageManager();
@@ -378,21 +858,20 @@ public final class CleanYourTv {
         List<String> saved = getSavedDisabledPackages(c);
         if (isDebloatDone(c)) {
             int count = Math.max(disabledCount, saved.size());
-            return tr(c, "Done (" + count + " apps disabled)", "Tamamlandı (" + count + " uygulama devre dışı)");
+            return I18n.resourceString(c, R.string.cyt_summary_done, count);
         }
         if (disabledCount > 0) {
-            return tr(c, "Not done (" + disabledCount + "/" + installedCount + " disabled)",
-                    "Yapılmadı (" + disabledCount + "/" + installedCount + " devre dışı)");
+            return I18n.resourceString(c, R.string.cyt_summary_not_done, disabledCount, installedCount);
         }
-        return tr(c, "Not done", "Yapılmadı");
+        return I18n.resourceString(c, R.string.text_not_done);
     }
 
     public static String getSavedDisabledSummary(Context c) {
         List<String> saved = getSavedDisabledPackages(c);
         if (saved.isEmpty()) {
-            return tr(c, "None saved", "Kayıt yok");
+            return I18n.resourceString(c, R.string.text_none_saved);
         }
-        return saved.size() + " " + tr(c, "apps", "uygulama");
+        return saved.size() + " " + I18n.resourceString(c, R.string.text_apps_ebb18e);
     }
 
     // ================================================================ Safety Guards
@@ -649,11 +1128,11 @@ public final class CleanYourTv {
             // 1. Direct slug or title exact model match
             if (!modelSlugGuess.isEmpty() && slugLow.equals(modelSlugGuess)) {
                 score += 120;
-                reasons.add(tr(c, "Exact model match", "Tam model eşleşmesi"));
+                reasons.add(I18n.resourceString(c, R.string.text_exact_model_match));
             } else if (!modelOnlySlugGuess.isEmpty() && modelOnlySlugGuess.length() >= 4
                     && (slugLow.equals(modelOnlySlugGuess) || slugLow.endsWith("-" + modelOnlySlugGuess))) {
                 score += 105;
-                reasons.add(tr(c, "Exact model code match", "Tam model kodu eşleşmesi"));
+                reasons.add(I18n.resourceString(c, R.string.text_exact_model_code_match));
             }
 
             // 2. Check ro.product.model="...", product, device inside headerMeta
@@ -662,14 +1141,14 @@ public final class CleanYourTv {
                         || metaLow.contains("model=\"" + modelLower + "\"")
                         || titleLow.contains("(" + modelLower + ")")) {
                     score += 90;
-                    reasons.add(tr(c, "Model: " + model, "Model: " + model));
+                    reasons.add(I18n.resourceString(c, R.string.message_model_1_s, model));
                 }
             }
 
             if (!productLower.isEmpty() && productLower.length() >= 3
                     && (metaLow.contains("product " + productLower) || metaLow.contains(productLower))) {
                 score += 80;
-                reasons.add(tr(c, "Product: " + product, "Ürün kodu: " + product));
+                reasons.add(I18n.resourceString(c, R.string.message_product_1_s, product));
             }
 
             if (!deviceLower.isEmpty() && deviceLower.length() >= 3
@@ -677,7 +1156,7 @@ public final class CleanYourTv {
                         || metaLow.contains("device: " + deviceLower)
                         || slugLow.contains("-" + deviceLower))) {
                 score += 65;
-                reasons.add(tr(c, "Board/Device: " + device, "Anakart/Cihaz: " + device));
+                reasons.add(I18n.resourceString(c, R.string.message_board_device_1_s, device));
             }
 
             // 3. Brand / Manufacturer match
@@ -694,8 +1173,7 @@ public final class CleanYourTv {
             }
             if (brandMatched) {
                 score += 35;
-                reasons.add(tr(c, "Brand/OEM: " + (brand.isEmpty() ? manufacturer : brand),
-                        "Marka/Üretici: " + (brand.isEmpty() ? manufacturer : brand)));
+                reasons.add(I18n.resourceString(c, R.string.cyt_brand_oem, brand.isEmpty() ? manufacturer : brand));
             }
 
             // 4. Token overlap with model name
@@ -708,7 +1186,7 @@ public final class CleanYourTv {
             if (matchedTokens > 0) {
                 score += matchedTokens * 25;
                 if (reasons.isEmpty()) {
-                    reasons.add(tr(c, "Similar model name", "Benzer model adı"));
+                    reasons.add(I18n.resourceString(c, R.string.text_similar_model_name));
                 }
             }
 
@@ -842,18 +1320,15 @@ public final class CleanYourTv {
 
             String oemDetail;
             if (oemMatched > 0) {
-                oemDetail = tr(c,
-                        oemMatched + "/" + modelOemCount + " OEM pkgs: " + TextUtils.join(", ", sampleOem),
-                        oemMatched + "/" + modelOemCount + " üretici paketi: " + TextUtils.join(", ", sampleOem));
+                oemDetail = I18n.resourceString(c, R.string.cyt_oem_package_match,
+                        oemMatched, modelOemCount, TextUtils.join(", ", sampleOem));
             } else if (familyMatched) {
-                oemDetail = tr(c, "OEM family: " + matchedFamilyName, "Üretici ailesi: " + matchedFamilyName);
+                oemDetail = I18n.resourceString(c, R.string.message_oem_family_1_s, matchedFamilyName);
             } else {
-                oemDetail = tr(c, "Generic Android TV / Google TV profile", "Genel Android TV / Google TV profili");
+                oemDetail = I18n.resourceString(c, R.string.text_generic_android_tv_google_tv_profile);
             }
 
-            String reason = tr(c,
-                    totalMatched + "/" + entry.packages.size() + " apps (" + oemDetail + ")",
-                    totalMatched + "/" + entry.packages.size() + " uygulama (" + oemDetail + ")");
+            String reason = packageMatchReason(c, totalMatched, entry.packages.size(), oemDetail);
             matches.add(new ModelMatch(entry, score, reason));
         }
         Collections.sort(matches, (a, b) -> Integer.compare(b.score, a.score));
@@ -964,16 +1439,10 @@ public final class CleanYourTv {
             if (autoContinueToDebloat) {
                 startDebloatFlow(activity, onChanged);
             } else {
-                dialog(activity, tr(activity, "TV Model Matched", "TV Modeli Eşleşti"))
-                        .setMessage(tr(activity,
-                                "Exact TV model found and selected automatically:\n\n• "
-                                        + hw.exactSingleMatch.entry.title + " (" + hw.exactSingleMatch.entry.slug + ")\n"
-                                        + hw.exactSingleMatch.reason,
-                                "Tam TV modeli bulundu ve otomatik olarak seçildi:\n\n• "
-                                        + hw.exactSingleMatch.entry.title + " (" + hw.exactSingleMatch.entry.slug + ")\n"
-                                        + hw.exactSingleMatch.reason))
-                        .setPositiveButton(tr(activity, "OK", "Tamam"), null)
-                        .setNeutralButton(tr(activity, "Change Model…", "Modeli Değiştir…"),
+                dialog(activity, I18n.resourceString(activity, R.string.text_tv_model_matched))
+                        .setMessage(I18n.resourceString(activity, R.string.message_exact_tv_model_found_and_selected_automatically, hw.exactSingleMatch.entry.title, hw.exactSingleMatch.entry.slug, hw.exactSingleMatch.reason))
+                        .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
+                        .setNeutralButton(I18n.resourceString(activity, R.string.text_change_model),
                                 (d, w) -> showCandidateMatchesDialog(activity, hw, onChanged, false))
                         .show();
             }
@@ -1024,7 +1493,7 @@ public final class CleanYourTv {
                     box.setGravity(Gravity.CENTER_VERTICAL);
                     int padH = dp(activity, 16);
                     int padV = dp(activity, 11);
-                    box.setPadding(padH, padV, padH, padV);
+                    box.setPaddingRelative(padH, padV, padH, padV);
 
                     GradientDrawable cardBg = new GradientDrawable();
                     cardBg.setCornerRadius(dp(activity, 10));
@@ -1085,7 +1554,7 @@ public final class CleanYourTv {
         for (int id : btnIds) {
             Button b = dlg.getButton(id);
             if (b == null) continue;
-            b.setPadding(padH, padV, padH, padV);
+            b.setPaddingRelative(padH, padV, padH, padV);
             ViewGroup.LayoutParams lp = b.getLayoutParams();
             if (lp instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
@@ -1097,7 +1566,7 @@ public final class CleanYourTv {
             }
         }
         if (parentBar != null) {
-            parentBar.setPadding(dp(activity, 12), dp(activity, 8), dp(activity, 12), dp(activity, 8));
+            parentBar.setPaddingRelative(dp(activity, 12), dp(activity, 8), dp(activity, 12), dp(activity, 8));
             parentBar.setClipToPadding(false);
             parentBar.setClipChildren(false);
         }
@@ -1111,7 +1580,7 @@ public final class CleanYourTv {
             lv.setDividerHeight(dp(activity, 9));
             int padH = dp(activity, 14);
             int padV = dp(activity, 8);
-            lv.setPadding(padH, padV, padH, padV);
+            lv.setPaddingRelative(padH, padV, padH, padV);
             lv.setClipToPadding(false);
         }
         styleDialogButtons(activity, dlg);
@@ -1130,20 +1599,16 @@ public final class CleanYourTv {
         }
         final int idxScanApps = rows.size();
         rows.add(new SpacedRowItem(
-                tr(activity, "🔍 Scan Installed System Apps via ADB", "🔍 ADB ile Yüklü Sistem Uygulamalarını Tara"),
-                tr(activity, "Pull full app list from ADB and match models by system/OEM package names",
-                        "ADB'den tam uygulama listesini çek ve sistem/üretici paket adlarına göre eşleştir"),
+                I18n.resourceString(activity, R.string.text_scan_installed_system_apps_via_adb),
+                I18n.resourceString(activity, R.string.text_pull_full_app_list_from_adb_and_match_mo_17de20),
                 false));
         final int idxBrowseAll = rows.size();
         rows.add(new SpacedRowItem(
-                tr(activity, "📋 Browse All 341 TV Models", "📋 Tüm 341 TV Modeline Göz At"),
-                tr(activity, "View or filter the complete list of supported TV models",
-                        "Desteklenen tüm TV modellerinin tam listesini görüntüle veya filtrele"),
+                I18n.resourceString(activity, R.string.text_browse_all_341_tv_models),
+                I18n.resourceString(activity, R.string.text_view_or_filter_the_complete_list_of_supp),
                 false));
 
-        String title = tr(activity,
-                "Choose Closest TV Model — " + hw.deviceDescription,
-                "En Yakın TV Modelini Seçin — " + hw.deviceDescription);
+        String title = I18n.resourceString(activity, R.string.message_choose_closest_tv_model_1_s, hw.deviceDescription);
 
         ArrayAdapter<SpacedRowItem> adapter = createSpacedAdapter(activity, rows);
         AlertDialog dlg = dialog(activity, title)
@@ -1161,13 +1626,13 @@ public final class CleanYourTv {
                         }
                     }
                 })
-                .setPositiveButton(tr(activity, "🔍 Search…", "🔍 Model Ara…"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_search_def46e), (d, w) -> {
                     promptFilterQuery(activity, "", onChanged, autoContinueToDebloat);
                 })
-                .setNeutralButton(tr(activity, "Scan Apps (ADB)", "Uygulamaları Tara"), (d, w) -> {
+                .setNeutralButton(I18n.resourceString(activity, R.string.text_scan_apps_adb), (d, w) -> {
                     runAdbPackageSimilarityScan(activity, hw.deviceDescription, onChanged, autoContinueToDebloat);
                 })
-                .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .create();
         dlg.show();
         applyDialogListSpacing(activity, dlg);
@@ -1175,10 +1640,8 @@ public final class CleanYourTv {
 
     private static void runAdbPackageSimilarityScan(Activity activity, String deviceDesc,
                                                     Runnable onChanged, boolean autoContinueToDebloat) {
-        AlertDialog progress = dialog(activity, tr(activity, "Scanning TV System Apps…", "TV Sistem Uygulamaları Taranıyor…"))
-                .setMessage(tr(activity,
-                        "Pulling full package list from ADB and comparing system/OEM package names across 341 TV models…",
-                        "ADB üzerinden tam uygulama listesi çekiliyor ve 341 TV modelinin sistem/üretici paket adlarıyla karşılaştırılıyor…"))
+        AlertDialog progress = dialog(activity, I18n.resourceString(activity, R.string.text_scanning_tv_system_apps))
+                .setMessage(I18n.resourceString(activity, R.string.text_pulling_full_package_list_from_adb_and_c))
                 .setCancelable(false)
                 .create();
         progress.show();
@@ -1209,14 +1672,11 @@ public final class CleanYourTv {
         }
         final int idxBrowseAll = rows.size();
         rows.add(new SpacedRowItem(
-                tr(activity, "📋 Browse All 341 TV Models", "📋 Tüm 341 TV Modeline Göz At"),
-                tr(activity, "View or filter the complete list of supported TV models",
-                        "Desteklenen tüm TV modellerinin tam listesini görüntüle veya filtrele"),
+                I18n.resourceString(activity, R.string.text_browse_all_341_tv_models),
+                I18n.resourceString(activity, R.string.text_view_or_filter_the_complete_list_of_supp),
                 false));
 
-        String title = tr(activity,
-                "Models with Similar System Apps (" + totalInstalled + " apps scanned)",
-                "Benzer Sistem Uygulamalarına Sahip Modeller (" + totalInstalled + " uygulama tarandı)");
+        String title = I18n.resourceString(activity, R.string.cyt_similar_apps_scanned, totalInstalled);
 
         ArrayAdapter<SpacedRowItem> adapter = createSpacedAdapter(activity, rows);
         AlertDialog dlg = dialog(activity, title)
@@ -1232,13 +1692,13 @@ public final class CleanYourTv {
                         }
                     }
                 })
-                .setPositiveButton(tr(activity, "🔍 Search…", "🔍 Model Ara…"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_search_def46e), (d, w) -> {
                     promptFilterQuery(activity, "", onChanged, autoContinueToDebloat);
                 })
-                .setNeutralButton(tr(activity, "All 341 Models", "Tüm 341 Model"), (d, w) -> {
+                .setNeutralButton(I18n.resourceString(activity, R.string.text_all_341_models), (d, w) -> {
                     showBrowseAllModelsDialog(activity, "", onChanged, autoContinueToDebloat);
                 })
-                .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .create();
         dlg.show();
         applyDialogListSpacing(activity, dlg);
@@ -1264,14 +1724,13 @@ public final class CleanYourTv {
         for (int i = 0; i < filtered.size(); i++) {
             ModelEntry m = filtered.get(i);
             boolean isCurrent = m.slug.equalsIgnoreCase(currentSlug);
-            String sub = "[" + m.slug + "]  •  " + m.packages.size() + " " + tr(activity, "packages", "paket");
+            String sub = "[" + m.slug + "]  •  " + m.packages.size() + " " + I18n.resourceString(activity, R.string.text_packages);
             rows.add(new SpacedRowItem(m.title, sub, isCurrent));
         }
 
         String title = q.isEmpty()
-                ? tr(activity, "All TV Models (" + filtered.size() + ")", "Tüm TV Modelleri (" + filtered.size() + ")")
-                : tr(activity, "Search: \"" + initialQuery + "\" (" + filtered.size() + ")",
-                     "Arama: \"" + initialQuery + "\" (" + filtered.size() + ")");
+                ? I18n.resourceString(activity, R.string.cyt_all_tv_models, filtered.size())
+                : I18n.resourceString(activity, R.string.cyt_model_search, initialQuery, filtered.size());
 
         ArrayAdapter<SpacedRowItem> adapter = createSpacedAdapter(activity, rows);
         AlertDialog dlg = dialog(activity, title)
@@ -1285,13 +1744,13 @@ public final class CleanYourTv {
                         }
                     }
                 })
-                .setPositiveButton(tr(activity, "🔍 Search…", "🔍 Model Ara…"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_search_def46e), (d, w) -> {
                     promptFilterQuery(activity, initialQuery, onChanged, autoContinueToDebloat);
                 })
-                .setNeutralButton(tr(activity, "Scan Apps (ADB)", "Uygulamaları Tara"), (d, w) -> {
+                .setNeutralButton(I18n.resourceString(activity, R.string.text_scan_apps_adb), (d, w) -> {
                     runAdbPackageSimilarityScan(activity, Build.MODEL, onChanged, autoContinueToDebloat);
                 })
-                .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .create();
         dlg.show();
         applyDialogListSpacing(activity, dlg);
@@ -1301,24 +1760,23 @@ public final class CleanYourTv {
                                           Runnable onChanged, boolean autoContinueToDebloat) {
         EditText input = new EditText(activity);
         input.setSingleLine(true);
-        input.setHint(tr(activity, "e.g. tcl, sony, hisense, xiaomi, philips, skyworth…",
-                "örn. tcl, sony, hisense, xiaomi, philips, skyworth…"));
+        input.setHint(I18n.resourceString(activity, R.string.text_e_g_tcl_sony_hisense_xiaomi_philips_skyw));
         if (currentQuery != null && !currentQuery.isEmpty()) {
             input.setText(currentQuery);
             input.setSelection(currentQuery.length());
         }
         int pad = Math.round(16 * activity.getResources().getDisplayMetrics().density);
         FrameLayout box = new FrameLayout(activity);
-        box.setPadding(pad, pad / 2, pad, 0);
+        box.setPaddingRelative(pad, pad / 2, pad, 0);
         box.addView(input);
 
-        AlertDialog dlg = dialog(activity, tr(activity, "Search TV Model or Brand", "TV Modeli veya Markası Ara"))
+        AlertDialog dlg = dialog(activity, I18n.resourceString(activity, R.string.text_search_tv_model_or_brand))
                 .setView(box)
-                .setPositiveButton(tr(activity, "Search", "Ara"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_search_946f53), (d, w) -> {
                     String nextQ = input.getText().toString().trim();
                     showBrowseAllModelsDialog(activity, nextQ, onChanged, autoContinueToDebloat);
                 })
-                .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .create();
         dlg.show();
         Ui.setupDialogEditText(input, dlg);
@@ -1333,78 +1791,99 @@ public final class CleanYourTv {
      * checklist of packages present on this TV, including both default bloat/telemetry packages
      * and optional user-choice packages (Assistant, YouTube Music, Play Games, TalkBack, Chromecast, Stock Launcher, etc.).
      */
+    private static File resolveDebloatFileForModel(Context c, String slug) {
+        File baseDir = getCleanYourTvDir(c);
+        File rootDeb = new File(baseDir, "debloat.txt");
+        if (rootDeb.isFile()) return rootDeb;
+        if (slug != null && !slug.isEmpty()) {
+            File subDeb = new File(new File(baseDir, slug), "debloat.txt");
+            if (subDeb.isFile()) return subDeb;
+            File ex = findExamplesDir(baseDir);
+            if (ex != null) {
+                File exDeb = new File(new File(ex, slug), "debloat.txt");
+                if (exDeb.isFile()) return exDeb;
+            }
+        }
+        return null;
+    }
+
     public static List<DebloatItem> buildChecklistForModel(Context c, String slug,
                                                            Set<String> installedPkgs,
                                                            boolean skipSetupwraithAndLauncher) {
         Map<String, String> activePkgComments = new LinkedHashMap<>();
         Map<String, String> optionalPkgComments = new LinkedHashMap<>();
 
-        String assetPath = "cleanyourtv/examples/" + slug + "/debloat.txt";
+        File debloatFile = resolveDebloatFileForModel(c, slug);
         String currentSection = "";
-        try (InputStream is = c.getAssets().open(assetPath);
-             BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
-            String raw;
-            while ((raw = br.readLine()) != null) {
-                String line = raw.trim();
-                if (line.isEmpty()) continue;
+        if (debloatFile != null && debloatFile.isFile()) {
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(
+                    new java.io.FileInputStream(debloatFile), StandardCharsets.UTF_8))) {
+                String raw;
+                while ((raw = br.readLine()) != null) {
+                    String line = raw.trim();
+                    if (line.isEmpty()) continue;
 
-                if (line.startsWith("#")) {
-                    String afterHash = line.substring(1).trim();
-                    // Check if this is a commented-out package line like:
-                    // # com.google.android.katniss  # Google Assistant (kept by user choice)
-                    String candidatePkg = afterHash;
+                    if (line.startsWith("#")) {
+                        String afterHash = line.substring(1).trim();
+                        String candidatePkg = afterHash;
+                        String inlineComment = "";
+                        int hashIdx = afterHash.indexOf('#');
+                        if (hashIdx >= 0) {
+                            candidatePkg = afterHash.substring(0, hashIdx).trim();
+                            inlineComment = afterHash.substring(hashIdx + 1).trim();
+                        }
+                        if (looksLikePackageName(candidatePkg)) {
+                            String desc = !inlineComment.isEmpty() ? inlineComment : currentSection;
+                            optionalPkgComments.put(candidatePkg, desc);
+                        } else if (!afterHash.startsWith("Disabled ")
+                                && !afterHash.startsWith("Already ")
+                                && !afterHash.startsWith("System ")
+                                && !afterHash.startsWith("Android ")
+                                && !afterHash.startsWith("Restore:")
+                                && !afterHash.startsWith("while ")
+                                && !afterHash.contains("pm enable")) {
+                            currentSection = afterHash;
+                        }
+                        continue;
+                    }
+
+                    String pkg = line;
                     String inlineComment = "";
-                    int hashIdx = afterHash.indexOf('#');
+                    int hashIdx = line.indexOf('#');
                     if (hashIdx >= 0) {
-                        candidatePkg = afterHash.substring(0, hashIdx).trim();
-                        inlineComment = afterHash.substring(hashIdx + 1).trim();
+                        pkg = line.substring(0, hashIdx).trim();
+                        inlineComment = line.substring(hashIdx + 1).trim();
                     }
-                    if (looksLikePackageName(candidatePkg)) {
+                    if (looksLikePackageName(pkg)) {
                         String desc = !inlineComment.isEmpty() ? inlineComment : currentSection;
-                        optionalPkgComments.put(candidatePkg, desc);
-                    } else if (!afterHash.startsWith("Disabled ")
-                            && !afterHash.startsWith("Already ")
-                            && !afterHash.startsWith("System ")
-                            && !afterHash.startsWith("Android ")
-                            && !afterHash.startsWith("Restore:")
-                            && !afterHash.startsWith("while ")
-                            && !afterHash.contains("pm enable")) {
-                        currentSection = afterHash;
+                        activePkgComments.put(pkg, desc);
                     }
-                    continue;
                 }
-
-                String pkg = line;
-                String inlineComment = "";
-                int hashIdx = line.indexOf('#');
-                if (hashIdx >= 0) {
-                    pkg = line.substring(0, hashIdx).trim();
-                    inlineComment = line.substring(hashIdx + 1).trim();
-                }
-                if (looksLikePackageName(pkg)) {
-                    String desc = !inlineComment.isEmpty() ? inlineComment : currentSection;
-                    activePkgComments.put(pkg, desc);
+            } catch (Throwable ignored) {
+            }
+        } else {
+            ModelEntry model = findModelBySlug(c, slug);
+            if (model != null && model.packages != null) {
+                for (String pkg : model.packages) {
+                    activePkgComments.put(pkg, "");
                 }
             }
-        } catch (Throwable ignored) {
         }
 
         // Also add standard CleanYourTV prompt preference-dependent optional packages if installed on this TV
         Map<String, String> promptChoiceDefaults = new LinkedHashMap<>();
         promptChoiceDefaults.put("com.google.android.katniss",
-                tr(c, "Google Assistant / Voice Search (optional)", "Google Asistan / Sesli Arama (isteğe bağlı)"));
+                I18n.resourceString(c, R.string.text_google_assistant_voice_search_optional));
         promptChoiceDefaults.put("com.google.android.youtube.tvmusic",
-                tr(c, "YouTube Music (optional)", "YouTube Music (isteğe bağlı)"));
+                I18n.resourceString(c, R.string.text_youtube_music_optional));
         promptChoiceDefaults.put("com.google.android.play.games",
-                tr(c, "Google Play Games (optional)", "Google Play Oyunlar (isteğe bağlı)"));
+                I18n.resourceString(c, R.string.text_google_play_games_optional));
         promptChoiceDefaults.put("com.google.android.marvin.talkback",
-                tr(c, "Android Accessibility Suite / TalkBack (optional)", "Erişilebilirlik Paketi / TalkBack (isteğe bağlı)"));
+                I18n.resourceString(c, R.string.text_android_accessibility_suite_talkback_opt));
         promptChoiceDefaults.put("com.google.android.apps.mediashell",
-                tr(c, "Chromecast built-in / Google Cast receiver (optional — keep if you Cast from phone)",
-                        "Chromecast built-in / Google Cast alıcısı (telefondan ekran yansıtıyorsanız koruyun)"));
+                I18n.resourceString(c, R.string.text_chromecast_built_in_google_cast_receiver));
         promptChoiceDefaults.put("com.google.android.tv.remote.service",
-                tr(c, "Android TV Remote Service (optional — keep if you use Google TV phone remote)",
-                        "Android TV Uzaktan Kumanda Servisi (telefon kumandası kullanıyorsanız koruyun)"));
+                I18n.resourceString(c, R.string.text_android_tv_remote_service_optional_keep));
 
         for (Map.Entry<String, String> e : promptChoiceDefaults.entrySet()) {
             if (!activePkgComments.containsKey(e.getKey()) && !optionalPkgComments.containsKey(e.getKey())) {
@@ -1512,31 +1991,44 @@ public final class CleanYourTv {
         return resolveAppLabel(c.getPackageManager(), pkg);
     }
 
-    private static final String[][] KNOWN_SYSTEM_LAUNCHERS = {
-        {"com.google.android.apps.tv.launcherx", "Google TV Home (LauncherX)", "Stock Google TV Home screen & banner ads"},
-        {"com.google.android.tungsten.setupwraith", "Google TV Home Watchdog (setupwraith)", "Google TV launcher watchdog (disable together with LauncherX)"},
-        {"com.google.android.tvlauncher", "Android TV Home (tvlauncher)", "Stock Android TV Home screen"},
-        {"com.google.android.leanbacklauncher", "Android TV Home (Leanback)", "Stock Android TV Leanback launcher"},
-        {"org.droidtv.ui.home", "Philips TV Home UI (org.droidtv.ui.home)", "Philips OEM Home launcher"},
-        {"org.droidtv.home", "Philips Home (org.droidtv.home)", "Philips OEM Home screen"},
-        {"com.tpvision.home", "Philips / TPVision Home (com.tpvision.home)", "Philips OEM Home screen"},
-        {"com.tcl.cyberui", "TCL CyberUI Home (com.tcl.cyberui)", "TCL OEM Home screen"},
-        {"com.tcl.tv.launcher", "TCL TV Launcher (com.tcl.tv.launcher)", "TCL OEM TV Home launcher"},
-        {"com.tcl.launcher", "TCL Home Launcher (com.tcl.launcher)", "TCL OEM Home launcher"},
-        {"com.falcon.launcher", "TCL / Falcon Launcher", "TCL / iFFALCON OEM Home launcher"},
-        {"com.ffalcon.launcher", "FFALCON Home Launcher", "FFALCON OEM Home launcher"},
-        {"com.hisense.tv.launcher", "Hisense TV Launcher", "Hisense OEM TV Home screen"},
-        {"com.mi.tv.launcher", "Xiaomi PatchWall / Mi TV Launcher", "Xiaomi OEM TV Home screen"},
-        {"com.mitv.tvhome", "Mi TV Home", "Xiaomi OEM TV Home screen"},
-        {"com.sony.dtv.homemenu", "Sony Bravia Home Menu", "Sony OEM TV Home menu"},
-        {"com.skyworth.tvos.launcher", "Skyworth TV Launcher", "Skyworth OEM TV Home screen"},
-        {"com.coocaa.tv.launcher", "Coocaa TV Launcher", "Coocaa OEM TV Home screen"},
-        {"com.haier.tv.launcher", "Haier TV Launcher", "Haier OEM TV Home screen"},
-        {"com.homwee.launcher", "Haier / Homwee TV Launcher", "Haier OEM TV Home screen"},
-        {"com.zeasn.whaleos.launcher", "WhaleOS / Zeasn TV Launcher", "Zeasn OEM TV Home screen"},
-        {"com.sdmc.launcher", "SDMC TV Launcher", "SDMC OEM TV Home screen"},
-        {"com.amazon.tv.launcher", "Fire TV Home Launcher", "Amazon OEM TV Home screen"},
-        {"com.amazon.firehomestarter", "Fire TV Home Starter", "Amazon Fire OS Home button interceptor"}
+    private static final class SystemLauncher {
+        final String packageName;
+        final String fallbackTitle;
+        final int descriptionResource;
+
+        SystemLauncher(String packageName, String fallbackTitle, int descriptionResource) {
+            this.packageName = packageName;
+            this.fallbackTitle = fallbackTitle;
+            this.descriptionResource = descriptionResource;
+        }
+    }
+
+    private static final SystemLauncher[] KNOWN_SYSTEM_LAUNCHERS = {
+        new SystemLauncher("com.google.android.apps.tv.launcherx", "Google TV Home (LauncherX)", R.string.launcher_desc_stock_google_tv_home_screen_banner_ads),
+        new SystemLauncher("com.google.android.tungsten.setupwraith", "Google TV Home Watchdog (setupwraith)", R.string.launcher_desc_google_tv_launcher_watchdog_disable_together_with_launcherx),
+        new SystemLauncher("com.google.android.tvlauncher", "Android TV Home (tvlauncher)", R.string.launcher_desc_stock_android_tv_home_screen),
+        new SystemLauncher("com.google.android.leanbacklauncher", "Android TV Home (Leanback)", R.string.launcher_desc_stock_android_tv_leanback_launcher),
+        new SystemLauncher("org.droidtv.ui.home", "Philips TV Home UI (org.droidtv.ui.home)", R.string.launcher_desc_philips_oem_home_launcher),
+        new SystemLauncher("org.droidtv.home", "Philips Home (org.droidtv.home)", R.string.launcher_desc_philips_oem_home_screen),
+        new SystemLauncher("com.tpvision.home", "Philips / TPVision Home (com.tpvision.home)", R.string.launcher_desc_philips_oem_home_screen),
+        new SystemLauncher("com.tcl.cyberui", "TCL CyberUI Home (com.tcl.cyberui)", R.string.launcher_desc_tcl_oem_home_screen),
+        new SystemLauncher("com.tcl.tv.launcher", "TCL TV Launcher (com.tcl.tv.launcher)", R.string.launcher_desc_tcl_oem_tv_home_launcher),
+        new SystemLauncher("com.tcl.launcher", "TCL Home Launcher (com.tcl.launcher)", R.string.launcher_desc_tcl_oem_home_launcher),
+        new SystemLauncher("com.falcon.launcher", "TCL / Falcon Launcher", R.string.launcher_desc_tcl_iffalcon_oem_home_launcher),
+        new SystemLauncher("com.ffalcon.launcher", "FFALCON Home Launcher", R.string.launcher_desc_ffalcon_oem_home_launcher),
+        new SystemLauncher("com.hisense.tv.launcher", "Hisense TV Launcher", R.string.launcher_desc_hisense_oem_tv_home_screen),
+        new SystemLauncher("com.mi.tv.launcher", "Xiaomi PatchWall / Mi TV Launcher", R.string.launcher_desc_xiaomi_oem_tv_home_screen),
+        new SystemLauncher("com.mitv.tvhome", "Mi TV Home", R.string.launcher_desc_xiaomi_oem_tv_home_screen),
+        new SystemLauncher("com.sony.dtv.homemenu", "Sony Bravia Home Menu", R.string.launcher_desc_sony_oem_tv_home_menu),
+        new SystemLauncher("com.skyworth.tvos.launcher", "Skyworth TV Launcher", R.string.launcher_desc_skyworth_oem_tv_home_screen),
+        new SystemLauncher("com.coocaa.tv.launcher", "Coocaa TV Launcher", R.string.launcher_desc_coocaa_oem_tv_home_screen),
+        new SystemLauncher("com.haier.tv.launcher", "Haier TV Launcher", R.string.launcher_desc_haier_oem_tv_home_screen),
+        new SystemLauncher("com.homwee.launcher", "Haier / Homwee TV Launcher", R.string.launcher_desc_haier_oem_tv_home_screen),
+        new SystemLauncher("com.zeasn.whaleos.launcher", "WhaleOS / Zeasn TV Launcher", R.string.launcher_desc_zeasn_oem_tv_home_screen),
+        new SystemLauncher("com.sdmc.launcher", "SDMC TV Launcher", R.string.launcher_desc_sdmc_oem_tv_home_screen),
+        new SystemLauncher("com.droidlogic.mboxlauncher", "Amlogic / Droidlogic MBox Launcher", R.string.launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some),
+        new SystemLauncher("com.amazon.tv.launcher", "Fire TV Home Launcher", R.string.launcher_desc_amazon_oem_tv_home_screen),
+        new SystemLauncher("com.amazon.firehomestarter", "Fire TV Home Starter", R.string.launcher_desc_amazon_fire_os_home_button_interceptor),
     };
 
     /**
@@ -1600,10 +2092,10 @@ public final class CleanYourTv {
         Set<String> savedDisabled = new HashSet<>(getSavedDisabledPackages(c));
         Map<String, DebloatItem> found = new LinkedHashMap<>();
 
-        for (String[] row : KNOWN_SYSTEM_LAUNCHERS) {
-            String pkg = row[0];
-            String fallbackTitle = row[1];
-            String desc = row[2];
+        for (SystemLauncher launcher : KNOWN_SYSTEM_LAUNCHERS) {
+            String pkg = launcher.packageName;
+            String fallbackTitle = launcher.fallbackTitle;
+            String desc = I18n.resourceString(c, launcher.descriptionResource);
             boolean isInstalled = (installedPkgs != null && installedPkgs.contains(pkg)) || savedDisabled.contains(pkg);
             Boolean pmEnabled = null;
             try {
@@ -1657,7 +2149,7 @@ public final class CleanYourTv {
                         isEnabled = isPackageCurrentlyEnabled(pm, pkg, ai) && !savedDisabled.contains(pkg);
                     }
                     String label = resolveAppLabel(pm, pkg);
-                    String desc = tr(c, "System home launcher detected on this TV", "Bu TV'de tespit edilen sistem ana ekran başlatıcısı");
+                    String desc = I18n.resourceString(c, R.string.text_system_home_launcher_detected_on_this_tv);
                     found.put(pkg, new DebloatItem(pkg, label, desc, false, isEnabled));
                 }
             }
@@ -1670,16 +2162,16 @@ public final class CleanYourTv {
     public static String getSystemLaunchersSummary(Context c) {
         List<DebloatItem> items = getInstalledSystemLaunchers(c, null, null);
         if (items.isEmpty()) {
-            return tr(c, "None found", "Bulunamadı");
+            return I18n.resourceString(c, R.string.text_none_found);
         }
         int active = 0;
         for (DebloatItem it : items) {
             if (it.checked) active++;
         }
         if (active == 0) {
-            return tr(c, "All disabled (" + items.size() + ")", "Tümü devre dışı (" + items.size() + ")");
+            return I18n.resourceString(c, R.string.text_all_disabled_s, items.size());
         }
-        return tr(c, active + " active / " + items.size() + " found ›", active + " etkin / " + items.size() + " bulundu ›");
+        return I18n.resourceString(c, R.string.text_s_active_s_found, active, items.size());
     }
 
     /**
@@ -1710,9 +2202,9 @@ public final class CleanYourTv {
                     boolean isCritical = isCriticalProtectedService(pkg, label);
                     boolean coreWarning = isCritical || !isSafeToDisable(c, pkg);
                     String desc = isCritical
-                            ? tr(c, "🛑 Critical system service — protected (cannot be disabled)", "🛑 Kritik sistem servisi — korumalı (devre dışı bırakılamaz)")
+                            ? I18n.resourceString(c, R.string.text_critical_system_service_protected_cannot)
                             : (coreWarning
-                                    ? tr(c, "⚠️ Core system package — disabling may affect system stability", "⚠️ Temel sistem paketi — devre dışı bırakmak sistemi etkileyebilir")
+                                    ? I18n.resourceString(c, R.string.text_core_system_package_disabling_may_affect)
                                     : defaultDescriptionForPackage(c, pkg));
                     map.put(pkg, new DebloatItem(pkg, label, desc, coreWarning, isEnabled));
                 }
@@ -1738,9 +2230,9 @@ public final class CleanYourTv {
                 boolean isCritical = isCriticalProtectedService(pkg, label);
                 boolean coreWarning = isCritical || !isSafeToDisable(c, pkg);
                 String desc = isCritical
-                        ? tr(c, "🛑 Critical system service — protected (cannot be disabled)", "🛑 Kritik sistem servisi — korumalı (devre dışı bırakılamaz)")
+                        ? I18n.resourceString(c, R.string.text_critical_system_service_protected_cannot)
                         : (coreWarning
-                                ? tr(c, "⚠️ Core system package — disabling may affect system stability", "⚠️ Temel sistem paketi — devre dışı bırakmak sistemi etkileyebilir")
+                                ? I18n.resourceString(c, R.string.text_core_system_package_disabling_may_affect)
                                 : defaultDescriptionForPackage(c, pkg));
                 map.put(pkg, new DebloatItem(pkg, label, desc, coreWarning, isEnabled));
             }
@@ -1763,27 +2255,24 @@ public final class CleanYourTv {
         if (pkg == null || pkg.isEmpty() || pkg.equals(activity.getPackageName())) return;
         String resolvedLabel = resolvePackageLabel(activity, pkg);
         if (disable && isCriticalProtectedService(pkg, resolvedLabel)) {
-            dialog(activity, tr(activity, "🛑 Critical System Service", "🛑 Kritik Sistem Servisi"))
-                    .setMessage(tr(activity,
-                            resolvedLabel + " (" + pkg + ") is a critical system service required for your TV remote and Bluetooth connectivity.\n\nIt cannot be disabled under any circumstances.",
-                            resolvedLabel + " (" + pkg + ") TV kumandanız ve Bluetooth bağlantısı için gerekli kritik bir sistem servisidir.\n\nHiçbir koşulda devre dışı bırakılamaz."))
-                    .setPositiveButton(tr(activity, "OK", "Tamam"), null)
+            dialog(activity, I18n.resourceString(activity, R.string.text_critical_system_service))
+                    .setMessage(labelAndPackageMessage(activity, R.string.cyt_critical_service_warning,
+                            R.string.cyt_critical_service_warning_hebrew_fallback, resolvedLabel, pkg))
+                    .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                     .show();
             return;
         }
         if (disable && !allowAnySystemApp && !isSafeToDisable(activity, pkg)) {
-            dialog(activity, tr(activity, "Protected Core Package", "Korunan Temel Paket"))
-                    .setMessage(tr(activity,
-                            pkg + " is a protected core system package and cannot be disabled automatically.",
-                            pkg + " korunan bir temel sistem paketidir."))
-                    .setPositiveButton(tr(activity, "OK", "Tamam"), null)
+            dialog(activity, I18n.resourceString(activity, R.string.text_protected_core_package))
+                    .setMessage(I18n.resourceString(activity, R.string.cyt_protected_package, pkg))
+                    .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                     .show();
             return;
         }
 
         AlertDialog progress = dialog(activity, disable
-                ? tr(activity, "Disabling Package…", "Paket Devre Dışı Bırakılıyor…")
-                : tr(activity, "Enabling Package…", "Paket Etkinleştiriliyor…"))
+                ? I18n.resourceString(activity, R.string.text_disabling_package)
+                : I18n.resourceString(activity, R.string.text_enabling_package))
                 .setMessage(pkg)
                 .setCancelable(false)
                 .create();
@@ -1819,11 +2308,9 @@ public final class CleanYourTv {
                 } catch (Throwable ignored) {
                 }
                 if (!connected) {
-                    dialog(activity, tr(activity, "ADB Connection Required", "ADB Bağlantısı Gerekli"))
-                            .setMessage(tr(activity,
-                                    "Could not connect to local ADB on port 5555.\nPlease enable USB / Network Debugging in Developer Options and tap Pair / Repair ADB first.",
-                                    "Port 5555 üzerinden yerel ADB'ye bağlanılamadı.\nLütfen Geliştirici Seçenekleri'nden USB / Ağ Hata Ayıklamayı açın ve önce ADB Eşleştir / Onar'a basın."))
-                            .setPositiveButton(tr(activity, "OK", "Tamam"), null)
+                    dialog(activity, I18n.resourceString(activity, R.string.text_adb_connection_required))
+                            .setMessage(I18n.resourceString(activity, R.string.text_could_not_connect_to_local_adb_on_port_5_4d4bb1))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                 }
                 if (onDone != null) onDone.run();
@@ -1838,36 +2325,34 @@ public final class CleanYourTv {
         }
         List<DebloatItem> launchers = getInstalledSystemLaunchers(activity, null, null);
         if (launchers.isEmpty()) {
-            dialog(activity, tr(activity, "System Launchers", "Sistem Başlatıcıları"))
-                    .setMessage(tr(activity,
-                            "No stock Android TV / Google TV launcher packages were detected on this TV.",
-                            "Bu TV'de stok Android TV / Google TV başlatıcı paketi tespit edilmedi."))
-                    .setPositiveButton(tr(activity, "OK", "Tamam"), null)
+            dialog(activity, I18n.resourceString(activity, R.string.text_system_launchers_d659b5))
+                    .setMessage(I18n.resourceString(activity, R.string.text_no_stock_android_tv_google_tv_launcher_p))
+                    .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                     .show();
             return;
         }
         String[] labels = new String[launchers.size()];
         for (int i = 0; i < launchers.size(); i++) {
             DebloatItem it = launchers.get(i);
-            String state = it.checked ? tr(activity, " [Enabled — Tap to Disable]", " [Etkin — Devre Dışı Bırak]")
-                                      : tr(activity, " [Disabled — Tap to Enable]", " [Devre Dışı — Etkinleştir]");
+            String state = it.checked ? I18n.resourceString(activity, R.string.text_enabled_tap_to_disable_046b6f)
+                                      : I18n.resourceString(activity, R.string.text_disabled_tap_to_enable_ad587c);
             labels[i] = it.appLabel + state + "\n" + it.pkg;
         }
-        dialog(activity, tr(activity, "Disable System Launchers", "Sistem Başlatıcılarını Devre Dışı Bırak"))
+        dialog(activity, I18n.resourceString(activity, R.string.text_disable_system_launchers_072c87))
                 .setItems(labels, (d, which) -> {
                     DebloatItem picked = launchers.get(which);
                     toggleSinglePackage(activity, picked.pkg, picked.checked, false, onChanged);
                 })
-                .setPositiveButton(tr(activity, "Disable All Stock Launchers", "Tüm Stok Başlatıcıları Devre Dışı Bırak"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_disable_all_stock_launchers), (d, w) -> {
                     List<String> toDisable = new ArrayList<>();
                     for (DebloatItem it : launchers) {
                         if (it.checked) toDisable.add(it.pkg);
                     }
                     if (!toDisable.isEmpty()) {
-                        executeDebloatPackages(activity, "System Launchers", toDisable, onChanged);
+                        executeDebloatPackages(activity, I18n.resourceString(activity, R.string.text_system_launchers_83a49b), toDisable, onChanged);
                     }
                 })
-                .setNegativeButton(tr(activity, "Close", "Kapat"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_close), null)
                 .show();
     }
 
@@ -1900,20 +2385,20 @@ public final class CleanYourTv {
     private static String defaultDescriptionForPackage(Context c, String pkg) {
         switch (pkg) {
             case "com.google.android.apps.tv.launcherx":
-                return tr(c, "Stock Google TV Home & banner ads", "Stok Google TV Ana Ekranı ve reklamlar");
+                return I18n.resourceString(c, R.string.text_stock_google_tv_home_banner_ads);
             case "com.google.android.tungsten.setupwraith":
-                return tr(c, "Google TV setup wizard & launcher watchdog", "Google TV kurulum sihirbazı ve başlatıcı bekçisi");
+                return I18n.resourceString(c, R.string.text_google_tv_setup_wizard_launcher_watchdog);
             case "com.google.android.leanbacklauncher":
             case "com.google.android.leanbacklauncher.recommendations":
             case "com.google.android.tvrecommendations":
-                return tr(c, "Stock Android TV Home & sponsored rows", "Stok Android TV Ana Ekranı ve sponsorlu satırlar");
+                return I18n.resourceString(c, R.string.text_stock_android_tv_home_sponsored_rows);
             case "com.google.android.feedback":
             case "com.google.android.tv.bugreportsender":
-                return tr(c, "Google telemetry & diagnostics", "Google telemetri ve hata raporlama");
+                return I18n.resourceString(c, R.string.text_google_telemetry_diagnostics);
             case "com.google.android.videos":
-                return tr(c, "Google TV store / Movies & TV", "Google TV mağazası / Filmler ve TV");
+                return I18n.resourceString(c, R.string.text_google_tv_store_movies_tv);
             default:
-                return tr(c, "Bloatware / background service", "Gereksiz sistem uygulaması / arka plan servisi");
+                return I18n.resourceString(c, R.string.text_bloatware_background_service);
         }
     }
 
@@ -1933,10 +2418,9 @@ public final class CleanYourTv {
             return;
         }
 
-        AlertDialog loading = dialog(activity, tr(activity, "Preparing CleanYourTV…", "CleanYourTV Hazırlanıyor…"))
-                .setMessage(tr(activity,
-                        "Checking installed packages and Wi-Fi status over ADB for " + model.title + "…",
-                        model.title + " için ADB üzerinden yüklü paketler ve Wi-Fi durumu kontrol ediliyor…"))
+        AlertDialog loading = dialog(activity, I18n.resourceString(activity, R.string.text_preparing_cleanyourtv))
+                .setMessage(I18n.resourceString(activity, model.title.isEmpty()
+                        ? R.string.cyt_checking_model_wifi_empty : R.string.cyt_checking_model_wifi, model.title))
                 .setCancelable(false)
                 .create();
         loading.show();
@@ -1988,37 +2472,18 @@ public final class CleanYourTv {
                                                       Set<String> installedPkgs, Set<String> enabledPkgs,
                                                       boolean wifiOwnedBySetupwraith, Runnable onChanged) {
         String statusLine = wifiOwnedBySetupwraith
-                ? tr(activity,
-                        "⚠️ Detected: Your current Wi-Fi network IS owned by setupwraith (cname=com.google.android.tungsten.setupwraith).\n\n",
-                        "⚠️ Tespit edildi: Mevcut Wi-Fi ağınız setupwraith tarafından kaydedilmiş (cname=com.google.android.tungsten.setupwraith).\n\n")
-                : tr(activity,
-                        "ℹ️ Google TV Notice (setupwraith Wi-Fi check):\n\n",
-                        "ℹ️ Google TV Uyarısı (setupwraith Wi-Fi kontrolü):\n\n");
+                ? I18n.resourceString(activity, R.string.text_detected_your_current_wi_fi_network_is_o)
+                : I18n.resourceString(activity, R.string.text_google_tv_notice_setupwraith_wi_fi_check);
 
-        String msg = statusLine + tr(activity,
-                "On Google TV sets, Wi-Fi networks saved during initial setup belong to com.google.android.tungsten.setupwraith. "
-                + "Disabling setupwraith so the stock Google TV launcher stays dead will delete a Wi-Fi network owned by setupwraith.\n\n"
-                + "Before disabling setupwraith:\n"
-                + "1. Open Wi-Fi Settings → select your Wi-Fi network → Forget network.\n"
-                + "2. Re-connect to your Wi-Fi network (it will now belong to com.android.tv.settings).\n"
-                + "3. Return here and tap \"I Forgot & Re-added Wi-Fi — Continue\".",
-                "Google TV cihazlarda ilk kurulum sırasında kaydedilen Wi-Fi ağı com.google.android.tungsten.setupwraith paketine aittir. "
-                + "Stok Google TV başlatıcısının kapanması için setupwraith devre dışı bırakıldığında bu Wi-Fi ağı silinir.\n\n"
-                + "Devam etmeden önce:\n"
-                + "1. Wi-Fi Ayarları'nı açın → Wi-Fi ağınızı seçip Ağı Unut deyin.\n"
-                + "2. Wi-Fi ağınıza yeniden bağlanın (artık com.android.tv.settings adına kaydedilir).\n"
-                + "3. Buraya dönüp \"Wi-Fi'yi Unutup Yeniden Ekledim — Devam Et\"e basın.");
+        String msg = statusLine + I18n.resourceString(activity, R.string.message_on_google_tv_sets_wi_fi_networks_saved_during_in);
 
         String[] options = {
-            tr(activity, "✅ Re-added Wi-Fi (Continue)",
-                    "✅ Wi-Fi Yenilendi (Devam)"),
-            tr(activity, "📶 Wi-Fi Settings…",
-                    "📶 Wi-Fi Ayarları…"),
-            tr(activity, "🛡️ Skip setupwraith",
-                    "🛡️ setupwraith'i Atla")
+            I18n.resourceString(activity, R.string.text_re_added_wi_fi_continue),
+            I18n.resourceString(activity, R.string.text_wi_fi_settings),
+            I18n.resourceString(activity, R.string.text_skip_setupwraith)
         };
 
-        AlertDialog dlg = dialog(activity, tr(activity, "Google TV Wi-Fi Warning", "Google TV Wi-Fi Uyarısı"))
+        AlertDialog dlg = dialog(activity, I18n.resourceString(activity, R.string.text_google_tv_wi_fi_warning))
                 .setMessage(msg)
                 .setPositiveButton(options[0], (d, w) -> {
                     showAppChecklistDialog(activity, model, installedPkgs, enabledPkgs, false, onChanged);
@@ -2049,25 +2514,22 @@ public final class CleanYourTv {
 
         // If the selected model had very few matching apps on this TV, also offer scanning by package names
         if (items.isEmpty()) {
-            AlertDialog emptyDlg = dialog(activity, tr(activity, "No Matching Apps Found", "Eşleşen Uygulama Bulunamadı"))
-                    .setMessage(tr(activity,
-                            "None of the packages listed in " + model.title + " (" + model.slug + ") are installed on this TV.\n\n"
-                            + "Would you like to scan your TV's installed apps over ADB to find the closest matching TV model?",
-                            model.title + " (" + model.slug + ") listesindeki paketlerin hiçbiri bu TV'de yüklü değil.\n\n"
-                            + "En yakın TV modelini bulmak için ADB üzerinden yüklü uygulamaları taramak ister misiniz?"))
-                    .setPositiveButton(tr(activity, "Scan Installed Apps", "Yüklü Uygulamaları Tara"), (d, w) -> {
+            AlertDialog emptyDlg = dialog(activity, I18n.resourceString(activity, R.string.text_no_matching_apps_found))
+                    .setMessage(labelAndPackageMessage(activity, R.string.cyt_no_model_packages_scan,
+                            R.string.cyt_no_model_packages_scan_hebrew_fallback, model.title, model.slug))
+                    .setPositiveButton(I18n.resourceString(activity, R.string.text_scan_installed_apps), (d, w) -> {
                         runAdbPackageSimilarityScan(activity, Build.MODEL, onChanged, true);
                     })
-                    .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                    .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                     .create();
             emptyDlg.show();
             styleDialogButtons(activity, emptyDlg);
             return;
         }
 
-        String title = tr(activity,
-                "Select Apps to Disable — " + model.title + " (" + items.size() + " found)",
-                "Devre Dışı Bırakılacak Uygulamaları Seçin — " + model.title + " (" + items.size() + " bulundu)");
+        String title = I18n.resourceString(activity, model.title.isEmpty()
+                ? R.string.cyt_select_apps_for_model_empty : R.string.cyt_select_apps_for_model,
+                model.title, items.size());
 
         ArrayAdapter<DebloatItem> adapter = new ArrayAdapter<DebloatItem>(activity, 0, items) {
             @Override
@@ -2088,7 +2550,7 @@ public final class CleanYourTv {
                     rowBox.setGravity(Gravity.CENTER_VERTICAL);
                     int padH = dp(activity, 16);
                     int padV = dp(activity, 11);
-                    rowBox.setPadding(padH, padV, padH, padV);
+                    rowBox.setPaddingRelative(padH, padV, padH, padV);
 
                     GradientDrawable cardBg = new GradientDrawable();
                     cardBg.setCornerRadius(dp(activity, 10));
@@ -2126,7 +2588,7 @@ public final class CleanYourTv {
                     tvBadge.setGravity(Gravity.CENTER);
                     LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                             dp(activity, 32), dp(activity, 32));
-                    blp.leftMargin = dp(activity, 12);
+                    blp.setMarginStart(dp(activity, 12));
                     rowBox.addView(tvBadge, blp);
 
                     rowBox.setTag(new TextView[]{tvTitle, tvSub, tvBadge});
@@ -2136,8 +2598,8 @@ public final class CleanYourTv {
                 if (it != null) {
                     boolean alreadyDisabled = !enabledPkgs.isEmpty() && !enabledPkgs.contains(it.pkg);
                     String stateTag = alreadyDisabled
-                            ? tr(activity, " [Already disabled]", " [Zaten devre dışı]")
-                            : (it.optionalChoice ? tr(activity, " [Optional]", " [İsteğe bağlı]") : "");
+                            ? I18n.resourceString(activity, R.string.text_already_disabled)
+                            : (it.optionalChoice ? I18n.resourceString(activity, R.string.text_optional) : "");
                     tvTitle.setText(it.appLabel + stateTag);
                     tvTitle.setTextColor(it.checked ? 0xFFF4F4F6 : 0xB3F4F4F6);
                     String sub = it.pkg + (it.description.isEmpty() ? "" : "  •  " + it.description);
@@ -2162,7 +2624,7 @@ public final class CleanYourTv {
 
         AlertDialog dlg = dialog(activity, title)
                 .setAdapter(adapter, null)
-                .setPositiveButton(tr(activity, "Disable Selected", "Seçilenleri Devre Dışı Bırak"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_disable_selected), (d, w) -> {
                     List<String> toDisable = new ArrayList<>();
                     for (DebloatItem it : items) {
                         if (it.checked) {
@@ -2172,8 +2634,8 @@ public final class CleanYourTv {
                     if (toDisable.isEmpty()) return;
                     executeDebloatBatch(activity, model, toDisable, onChanged);
                 })
-                .setNeutralButton(tr(activity, "Select All / None", "Tümünü Seç / Kaldır"), null)
-                .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                .setNeutralButton(I18n.resourceString(activity, R.string.text_select_all_none), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .create();
         dlg.show();
         applyDialogListSpacing(activity, dlg);
@@ -2242,10 +2704,8 @@ public final class CleanYourTv {
         }
         if (safePkgs.isEmpty()) return;
 
-        AlertDialog progress = dialog(activity, tr(activity, "Debloating TV…", "TV Temizleniyor (Debloat)…"))
-                .setMessage(tr(activity,
-                        "Starting ADB debloat for " + safePkgs.size() + " packages…",
-                        safePkgs.size() + " paket için ADB debloat işlemi başlatılıyor…"))
+        AlertDialog progress = dialog(activity, I18n.resourceString(activity, R.string.text_debloating_tv))
+                .setMessage(I18n.resourceString(activity, R.string.cyt_starting_disable, safePkgs.size()))
                 .setCancelable(false)
                 .create();
         progress.show();
@@ -2273,9 +2733,8 @@ public final class CleanYourTv {
                     }
                     activity.runOnUiThread(() -> {
                         if (!activity.isFinishing()) {
-                            progress.setMessage(tr(activity,
-                                    "Disabling (" + idx + "/" + (total - 1) + "):\n" + pkg,
-                                    "Devre dışı bırakılıyor (" + idx + "/" + (total - 1) + "):\n" + pkg));
+                            progress.setMessage(I18n.resourceString(activity, R.string.cyt_disabling_progress,
+                                    idx, total - 1, pkg));
                         }
                     });
                 }
@@ -2294,25 +2753,18 @@ public final class CleanYourTv {
                 if (onChanged != null) onChanged.run();
 
                 if (!connected) {
-                    dialog(activity, tr(activity, "ADB Connection Required", "ADB Bağlantısı Gerekli"))
-                            .setMessage(tr(activity,
-                                    "Could not connect to local ADB on port 5555.\nPlease make sure USB / Network Debugging is enabled in Developer Options and tap Pair / Repair ADB first.",
-                                    "Port 5555 üzerinden yerel ADB'ye bağlanılamadı.\nLütfen Geliştirici Seçenekleri'nden USB / Ağ Hata Ayıklamanın açık olduğundan emin olun ve önce ADB Eşleştir / Onar'a dokunun."))
-                            .setPositiveButton(tr(activity, "OK", "Tamam"), null)
+                    dialog(activity, I18n.resourceString(activity, R.string.text_adb_connection_required))
+                            .setMessage(I18n.resourceString(activity, R.string.text_could_not_connect_to_local_adb_on_port_5_58099e))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                     return;
                 }
 
-                dialog(activity, tr(activity, "Debloat Complete", "Debloat Tamamlandı"))
-                        .setMessage(tr(activity,
-                                "Successfully disabled " + safePkgs.size() + " packages for " + model.title + ".\n\n"
-                                + "• Saved disabled app list (" + getSavedDisabledPackages(activity).size() + " apps) for one-tap Restore.\n"
-                                + "• Flushed package state to disk (sync).",
-                                model.title + " için " + safePkgs.size() + " paket başarıyla devre dışı bırakıldı.\n\n"
-                                + "• Tek dokunuşla Geri Yükleme için devre dışı bırakılan uygulama listesi ("
-                                + getSavedDisabledPackages(activity).size() + " uygulama) kaydedildi.\n"
-                                + "• Paket durumu diske yazıldı (sync)."))
-                        .setPositiveButton(tr(activity, "Done", "Tamam"), null)
+                dialog(activity, I18n.resourceString(activity, R.string.text_debloat_complete))
+                        .setMessage(I18n.resourceString(activity, model.title.isEmpty()
+                                        ? R.string.cyt_disabled_for_model_empty : R.string.cyt_disabled_for_model,
+                                safePkgs.size(), model.title, getSavedDisabledPackages(activity).size()))
+                        .setPositiveButton(I18n.resourceString(activity, R.string.text_done), null)
                         .show();
             });
         }, "cleanyourtv-disable").start();
@@ -2323,13 +2775,9 @@ public final class CleanYourTv {
     public static void showSavedDisabledAppsDialog(Activity activity, Runnable onChanged) {
         List<String> saved = getSavedDisabledPackages(activity);
         if (saved.isEmpty()) {
-            dialog(activity, tr(activity, "Disabled Apps Record", "Devre Dışı Bırakılan Uygulamalar Kaydı"))
-                    .setMessage(tr(activity,
-                            "No disabled app list has been saved by CleanYourTV yet.\n\n"
-                            + "When you run Start Debloat, every disabled package is recorded here so you can inspect or re-enable individual apps or restore all of them.",
-                            "CleanYourTV tarafından henüz kaydedilmiş devre dışı uygulama listesi yok.\n\n"
-                            + "Debloat Başlat'ı çalıştırdığınızda devre dışı bırakılan her paket buraya kaydedilir; böylece uygulamaları tek tek veya topluca geri yükleyebilirsiniz."))
-                    .setPositiveButton(tr(activity, "OK", "Tamam"), null)
+            dialog(activity, I18n.resourceString(activity, R.string.text_disabled_apps_record))
+                    .setMessage(I18n.resourceString(activity, R.string.message_no_disabled_app_list_has_been_saved_by_cleanyour))
+                    .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                     .show();
             return;
         }
@@ -2345,24 +2793,22 @@ public final class CleanYourTv {
                 enabledNow = (ai != null && ai.enabled);
             } catch (Throwable ignored) {
             }
-            String st = enabledNow ? tr(activity, " [Enabled]", " [Etkin]") : tr(activity, " [Disabled]", " [Devre dışı]");
+            String st = enabledNow ? I18n.resourceString(activity, R.string.text_enabled) : I18n.resourceString(activity, R.string.text_disabled_a89c2a);
             rows.add(new SpacedRowItem(label + st, pkg, enabledNow));
         }
 
         ArrayAdapter<SpacedRowItem> adapter = createSpacedAdapter(activity, rows);
-        AlertDialog dlg = dialog(activity, tr(activity,
-                "Disabled Apps (" + saved.size() + " — Tap an app to re-enable)",
-                "Devre Dışı Uygulamalar (" + saved.size() + " — Etkinleştirmek için dokunun)"))
+        AlertDialog dlg = dialog(activity, I18n.resourceString(activity, R.string.cyt_disabled_apps, saved.size()))
                 .setAdapter(adapter, (d, which) -> {
                     if (which >= 0 && which < saved.size()) {
                         String pkg = saved.get(which);
                         enablePackagesBatch(activity, Collections.singletonList(pkg), false, onChanged);
                     }
                 })
-                .setPositiveButton(tr(activity, "Restore All", "Tümünü Geri Yükle"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_restore_all_9e718c), (d, w) -> {
                     startRestoreFlow(activity, onChanged);
                 })
-                .setNegativeButton(tr(activity, "Close", "Kapat"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_close), null)
                 .create();
         dlg.show();
         applyDialogListSpacing(activity, dlg);
@@ -2379,21 +2825,17 @@ public final class CleanYourTv {
         ModelEntry model = findModelBySlug(activity, slug);
 
         if (!saved.isEmpty()) {
-            String msg = tr(activity,
-                    "Found saved disabled-app data (" + saved.size() + " packages).\n\n"
-                    + "Re-enable all " + saved.size() + " saved packages over ADB?",
-                    "Kaydedilmiş devre dışı uygulama verisi bulundu (" + saved.size() + " paket).\n\n"
-                    + "Kaydedilen " + saved.size() + " paketin tamamı ADB üzerinden yeniden etkinleştirilsin mi?");
+            String msg = I18n.resourceString(activity, R.string.cyt_restore_saved_confirmation, saved.size());
 
-            AlertDialog.Builder b = dialog(activity, tr(activity, "Restore Debloated Apps", "Uygulamaları Geri Yükle"))
+            AlertDialog.Builder b = dialog(activity, I18n.resourceString(activity, R.string.text_restore_debloated_apps_43153c))
                     .setMessage(msg)
-                    .setPositiveButton(tr(activity, "Restore Saved (" + saved.size() + ")", "Kaydedilenleri Yükle (" + saved.size() + ")"),
+                    .setPositiveButton(I18n.resourceString(activity, R.string.cyt_restore_saved, saved.size()),
                             (d, w) -> enablePackagesBatch(activity, saved, true, onChanged))
-                    .setNegativeButton(tr(activity, "Cancel", "İptal"), null);
+                    .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null);
 
             if (model != null && !model.packages.isEmpty()) {
-                b.setNeutralButton(tr(activity, "Restore Model List (" + model.packages.size() + ")",
-                        "Model Listesini Yükle (" + model.packages.size() + ")"), (d, w) -> {
+                b.setNeutralButton(I18n.resourceString(activity, R.string.cyt_restore_model_list,
+                        model.packages.size()), (d, w) -> {
                     LinkedHashSet<String> union = new LinkedHashSet<>(saved);
                     union.addAll(model.packages);
                     enablePackagesBatch(activity, new ArrayList<>(union), true, onChanged);
@@ -2407,33 +2849,24 @@ public final class CleanYourTv {
 
         // No saved disabled-app data available -> use the selected TV model's debloat.txt list
         if (model == null) {
-            AlertDialog dlg = dialog(activity, tr(activity, "Select TV Model First", "Önce TV Modelini Seçin"))
-                    .setMessage(tr(activity,
-                            "No saved disabled-app backup was found, and no TV model is selected.\n\n"
-                            + "Please select your TV model first so Restore knows which packages to re-enable.",
-                            "Kaydedilmiş devre dışı uygulama yedeği bulunamadı ve henüz bir TV modeli seçilmedi.\n\n"
-                            + "Hangi paketlerin yeniden etkinleştirileceğini belirlemek için lütfen önce TV modelinizi seçin."))
-                    .setPositiveButton(tr(activity, "Choose TV Model…", "TV Modeli Seç…"),
+            AlertDialog dlg = dialog(activity, I18n.resourceString(activity, R.string.text_select_tv_model_first))
+                    .setMessage(I18n.resourceString(activity, R.string.message_no_saved_disabled_app_backup_was_found_and_no_tv))
+                    .setPositiveButton(I18n.resourceString(activity, R.string.text_choose_tv_model_fcb2e7),
                             (d, w) -> showChooseModelFlow(activity, onChanged, false))
-                    .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                    .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                     .create();
             dlg.show();
             styleDialogButtons(activity, dlg);
             return;
         }
 
-        AlertDialog dlg = dialog(activity, tr(activity, "Restore by Selected TV Model", "Seçili TV Modeline Göre Geri Yükle"))
-                .setMessage(tr(activity,
-                        "No saved disabled-app list was found.\n\n"
-                        + "Restore will use your selected TV model (" + model.title + ") and re-enable its "
-                        + model.packages.size() + " packages over ADB.",
-                        "Kaydedilmiş devre dışı uygulama listesi bulunamadı.\n\n"
-                        + "Geri yükleme işlemi seçili TV modelinizi (" + model.title + ") kullanacak ve "
-                        + model.packages.size() + " paketi ADB üzerinden yeniden etkinleştirecek."))
-                .setPositiveButton(tr(activity, "Restore (" + model.packages.size() + " pkgs)",
-                        "Geri Yükle (" + model.packages.size() + " paket)"),
+        AlertDialog dlg = dialog(activity, I18n.resourceString(activity, R.string.text_restore_by_selected_tv_model))
+                .setMessage(I18n.resourceString(activity, model.title.isEmpty()
+                                ? R.string.cyt_restore_model_confirmation_empty : R.string.cyt_restore_model_confirmation,
+                        model.title, model.packages.size()))
+                .setPositiveButton(I18n.resourceString(activity, R.string.cyt_restore_package_count, model.packages.size()),
                         (d, w) -> enablePackagesBatch(activity, model.packages, true, onChanged))
-                .setNegativeButton(tr(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .create();
         dlg.show();
         styleDialogButtons(activity, dlg);
@@ -2443,10 +2876,8 @@ public final class CleanYourTv {
                                             boolean clearRecordOnSuccess, Runnable onChanged) {
         if (packagesToEnable == null || packagesToEnable.isEmpty()) return;
 
-        AlertDialog progress = dialog(activity, tr(activity, "Restoring Apps…", "Uygulamalar Geri Yükleniyor…"))
-                .setMessage(tr(activity,
-                        "Re-enabling " + packagesToEnable.size() + " packages over ADB…",
-                        packagesToEnable.size() + " paket ADB üzerinden yeniden etkinleştiriliyor…"))
+        AlertDialog progress = dialog(activity, I18n.resourceString(activity, R.string.text_restoring_apps))
+                .setMessage(I18n.resourceString(activity, R.string.cyt_starting_restore, packagesToEnable.size()))
                 .setCancelable(false)
                 .create();
         progress.show();
@@ -2466,9 +2897,8 @@ public final class CleanYourTv {
                     String pkg = cmd.substring("pm enable --user 0 ".length()).trim();
                     activity.runOnUiThread(() -> {
                         if (!activity.isFinishing()) {
-                            progress.setMessage(tr(activity,
-                                    "Enabling (" + idx + "/" + Math.max(1, total - 1) + "):\n" + pkg,
-                                    "Etkinleştiriliyor (" + idx + "/" + Math.max(1, total - 1) + "):\n" + pkg));
+                            progress.setMessage(I18n.resourceString(activity, R.string.cyt_enabling_progress,
+                                    idx, Math.max(1, total - 1), pkg));
                         }
                     });
                 }
@@ -2498,20 +2928,16 @@ public final class CleanYourTv {
                 if (onChanged != null) onChanged.run();
 
                 if (!connected) {
-                    dialog(activity, tr(activity, "ADB Connection Required", "ADB Bağlantısı Gerekli"))
-                            .setMessage(tr(activity,
-                                    "Could not connect to local ADB on port 5555.",
-                                    "Port 5555 üzerinden yerel ADB'ye bağlanılamadı."))
-                            .setPositiveButton(tr(activity, "OK", "Tamam"), null)
+                    dialog(activity, I18n.resourceString(activity, R.string.text_adb_connection_required))
+                            .setMessage(I18n.resourceString(activity, R.string.text_could_not_connect_to_local_adb_on_port_5_ac5816))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                     return;
                 }
 
-                dialog(activity, tr(activity, "Restore Complete", "Geri Yükleme Tamamlandı"))
-                        .setMessage(tr(activity,
-                                "Re-enabled " + enabledCount + " packages on this TV and flushed state to disk (sync).",
-                                "Bu TV'de " + enabledCount + " paket yeniden etkinleştirildi ve durum diske yazıldı (sync)."))
-                        .setPositiveButton(tr(activity, "Done", "Tamam"), null)
+                dialog(activity, I18n.resourceString(activity, R.string.text_restore_complete))
+                        .setMessage(I18n.resourceString(activity, R.string.cyt_restore_success, enabledCount))
+                        .setPositiveButton(I18n.resourceString(activity, R.string.text_done), null)
                         .show();
             });
         }, "cleanyourtv-restore").start();

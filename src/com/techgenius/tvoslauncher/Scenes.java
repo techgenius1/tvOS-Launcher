@@ -60,13 +60,15 @@ public final class Scenes {
     public static final String CLOCK_STYLE_TALL = "tall";
     public static final String[] CLOCK_STYLES = {CLOCK_STYLE_DUO, CLOCK_STYLE_ROUNDED, CLOCK_STYLE_TALL};
 
-    public static final int[] STAY_OPTIONS = {10, 15, 20, 30, 45, 60, 120};
-    public static final int[] LOCK_IDLE_OPTIONS = {0, 2, 5, 10, 15, 30, 60};
+    public static final int[] STAY_OPTIONS = {
+        10, 15, 20, 30, 45,
+        60, 120, 180, 300, 600, 900, 1200, 1500, 1800, 3600
+    };
+    public static final int[] LOCK_IDLE_OPTIONS = {0, 1, 2, 3, 5, 10, 15, 20, 25, 30, 60};
 
     public static final class Spec {
         public final String id;
-        public final String nameEn;
-        public final String nameTr;
+        private final int titleResource;
         public final String bgAsset;
         public final String glassAsset;
         public final String fgAsset; // null for water (uses waterline reflection instead)
@@ -80,14 +82,13 @@ public final class Scenes {
         public final float dateLeftU;
         public final boolean darkDate;
 
-        Spec(String id, String nameEn, String nameTr,
+        Spec(String id, int titleResource,
              String bgAsset, String glassAsset, String fgAsset,
              boolean waterSplit, boolean leftAlign, boolean darkClock,
              float clockTopU, float clockSizeU, float clockLeftU,
              float dateTopU, float dateLeftU, boolean darkDate) {
             this.id = id;
-            this.nameEn = nameEn;
-            this.nameTr = nameTr;
+            this.titleResource = titleResource;
             this.bgAsset = bgAsset;
             this.glassAsset = glassAsset;
             this.fgAsset = fgAsset;
@@ -103,32 +104,34 @@ public final class Scenes {
         }
 
         public String title(Context c) {
-            return I18n.s(c, nameEn, nameTr);
+            int slot = customSlotFromId(id);
+            return slot > 1 ? I18n.resourceString(c, titleResource, Integer.toString(slot))
+                    : I18n.resourceString(c, titleResource);
         }
     }
 
     public static final Spec[] ALL = {
-        new Spec("night", "Night", "Gece",
+        new Spec("night", R.string.scene_night,
                 "backgrounds/scene-night.jpg", "backgrounds/scene-night-glass.jpg", "backgrounds/scene-night-fg.webp",
                 false, false, false,
                 62f, 178f, 0f,
                 42f, 0f, false),
-        new Spec("golden", "Golden hour", "Altın saat",
+        new Spec("golden", R.string.scene_golden_hour,
                 "backgrounds/scene-golden.jpg", "backgrounds/scene-golden-glass.jpg", "backgrounds/scene-golden-fg.webp",
                 false, false, false,
                 76f, 195f, 0f,
                 53f, 0f, false),
-        new Spec("water", "Waterline", "Su çizgisi",
+        new Spec("water", R.string.scene_waterline,
                 "backgrounds/scene-water.jpg", "backgrounds/scene-water-glass.jpg", null,
                 true, false, false,
                 134f, 210f, 0f,
                 108f, 0f, false),
-        new Spec("fog", "Fog", "Sis",
+        new Spec("fog", R.string.scene_fog,
                 "backgrounds/scene-fog.jpg", "backgrounds/scene-fog-glass.jpg", "backgrounds/scene-fog-fg.webp",
                 false, true, true,
                 86f, 235f, 48f,
                 58f, 52f, true),
-        new Spec("dawn", "Rainforest dawn", "Yağmur ormanı şafağı",
+        new Spec("dawn", R.string.scene_rainforest_dawn,
                 "backgrounds/scene-dawn.jpg", "backgrounds/scene-dawn-glass.jpg", "backgrounds/scene-dawn-fg.webp",
                 false, false, false,
                 115f, 200f, 0f,
@@ -136,7 +139,7 @@ public final class Scenes {
     };
 
     public static final Spec CUSTOM_SPEC = new Spec(
-            CUSTOM_ID, "Custom", "Özel",
+            CUSTOM_ID, R.string.text_custom,
             null, null, null,
             false, false, false,
             68f, 190f, 48f,
@@ -144,46 +147,60 @@ public final class Scenes {
 
     public static final Spec[] CUSTOM_SPECS = {
         CUSTOM_SPEC,
-        new Spec("custom_2", "Custom 2", "Özel 2", null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false),
-        new Spec("custom_3", "Custom 3", "Özel 3", null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false),
-        new Spec("custom_4", "Custom 4", "Özel 4", null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false),
-        new Spec("custom_5", "Custom 5", "Özel 5", null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false)
+        new Spec("custom_2", R.string.scene_custom_number, null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false),
+        new Spec("custom_3", R.string.scene_custom_number, null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false),
+        new Spec("custom_4", R.string.scene_custom_number, null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false),
+        new Spec("custom_5", R.string.scene_custom_number, null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false)
     };
 
     public static final Spec FOLDER_SHUFFLE_SPEC = new Spec(
-            FOLDER_SHUFFLE_ID, "Folder Shuffle", "Klasör Karıştırma",
+            FOLDER_SHUFFLE_ID, R.string.scene_folder_shuffle,
             null, null, null,
             false, false, false,
             68f, 190f, 48f,
             45f, 52f, false);
 
     public static final Spec REDDIT_WALLPAPER_SPEC = new Spec(
-            REDDIT_WALLPAPER_ID, "Reddit Wallpapers", "Reddit Duvar Kağıtları",
+            REDDIT_WALLPAPER_ID, R.string.text_reddit_wallpapers,
             null, null, null,
             false, false, false,
             68f, 190f, 48f,
             45f, 52f, false);
 
     public static final Spec LOCK_CUSTOM_SPEC = new Spec(
-            LOCK_CUSTOM_ID, "Custom Lock Image", "Özel Kilit Görseli",
+            LOCK_CUSTOM_ID, R.string.scene_custom_lock_image,
             null, null, null,
             false, false, false,
             68f, 190f, 48f,
             45f, 52f, false);
 
     public static final Spec LOCK_FOLDER_SHUFFLE_SPEC = new Spec(
-            LOCK_FOLDER_SHUFFLE_ID, "Folder Shuffle", "Klasör Karıştırma",
+            LOCK_FOLDER_SHUFFLE_ID, R.string.scene_folder_shuffle,
             null, null, null,
             false, false, false,
             68f, 190f, 48f,
             45f, 52f, false);
 
-    public static final String[][] CLASSIC_GRADIENTS = {
-        {"grad:aurora", "Aurora", "Kuzey Işığı"},
-        {"grad:midnight", "Midnight", "Gece Yarısı"},
-        {"grad:ocean", "Ocean", "Okyanus"},
-        {"grad:sunset", "Sunset", "Gün Batımı"},
-        {"grad:graphite", "Graphite", "Grafit"}
+    public static final class ClassicWallpaper {
+        public final String id;
+        private final int titleResource;
+
+        ClassicWallpaper(String id, int titleResource) {
+            this.id = id;
+            this.titleResource = titleResource;
+        }
+
+        public String title(Context c) {
+            return I18n.resourceString(c, titleResource);
+        }
+    }
+
+    public static final ClassicWallpaper[] CLASSIC_GRADIENTS = {
+        new ClassicWallpaper("grad:aurora", R.string.scene_gradient_aurora),
+        new ClassicWallpaper("grad:midnight", R.string.wallpaper_midnight),
+        new ClassicWallpaper("grad:ocean", R.string.wallpaper_ocean),
+        new ClassicWallpaper("grad:sunset", R.string.wallpaper_sunset),
+        new ClassicWallpaper("grad:graphite", R.string.wallpaper_graphite)
     };
 
     public static String customId(int slot) {
@@ -265,12 +282,12 @@ public final class Scenes {
         return hash >= 0 ? id.substring(0, hash) : id;
     }
 
-    public static final String[][] CLASSIC_PHOTOS = {
-        {"tessellated-pavement.jpg", "Tessellated Pavement", "Mozaik Kıyı"},
-        {"grose-valley.jpg", "Grose Valley", "Grose Vadisi"},
-        {"albury-storm.jpg", "Albury Storm", "Albury Fırtınası"},
-        {"aresquiers-beach.jpg", "Aresquiers Beach", "Aresquiers Plajı"},
-        {"vang-vieng-sunset.jpg", "Vang Vieng Sunset", "Vang Vieng Gün Batımı"}
+    public static final ClassicWallpaper[] CLASSIC_PHOTOS = {
+        new ClassicWallpaper("tessellated-pavement.jpg", R.string.scene_photo_tessellated),
+        new ClassicWallpaper("grose-valley.jpg", R.string.wallpaper_grose_valley),
+        new ClassicWallpaper("albury-storm.jpg", R.string.wallpaper_albury_storm),
+        new ClassicWallpaper("aresquiers-beach.jpg", R.string.wallpaper_aresquiers_beach),
+        new ClassicWallpaper("vang-vieng-sunset.jpg", R.string.wallpaper_vang_vieng_sunset)
     };
 
     private Scenes() { }
@@ -280,7 +297,7 @@ public final class Scenes {
         int cSlot = customSlotFromId(id);
         if (cSlot > 0) {
             if (cSlot <= CUSTOM_SPECS.length) return CUSTOM_SPECS[cSlot - 1];
-            return new Spec(customId(cSlot), "Custom " + cSlot, "Özel " + cSlot,
+            return new Spec(customId(cSlot), R.string.scene_custom_number_fallback,
                     null, null, null, false, false, false, 68f, 190f, 48f, 45f, 52f, false);
         }
         if (FOLDER_SHUFFLE_ID.equals(id)) return FOLDER_SHUFFLE_SPEC;
@@ -289,17 +306,17 @@ public final class Scenes {
         if (LOCK_FOLDER_SHUFFLE_ID.equals(id)) return LOCK_FOLDER_SHUFFLE_SPEC;
         if (id.startsWith("photo:")) {
             String file = id.substring("photo:".length());
-            for (String[] row : CLASSIC_PHOTOS) {
-                if (row[0].equals(file)) {
-                    return new Spec(id, row[1], row[2], "backgrounds/" + file, null, null,
+            for (ClassicWallpaper row : CLASSIC_PHOTOS) {
+                if (row.id.equals(file)) {
+                    return new Spec(id, row.titleResource, "backgrounds/" + file, null, null,
                             false, false, false, 68f, 190f, 48f, 45f, 52f, false);
                 }
             }
         }
         if (id.startsWith("grad:")) {
-            for (String[] row : CLASSIC_GRADIENTS) {
-                if (row[0].equals(id)) {
-                    return new Spec(id, row[1], row[2], null, null, null,
+            for (ClassicWallpaper row : CLASSIC_GRADIENTS) {
+                if (row.id.equals(id)) {
+                    return new Spec(id, row.titleResource, null, null, null,
                             false, false, false, 68f, 190f, 48f, 45f, 52f, false);
                 }
             }
@@ -359,6 +376,88 @@ public final class Scenes {
         prefs(c).edit().putInt("dock_scale_pct", clamped).apply();
     }
 
+    public static int getDockRows(Context c) {
+        if (c == null) return 1;
+        int rows = prefs(c).getInt("dock_rows", 1);
+        return Math.max(1, Math.min(3, rows));
+    }
+
+    public static void setDockRows(Context c, int rows) {
+        if (c == null) return;
+        int clamped = Math.max(1, Math.min(3, rows));
+        prefs(c).edit().putInt("dock_rows", clamped).apply();
+    }
+
+    public static int cycleDockRows(Context c) {
+        int cur = getDockRows(c);
+        int next = (cur % 3) + 1;
+        setDockRows(c, next);
+        return next;
+    }
+
+    public static String dockRowsLabel(Context c) {
+        int r = getDockRows(c);
+        return r + " " + I18n.resourceString(c, r == 1 ? R.string.unit_row_one : R.string.unit_row_other);
+    }
+
+    private static final String PREFIX_APP_DOCK_ROW = "dock_app_row_";
+
+    public static int getAppDockRow(Context c, String appKey) {
+        if (c == null || appKey == null || appKey.isEmpty()) return 0;
+        int r = Profiles.homePrefs(c).getInt(PREFIX_APP_DOCK_ROW + appKey, 0);
+        return Math.max(0, Math.min(2, r));
+    }
+
+    public static void setAppDockRow(Context c, String appKey, int row) {
+        if (c == null || appKey == null || appKey.isEmpty()) return;
+        int clamped = Math.max(0, Math.min(2, row));
+        SharedPreferences.Editor ed = Profiles.homePrefs(c).edit();
+        if (clamped == 0) {
+            ed.remove(PREFIX_APP_DOCK_ROW + appKey);
+        } else {
+            ed.putInt(PREFIX_APP_DOCK_ROW + appKey, clamped);
+        }
+        ed.apply();
+    }
+
+    public static void clearAllAppDockRows(Context c) {
+        if (c == null) return;
+        SharedPreferences sp = Profiles.homePrefs(c);
+        SharedPreferences.Editor ed = sp.edit();
+        boolean any = false;
+        for (String k : sp.getAll().keySet()) {
+            if (k != null && k.startsWith(PREFIX_APP_DOCK_ROW)) {
+                ed.remove(k);
+                any = true;
+            }
+        }
+        if (any) ed.apply();
+    }
+
+    public static boolean isSmallClockEnabled(Context c) {
+        if (c == null) return false;
+        return prefs(c).getBoolean("scene_small_clock", false);
+    }
+
+    public static void setSmallClockEnabled(Context c, boolean enabled) {
+        if (c == null) return;
+        SharedPreferences.Editor ed = prefs(c).edit().putBoolean("scene_small_clock", enabled);
+        if (enabled && CLOCK_POS_DYNAMIC.equals(prefs(c).getString("default_clock_pos", CLOCK_POS_DYNAMIC))) {
+            ed.putString("default_clock_pos", CLOCK_POS_CENTER);
+        }
+        ed.apply();
+    }
+
+    public static boolean isShowGreetingEnabled(Context c) {
+        if (c == null) return true;
+        return prefs(c).getBoolean("show_greeting_line", true);
+    }
+
+    public static void setShowGreetingEnabled(Context c, boolean enabled) {
+        if (c == null) return;
+        prefs(c).edit().putBoolean("show_greeting_line", enabled).apply();
+    }
+
     public static float getDockScaleFactor(Context c) {
         return getDockScalePercent(c) / 100f;
     }
@@ -367,7 +466,7 @@ public final class Scenes {
         int pct = getDockScalePercent(c);
         int diff = pct - 100;
         if (diff == 0) {
-            return "100% (" + I18n.s(c, "Default", "Varsayılan") + ")";
+            return "100% (" + I18n.resourceString(c, R.string.text_default) + ")";
         } else if (diff > 0) {
             return pct + "% (+" + diff + "%)";
         } else {
@@ -547,6 +646,9 @@ public final class Scenes {
         if (CLOCK_POS_LEFT.equals(pos) || CLOCK_POS_CENTER.equals(pos) || CLOCK_POS_RIGHT.equals(pos)) {
             return pos;
         }
+        if (isSmallClockEnabled(c)) {
+            return CLOCK_POS_CENTER;
+        }
         return CLOCK_POS_DYNAMIC;
     }
 
@@ -555,11 +657,12 @@ public final class Scenes {
     }
 
     public static String cycleDefaultClockPos(Context c) {
+        String[] opts = isSmallClockEnabled(c) ? CLOCK_POSITIONS : DEFAULT_CLOCK_POSITIONS;
         String cur = getDefaultClockPos(c);
-        String next = DEFAULT_CLOCK_POSITIONS[0];
-        for (int i = 0; i < DEFAULT_CLOCK_POSITIONS.length; i++) {
-            if (DEFAULT_CLOCK_POSITIONS[i].equals(cur)) {
-                next = DEFAULT_CLOCK_POSITIONS[(i + 1) % DEFAULT_CLOCK_POSITIONS.length];
+        String next = opts[0];
+        for (int i = 0; i < opts.length; i++) {
+            if (opts[i].equals(cur)) {
+                next = opts[(i + 1) % opts.length];
                 break;
             }
         }
@@ -569,10 +672,10 @@ public final class Scenes {
 
     public static String defaultClockPosLabel(Context c) {
         String pos = getDefaultClockPos(c);
-        if (CLOCK_POS_LEFT.equals(pos)) return I18n.t(c, "align_left");
-        if (CLOCK_POS_CENTER.equals(pos)) return I18n.t(c, "align_center");
-        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.t(c, "align_right");
-        return I18n.t(c, "align_dynamic");
+        if (CLOCK_POS_LEFT.equals(pos)) return I18n.resourceString(c, R.string.text_align_left);
+        if (CLOCK_POS_CENTER.equals(pos)) return I18n.resourceString(c, R.string.text_align_center);
+        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.resourceString(c, R.string.text_align_right);
+        return I18n.resourceString(c, R.string.text_align_dynamic);
     }
 
     // ─── Custom Night Scenes Clock Alignment (Left / Center / Right) ───
@@ -602,9 +705,9 @@ public final class Scenes {
 
     public static String customClockPosLabel(Context c) {
         String pos = getCustomClockPos(c);
-        if (CLOCK_POS_LEFT.equals(pos)) return I18n.t(c, "align_left");
-        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.t(c, "align_right");
-        return I18n.t(c, "align_center");
+        if (CLOCK_POS_LEFT.equals(pos)) return I18n.resourceString(c, R.string.text_align_left);
+        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.resourceString(c, R.string.text_align_right);
+        return I18n.resourceString(c, R.string.text_align_center);
     }
 
     // ─── Classic Appearance Big Clock & Clock Alignment ───
@@ -642,9 +745,9 @@ public final class Scenes {
 
     public static String classicClockPosLabel(Context c) {
         String pos = getClassicClockPos(c);
-        if (CLOCK_POS_LEFT.equals(pos)) return I18n.t(c, "align_left");
-        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.t(c, "align_right");
-        return I18n.t(c, "align_center");
+        if (CLOCK_POS_LEFT.equals(pos)) return I18n.resourceString(c, R.string.text_align_left);
+        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.resourceString(c, R.string.text_align_right);
+        return I18n.resourceString(c, R.string.text_align_center);
     }
 
     /** Returns false if trying to disable the last remaining active scene. */
@@ -670,8 +773,8 @@ public final class Scenes {
     public static List<String> getAllLockSceneCandidates() {
         List<String> all = new ArrayList<>();
         for (Spec s : ALL) all.add(s.id);
-        for (String[] row : CLASSIC_PHOTOS) all.add("photo:" + row[0]);
-        for (String[] row : CLASSIC_GRADIENTS) all.add(row[0]);
+        for (ClassicWallpaper row : CLASSIC_PHOTOS) all.add("photo:" + row.id);
+        for (ClassicWallpaper row : CLASSIC_GRADIENTS) all.add(row.id);
         for (String cid : CUSTOM_IDS) all.add(cid);
         all.add(LOCK_CUSTOM_ID);
         all.add(LOCK_FOLDER_SHUFFLE_ID);
@@ -765,9 +868,9 @@ public final class Scenes {
 
     public static String lockClockPosLabel(Context c) {
         String pos = getLockClockPos(c);
-        if (CLOCK_POS_LEFT.equals(pos)) return I18n.s(c, "Left", "Sol");
-        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.s(c, "Right", "Sağ");
-        return I18n.s(c, "Center", "Orta");
+        if (CLOCK_POS_LEFT.equals(pos)) return I18n.resourceString(c, R.string.text_left);
+        if (CLOCK_POS_RIGHT.equals(pos)) return I18n.resourceString(c, R.string.text_right);
+        return I18n.resourceString(c, R.string.text_center);
     }
 
     public static int getLockIdleMinutes(Context c) {
@@ -793,8 +896,8 @@ public final class Scenes {
 
     public static String lockIdleLabel(Context c) {
         int m = getLockIdleMinutes(c);
-        if (m <= 0) return I18n.s(c, "Off", "Kapalı");
-        return m + " " + I18n.s(c, "min", "dk");
+        if (m <= 0) return I18n.resourceString(c, R.string.status_off);
+        return m + " " + I18n.resourceString(c, R.string.text_min_938b57);
     }
 
     public static int getStaySeconds(Context c) {
@@ -821,6 +924,15 @@ public final class Scenes {
         }
         prefs(c).edit().putInt("scene_seconds", next).apply();
         return next;
+    }
+
+    public static String getStayIntervalLabel(Context c) {
+        int sec = getStaySeconds(c);
+        if (sec >= 60 && sec % 60 == 0) {
+            int mins = sec / 60;
+            return mins + " " + I18n.resourceString(c, mins == 1 ? R.string.unit_minute_one : R.string.unit_minute_other);
+        }
+        return sec + " " + I18n.resourceString(c, R.string.text_seconds_344f8a);
     }
 
     /** The small app-name bubble above the focused Night Scenes dock icon. On by default. */
@@ -863,15 +975,22 @@ public final class Scenes {
 
     public static String clockStyleLabel(Context c) {
         String st = getClockStyle(c);
-        if (CLOCK_STYLE_ROUNDED.equals(st)) return I18n.s(c, "iPhone Rounded", "iPhone Yuvarlak");
-        if (CLOCK_STYLE_TALL.equals(st)) return I18n.s(c, "Tall Glass", "Uzun Cam");
-        return I18n.s(c, "iPhone Duo", "iPhone Duo");
+        if (CLOCK_STYLE_ROUNDED.equals(st)) return I18n.resourceString(c, R.string.text_iphone_rounded);
+        if (CLOCK_STYLE_TALL.equals(st)) return I18n.resourceString(c, R.string.text_tall_glass);
+        return I18n.resourceString(c, R.string.text_iphone_duo);
     }
 
     private static InputStream openAssetStream(Context c, String assetPath) throws java.io.IOException {
         try {
             return c.getAssets().open(assetPath);
         } catch (java.io.IOException e) {
+            if (assetPath.toLowerCase(Locale.US).endsWith(".jpg")) {
+                String webpPath = assetPath.substring(0, assetPath.length() - 4) + ".webp";
+                try {
+                    return c.getAssets().open(webpPath);
+                } catch (java.io.IOException ignored) {
+                }
+            }
             return c.getAssets().open(assetPath.replace('/', '\\'));
         }
     }
@@ -888,7 +1007,11 @@ public final class Scenes {
                 opts.inSampleSize *= 2;
             }
             opts.inJustDecodeBounds = false;
-            opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            String lower = assetPath.toLowerCase(Locale.US);
+            boolean isOpaqueBg = lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+                    || (lower.endsWith(".webp") && !lower.contains("-fg."));
+            boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(c);
+            opts.inPreferredConfig = (isOpaqueBg && !maxRes) ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
             try (InputStream is = openAssetStream(c, assetPath)) {
                 return BitmapFactory.decodeStream(is, null, opts);
             }
@@ -907,6 +1030,8 @@ public final class Scenes {
             void onSceneChanged(Bitmap currentBgBitmap);
         }
 
+        private static final java.util.concurrent.ExecutorService SCENE_IO =
+                Ui.newIdlePool(1, 20L, "scene-io");
         private final Handler handler = new Handler(Looper.getMainLooper());
         private final Map<String, LoadedScene> cache = new HashMap<>();
         private List<String> activeIds = new ArrayList<>();
@@ -916,15 +1041,18 @@ public final class Scenes {
         private float crossfade = 1f;
         private ValueAnimator fadeAnim;
         private OnSceneChangedListener listener;
+        private int advanceGen = 0;
 
         private String weatherTemp;
         private String weatherDesc;
         private int weatherCode = -1;
         private boolean lockScreenMode = false;
         private boolean classicClockOnlyMode = false;
+        private boolean lastMaxResSetting = false;
         private int folderFlipCounter = 0;
 
         private final Paint bmpPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        private final Paint crossfadePaint = new Paint(Paint.FILTER_BITMAP_FLAG);
         private final Paint shadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint clockFillPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint clockWetPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -934,6 +1062,7 @@ public final class Scenes {
         private final TextPaint datePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint greetPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final Rect srcRect = new Rect();
+        private final Rect fullDstRect = new Rect();
         private final Rect digitBounds = new Rect();
         private final RectF dstRect = new RectF();
         private final Matrix shaderMatrix = new Matrix();
@@ -941,6 +1070,8 @@ public final class Scenes {
         private Bitmap lastNotifiedBg;
         private Bitmap cachedFrameBmp;
         private String cachedFrameKey;
+        private Bitmap nextFrameBmp;
+        private String nextFrameKey;
         private String lastTickSignature;
 
         private final Runnable rotateTick = new Runnable() {
@@ -968,7 +1099,9 @@ public final class Scenes {
         private static final class LoadedScene {
             final Spec spec;
             long customTs;
+            long customFgTs;
             boolean ownsBg = true;
+            boolean ownsFg = true;
             Bitmap bg;
             Bitmap fg;
             Bitmap glassBaked;
@@ -986,7 +1119,7 @@ public final class Scenes {
 
             void recycle() {
                 if (ownsBg && bg != null && !bg.isRecycled()) bg.recycle();
-                if (fg != null && !fg.isRecycled()) fg.recycle();
+                if (ownsFg && fg != null && !fg.isRecycled()) fg.recycle();
                 if (glassBaked != null && !glassBaked.isRecycled()) glassBaked.recycle();
                 if (glassWetBaked != null && !glassWetBaked.isRecycled()) glassWetBaked.recycle();
                 bg = null;
@@ -1001,6 +1134,8 @@ public final class Scenes {
         public SceneView(Context c) {
             super(c);
             bmpPaint.setDither(true);
+            shadePaint.setDither(true);
+            lastMaxResSetting = CustomMedia.isMaxResolutionWallpaperEnabled(c);
             clockFillPaint.setStyle(Paint.Style.FILL);
             clockWetPaint.setStyle(Paint.Style.FILL);
             clockFrostPaint.setStyle(Paint.Style.FILL);
@@ -1013,9 +1148,6 @@ public final class Scenes {
 
             datePaint.setTypeface(Ui.font(c, "semibold"));
             greetPaint.setTypeface(Ui.font(c, "semibold"));
-            if (isScenesLook(c)) {
-                syncSettings();
-            }
         }
 
         public void setOnSceneChangedListener(OnSceneChangedListener l) {
@@ -1085,7 +1217,17 @@ public final class Scenes {
         }
 
         public void syncSettings() {
+            advanceGen++;
             Context c = getContext();
+            boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(c);
+            if (this.lastMaxResSetting != maxRes) {
+                this.lastMaxResSetting = maxRes;
+                for (LoadedScene ls : cache.values()) {
+                    if (ls != null) ls.recycle();
+                }
+                cache.clear();
+                this.cachedFrameKey = null;
+            }
             List<String> enabled = lockScreenMode ? getEnabledLockSceneIds(c) : getEnabledSceneIds(c);
             activeIds = enabled;
             String preferKey = lockScreenMode ? "prefer_lock_scene_id" : "prefer_scene_id";
@@ -1144,6 +1286,11 @@ public final class Scenes {
             }
             cachedFrameBmp = null;
             cachedFrameKey = null;
+            if (nextFrameBmp != null && !nextFrameBmp.isRecycled()) {
+                nextFrameBmp.recycle();
+            }
+            nextFrameBmp = null;
+            nextFrameKey = null;
             lastNotifiedBg = null;
         }
 
@@ -1169,9 +1316,20 @@ public final class Scenes {
         }
 
         public void stop() {
+            advanceGen++;
             handler.removeCallbacks(clockTick);
             handler.removeCallbacks(rotateTick);
             if (fadeAnim != null) fadeAnim.cancel();
+            if (nextFrameBmp != null && !nextFrameBmp.isRecycled()) {
+                nextFrameBmp.recycle();
+            }
+            nextFrameBmp = null;
+            nextFrameKey = null;
+            if (prevId != null) {
+                prevId = null;
+                crossfade = 1f;
+                evictUnusedScenes();
+            }
         }
 
         private boolean canRotate() {
@@ -1200,48 +1358,190 @@ public final class Scenes {
 
         public void advanceScene() {
             if (!canRotate()) return;
-            prevId = currentId;
+            final int gen = ++advanceGen;
             activeIdx = (activeIdx + 1) % activeIds.size();
             String nextBase = activeIds.get(activeIdx);
             if (REDDIT_WALLPAPER_ID.equals(nextBase)) {
                 CustomMedia.fetchNextRedditWallpaperAsync(getContext(), CustomMedia.SCOPE_SCENE, () -> {
+                    if (gen != advanceGen || !isAttachedToWindow()) return;
                     folderFlipCounter = (folderFlipCounter + 1) % 2;
-                    currentId = REDDIT_WALLPAPER_ID + "#" + folderFlipCounter;
-                    LoadedScene stale = cache.remove(currentId);
-                    if (stale != null) stale.recycle();
-                    ensureLoaded(currentId);
-                    notifySceneBackdrop();
-                    cachedFrameKey = null;
-                    invalidate();
+                    prepareAndCrossfade(REDDIT_WALLPAPER_ID + "#" + folderFlipCounter, gen);
                 });
                 scheduleNextRotation();
                 return;
             }
+            final String nextId;
             if (FOLDER_SHUFFLE_ID.equals(nextBase) || LOCK_FOLDER_SHUFFLE_ID.equals(nextBase)) {
                 folderFlipCounter = (folderFlipCounter + 1) % 2;
-                currentId = nextBase + "#" + folderFlipCounter;
-                LoadedScene stale = cache.remove(currentId);
+                nextId = nextBase + "#" + folderFlipCounter;
+                LoadedScene stale = cache.remove(nextId);
                 if (stale != null) stale.recycle();
             } else {
-                currentId = nextBase;
+                nextId = nextBase;
             }
-            ensureLoaded(currentId);
-            notifySceneBackdrop();
-
-            if (fadeAnim != null) fadeAnim.cancel();
-            crossfade = 0f;
-            fadeAnim = ValueAnimator.ofFloat(0f, 1f);
-            fadeAnim.setDuration(1600L);
-            fadeAnim.addUpdateListener(a -> {
-                crossfade = (Float) a.getAnimatedValue();
-                if (crossfade >= 1f) {
-                    prevId = null;
-                    evictUnusedScenes();
-                }
-                invalidate();
-            });
-            fadeAnim.start();
+            prepareAndCrossfade(nextId, gen);
             scheduleNextRotation();
+        }
+
+        private void prepareAndCrossfade(final String targetId, final int gen) {
+            final int w = getWidth(), h = getHeight();
+            final Context ctx = getContext().getApplicationContext();
+            final boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(ctx);
+            final int maxDimW = maxRes ? 4096 : 1920;
+            final int maxDimH = maxRes ? 4096 : 1080;
+            final int fw = Math.max(1, Math.min(w > 0 ? w : 1920, maxDimW));
+            final int fh = Math.max(1, Math.min(h > 0 ? h : 1080, maxDimH));
+            SCENE_IO.execute(() -> {
+                if (gen != advanceGen) return;
+                final LoadedScene nextLs = loadSceneForId(ctx, targetId);
+                if (gen != advanceGen || nextLs == null || nextLs.bg == null) return;
+                final String targetKey = buildFrameKey(ctx, targetId, fw, fh);
+                final Bitmap.Config cfg = frameBitmapConfig();
+                final Bitmap rendered = Bitmap.createBitmap(fw, fh, cfg);
+                drawScene(new Canvas(rendered), nextLs, fw, fh, 1f);
+                handler.post(() -> {
+                    if (gen != advanceGen || !isAttachedToWindow()) {
+                        if (!rendered.isRecycled()) rendered.recycle();
+                        if (!cache.containsValue(nextLs)) nextLs.recycle();
+                        return;
+                    }
+                    cache.put(targetId, nextLs);
+                    prevId = currentId;
+                    currentId = targetId;
+                    if (nextFrameBmp != null && !nextFrameBmp.isRecycled()) {
+                        nextFrameBmp.recycle();
+                    }
+                    nextFrameBmp = rendered;
+                    nextFrameKey = targetKey;
+                    notifySceneBackdrop();
+
+                    if (cachedFrameBmp == null || cachedFrameBmp.isRecycled()) {
+                        cachedFrameBmp = nextFrameBmp;
+                        cachedFrameKey = nextFrameKey;
+                        nextFrameBmp = null;
+                        nextFrameKey = null;
+                        prevId = null;
+                        crossfade = 1f;
+                        evictUnusedScenes();
+                        invalidate();
+                        return;
+                    }
+
+                    if (fadeAnim != null) fadeAnim.cancel();
+                    crossfade = 0f;
+                    fadeAnim = ValueAnimator.ofFloat(0f, 1f);
+                    fadeAnim.setDuration(1200L);
+                    fadeAnim.addUpdateListener(a -> {
+                        crossfade = (Float) a.getAnimatedValue();
+                        if (crossfade >= 1f) {
+                            if (cachedFrameBmp != null && !cachedFrameBmp.isRecycled()) {
+                                cachedFrameBmp.recycle();
+                            }
+                            cachedFrameBmp = nextFrameBmp;
+                            cachedFrameKey = nextFrameKey;
+                            nextFrameBmp = null;
+                            nextFrameKey = null;
+                            prevId = null;
+                            evictUnusedScenes();
+                        }
+                        invalidate();
+                    });
+                    fadeAnim.start();
+                });
+            });
+        }
+
+        private LoadedScene loadSceneForId(Context c, String id) {
+            String base = baseSceneId(id);
+            int[] wb = CustomMedia.getPreferredWallpaperBounds(c);
+            int reqW = wb[0], reqH = wb[1];
+            int cSlot = customSlotFromId(base);
+            if (cSlot > 0) {
+                long ts = CustomMedia.getCustomSceneTimestamp(c, cSlot);
+                long fgTs = CustomMedia.getCustomSceneForegroundTimestamp(c, cSlot);
+                LoadedScene ls = new LoadedScene(byId(base));
+                ls.customTs = ts;
+                ls.customFgTs = fgTs;
+                ls.ownsBg = false;
+                ls.ownsFg = false;
+                ls.bg = CustomMedia.getCustomSceneWallpaper(c, cSlot, reqW, reqH);
+                if (ls.bg == null) {
+                    ls.ownsBg = true;
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
+                }
+                ls.fg = CustomMedia.getCustomSceneForeground(c, cSlot, reqW, reqH);
+                bakeLoadedGlassFromBg(ls, false);
+                return ls;
+            }
+            if (REDDIT_WALLPAPER_ID.equals(base)) {
+                Bitmap rBmp = CustomMedia.getRedditWallpaperBitmap(c, CustomMedia.SCOPE_SCENE, reqW, reqH);
+                long rTs = CustomMedia.getRedditWallpaperTimestamp(c, CustomMedia.SCOPE_SCENE);
+                LoadedScene ls = new LoadedScene(REDDIT_WALLPAPER_SPEC);
+                if (rBmp != null && !rBmp.isRecycled()) {
+                    ls.customTs = rTs;
+                    ls.ownsBg = false;
+                    ls.bg = rBmp;
+                } else {
+                    ls.customTs = -1L;
+                    ls.ownsBg = true;
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
+                }
+                bakeLoadedGlassFromBg(ls, false);
+                return ls;
+            }
+            if (LOCK_CUSTOM_ID.equals(base)) {
+                long ts = CustomMedia.getCustomLockTimestamp(c);
+                LoadedScene ls = new LoadedScene(LOCK_CUSTOM_SPEC);
+                ls.customTs = ts;
+                ls.ownsBg = false;
+                ls.bg = CustomMedia.getCustomLockWallpaper(c, reqW, reqH);
+                if (ls.bg == null) {
+                    ls.ownsBg = true;
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
+                }
+                bakeLoadedGlassFromBg(ls, false);
+                return ls;
+            }
+            if (FOLDER_SHUFFLE_ID.equals(base) || LOCK_FOLDER_SHUFFLE_ID.equals(base)) {
+                String scope = LOCK_FOLDER_SHUFFLE_ID.equals(base)
+                        ? CustomMedia.SCOPE_LOCK
+                        : CustomMedia.SCOPE_SCENE;
+                Spec spec = LOCK_FOLDER_SHUFFLE_ID.equals(base) ? LOCK_FOLDER_SHUFFLE_SPEC : FOLDER_SHUFFLE_SPEC;
+                LoadedScene ls = new LoadedScene(spec);
+                ls.customTs = System.currentTimeMillis();
+                ls.ownsBg = true;
+                ls.bg = CustomMedia.getNextShuffledFolderBitmap(c, scope, reqW, reqH, true);
+                if (ls.bg == null) {
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
+                }
+                bakeLoadedGlassFromBg(ls, false);
+                return ls;
+            }
+            Spec spec = byId(base);
+            LoadedScene ls = new LoadedScene(spec);
+            if (base.startsWith("grad:")) {
+                ls.bg = createGradientBitmap(base, reqW, reqH);
+            } else {
+                ls.bg = loadAssetBitmap(c, spec.bgAsset, reqW, reqH);
+            }
+            if (spec.fgAsset != null) {
+                ls.fg = loadAssetBitmap(c, spec.fgAsset, reqW, reqH);
+            }
+            if (spec.glassAsset != null) {
+                Bitmap rawGlass = loadAssetBitmap(c, spec.glassAsset, 480, 270);
+                if (rawGlass != null) {
+                    ls.glassBaked = bakeGlassTexture(rawGlass, spec.darkClock, false);
+                    ls.glassShader = new BitmapShader(ls.glassBaked, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                    if (spec.waterSplit) {
+                        ls.glassWetBaked = bakeGlassTexture(rawGlass, false, true);
+                        ls.glassWetShader = new BitmapShader(ls.glassWetBaked, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                    }
+                    rawGlass.recycle();
+                }
+            } else {
+                bakeLoadedGlassFromBg(ls, spec.darkClock);
+            }
+            return ls;
         }
 
         private LoadedScene ensureLoaded(String id) {
@@ -1266,19 +1566,14 @@ public final class Scenes {
             int cSlot = customSlotFromId(base);
             if (cSlot > 0) {
                 long ts = CustomMedia.getCustomSceneTimestamp(c, cSlot);
-                if (ls != null && ls.bg != null && !ls.bg.isRecycled() && ls.customTs == ts) {
+                long fgTs = CustomMedia.getCustomSceneForegroundTimestamp(c, cSlot);
+                if (ls != null && ls.bg != null && !ls.bg.isRecycled()
+                        && ls.customTs == ts && ls.customFgTs == fgTs
+                        && (ls.fg == null || !ls.fg.isRecycled())) {
                     return ls;
                 }
                 if (ls != null) ls.recycle();
-                ls = new LoadedScene(byId(base));
-                ls.customTs = ts;
-                ls.ownsBg = false;
-                ls.bg = CustomMedia.getCustomSceneWallpaper(c, cSlot, 1920, 1080);
-                if (ls.bg == null) {
-                    ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
-                }
-                bakeLoadedGlassFromBg(ls, false);
+                ls = loadSceneForId(c, id);
                 cache.put(id, ls);
                 return ls;
             }
@@ -1317,15 +1612,7 @@ public final class Scenes {
                     return ls;
                 }
                 if (ls != null) ls.recycle();
-                ls = new LoadedScene(LOCK_CUSTOM_SPEC);
-                ls.customTs = ts;
-                ls.ownsBg = false;
-                ls.bg = CustomMedia.getCustomLockWallpaper(c, 1920, 1080);
-                if (ls.bg == null) {
-                    ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
-                }
-                bakeLoadedGlassFromBg(ls, false);
+                ls = loadSceneForId(c, id);
                 cache.put(id, ls);
                 return ls;
             }
@@ -1333,46 +1620,12 @@ public final class Scenes {
                 if (ls != null && ls.bg != null && !ls.bg.isRecycled()) {
                     return ls;
                 }
-                String scope = LOCK_FOLDER_SHUFFLE_ID.equals(base)
-                        ? CustomMedia.SCOPE_LOCK
-                        : CustomMedia.SCOPE_SCENE;
-                Spec spec = LOCK_FOLDER_SHUFFLE_ID.equals(base) ? LOCK_FOLDER_SHUFFLE_SPEC : FOLDER_SHUFFLE_SPEC;
-                ls = new LoadedScene(spec);
-                ls.customTs = System.currentTimeMillis();
-                ls.ownsBg = true;
-                ls.bg = CustomMedia.getNextShuffledFolderBitmap(c, scope, 1920, 1080, true);
-                if (ls.bg == null) {
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
-                }
-                bakeLoadedGlassFromBg(ls, false);
+                ls = loadSceneForId(c, id);
                 cache.put(id, ls);
                 return ls;
             }
             if (ls != null && ls.bg != null && !ls.bg.isRecycled()) return ls;
-            Spec spec = byId(base);
-            ls = new LoadedScene(spec);
-            if (base.startsWith("grad:")) {
-                ls.bg = createGradientBitmap(base, 1920, 1080);
-            } else {
-                ls.bg = loadAssetBitmap(c, spec.bgAsset, 1920, 1080);
-            }
-            if (spec.fgAsset != null) {
-                ls.fg = loadAssetBitmap(c, spec.fgAsset, 1920, 1080);
-            }
-            if (spec.glassAsset != null) {
-                Bitmap rawGlass = loadAssetBitmap(c, spec.glassAsset, 480, 270);
-                if (rawGlass != null) {
-                    ls.glassBaked = bakeGlassTexture(rawGlass, spec.darkClock, false);
-                    ls.glassShader = new BitmapShader(ls.glassBaked, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-                    if (spec.waterSplit) {
-                        ls.glassWetBaked = bakeGlassTexture(rawGlass, false, true);
-                        ls.glassWetShader = new BitmapShader(ls.glassWetBaked, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-                    }
-                    rawGlass.recycle();
-                }
-            } else {
-                bakeLoadedGlassFromBg(ls, spec.darkClock);
-            }
+            ls = loadSceneForId(c, id);
             cache.put(id, ls);
             return ls;
         }
@@ -1532,52 +1785,73 @@ public final class Scenes {
             return out;
         }
 
+        private Bitmap.Config frameBitmapConfig() {
+            return (classicClockOnlyMode || CustomMedia.isMaxResolutionWallpaperEnabled(getContext()))
+                    ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
+        }
+
+        private String buildFrameKey(Context ctx, String sceneId, int fw, int fh) {
+            int cSlot = Math.max(1, customSlotFromId(baseSceneId(sceneId)));
+            return sceneId + "|" + lockScreenMode + "|" + classicClockOnlyMode + "|"
+                    + CustomMedia.isMaxResolutionWallpaperEnabled(ctx) + "|"
+                    + isSmallClockEnabled(ctx) + "|"
+                    + formatTime(ctx) + "|"
+                    + I18n.formatSceneDate(ctx, new Date()) + "|"
+                    + (lockScreenMode ? "" : (weatherTemp != null ? weatherTemp : "")) + "|"
+                    + (lockScreenMode ? "" : (weatherDesc != null ? weatherDesc : "")) + "|"
+                    + (lockScreenMode ? -1 : weatherCode) + "|" + getClockStyle(ctx) + "|"
+                    + getDefaultClockPos(ctx) + "|" + getCustomClockPos(ctx) + "|"
+                    + getClassicClockPos(ctx) + "|" + getLockClockPos(ctx) + "|"
+                    + CustomMedia.getCustomSceneTimestamp(ctx, cSlot) + "|"
+                    + CustomMedia.getCustomSceneForegroundTimestamp(ctx, cSlot) + "|"
+                    + CustomMedia.getRedditWallpaperTimestamp(ctx, CustomMedia.SCOPE_SCENE) + "|"
+                    + (classicWallBmp != null && !classicWallBmp.isRecycled() ? classicWallBmp.getGenerationId() : 0) + "|"
+                    + CustomMedia.getCustomLockTimestamp(ctx) + "|"
+                    + isShowGreetingEnabled(ctx) + "|"
+                    + buildGreeting(ctx) + "|" + fw + "x" + fh;
+        }
+
         @Override
         protected void onDraw(Canvas canvas) {
             int w = getWidth(), h = getHeight();
             if (w <= 0 || h <= 0) return;
+            fullDstRect.set(0, 0, w, h);
 
-            if (prevId != null && crossfade < 1f && !classicClockOnlyMode) {
-                LoadedScene prev = ensureLoaded(prevId);
-                if (prev != null) {
-                    drawScene(canvas, prev, w, h, 1f);
-                }
-                LoadedScene cur = ensureLoaded(currentId);
-                if (cur != null) {
-                    drawScene(canvas, cur, w, h, crossfade);
-                }
-            } else {
-                LoadedScene cur = ensureLoaded(currentId);
-                if (cur != null) {
-                    Context ctx = getContext();
-                    int cSlot = Math.max(1, customSlotFromId(baseSceneId(currentId)));
-                    String frameKey = currentId + "|" + lockScreenMode + "|" + classicClockOnlyMode + "|"
-                            + formatTime(ctx) + "|"
-                            + I18n.formatSceneDate(ctx, new Date()) + "|"
-                            + (lockScreenMode ? "" : (weatherTemp != null ? weatherTemp : "")) + "|"
-                            + (lockScreenMode ? "" : (weatherDesc != null ? weatherDesc : "")) + "|"
-                            + (lockScreenMode ? -1 : weatherCode) + "|" + getClockStyle(ctx) + "|"
-                            + getDefaultClockPos(ctx) + "|" + getCustomClockPos(ctx) + "|"
-                            + getClassicClockPos(ctx) + "|" + getLockClockPos(ctx) + "|"
-                            + CustomMedia.getCustomSceneTimestamp(ctx, cSlot) + "|"
-                            + CustomMedia.getRedditWallpaperTimestamp(ctx, CustomMedia.SCOPE_SCENE) + "|"
-                            + (classicWallBmp != null && !classicWallBmp.isRecycled() ? classicWallBmp.getGenerationId() : 0) + "|"
-                            + CustomMedia.getCustomLockTimestamp(ctx) + "|"
-                            + buildGreeting(ctx) + "|" + w + "x" + h;
-                    if (!frameKey.equals(cachedFrameKey) || cachedFrameBmp == null
-                            || cachedFrameBmp.getWidth() != w || cachedFrameBmp.getHeight() != h) {
-                        if (cachedFrameBmp == null || cachedFrameBmp.getWidth() != w || cachedFrameBmp.getHeight() != h) {
-                            if (cachedFrameBmp != null) cachedFrameBmp.recycle();
-                            cachedFrameBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-                        } else {
-                            cachedFrameBmp.eraseColor(Color.TRANSPARENT);
-                        }
-                        Canvas off = new Canvas(cachedFrameBmp);
-                        drawScene(off, cur, w, h, 1f);
-                        cachedFrameKey = frameKey;
+            if (prevId != null && crossfade < 1f && !classicClockOnlyMode
+                    && cachedFrameBmp != null && !cachedFrameBmp.isRecycled()
+                    && nextFrameBmp != null && !nextFrameBmp.isRecycled()) {
+                bmpPaint.setAlpha(255);
+                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, bmpPaint);
+                crossfadePaint.setAlpha(Math.round(255 * crossfade));
+                canvas.drawBitmap(nextFrameBmp, null, fullDstRect, crossfadePaint);
+                return;
+            }
+
+            LoadedScene cur = ensureLoaded(currentId);
+            if (cur != null) {
+                boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(getContext());
+                int fw = maxRes ? Math.min(w, 4096) : Math.min(w, 1920);
+                int fh = maxRes ? Math.min(h, 4096) : Math.min(h, 1080);
+                Bitmap.Config cfg = frameBitmapConfig();
+                String frameKey = buildFrameKey(getContext(), currentId, fw, fh);
+                if (!frameKey.equals(cachedFrameKey) || cachedFrameBmp == null
+                        || cachedFrameBmp.isRecycled()
+                        || cachedFrameBmp.getWidth() != fw || cachedFrameBmp.getHeight() != fh
+                        || cachedFrameBmp.getConfig() != cfg) {
+                    if (cachedFrameBmp == null || cachedFrameBmp.isRecycled()
+                            || cachedFrameBmp.getWidth() != fw || cachedFrameBmp.getHeight() != fh
+                            || cachedFrameBmp.getConfig() != cfg) {
+                        if (cachedFrameBmp != null && !cachedFrameBmp.isRecycled()) cachedFrameBmp.recycle();
+                        cachedFrameBmp = Bitmap.createBitmap(fw, fh, cfg);
+                    } else if (cfg == Bitmap.Config.ARGB_8888) {
+                        cachedFrameBmp.eraseColor(Color.TRANSPARENT);
                     }
-                    canvas.drawBitmap(cachedFrameBmp, 0, 0, null);
+                    Canvas off = new Canvas(cachedFrameBmp);
+                    drawScene(off, cur, fw, fh, 1f);
+                    cachedFrameKey = frameKey;
                 }
+                bmpPaint.setAlpha(255);
+                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, bmpPaint);
             }
         }
 
@@ -1686,9 +1960,10 @@ public final class Scenes {
                 activeClockPos = CLOCK_POS_CENTER;
             }
 
+            boolean smallClockMode = !classicClockOnlyMode && !lockScreenMode && isSmallClockEnabled(ctx);
             boolean isRightAligned = !lockScreenMode && useUserClockPos && CLOCK_POS_RIGHT.equals(activeClockPos);
             float topOffsetU = isRightAligned ? 62f : 19f;
-            float baseDateTopU = classicClockOnlyMode ? 45f : sp.dateTopU;
+            float baseDateTopU = (classicClockOnlyMode || smallClockMode) ? 45f : sp.dateTopU;
             float baseClockTopU = classicClockOnlyMode ? 68f : sp.clockTopU;
             float dateBaselineY = Math.max((46f + topOffsetU) * u, (baseDateTopU + topOffsetU) * u);
             float greetBaselineY = dateBaselineY - (18.5f * u);
@@ -1764,28 +2039,30 @@ public final class Scenes {
                 clockShadowPaint.setColor(Color.argb(brightBehind ? 34 : 46, 0, 0, 0));
             }
 
-            if (!classicClockOnlyMode && sp.waterSplit) {
-                float waterY = h * 0.55f;
-                canvas.save();
-                canvas.clipRect(0, 0, w, waterY);
-                drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
-                        isDuo, isRounded, false, ls, darkClk);
-                canvas.restore();
+            if (!smallClockMode) {
+                if (!classicClockOnlyMode && sp.waterSplit) {
+                    float waterY = h * 0.55f;
+                    canvas.save();
+                    canvas.clipRect(0, 0, w, waterY);
+                    drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
+                            isDuo, isRounded, false, ls, darkClk);
+                    canvas.restore();
 
-                canvas.save();
-                canvas.clipRect(0, waterY, w, h);
-                if (ls.glassWetShader != null && ls.glassWetBaked != null) {
-                    shaderMatrix.reset();
-                    shaderMatrix.setScale((float) w / ls.glassWetBaked.getWidth(), (float) h / ls.glassWetBaked.getHeight());
-                    ls.glassWetShader.setLocalMatrix(shaderMatrix);
-                    clockWetPaint.setShader(ls.glassWetShader);
+                    canvas.save();
+                    canvas.clipRect(0, waterY, w, h);
+                    if (ls.glassWetShader != null && ls.glassWetBaked != null) {
+                        shaderMatrix.reset();
+                        shaderMatrix.setScale((float) w / ls.glassWetBaked.getWidth(), (float) h / ls.glassWetBaked.getHeight());
+                        ls.glassWetShader.setLocalMatrix(shaderMatrix);
+                        clockWetPaint.setShader(ls.glassWetShader);
+                    }
+                    drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
+                            isDuo, isRounded, true, ls, darkClk);
+                    canvas.restore();
+                } else {
+                    drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
+                            isDuo, isRounded, false, ls, darkClk);
                 }
-                drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
-                        isDuo, isRounded, true, ls, darkClk);
-                canvas.restore();
-            } else {
-                drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
-                        isDuo, isRounded, false, ls, darkClk);
             }
 
             // 4. Foreground cutout (mountain ridge / volcano / fog hills / rainforest canopy)
@@ -1795,36 +2072,38 @@ public final class Scenes {
 
             // 5. Line 1 (Greeting with person name) + Line 2 (Date & Weather) above the clock
             boolean darkDt = !classicClockOnlyMode && sp.darkDate;
-            String greeting = buildGreeting(ctx);
-            greetPaint.setTextSize(greetPx);
-            greetPaint.setLetterSpacing(0.015f);
-            if (darkDt) {
-                greetPaint.setColor(Color.argb(185, 22, 32, 29));
-                greetPaint.clearShadowLayer();
-            } else {
-                greetPaint.setColor(Color.argb(215, 240, 242, 248));
-                greetPaint.setShadowLayer(7f * u, 0f, 1.5f * u, Color.argb(135, 0, 0, 0));
-            }
-            float greetW = greetPaint.measureText(greeting);
-            float greetX;
-            if (useUserClockPos) {
-                if (CLOCK_POS_LEFT.equals(activeClockPos)) {
-                    greetX = 52f * u;
-                } else if (CLOCK_POS_RIGHT.equals(activeClockPos)) {
-                    greetX = w - greetW - (52f * u);
+            if (isShowGreetingEnabled(ctx)) {
+                String greeting = buildGreeting(ctx);
+                greetPaint.setTextSize(greetPx);
+                greetPaint.setLetterSpacing(0.015f);
+                if (darkDt) {
+                    greetPaint.setColor(Color.argb(185, 22, 32, 29));
+                    greetPaint.clearShadowLayer();
                 } else {
-                    greetX = (w - greetW) * 0.5f;
+                    greetPaint.setColor(Color.argb(215, 240, 242, 248));
+                    greetPaint.setShadowLayer(7f * u, 0f, 1.5f * u, Color.argb(135, 0, 0, 0));
                 }
-            } else {
-                greetX = sp.leftAlign ? (sp.dateLeftU * u) : ((w - greetW) * 0.5f);
+                float greetW = greetPaint.measureText(greeting);
+                float greetX;
+                if (useUserClockPos || smallClockMode) {
+                    if (CLOCK_POS_LEFT.equals(activeClockPos)) {
+                        greetX = 52f * u;
+                    } else if (CLOCK_POS_RIGHT.equals(activeClockPos)) {
+                        greetX = w - greetW - (52f * u);
+                    } else {
+                        greetX = (w - greetW) * 0.5f;
+                    }
+                } else {
+                    greetX = sp.leftAlign ? (sp.dateLeftU * u) : ((w - greetW) * 0.5f);
+                }
+                canvas.drawText(greeting, greetX, greetBaselineY, greetPaint);
             }
-            canvas.drawText(greeting, greetX, greetBaselineY, greetPaint);
 
             String dateStr = I18n.formatSceneDate(ctx, new Date());
             String fullHeader = dateStr;
             if (weatherTemp != null && !weatherTemp.isEmpty()) {
                 String wxDesc = weatherDesc != null && !weatherDesc.isEmpty()
-                        ? " " + I18n.t(ctx, weatherDesc) : "";
+                        ? " " + weatherDesc : "";
                 fullHeader = dateStr + "   ·   " + weatherTemp + wxDesc;
             }
             datePaint.setTextSize(datePx);
@@ -1838,7 +2117,7 @@ public final class Scenes {
             }
             float dateW = datePaint.measureText(fullHeader);
             float dateX;
-            if (useUserClockPos) {
+            if (useUserClockPos || smallClockMode) {
                 if (CLOCK_POS_LEFT.equals(activeClockPos)) {
                     dateX = 52f * u;
                 } else if (CLOCK_POS_RIGHT.equals(activeClockPos)) {
@@ -1851,6 +2130,25 @@ public final class Scenes {
             }
             canvas.drawText(fullHeader, dateX, dateBaselineY, datePaint);
 
+            if (smallClockMode) {
+                float smallClockPx = datePx + (2f * u);
+                datePaint.setTextSize(smallClockPx);
+                datePaint.setLetterSpacing(0.02f);
+                float smallW = datePaint.measureText(timeStr);
+                float smallX;
+                if (CLOCK_POS_LEFT.equals(activeClockPos)) {
+                    smallX = 52f * u;
+                } else if (CLOCK_POS_RIGHT.equals(activeClockPos)) {
+                    smallX = w - smallW - (52f * u);
+                } else {
+                    smallX = (w - smallW) * 0.5f;
+                }
+                float smallY = dateBaselineY + (21f * u);
+                canvas.drawText(timeStr, smallX, smallY, datePaint);
+                datePaint.setTextSize(datePx);
+                datePaint.setLetterSpacing(0.01f);
+            }
+
             if (layerSave) {
                 canvas.restore();
             }
@@ -1860,13 +2158,13 @@ public final class Scenes {
             int hr = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
             String greet;
             if (hr >= 5 && hr < 12) {
-                greet = I18n.s(c, "Good morning", "Günaydın");
+                greet = I18n.resourceString(c, R.string.text_good_morning);
             } else if (hr >= 12 && hr < 18) {
-                greet = I18n.s(c, "Good afternoon", "İyi günler");
+                greet = I18n.resourceString(c, R.string.text_good_afternoon);
             } else if (hr >= 18 && hr < 22) {
-                greet = I18n.s(c, "Good evening", "İyi akşamlar");
+                greet = I18n.resourceString(c, R.string.text_good_evening);
             } else {
-                greet = I18n.s(c, "Good night", "İyi geceler");
+                greet = I18n.resourceString(c, R.string.text_good_night);
             }
             try {
                 Profiles.Profile cur = Profiles.current(c);

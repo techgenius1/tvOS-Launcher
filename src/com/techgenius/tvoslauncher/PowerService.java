@@ -56,9 +56,161 @@ public class PowerService extends AccessibilityService {
     private Thread volWatchThread;
     private volatile boolean audioDumpWatchActive = false;
     private Thread audioDumpWatchThread;
+    private final Object volDumpWakeLock = new Object();
+    private static final java.util.concurrent.ExecutorService DUMP_WRITER_EXEC =
+            Ui.newIdlePool(1, 15L, "vol-dump-writer");
+    private android.content.BroadcastReceiver volumeChangedReceiver;
+    private volatile boolean volumeReceiverRegistered = false;
+    private volatile int pendingBroadcastVolDir = 0;
+    private volatile long pendingBroadcastVolMs = 0L;
     private volatile long serviceConnectedElapsedMs = 0L;
+    private volatile long lastDpadEventUptimeMs = 0L;
+    private volatile boolean foregroundIsGame = false;
+    private volatile boolean keyFilterCurrentlyEnabled = true;
+    public static volatile String lastForegroundAppPackage = "";
+    public static volatile String lastExternalForegroundPackage = "";
     private static final long VOL_REPEAT_INITIAL_MS = 280L;
     private static final long VOL_REPEAT_INTERVAL_MS = 85L;
+
+    static boolean isTransientOverlayOrIme(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return true;
+        if ("com.android.systemui".equals(pkg) || "android".equals(pkg)) return true;
+        String lower = pkg.toLowerCase(java.util.Locale.US);
+        return lower.contains("inputmethod")
+                || lower.contains("keyboard")
+                || lower.contains("gboard")
+                || lower.contains("leanback.ime")
+                || lower.endsWith(".ime")
+                || "com.google.android.katniss".equals(pkg);
+    }
+
+    /**
+     * Returns the package name of the topmost live application window (ignoring accessibility
+     * overlays, system UI, and IMEs). Returns {@code selfPkg} when our own Activity is on top,
+     * an external package name when another app is in the foreground, or {@code ""} if unavailable.
+     */
+    public static String getTopApplicationWindowPackage(Context c) {
+        PowerService svc = instance;
+        if (svc == null) return "";
+        try {
+            if (Build.VERSION.SDK_INT >= 21) {
+                List<android.view.accessibility.AccessibilityWindowInfo> windows = svc.getWindows();
+                if (windows != null && !windows.isEmpty()) {
+                    String bestPkg = "";
+                    int bestLayer = Integer.MIN_VALUE;
+                    for (android.view.accessibility.AccessibilityWindowInfo w : windows) {
+                        if (w == null) continue;
+                        if (w.getType() != android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION) {
+                            continue;
+                        }
+                        AccessibilityNodeInfo root = null;
+                        try {
+                            root = w.getRoot();
+                            if (root == null || root.getPackageName() == null) continue;
+                            String pkg = root.getPackageName().toString();
+                            if (isTransientOverlayOrIme(pkg)) continue;
+                            int layer = w.getLayer();
+                            if (bestPkg.isEmpty() || layer >= bestLayer) {
+                                bestLayer = layer;
+                                bestPkg = pkg;
+                            }
+                        } catch (Throwable ignored) {
+                        } finally {
+                            if (root != null) {
+                                try { root.recycle(); } catch (Throwable ignored) { }
+                            }
+                        }
+                    }
+                    if (!bestPkg.isEmpty()) return bestPkg;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        AccessibilityNodeInfo activeRoot = null;
+        try {
+            activeRoot = svc.getRootInActiveWindow();
+            if (activeRoot != null && activeRoot.getPackageName() != null) {
+                String pkg = activeRoot.getPackageName().toString();
+                if (!isTransientOverlayOrIme(pkg)) {
+                    return pkg;
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (activeRoot != null) {
+                try { activeRoot.recycle(); } catch (Throwable ignored) { }
+            }
+        }
+        return "";
+    }
+
+    public static Context getActiveContextOr(Context fallback) {
+        PowerService s = instance;
+        return s != null ? s : fallback;
+    }
+
+    private void setKeyFilteringEnabled(boolean enable) {
+        if (keyFilterCurrentlyEnabled == enable) return;
+        try {
+            AccessibilityServiceInfo info = getServiceInfo();
+            if (info != null) {
+                if (enable) {
+                    info.flags |= AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
+                            | AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+                            | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
+                            | AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS;
+                } else {
+                    info.flags &= ~AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS;
+                }
+                setServiceInfo(info);
+                keyFilterCurrentlyEnabled = enable;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean isGameOrEmulatorPackage(Context c, String pkg) {
+        if (c == null || pkg == null || pkg.isEmpty()) return false;
+        if (pkg.equals(c.getPackageName())) return false;
+        String lower = pkg.toLowerCase(java.util.Locale.US);
+        if (lower.contains("ppsspp")
+                || lower.contains("retroarch")
+                || lower.contains("dolphinemu")
+                || lower.contains("aethersx2")
+                || lower.contains("duckstation")
+                || lower.contains("epsxe")
+                || lower.contains("citra")
+                || lower.contains("lime3ds")
+                || lower.contains("lemuroid")
+                || lower.contains("mupen64")
+                || lower.contains("drastic")
+                || lower.contains("redream")
+                || lower.contains("flycast")
+                || lower.contains("vita3k")
+                || lower.contains("yuzu")
+                || lower.contains("sudachi")
+                || lower.contains("skyline")
+                || lower.contains("winlator")
+                || lower.contains("steamlink")
+                || lower.contains("limelight")
+                || lower.contains("moonlight")
+                || lower.contains("geforcenow")) {
+            return true;
+        }
+        try {
+            android.content.pm.ApplicationInfo ai = c.getPackageManager().getApplicationInfo(pkg, 0);
+            if (ai != null) {
+                if ((ai.flags & android.content.pm.ApplicationInfo.FLAG_IS_GAME) != 0) {
+                    return true;
+                }
+                if (Build.VERSION.SDK_INT >= 26 && ai.category == android.content.pm.ApplicationInfo.CATEGORY_GAME) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
 
     // Caffeine Mode (denies Android TV idle / sleep / automatic ambient mode)
     private static android.os.PowerManager.WakeLock caffeineWakeLock;
@@ -305,27 +457,42 @@ public class PowerService extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         instance = this;
+        LocalAdb.onAccessibilityServiceConnected();
         serviceConnectedElapsedMs = SystemClock.elapsedRealtime();
-        audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+
+        // If "Launch Automatically on System Boot" is enabled and the system just booted,
+        // AccessibilityService connects much earlier than BOOT_COMPLETED on many TVs: launch Home immediately!
+        if (SystemClock.elapsedRealtime() < 150_000L) {
+            try {
+                if (BootReceiver.isLaunchOnBootEnabled(this)) {
+                    BootReceiver.triggerFastBootSequenceIfNeeded(this);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
         try {
             AccessibilityServiceInfo info = getServiceInfo();
             if (info != null) {
                 info.flags |= AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
-                        | AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;
+                        | AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+                        | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
+                        | AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS;
                 setServiceInfo(info);
             }
         } catch (Throwable ignored) {
         }
-        syncVolumeHoldFix();
-        syncCaffeine(this);
-        LocalAdb.ensureKeepAliveWatchdog(this);
-        MediaWatchService.ensureSessionTracking(this);
 
-        // If "Launch Automatically on System Boot" is enabled and the system just booted,
-        // AccessibilityService connects much earlier than BOOT_COMPLETED on many TVs: launch Home immediately!
-        if (SystemClock.elapsedRealtime() < 150_000L && BootReceiver.isLaunchOnBootEnabled(this)) {
-            BootReceiver.triggerFastBootSequenceIfNeeded(this);
-        }
+        handler.post(() -> {
+            try {
+                audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                syncVolumeHoldFix();
+                syncCaffeine(this);
+                LocalAdb.ensureKeepAliveWatchdog(this);
+                MediaWatchService.ensureSessionTracking(this);
+            } catch (Throwable ignored) {
+            }
+        });
     }
 
     @Override
@@ -340,6 +507,7 @@ public class PowerService extends AccessibilityService {
     @Override
     public void onDestroy() {
         unregisterVolumeLongPressListener();
+        unregisterVolumeChangedReceiver();
         stopVolumeWatcher();
         stopAudioDumpVolumeWatcher();
         if (instance == this) instance = null;
@@ -350,18 +518,114 @@ public class PowerService extends AccessibilityService {
         super.onDestroy();
     }
 
+    private synchronized void registerVolumeChangedReceiver() {
+        if (volumeReceiverRegistered) return;
+        try {
+            if (volumeChangedReceiver == null) {
+                volumeChangedReceiver = new android.content.BroadcastReceiver() {
+                    @Override
+                    public void onReceive(Context context, Intent intent) {
+                        if (intent == null || !"android.media.VOLUME_CHANGED_ACTION".equals(intent.getAction())) {
+                            return;
+                        }
+                        if (!ButtonMapper.isVolumeHoldFixEnabled(PowerService.this)) return;
+                        long now = SystemClock.uptimeMillis();
+                        // Ignore broadcasts triggered by our own stepVolume() repeat ticks
+                        if (now - lastStepTime < 160L) return;
+                        int stream = intent.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1);
+                        if (stream != AudioManager.STREAM_MUSIC
+                                && stream != AudioManager.STREAM_SYSTEM
+                                && stream != AudioManager.STREAM_RING
+                                && stream != AudioManager.STREAM_ALARM
+                                && stream != AudioManager.STREAM_VOICE_CALL
+                                && stream != -1) {
+                            return;
+                        }
+                        int cur = intent.getIntExtra("android.media.EXTRA_VOLUME_STREAM_VALUE", -1);
+                        int prev = intent.getIntExtra("android.media.EXTRA_PREV_VOLUME_STREAM_VALUE", -1);
+                        int dir = 0;
+                        if (cur >= 0 && prev >= 0 && cur != prev) {
+                            dir = cur > prev ? 1 : -1;
+                        }
+                        if (dir != 0) {
+                            pendingBroadcastVolDir = dir;
+                            pendingBroadcastVolMs = now;
+                            synchronized (volDumpWakeLock) {
+                                volDumpWakeLock.notifyAll();
+                            }
+                        }
+                    }
+                };
+            }
+            android.content.IntentFilter filter = new android.content.IntentFilter("android.media.VOLUME_CHANGED_ACTION");
+            if (Build.VERSION.SDK_INT >= 33) {
+                registerReceiver(volumeChangedReceiver, filter, Context.RECEIVER_EXPORTED);
+            } else {
+                registerReceiver(volumeChangedReceiver, filter);
+            }
+            volumeReceiverRegistered = true;
+        } catch (Throwable ignored) {
+            volumeReceiverRegistered = false;
+        }
+    }
+
+    private synchronized void unregisterVolumeChangedReceiver() {
+        if (!volumeReceiverRegistered) return;
+        volumeReceiverRegistered = false;
+        pendingBroadcastVolDir = 0;
+        pendingBroadcastVolMs = 0L;
+        try {
+            if (volumeChangedReceiver != null) {
+                unregisterReceiver(volumeChangedReceiver);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void ensureHiddenApiPolicyForBinderDump() {
+        if (LocalAdb.hasWriteSecureSettings(this)) {
+            try {
+                android.content.ContentResolver cr = getContentResolver();
+                Settings.Global.putInt(cr, "hidden_api_policy", 1);
+                Settings.Global.putInt(cr, "hidden_api_policy_p_apps", 1);
+                Settings.Global.putInt(cr, "hidden_api_policy_pre_p_apps", 1);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
     void syncVolumeHoldFix() {
         volDir = 0;
         handler.removeCallbacks(volRepeatRunnable);
         if (ButtonMapper.isVolumeHoldFixEnabled(this)) {
             int mode = ButtonMapper.getVolumeHoldFixMode(this);
             boolean persistentAdbMode = LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT;
-            registerVolumeLongPressListener();
+            ensureHiddenApiPolicyForBinderDump();
+            registerVolumeChangedReceiver();
+            // On Android 8/9 (API <= 28), MediaSessionManager.setOnVolumeKeyLongPressListener buffers
+            // ACTION_DOWN in MediaSessionService until ACTION_UP when FLAG_REQUEST_FILTER_KEY_EVENTS is set,
+            // which blocks AudioService/VOLUME_CHANGED_ACTION during hold on Xiaomi MiTV-AXS00 & Philips TVs.
+            // Only register it on API >= 29 OR when DUMP + getevent are both unavailable.
+            boolean avoidLongPressApi = Build.VERSION.SDK_INT <= 28
+                    && (LocalAdb.hasDumpPermission(this) || persistentAdbMode);
+            if (avoidLongPressApi) {
+                unregisterVolumeLongPressListener();
+            } else {
+                registerVolumeLongPressListener();
+            }
             // Only connect to Local ADB in the background when Persistent ADB Mode is selected
             if (persistentAdbMode && (!LocalAdb.hasDumpPermission(this) || !LocalAdb.hasVolumeLongPressPermission(this))) {
                 LocalAdb.grantVolumeLongPressPermissionIfNeeded(this, () -> {
                     if (instance == this && ButtonMapper.isVolumeHoldFixEnabled(this)) {
-                        registerVolumeLongPressListener();
+                        ensureHiddenApiPolicyForBinderDump();
+                        boolean avoidLp = Build.VERSION.SDK_INT <= 28
+                                && (LocalAdb.hasDumpPermission(this)
+                                || LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT);
+                        if (avoidLp) {
+                            unregisterVolumeLongPressListener();
+                        } else {
+                            registerVolumeLongPressListener();
+                        }
                         startAudioDumpVolumeWatcher();
                         if (ButtonMapper.getVolumeHoldFixMode(this) == ButtonMapper.VOLUME_FIX_MODE_2
                                 && LocalAdb.hasDumpPermission(this)) {
@@ -379,7 +643,8 @@ public class PowerService extends AccessibilityService {
                     stopVolumeWatcher();
                 }
             } else {
-                // Mode 1 (Standard - Default): LocalAdb getevent only in Persistent ADB Mode; AudioService + InputReader dump in Secure Mode
+                // Mode 1 (Standard - Default) & Mode 3 (Onn): LocalAdb getevent only in Persistent ADB Mode;
+                // AudioService + VOLUME_CHANGED_ACTION + InputReader dump in Secure / ADB WiFi Mode.
                 if (persistentAdbMode) {
                     startVolumeWatcher();
                 } else {
@@ -389,6 +654,7 @@ public class PowerService extends AccessibilityService {
             }
         } else {
             unregisterVolumeLongPressListener();
+            unregisterVolumeChangedReceiver();
             stopVolumeWatcher();
             stopAudioDumpVolumeWatcher();
         }
@@ -554,7 +820,7 @@ public class PowerService extends AccessibilityService {
             pipe = android.os.ParcelFileDescriptor.createPipe();
             final android.os.ParcelFileDescriptor readPfd = pipe[0];
             final android.os.ParcelFileDescriptor writePfd = pipe[1];
-            Thread writer = new Thread(() -> {
+            DUMP_WRITER_EXEC.execute(() -> {
                 try {
                     inputBinder.dump(writePfd.getFileDescriptor(), new String[0]);
                 } catch (Throwable ignored) {
@@ -564,9 +830,7 @@ public class PowerService extends AccessibilityService {
                     } catch (Throwable ignored) {
                     }
                 }
-            }, "input-dump-writer");
-            writer.setDaemon(true);
-            writer.start();
+            });
 
             boolean sawAnyKeyDownsLine = false;
             boolean anyDown = false;
@@ -609,12 +873,51 @@ public class PowerService extends AccessibilityService {
      * - Mode 3 (Onn TV Box): Ultra-fast 10ms InputReader release polling while held + 260ms post-release
      *   cooldown so releasing the button stops volume steps immediately with 0 extra taps.
      */
+    private static boolean isExternalVolumeEventLine(String line, String myPkg) {
+        if (line == null || line.isEmpty()) return false;
+        if (myPkg != null && !myPkg.isEmpty() && line.contains(myPkg)) return false;
+        boolean isAdjustCall = line.contains("adjustSuggestedStreamVolume")
+                || line.contains("adjustStreamVolume")
+                || line.contains("adjustVolume");
+        if (!isAdjustCall) return false;
+        // Match AOSP ("from android/WindowManager", "from android"), SystemUI, Xiaomi MiTV / PatchWall,
+        // Philips, MediaTek, Amlogic, Realtek OEM volume dispatchers.
+        return line.contains("from android")
+                || line.contains("from com.android.systemui")
+                || line.contains("from com.xiaomi.")
+                || line.contains("from com.mitv.")
+                || line.contains("from com.miui.")
+                || line.contains("WindowManager")
+                || line.contains("MediaSession")
+                || line.contains("from system");
+    }
+
+    private static int parseVolumeEventDirection(String line) {
+        if (line == null) return 0;
+        if (line.contains("dir:ADJUST_RAISE")
+                || line.contains("dir:1 ")
+                || line.contains("dir:1)")
+                || line.contains("dir: 1 ")
+                || line.contains("direction:1")) {
+            return 1;
+        }
+        if (line.contains("dir:ADJUST_LOWER")
+                || line.contains("dir:-1 ")
+                || line.contains("dir:-1)")
+                || line.contains("dir: -1 ")
+                || line.contains("direction:-1")) {
+            return -1;
+        }
+        return 0;
+    }
+
     private synchronized void startAudioDumpVolumeWatcher() {
         if (audioDumpWatchActive && audioDumpWatchThread != null && audioDumpWatchThread.isAlive()) {
             return;
         }
         audioDumpWatchActive = true;
         final Context appCtx = getApplicationContext();
+        final String myPkg = appCtx.getPackageName();
         audioDumpWatchThread = new Thread(() -> {
             android.os.IBinder audioBinder = null;
             android.os.IBinder inputBinder = null;
@@ -628,6 +931,14 @@ public class PowerService extends AccessibilityService {
 
             while (instance == this && audioDumpWatchActive && ButtonMapper.isVolumeHoldFixEnabled(appCtx)) {
                 try {
+                    long nowLoopMs = SystemClock.uptimeMillis();
+                    boolean hasPendingBroadcast = pendingBroadcastVolDir != 0 && (nowLoopMs - pendingBroadcastVolMs) < 350L;
+                    // Pause binder dump polling while a game/emulator is in the foreground or during brief D-Pad bursts
+                    // (never pause if a volume key is actively held or a VOLUME_CHANGED broadcast just arrived)
+                    if (foregroundIsGame || (!wmKeyIsDown && !hasPendingBroadcast && (nowLoopMs - lastDpadEventUptimeMs) < 250L)) {
+                        Thread.sleep(foregroundIsGame ? 250L : 80L);
+                        continue;
+                    }
                     int mode = ButtonMapper.getVolumeHoldFixMode(appCtx);
                     // In Mode 1 or Mode 3, when Persistent ADB Mode is active and getevent stream is connected, let getevent handle it
                     if ((mode == ButtonMapper.VOLUME_FIX_MODE_1 || mode == ButtonMapper.VOLUME_FIX_MODE_3)
@@ -669,9 +980,29 @@ public class PowerService extends AccessibilityService {
                             }
                         } catch (Throwable ignored) {
                         }
-                        if (audioBinder == null) {
+                        if (audioBinder == null && inputBinder == null) {
                             Thread.sleep(2000L);
                             continue;
+                        }
+                    }
+
+                    // Fast universal broadcast + InputReader trigger (works on Android 8 Philips, Android 9 MiTV-AXS00,
+                    // and any OEM TV even when dumpsys audio lacks or formats volume event logs differently!)
+                    if (!wmKeyIsDown && pendingBroadcastVolDir != 0) {
+                        int bDir = pendingBroadcastVolDir;
+                        long bAge = SystemClock.uptimeMillis() - pendingBroadcastVolMs;
+                        pendingBroadcastVolDir = 0;
+                        if (bAge < 350L
+                                && !(mode == ButtonMapper.VOLUME_FIX_MODE_3
+                                    && SystemClock.uptimeMillis() - mode3LastReleaseMs < 260L)) {
+                            int kd = checkHardwareKeyDownState(inputBinder);
+                            if (kd == 1) {
+                                wmKeyIsDown = true;
+                                zeroKeyDownTicks = 0;
+                                lastKeyActiveTime = SystemClock.uptimeMillis();
+                                final int d = bDir;
+                                handler.post(() -> onVolumeKeyState(d, true, false));
+                            }
                         }
                     }
 
@@ -695,50 +1026,64 @@ public class PowerService extends AccessibilityService {
                         }
                     }
 
-                    android.os.ParcelFileDescriptor[] pipe = android.os.ParcelFileDescriptor.createPipe();
-                    final android.os.ParcelFileDescriptor readPfd = pipe[0];
-                    final android.os.ParcelFileDescriptor writePfd = pipe[1];
-                    final android.os.IBinder binderRef = audioBinder;
-
-                    // Run dump() on a helper thread and read lines on this thread
-                    Thread writer = new Thread(() -> {
-                        try {
-                            binderRef.dump(writePfd.getFileDescriptor(), new String[0]);
-                        } catch (Throwable ignored) {
-                        } finally {
-                            try {
-                                writePfd.close();
-                            } catch (Throwable ignored) {
-                            }
+                    // Fast idle path: on Android 10+ Mode 1 with native OnVolumeKeyLongPressListener active,
+                    // avoid polling AudioService.dump() while completely idle; VOLUME_CHANGED_ACTION still
+                    // wakes this thread in <1ms via volDumpWakeLock.notifyAll().
+                    if (mode == ButtonMapper.VOLUME_FIX_MODE_1
+                            && volLongPressRegistered
+                            && Build.VERSION.SDK_INT >= 29
+                            && !wmKeyIsDown
+                            && !hasPendingBroadcast
+                            && volDir == 0) {
+                        synchronized (volDumpWakeLock) {
+                            volDumpWakeLock.wait(1000L);
                         }
-                    }, "audio-dump-writer");
-                    writer.setDaemon(true);
-                    writer.start();
+                        continue;
+                    }
 
                     String secondLastWmLine = null;
                     String lastWmLine = null;
-                    try (java.io.BufferedReader br = new java.io.BufferedReader(
-                            new java.io.InputStreamReader(
-                                    new android.os.ParcelFileDescriptor.AutoCloseInputStream(readPfd),
-                                    java.nio.charset.StandardCharsets.UTF_8), 8192)) {
-                        String line;
-                        boolean inVolumeEvents = false;
-                        while ((line = br.readLine()) != null) {
-                            if (!inVolumeEvents) {
-                                if (line.contains("volume changes")) {
-                                    inVolumeEvents = true;
+                    if (audioBinder != null) {
+                        android.os.ParcelFileDescriptor[] pipe = android.os.ParcelFileDescriptor.createPipe();
+                        final android.os.ParcelFileDescriptor readPfd = pipe[0];
+                        final android.os.ParcelFileDescriptor writePfd = pipe[1];
+                        final android.os.IBinder binderRef = audioBinder;
+
+                        // Run dump() on the shared daemon writer pool (zero per-tick thread creation)
+                        DUMP_WRITER_EXEC.execute(() -> {
+                            try {
+                                binderRef.dump(writePfd.getFileDescriptor(), new String[0]);
+                            } catch (Throwable ignored) {
+                            } finally {
+                                try {
+                                    writePfd.close();
+                                } catch (Throwable ignored) {
                                 }
-                                continue;
                             }
-                            if (line.contains("from android/WindowManager")
-                                    && line.contains("adjustSuggestedStreamVolume")) {
-                                secondLastWmLine = lastWmLine;
-                                lastWmLine = line;
-                            } else if (line.startsWith("Events log:") || line.startsWith("Audio event log:")) {
-                                break;
+                        });
+
+                        try (java.io.BufferedReader br = new java.io.BufferedReader(
+                                new java.io.InputStreamReader(
+                                        new android.os.ParcelFileDescriptor.AutoCloseInputStream(readPfd),
+                                        java.nio.charset.StandardCharsets.UTF_8), 8192)) {
+                            String line;
+                            boolean inVolumeEvents = false;
+                            while ((line = br.readLine()) != null) {
+                                if (!inVolumeEvents) {
+                                    if (line.contains("volume changes")) {
+                                        inVolumeEvents = true;
+                                    }
+                                    continue;
+                                }
+                                if (isExternalVolumeEventLine(line, myPkg)) {
+                                    secondLastWmLine = lastWmLine;
+                                    lastWmLine = line;
+                                } else if (line.startsWith("Events log:") || line.startsWith("Audio event log:")) {
+                                    break;
+                                }
                             }
+                        } catch (Throwable ignored) {
                         }
-                    } catch (Throwable ignored) {
                     }
 
                     if (!baselineInitialized) {
@@ -749,12 +1094,7 @@ public class PowerService extends AccessibilityService {
                             prevLastWmLine = null;
                         }
                     } else if (!lastWmLine.equals(prevLastWmLine)) {
-                        int dir = 0;
-                        if (lastWmLine.contains("dir:ADJUST_RAISE")) {
-                            dir = 1;
-                        } else if (lastWmLine.contains("dir:ADJUST_LOWER")) {
-                            dir = -1;
-                        }
+                        int dir = parseVolumeEventDirection(lastWmLine);
                         if (mode == ButtonMapper.VOLUME_FIX_MODE_3) {
                             // Mode 3 (Onn TV Box): Ignore trailing AudioService lines during 260ms cooldown after release,
                             // and require live hardware KeyDowns == 1 before starting repeat
@@ -906,9 +1246,11 @@ public class PowerService extends AccessibilityService {
                     }
 
                     long sleepMs = (mode == ButtonMapper.VOLUME_FIX_MODE_3)
-                            ? (wmKeyIsDown ? 12L : 35L)
-                            : (wmKeyIsDown ? 45L : 60L);
-                    Thread.sleep(sleepMs);
+                            ? (wmKeyIsDown ? 12L : 80L)
+                            : (wmKeyIsDown ? 45L : 160L);
+                    synchronized (volDumpWakeLock) {
+                        volDumpWakeLock.wait(sleepMs);
+                    }
                 } catch (InterruptedException ie) {
                     break;
                 } catch (Throwable t) {
@@ -931,6 +1273,9 @@ public class PowerService extends AccessibilityService {
         audioDumpWatchActive = false;
         volDir = 0;
         handler.removeCallbacks(volRepeatRunnable);
+        synchronized (volDumpWakeLock) {
+            volDumpWakeLock.notifyAll();
+        }
         if (audioDumpWatchThread != null) {
             audioDumpWatchThread.interrupt();
             audioDumpWatchThread = null;
@@ -941,6 +1286,20 @@ public class PowerService extends AccessibilityService {
     protected boolean onKeyEvent(KeyEvent event) {
         if (event == null) return false;
         int code = event.getKeyCode();
+        // Fast-bypass D-Pad arrow keys immediately so holding down arrow keys never stutters or gets stuck
+        if (code == KeyEvent.KEYCODE_DPAD_UP
+                || code == KeyEvent.KEYCODE_DPAD_DOWN
+                || code == KeyEvent.KEYCODE_DPAD_LEFT
+                || code == KeyEvent.KEYCODE_DPAD_RIGHT) {
+            lastDpadEventUptimeMs = SystemClock.uptimeMillis();
+            return false;
+        }
+        // Fast-bypass standard gamepad controller buttons (A/B/X/Y/L1/R1/L2/R2/Start/Select/Thumb/Mode)
+        // without checking SOURCE_GAMEPAD/SOURCE_JOYSTICK, because many Bluetooth TV remotes (Xiaomi, TCL, etc.)
+        // advertise SOURCE_GAMEPAD in their HID descriptor. Games/emulators also disable key filtering via foregroundIsGame.
+        if (code >= KeyEvent.KEYCODE_BUTTON_A && code <= KeyEvent.KEYCODE_BUTTON_MODE) {
+            return false;
+        }
         if (event.getAction() == KeyEvent.ACTION_DOWN
                 && event.getRepeatCount() == 0
                 && (code == KeyEvent.KEYCODE_BACK
@@ -952,12 +1311,9 @@ public class PowerService extends AccessibilityService {
                     || code == KeyEvent.KEYCODE_DPAD_CENTER)) {
             MediaWatchService.pollActiveSessionsImmediate(this);
         }
-        // Fallback when LocalAdb getevent watcher is not connected (Mode 1, Mode 3, or when DUMP permission is not active)
+        // Fallback when LocalAdb getevent watcher is not connected (all modes)
         int vMode = ButtonMapper.getVolumeHoldFixMode(this);
         if (!LocalAdb.volWatchConnected
-                && (vMode == ButtonMapper.VOLUME_FIX_MODE_1
-                    || vMode == ButtonMapper.VOLUME_FIX_MODE_3
-                    || !LocalAdb.hasDumpPermission(this))
                 && (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN)
                 && ButtonMapper.isVolumeHoldFixEnabled(this)
                 && !ButtonMapper.isKeyCustomMapped(this, code)) {
@@ -984,6 +1340,11 @@ public class PowerService extends AccessibilityService {
     static boolean sleep() {
         PowerService s = instance;
         return s != null && Build.VERSION.SDK_INT >= 28 && s.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+    }
+
+    static boolean showPowerDialog() {
+        PowerService s = instance;
+        return s != null && Build.VERSION.SDK_INT >= 21 && s.performGlobalAction(GLOBAL_ACTION_POWER_DIALOG);
     }
 
     static boolean sendGlobalAction(int action) {
@@ -1036,6 +1397,22 @@ public class PowerService extends AccessibilityService {
         if (e != null && e.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && e.getPackageName() != null) {
             String fgPkg = e.getPackageName().toString();
             String clsName = e.getClassName() != null ? e.getClassName().toString() : "";
+            // Ignore system UI overlays (volume dialog, toast, status bar) when updating game/foreground state
+            if (!isTransientOverlayOrIme(fgPkg)) {
+                boolean isOwnOverlay = fgPkg.equals(getPackageName())
+                        && (ControlPanelOverlay.isShowing()
+                            || RecentAppsOverlay.isShowing()
+                            || clsName.startsWith("android.widget."));
+                if (!isOwnOverlay) {
+                    lastForegroundAppPackage = fgPkg;
+                    if (!fgPkg.equals(getPackageName())) {
+                        lastExternalForegroundPackage = fgPkg;
+                    }
+                }
+                boolean isGame = isGameOrEmulatorPackage(this, fgPkg);
+                foregroundIsGame = isGame;
+                setKeyFilteringEnabled(!isGame);
+            }
             RecentAppsOverlay.recordAppUsed(this, fgPkg);
             MediaWatchService.pollActiveSessionsAsync(this);
 
@@ -1049,24 +1426,35 @@ public class PowerService extends AccessibilityService {
                 return;
             }
 
-            // Fire TV Stick ("Home on Fire" style) & OEM Home Button Fix:
-            // On Fire OS 7/8, Amazon intercepts KEYCODE_HOME before onKeyEvent and launches com.amazon.tv.launcher
-            // or com.amazon.firehomestarter. When Home Button Fix is enabled, intercept its window immediately!
-            if (ButtonMapper.isHomeFixEnabled(this)
-                    && ("com.amazon.tv.launcher".equals(fgPkg) || "com.amazon.firehomestarter".equals(fgPkg))) {
-                BootReceiver.launchHomeImmediately(this);
-                return;
+            // OEM Home Button Fix (Fire TV, Google TV, Android TV):
+            // On Google TV & Fire OS, the OS intercepts KEYCODE_HOME before onKeyEvent and launches the stock launcher.
+            // When Home Button Fix is enabled, intercept its window immediately!
+            if (ButtonMapper.isHomeFixEnabled(this)) {
+                if (Perms.isAnySystemLauncherPackage(this, fgPkg)) {
+                    CharSequence cls = e.getClassName();
+                    if ("com.google.android.apps.tv.launcherx".equals(fgPkg)
+                            && (cls == null || !cls.toString().contains("HomeActivity"))) {
+                        // Allow Google TV Dashboard / Quick Settings and ReauthActivity through
+                    } else {
+                        BootReceiver.launchHomeImmediately(this);
+                        return;
+                    }
+                }
             }
 
-            // Fast boot guard: during the first 40s after system boot, if "Launch on System Boot" is enabled
-            // and a stock OEM/Chinese TV launcher pops to the foreground, immediately bring tvOS Launcher to front!
-            if (SystemClock.elapsedRealtime() < 160_000L
-                    && (SystemClock.elapsedRealtime() - serviceConnectedElapsedMs) < 40_000L
+            // Fast boot guard: during the first 60s after system boot, if "Launch on System Boot" is enabled
+            // and any stock OEM/Chinese TV launcher pops to the foreground, immediately bring tvOS Launcher to front!
+            if (SystemClock.elapsedRealtime() < 180_000L
+                    && (SystemClock.elapsedRealtime() - serviceConnectedElapsedMs) < 60_000L
                     && BootReceiver.isLaunchOnBootEnabled(this)) {
-                for (String stockLauncher : Perms.getStockTvHomePackages()) {
-                    if (stockLauncher.equals(fgPkg)) {
+                if (Perms.isAnySystemLauncherPackage(this, fgPkg)) {
+                    CharSequence cls = e.getClassName();
+                    if ("com.google.android.apps.tv.launcherx".equals(fgPkg)
+                            && (cls == null || !cls.toString().contains("HomeActivity"))) {
+                        // Allow Google TV settings/dialogs
+                    } else {
                         BootReceiver.launchHomeImmediately(this);
-                        break;
+                        return;
                     }
                 }
             }
@@ -1079,7 +1467,8 @@ public class PowerService extends AccessibilityService {
                 AccessibilityNodeInfo stop = findButton(root,
                         "force stop", "force_stop", "forcestop",
                         "zorla durdur", "durdurmaya zorla",
-                        "arr\u00eater", "forzar detenci\u00f3n", "beenden erzwingen", "\u5f3a\u884c\u505c\u6b62");
+                        "arr\u00eater", "forzar detenci\u00f3n", "beenden erzwingen", "\u5f3a\u884c\u505c\u6b62",
+                        "\u05d0\u05d9\u05dc\u05d5\u05e5 \u05e2\u05e6\u05d9\u05e8\u05d4", "\u05e2\u05e6\u05d9\u05e8\u05d4 \u05d1\u05db\u05e4\u05d9\u05d9\u05d4", "\u05e2\u05e6\u05d9\u05e8\u05d4 \u05de\u05d0\u05d5\u05dc\u05e6\u05ea");
                 if (stop != null) {
                     if (!stop.isEnabled()) {
                         advance();
@@ -1094,7 +1483,7 @@ public class PowerService extends AccessibilityService {
             }
             if (clickedStop && !clickedOk) {
                 AccessibilityNodeInfo ok = findButton(root,
-                        "android:id/button1", "ok", "tamam", "force stop", "zorla durdur");
+                        "android:id/button1", "ok", "tamam", "force stop", "zorla durdur", "\u05d0\u05d9\u05e9\u05d5\u05e8");
                 if (ok != null && ok.isEnabled()) {
                     ok.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     clickedOk = true;
@@ -1124,6 +1513,151 @@ public class PowerService extends AccessibilityService {
             if (r != null) return r;
         }
         return null;
+    }
+
+    static final class PairingScreenScan {
+        String pairCode = "";
+        String pairHost = "";
+        int pairPort = 0;
+        String connectHost = "";
+        int connectPort = 0;
+        boolean isPairingDialog = false;
+    }
+
+    private static final java.util.regex.Pattern P_SIX_DIGITS = java.util.regex.Pattern.compile("^\\d{6}$");
+    private static final java.util.regex.Pattern P_IPV4_PORT = java.util.regex.Pattern.compile(
+            "\\b((?:\\d{1,3}\\.){3}\\d{1,3}):(\\d{4,5})\\b");
+
+    /**
+     * Scans Android Settings' Wireless Debugging screen via AccessibilityNodeInfo (only called while
+     * the ADB WiFi Auto-Pair overlay is active) to read the 6-digit pairing code and IP:Port without
+     * leaving the pairing dialog.
+     */
+    static PairingScreenScan scanWirelessPairingScreen() {
+        PowerService s = instance;
+        if (s == null) return null;
+        // Clear Android's client-side AccessibilityNodeInfo cache before scanning so fragment
+        // transitions inside Android TV Settings (Wireless debugging -> Pair with code) are
+        // read live even without listening to noisy TYPE_WINDOW_CONTENT_CHANGED events.
+        if (Build.VERSION.SDK_INT >= 33) {
+            try { s.clearCache(); } catch (Throwable ignored) { }
+        }
+        PairingScreenScan out = new PairingScreenScan();
+        String selfPkg = s.getPackageName();
+        List<AccessibilityNodeInfo> roots = new ArrayList<>();
+        try {
+            AccessibilityNodeInfo active = s.getRootInActiveWindow();
+            if (active != null) roots.add(active);
+        } catch (Throwable ignored) { }
+        try {
+            if (Build.VERSION.SDK_INT >= 21) {
+                List<android.view.accessibility.AccessibilityWindowInfo> wins = s.getWindows();
+                if (wins != null) {
+                    for (android.view.accessibility.AccessibilityWindowInfo w : wins) {
+                        if (w == null) continue;
+                        try {
+                            AccessibilityNodeInfo r = w.getRoot();
+                            if (r != null) roots.add(r);
+                        } catch (Throwable ignored) { }
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
+
+        String[] fallbackCode = {""};
+        String[] fallbackHost = {""};
+        int[] fallbackPort = {0};
+        boolean[] sawSettingsPkg = {false};
+
+        for (AccessibilityNodeInfo r : roots) {
+            try {
+                try { r.refresh(); } catch (Throwable ignored) { }
+                CharSequence pkgCs = r.getPackageName();
+                String pkg = pkgCs != null ? pkgCs.toString() : "";
+                if (selfPkg.equals(pkg)) continue;
+                if (pkg.contains("settings") || pkg.contains("systemui")) {
+                    sawSettingsPkg[0] = true;
+                }
+                walkPairingNodes(r, out, fallbackCode, fallbackHost, fallbackPort);
+            } catch (Throwable ignored) {
+            } finally {
+                try { r.recycle(); } catch (Throwable ignored) { }
+            }
+        }
+
+        if (out.pairCode.isEmpty() && !fallbackCode[0].isEmpty()
+                && (out.isPairingDialog || (sawSettingsPkg[0] && (out.pairPort > 0 || fallbackPort[0] > 0)))) {
+            out.pairCode = fallbackCode[0];
+            out.isPairingDialog = true;
+        }
+        if (out.pairPort <= 0 && fallbackPort[0] > 0) {
+            if (out.isPairingDialog || !out.pairCode.isEmpty()) {
+                out.pairHost = fallbackHost[0];
+                out.pairPort = fallbackPort[0];
+            } else if (sawSettingsPkg[0]) {
+                // Main Wireless Debugging screen shows the live Connect IP:Port (e.g. 192.168.1.85:34069)
+                out.connectHost = fallbackHost[0];
+                out.connectPort = fallbackPort[0];
+            }
+        }
+        return out;
+    }
+
+    private static void walkPairingNodes(AccessibilityNodeInfo n, PairingScreenScan out,
+                                         String[] fallbackCode, String[] fallbackHost, int[] fallbackPort) {
+        if (n == null) return;
+        if (Build.VERSION.SDK_INT < 33) {
+            try { n.refresh(); } catch (Throwable ignored) { }
+        }
+        String resId = n.getViewIdResourceName() != null ? n.getViewIdResourceName().toLowerCase() : "";
+        String txt = n.getText() != null ? n.getText().toString().trim() : "";
+        String desc = n.getContentDescription() != null ? n.getContentDescription().toString().trim() : "";
+        String val = !txt.isEmpty() ? txt : desc;
+
+        if (resId.endsWith(":id/pairing_code_title") || resId.contains("pairing_code")) {
+            out.isPairingDialog = true;
+        }
+        if (!val.isEmpty()) {
+            String digitsOnly = val.replace(" ", "").replace("-", "");
+            if (resId.endsWith(":id/pairing_code") && P_SIX_DIGITS.matcher(digitsOnly).matches()) {
+                out.pairCode = digitsOnly;
+                out.isPairingDialog = true;
+            } else if (fallbackCode[0].isEmpty() && P_SIX_DIGITS.matcher(digitsOnly).matches()) {
+                fallbackCode[0] = digitsOnly;
+            }
+
+            java.util.regex.Matcher m = P_IPV4_PORT.matcher(val);
+            if (m.find()) {
+                String h = m.group(1);
+                int p = 0;
+                try { p = Integer.parseInt(m.group(2)); } catch (Throwable ignored) { }
+                if (p >= 1024 && p <= 65535) {
+                    if (resId.endsWith(":id/ip_address_port") || resId.endsWith(":id/ip_addr")
+                            || resId.endsWith(":id/adb_ip_addr")) {
+                        out.pairHost = h;
+                        out.pairPort = p;
+                        out.isPairingDialog = true;
+                    } else if (fallbackPort[0] <= 0) {
+                        fallbackHost[0] = h;
+                        fallbackPort[0] = p;
+                    }
+                }
+            }
+        }
+
+        int count = n.getChildCount();
+        for (int i = 0; i < count; i++) {
+            AccessibilityNodeInfo ch = null;
+            try {
+                ch = n.getChild(i);
+                if (ch != null) walkPairingNodes(ch, out, fallbackCode, fallbackHost, fallbackPort);
+            } catch (Throwable ignored) {
+            } finally {
+                if (ch != null) {
+                    try { ch.recycle(); } catch (Throwable ignored) { }
+                }
+            }
+        }
     }
 
     @Override

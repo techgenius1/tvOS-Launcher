@@ -200,7 +200,7 @@ public class MainActivity extends Activity {
     final LiquidGlass.Backdrop glassSource = () -> glassBg;
     View dockRow;
     boolean returningFromSettings;
-    final java.util.concurrent.ExecutorService io = java.util.concurrent.Executors.newSingleThreadExecutor();
+    final java.util.concurrent.ExecutorService io = Ui.newIdlePool(1, 20L, "home-io");
     final Runnable heroAdvance = () -> {
         if (this.search != null) scheduleAdvance();  // nothing to see under search; keep the slot
         else heroStep(1, false);
@@ -216,7 +216,9 @@ public class MainActivity extends Activity {
     int focusedIndex = 0;
     int moveIndex = -1;
     boolean folderMode;
-    boolean resumed;
+    public boolean resumed;
+    /** Package of the last app the launcher opened; read and cleared on the next resume. */
+    String lastLaunchedPkg;
     ObjectAnimator wiggle;
     AppEntry shelfEntry;
     BroadcastReceiver pkgReceiver;
@@ -224,7 +226,7 @@ public class MainActivity extends Activity {
     /** Full-screen card that zooms out of a tile when an app is launched. */
     View launchOverlay;
     View launchTile;
-    static MainActivity activeInstance;
+    public static MainActivity activeInstance;
     SceneHome sceneHome;
     String activeLang;
     String activeLook;
@@ -240,9 +242,40 @@ public class MainActivity extends Activity {
     final Runnable reloadRun = () -> reload(currentKey());
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(I18n.wrap(base));
+    }
+
+    static volatile Boolean sLowRam1Gb;
+
+    static boolean isLowRam1Gb(Context c) {
+        if (sLowRam1Gb != null) return sLowRam1Gb;
+        boolean low = false;
+        try {
+            if (c != null) {
+                android.app.ActivityManager am =
+                        (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+                if (am != null) {
+                    android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                    am.getMemoryInfo(mi);
+                    low = mi.totalMem > 0 && mi.totalMem <= 1_100_000_000L;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        sLowRam1Gb = low;
+        return low;
+    }
+
+    @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        MainActivity prev = activeInstance;
+        if (prev != null && prev != this && !prev.isFinishing()) {
+            prev.finish();
+        }
         activeInstance = this;
+        LiquidGlass.lowRamMode = isLowRam1Gb(this);
         // The wallpaper/artwork always covers the screen: skip the window's own full-screen fill
         // (this Mali-450 GPU is fill-rate bound, so every hidden full-screen layer costs frames).
         getWindow().setBackgroundDrawable(null);
@@ -294,8 +327,11 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             loadApps();
         }
-        buildGrid();
+        if (!Scenes.isScenesLook(this)) {
+            buildGrid();
+        }
         applyLookMode();
+        scenesSyncedOnCreate = Scenes.isScenesLook(this);
         registerPackageReceiver();
         // Presentation mode: run the admin server if enabled, and honour "Start on boot".
         com.techgenius.tvoslauncher.present.Presenter.ensureRunning(this);
@@ -317,6 +353,7 @@ public class MainActivity extends Activity {
         };
         registerReceiver(wakeReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
         LocalAdb.ensureKeepAliveWatchdog(this);
+        AppUpdater.cleanupUpdatesFolderOnStartup(this);
     }
 
     @Override
@@ -355,6 +392,7 @@ public class MainActivity extends Activity {
         String panel = intent.getStringExtra("panel");
         if (panel != null) {
             closeMenu();
+            HomeDashboard.dismissActiveDialog();
             RecentAppsOverlay.dismiss();
             ControlPanelOverlay.dismiss();
             if (panel.equals("cc")) showControlCenter();
@@ -373,11 +411,14 @@ public class MainActivity extends Activity {
             }
             return;
         }
+        boolean wasAmbient = ambientShowcase;
         if (ambientShowcase) exitAmbientShowcase();
         if (idle) exitIdle();
         resetIdle();
+        HomeDashboard.dismissActiveDialog();
         RecentAppsOverlay.dismiss();
         ControlPanelOverlay.dismiss();
+        AdbWifi.dismissPairingOverlay();
         // Home always lands on the first app in the dock: close any overlay first
         // (Control Center, profiles, Inputs, weather forecast, menus, move mode, folder).
         if (pickerLayer != null) {
@@ -404,6 +445,7 @@ public class MainActivity extends Activity {
             focusIndex(0);
         } else if (launchOverlay == null) {
             closeMenu();
+            fromHomeNewIntent = !wasAmbient;
             goTop();
         }
     }
@@ -416,6 +458,10 @@ public class MainActivity extends Activity {
         if (size.x != screenW || size.y != screenH || Ui.unit(this) != unit) recreate();
     }
 
+    private boolean scenesSyncedOnCreate;
+    private boolean wasStopped;
+    private boolean fromHomeNewIntent;
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -426,7 +472,22 @@ public class MainActivity extends Activity {
         resumed = true;
         activeInstance = this;
         clearLaunchDim();
+        boolean resumedFromBackground = wasStopped;
+        wasStopped = false;
         boolean wasReturningFromSettings = returningFromSettings;
+        boolean quickHomePress = !resumedFromBackground && !wasReturningFromSettings && fromHomeNewIntent;
+        fromHomeNewIntent = false;
+        if (quickHomePress) {
+            scenesSyncedOnCreate = false;
+            if (Scenes.isScenesLook(this) && sceneHome != null) {
+                sceneHome.sceneView.start();
+            }
+            if (launchOverlay != null) finishLaunchReturn();
+            resetIdle();
+            handler.removeCallbacks(weatherTick);
+            handler.postDelayed(weatherTick, 60_000L);
+            return;
+        }
         if (!Scenes.isScenesLook(this)) {
             String ws = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
             if (!ws.equals(wallStyle) || wallView.getDrawable() == null || wasReturningFromSettings) {
@@ -445,24 +506,48 @@ public class MainActivity extends Activity {
         // Signed in to Nuvio/Stremio: refresh continue watching in the background. Signed out: no-op.
         ensureTvListingsPermission();
         MediaWatchService.ensureSessionTracking(this);
-        if (sceneHome != null) sceneHome.onWatchPopupsResume();
+        // Back from an app the launcher opened: Nuvio/Stremio reload their row right away.
+        String returnedFrom = lastLaunchedPkg;
+        lastLaunchedPkg = null;
+        if (sceneHome != null) sceneHome.onWatchPopupsResume(returnedFrom);
         if (Scenes.isScenesLook(this) && sceneHome != null) {
-            sceneHome.sceneView.setClassicClockOnlyMode(false);
-            sceneHome.sceneView.syncSettings();
-            sceneHome.sceneView.start();
-            sceneHome.refreshWhoBar();
-            sceneHome.refreshMoonBtn();
-            sceneHome.refreshKeepWatching();
-            sceneHome.refreshDashboard();
-            if (wasReturningFromSettings || sceneHome.dockTiles.isEmpty()) {
-                sceneHome.rebuildDock();
-            }
-            if (pickerLayer == null && menuLayer == null && !sceneHome.isSheetOpen()) {
-                sceneHome.focusDock(sceneHome.focusedDockIdx);
+            boolean skipInitialSync = scenesSyncedOnCreate && !wasReturningFromSettings;
+            scenesSyncedOnCreate = false;
+            if (!skipInitialSync) {
+                sceneHome.sceneView.setClassicClockOnlyMode(false);
+                sceneHome.sceneView.syncSettings();
+                sceneHome.sceneView.start();
+                sceneHome.refreshWhoBar();
+                sceneHome.refreshBibleCard();
+                sceneHome.refreshWeatherBtn();
+                sceneHome.refreshSearchBtn();
+                sceneHome.refreshMoonBtn();
+                sceneHome.refreshKeepWatching();
+                if (wasReturningFromSettings) {
+                    sceneHome.refreshDashboard();
+                } else {
+                    sceneHome.refreshDashboardInPlace();
+                }
+                if (wasReturningFromSettings || sceneHome.dockTiles.isEmpty()) {
+                    sceneHome.rebuildDock();
+                } else {
+                    sceneHome.updateShelfAndDashboardTopMargin();
+                }
+                if (pickerLayer == null && menuLayer == null && !sceneHome.isSheetOpen()) {
+                    sceneHome.focusDock(sceneHome.focusedDockIdx);
+                }
             }
         } else {
+            scenesSyncedOnCreate = false;
             loadHero();
             if (wasReturningFromSettings) refreshClassicDashboard();
+            else {
+                HomeDashboard.notifyMemoryCleaned();
+                if (!classicDashboardCards.isEmpty()) {
+                    HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+                }
+            }
+            BibleVerseWidget.refreshFloatingCards();
             if (pickerLayer == null && menuLayer == null && (sceneHome == null || !sceneHome.isSheetOpen())
                     && !statusFocused() && !shelfView.hasFocus()
                     && !classicDashboardCards.contains(getCurrentFocus())
@@ -491,17 +576,16 @@ public class MainActivity extends Activity {
         if (SetupActivity.done(this) && !Perms.isDefaultHome(this) && !prefs.getBoolean("asked_default_home", false)) {
             prefs.edit().putBoolean("asked_default_home", true).apply();
             new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(I18n.s(this, "Make tvOS Launcher your home screen?", "tvOS Launcher ana ekranınız yapılsın mı?"))
-                    .setMessage(I18n.s(this, "The Home button on the remote will open tvOS Launcher.", "Kumandadaki Ana Ekran düğmesi tvOS Launcher'ı açacaktır."))
-                    .setPositiveButton(I18n.s(this, "Make Home Screen", "Ana Ekran Yap"), (d, w) -> Perms.requestDefaultHome(this))
-                    .setNegativeButton(I18n.s(this, "Not Now", "Şimdi Değil"), null).show();
+                    .setTitle(I18n.resourceString(this, R.string.text_make_tvos_launcher_your_home_screen))
+                    .setMessage(I18n.resourceString(this, R.string.text_the_home_button_on_the_remote_will_open))
+                    .setPositiveButton(I18n.resourceString(this, R.string.text_make_home_screen), (d, w) -> Perms.requestDefaultHome(this))
+                    .setNegativeButton(I18n.resourceString(this, R.string.text_not_now), null).show();
         }
         handler.removeCallbacks(weatherTick);
         handler.post(weatherTick);
         LocalAdb.ensureKeepAliveWatchdog(this);
         LocalAdb.scheduleKeepAliveRepair(this, 1000L);
         AppUpdater.checkAutoUpdateIfNeeded(this);
-        SettingsActivity.prewarmCache(getApplicationContext());
         if (ambientShowcase || (getIntent() != null && "ambient".equals(getIntent().getStringExtra("panel")))) {
             if (getIntent() != null) getIntent().removeExtra("panel");
             enterAmbientShowcase();
@@ -518,7 +602,8 @@ public class MainActivity extends Activity {
             if (checkSelfPermission("android.permission.READ_TV_LISTINGS") == PackageManager.PERMISSION_GRANTED) {
                 return;
             }
-            if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT) {
+            if (LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_PERSISTENT
+                    || LocalAdb.getAdbMode(this) == LocalAdb.ADB_MODE_WIFI) {
                 LocalAdb.grantVolumeLongPressPermissionIfNeeded(this, () -> {
                     if (sceneHome != null && Scenes.isScenesLook(this)) {
                         sceneHome.refreshKeepWatching();
@@ -553,6 +638,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        wasStopped = true;
+    }
+
+    @Override
     public void onTrimMemory(int level) {
         super.onTrimMemory(level);
         if (level >= TRIM_MEMORY_UI_HIDDEN) {
@@ -562,9 +653,16 @@ public class MainActivity extends Activity {
                     wallView.setImageDrawable(null);
                     if (wb != null && !wb.isRecycled()) wb.recycle();
                 }
-            } else if (sceneHome != null) {
-                sceneHome.sceneView.releaseCache();
             }
+            if (sceneHome != null) {
+                sceneHome.sceneView.releaseCache();
+                sceneHome.clearTransientMemory();
+            }
+            HomeDashboard.clearImageCaches();
+            RecentAppsOverlay.clearCaches();
+            LiquidGlass.clearBakedCaches();
+            SettingsActivity.clearPrewarmCache();
+            CustomMedia.clearTransientCaches();
         }
         if (level >= TRIM_MEMORY_BACKGROUND && !resumed && sceneHome != null) {
             sceneHome.sceneView.releaseCache();
@@ -574,6 +672,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if (activeInstance == this) activeInstance = null;
         if (pkgReceiver != null) unregisterReceiver(pkgReceiver);
         if (netCallback != null) {
             try {
@@ -584,6 +683,19 @@ public class MainActivity extends Activity {
         }
         if (wakeReceiver != null) unregisterReceiver(wakeReceiver);
         handler.removeCallbacksAndMessages(null);
+        stopSway(null);
+        io.shutdownNow();
+        if (sceneHome != null) {
+            sceneHome.sceneView.releaseCache();
+            sceneHome.release();
+        }
+        if (wallView != null) {
+            wallView.setImageDrawable(null);
+        }
+        if (root != null) {
+            root.removeAllViews();
+        }
+        LiquidGlass.clearBakedCaches();
     }
 
     // ---------------------------------------------------------------- layout
@@ -621,6 +733,7 @@ public class MainActivity extends Activity {
         heroScrim.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[]{0xCC000000, 0x66000000, 0x00000000}));
         heroScrim.setAlpha(0f);
+        heroScrim.setVisibility(View.GONE);
         root.addView(heroScrim, new FrameLayout.LayoutParams(screenW * 3 / 4, ViewGroup.LayoutParams.MATCH_PARENT));
 
         scroll = new ShelfScrollView(this);
@@ -803,6 +916,7 @@ public class MainActivity extends Activity {
             if (has) onClassicNonAppFocused();
         });
         searchButton.setOnClickListener(v -> showSearch(null));
+        searchButton.setVisibility(SceneHome.isSearchShortcutEnabled(this) ? View.VISIBLE : View.GONE);
 
         ccButton = new ImageView(this);
         ccButton.setScaleType(ImageView.ScaleType.CENTER);
@@ -893,6 +1007,14 @@ public class MainActivity extends Activity {
         wlp.topMargin = dp(24);
         wlp.leftMargin = dockOuter;
         root.addView(weatherCard, wlp);
+
+        // Floating top-left Bible Verse of the Day card for Classic mode (adapts below weatherCard)
+        classicBibleCard = BibleVerseWidget.createFloatingTopLeftCard(this);
+        FrameLayout.LayoutParams classicBibleLp = new FrameLayout.LayoutParams(
+                dp(252), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+        classicBibleLp.topMargin = dp(24) + dp(WeatherView.COMPACT_H) + dp(10);
+        classicBibleLp.leftMargin = dockOuter;
+        root.addView(classicBibleCard, classicBibleLp);
         root.addView(sceneHome.overlay, match());
 
         launchDimView = new View(this) {
@@ -905,14 +1027,19 @@ public class MainActivity extends Activity {
 
         updateWeather();
 
+        I18n.keepLtr(this, root);
         setContentView(root);
     }
 
     void syncClassicClockAndWeatherUi() {
         boolean scenes = Scenes.isScenesLook(this);
         if (scenes) {
-            if (sceneHome != null) sceneHome.sceneView.setClassicClockOnlyMode(false);
+            if (sceneHome != null) {
+                sceneHome.sceneView.setClassicClockOnlyMode(false);
+                sceneHome.refreshBibleCard();
+            }
             if (classicWeatherButton != null) classicWeatherButton.setVisibility(View.GONE);
+            if (classicBibleCard != null) classicBibleCard.setVisibility(View.GONE);
             return;
         }
         boolean bigClock = Scenes.isClassicBigClockEnabled(this);
@@ -923,10 +1050,29 @@ public class MainActivity extends Activity {
         if (classicWeatherButton != null) {
             classicWeatherButton.setVisibility(showWxShortcut ? View.VISIBLE : View.GONE);
         }
+        if (searchButton != null) {
+            searchButton.setVisibility(SceneHome.isSearchShortcutEnabled(this) ? View.VISIBLE : View.GONE);
+        }
         if (weatherCard != null) {
-            boolean showCard = !bigClock && Weather.enabled(this) && Weather.cached(this) != null;
+            boolean showCard = !bigClock && SceneHome.isWeatherShortcutEnabled(this)
+                    && Weather.enabled(this) && Weather.cached(this) != null;
             if (!showCard && weatherCard.isFocused()) focusTop();
             weatherCard.setVisibility(showCard ? View.VISIBLE : View.GONE);
+        }
+        if (classicBibleCard != null) {
+            boolean showBible = HomeDashboard.isWidgetBibleEnabled(this);
+            boolean wxVisible = weatherCard != null && weatherCard.getVisibility() == View.VISIBLE;
+            if (classicBibleCard.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+                FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) classicBibleCard.getLayoutParams();
+                int targetTop = wxVisible ? (dp(24) + dp(WeatherView.COMPACT_H) + dp(10)) : dp(24);
+                if (lp.topMargin != targetTop) {
+                    lp.topMargin = targetTop;
+                    classicBibleCard.setLayoutParams(lp);
+                }
+            }
+            if (!showBible && classicBibleCard.isFocused()) focusTop();
+            classicBibleCard.setVisibility(showBible ? View.VISIBLE : View.GONE);
+            if (showBible) BibleVerseWidget.refreshFloatingCards();
         }
         if (sceneHome != null) {
             if (wallView != null && wallView.getDrawable() instanceof BitmapDrawable) {
@@ -972,8 +1118,13 @@ public class MainActivity extends Activity {
                 wallBlur.recycle();
                 wallBlur = null;
             }
-        } else if (wallView.getDrawable() == null) {
-            setWallpaper(wallStyle);
+        } else {
+            if (wallView.getDrawable() == null) {
+                setWallpaper(wallStyle);
+            }
+            if (tiles.isEmpty()) {
+                buildGrid();
+            }
         }
         wallView.setVisibility(scenes ? View.GONE : View.VISIBLE);
         heroBack.setVisibility(View.GONE);
@@ -985,8 +1136,6 @@ public class MainActivity extends Activity {
         clockBox.setVisibility(scenes ? View.GONE : View.VISIBLE);
         syncClassicClockAndWeatherUi();
         if (scenes && sceneHome != null) {
-            Bitmap bg = sceneHome.sceneView.getCurrentBgBitmap();
-            if (bg != null) glassBg = Ui.glassBackdrop(bg, 192, 108);
             sceneHome.focusDock(sceneHome.focusedDockIdx);
         } else {
             focusIndex(focusedIndex);
@@ -1022,8 +1171,8 @@ public class MainActivity extends Activity {
         // Like tvOS, the home grid has no big title; only the folder gets a header.
         titleBox.setVisibility(folderMode ? View.VISIBLE : View.GONE);
         chevron.setVisibility(folderMode ? View.GONE : View.VISIBLE);
-        shelfTitle.setText(I18n.s(this, "Other Apps", "Diğer Uygulamalar"));
-        shelfHint.setText(I18n.s(this, "Back to return   \u00b7   Hold OK for options", "Dönmek için Geri   \u00b7   Seçenekler için OK'e basılı tutun"));
+        shelfTitle.setText(I18n.resourceString(this, R.string.text_other_apps_bdcc9c));
+        shelfHint.setText(I18n.resourceString(this, R.string.text_back_to_return_hold_ok_for_options));
 
         // Removing the focused card would make Android hand focus to the first card (and scroll
         // to the top); block that while rebuilding \u2014 callers focus the right card afterwards.
@@ -1193,6 +1342,7 @@ public class MainActivity extends Activity {
         if (searchButton != null) searchButton.invalidate();
         if (ccButton != null) ccButton.invalidate();
         if (weatherCard != null) weatherCard.invalidate();
+        if (classicBibleCard != null) classicBibleCard.invalidate();
         for (View c : classicCwCards) c.invalidate();
         for (View c : classicDashboardCards) c.invalidate();
         if (sceneHome != null) sceneHome.invalidateSceneGlass();
@@ -1207,28 +1357,29 @@ public class MainActivity extends Activity {
         "photo:vang-vieng-sunset.jpg",
         "aurora", "midnight", "sunset", "ocean", "graphite"
     };
-    static final String[] WALL_NAMES = {
-        "Tessellated Pavement", "Grose Valley", "Albury Storm", "Aresquiers Beach", "Vang Vieng Sunset",
-        "Aurora", "Midnight", "Sunset", "Ocean", "Graphite"
-    };
-    static final String[] WALL_NAMES_TR = {
-        "Tessellated Pavement", "Grose Vadisi", "Albury F\u0131rt\u0131nas\u0131", "Aresquiers Plaj\u0131", "Vang Vieng G\u00fcn Bat\u0131m\u0131",
-        "Kuzey I\u015f\u0131klar\u0131", "Gece Yar\u0131s\u0131", "G\u00fcn Bat\u0131m\u0131", "Okyanus", "Grafit"
+    static final int[] WALL_NAME_RESOURCES = {
+        R.string.wallpaper_tessellated_pavement, R.string.wallpaper_grose_valley,
+        R.string.wallpaper_albury_storm, R.string.wallpaper_aresquiers_beach,
+        R.string.wallpaper_vang_vieng_sunset, R.string.wallpaper_aurora,
+        R.string.wallpaper_midnight, R.string.wallpaper_sunset, R.string.wallpaper_ocean,
+        R.string.wallpaper_graphite
     };
 
     static String wallName(Context c, int i) {
-        if (i < 0 || i >= WALL_NAMES.length) return "";
-        return I18n.isTr(c) ? WALL_NAMES_TR[i] : WALL_NAMES[i];
+        if (i < 0 || i >= WALL_NAME_RESOURCES.length) return "";
+        return I18n.resourceString(c, WALL_NAME_RESOURCES[i]);
     }
 
     static final String CUSTOM_WALL_KEY = "custom";
     static final String FOLDER_SHUFFLE_WALL_KEY = "folder_shuffle";
 
     Bitmap makeWallpaper(String style) {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
+        int reqW = wb[0], reqH = wb[1];
         if (CustomMedia.isCustomWallpaperEnabled(this, CustomMedia.SCOPE_CLASSIC)) {
             int subMode = CustomMedia.getCustomWallpaperSubMode(this, CustomMedia.SCOPE_CLASSIC);
             if (subMode == CustomMedia.CUSTOM_MODE_REDDIT || Scenes.REDDIT_WALLPAPER_ID.equals(style)) {
-                Bitmap rb = CustomMedia.getRedditWallpaperBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080);
+                Bitmap rb = CustomMedia.getRedditWallpaperBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH);
                 if (rb != null && !rb.isRecycled()) {
                     Bitmap copy = rb.copy(Bitmap.Config.ARGB_8888, true);
                     if (copy != rb) rb.recycle();
@@ -1239,7 +1390,7 @@ public class MainActivity extends Activity {
                     });
                 }
             } else if (subMode == CustomMedia.CUSTOM_MODE_FOLDER_SHUFFLE || FOLDER_SHUFFLE_WALL_KEY.equals(style)) {
-                Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080, true);
+                Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH, true);
                 if (folderBmp != null && !folderBmp.isRecycled()) {
                     Bitmap copy = folderBmp.copy(Bitmap.Config.ARGB_8888, true);
                     if (copy != folderBmp) folderBmp.recycle();
@@ -1254,7 +1405,7 @@ public class MainActivity extends Activity {
             }
         }
         if (FOLDER_SHUFFLE_WALL_KEY.equals(style)) {
-            Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080, true);
+            Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH, true);
             if (folderBmp != null && !folderBmp.isRecycled()) {
                 Bitmap copy = folderBmp.copy(Bitmap.Config.ARGB_8888, true);
                 if (copy != folderBmp) folderBmp.recycle();
@@ -1269,7 +1420,9 @@ public class MainActivity extends Activity {
             }
         }
         if (style != null && style.startsWith("photo:")) {
-            Bitmap ph = Scenes.loadAssetBitmap(this, "backgrounds/" + style.substring(6), 1280, 720);
+            int pW = CustomMedia.isMaxResolutionWallpaperEnabled(this) ? reqW : 1280;
+            int pH = CustomMedia.isMaxResolutionWallpaperEnabled(this) ? reqH : 720;
+            Bitmap ph = Scenes.loadAssetBitmap(this, "backgrounds/" + style.substring(6), pW, pH);
             if (ph != null) {
                 Bitmap copy = ph.copy(Bitmap.Config.ARGB_8888, true);
                 if (copy != ph) ph.recycle();
@@ -1473,7 +1626,7 @@ public class MainActivity extends Activity {
         if (e.icon == null) return null;
         Drawable d = e.icon;
         float zoom = 1f;
-        if (d instanceof android.graphics.drawable.AdaptiveIconDrawable) {
+        if (Build.VERSION.SDK_INT >= 26 && d instanceof android.graphics.drawable.AdaptiveIconDrawable) {
             Drawable fg = ((android.graphics.drawable.AdaptiveIconDrawable) d).getForeground();
             if (fg != null) {
                 d = fg;
@@ -1560,6 +1713,8 @@ public class MainActivity extends Activity {
      * that is bright top-left and softer bottom-right. No grain.
      */
     static class LiquidGlass extends Drawable {
+        static boolean lowRamMode;
+
         interface Backdrop {
             Bitmap get();
         }
@@ -1606,6 +1761,34 @@ public class MainActivity extends Activity {
         int lumX = Integer.MIN_VALUE, lumY;
         int matLocX = Integer.MIN_VALUE, matLocY = Integer.MIN_VALUE;
         float matBoxW = -1f, matBoxH = -1f;
+
+        private static final java.util.Set<LiquidGlass> BAKED_INSTANCES =
+                java.util.Collections.newSetFromMap(new java.util.WeakHashMap<LiquidGlass, Boolean>());
+        private static long lastBakeNs;
+        private Bitmap bakedBmp;
+        private Bitmap bakedFor;
+        private int bakedLocX = Integer.MIN_VALUE, bakedLocY = Integer.MIN_VALUE;
+        private float bakedW = -1f, bakedH = -1f;
+        private boolean bakedLit;
+        private int bakedTint;
+        private int stableDraws;
+
+        static void clearBakedCaches() {
+            synchronized (BAKED_INSTANCES) {
+                for (LiquidGlass lg : BAKED_INSTANCES) {
+                    if (lg != null) lg.releaseBake();
+                }
+                BAKED_INSTANCES.clear();
+            }
+        }
+
+        void releaseBake() {
+            bakedBmp = null;
+            bakedFor = null;
+            bakedW = -1f;
+            bakedH = -1f;
+            stableDraws = 0;
+        }
 
         /** Never lighter than this much black: for text-heavy tiles (Control Center). */
         LiquidGlass darker(int alpha) {
@@ -1666,6 +1849,7 @@ public class MainActivity extends Activity {
         @Override protected void onBoundsChange(Rect b) {
             box.set(b);
             matBoxW = -1f;
+            releaseBake();
             float h = box.height();
             glow.setShader(new LinearGradient(0, box.top, 0, box.top + h * 0.5f,
                     0x1FFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
@@ -1688,11 +1872,25 @@ public class MainActivity extends Activity {
         @Override public void draw(Canvas c) {
             Bitmap b = backdrop != null ? backdrop.get() : null;
             Object cb = getCallback();
-            if (cb instanceof View) ((View) cb).getLocationOnScreen(loc);
+            boolean animatingView = false;
+            if (cb instanceof View) {
+                View vw = (View) cb;
+                vw.getLocationOnScreen(loc);
+                animatingView = (vw.getScaleX() != 1f || vw.getScaleY() != 1f
+                        || vw.getTranslationX() != 0f || vw.getTranslationY() != 0f);
+            }
+            if (bakedBmp != null && !bakedBmp.isRecycled()
+                    && b == bakedFor
+                    && box.width() == bakedW && box.height() == bakedH
+                    && lit == bakedLit && fill.getColor() == bakedTint
+                    && Math.abs(loc[0] - bakedLocX) <= 32 && Math.abs(loc[1] - bakedLocY) <= 32) {
+                c.drawBitmap(bakedBmp, box.left, box.top, null);
+                return;
+            }
             if (b != null && !b.isRecycled()) {
                 if (b != shaderFor) {
                     shader1 = new android.graphics.BitmapShader(b, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-                    if (!adaptive && lens > 0) {
+                    if (!adaptive && !lowRamMode && lens > 0) {
                         shader2 = new android.graphics.BitmapShader(b, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
                         lens1.setShader(shader2);
                     }
@@ -1722,18 +1920,71 @@ public class MainActivity extends Activity {
                     matBoxW = box.width();
                     matBoxH = box.height();
                     place(shader1, b, 1f);
-                    if (!adaptive && lens > 0 && shader2 != null) {
+                    if (!adaptive && !lowRamMode && lens > 0 && shader2 != null) {
                         place(shader2, b, 1.04f);
                     }
                 }
+            } else if (!lit && minBlack > 0) {
+                fill.setColor((minBlack << 24) | 0x161822);
+            }
+
+            int curTint = fill.getColor();
+            boolean sameState = (b == bakedFor
+                    && loc[0] == bakedLocX && loc[1] == bakedLocY
+                    && box.width() == bakedW && box.height() == bakedH
+                    && lit == bakedLit && curTint == bakedTint);
+            if (sameState) {
+                if (bakedBmp != null && !bakedBmp.isRecycled()) {
+                    c.drawBitmap(bakedBmp, box.left, box.top, null);
+                    return;
+                }
+                if (!lowRamMode && !animatingView && stableDraws >= 1) {
+                    long nowNs = System.nanoTime();
+                    if (nowNs - lastBakeNs >= 14_000_000L) {
+                        int bw = Math.round(box.width());
+                        int bh = Math.round(box.height());
+                        if (bw > 0 && bh > 0 && (long) bw * bh <= 600_000L) {
+                            try {
+                                Bitmap bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+                                Canvas bc = new Canvas(bmp);
+                                if (box.left != 0f || box.top != 0f) bc.translate(-box.left, -box.top);
+                                drawLayers(bc, b);
+                                bakedBmp = bmp;
+                                lastBakeNs = nowNs;
+                                synchronized (BAKED_INSTANCES) {
+                                    BAKED_INSTANCES.add(this);
+                                }
+                                c.drawBitmap(bakedBmp, box.left, box.top, null);
+                                return;
+                            } catch (Throwable ignored) {
+                                bakedBmp = null;
+                            }
+                        }
+                    }
+                }
+                stableDraws++;
+            } else {
+                bakedBmp = null;
+                bakedFor = b;
+                bakedLocX = loc[0];
+                bakedLocY = loc[1];
+                bakedW = box.width();
+                bakedH = box.height();
+                bakedLit = lit;
+                bakedTint = curTint;
+                stableDraws = animatingView ? 0 : 1;
+            }
+            drawLayers(c, b);
+        }
+
+        private void drawLayers(Canvas c, Bitmap b) {
+            if (b != null && !b.isRecycled()) {
                 c.drawRoundRect(box, r, r, body);
-                if (!adaptive && lens > 0 && shader2 != null) {
+                if (!adaptive && !lowRamMode && lens > 0 && shader2 != null) {
                     float w1 = lens1.getStrokeWidth();
                     tmp.set(box.left + w1 / 2, box.top + w1 / 2, box.right - w1 / 2, box.bottom - w1 / 2);
                     c.drawRoundRect(tmp, r - w1 / 2, r - w1 / 2, lens1);
                 }
-            } else if (!lit && minBlack > 0) {
-                fill.setColor((minBlack << 24) | 0x161822);
             }
             c.drawRoundRect(box, r, r, fill);
             c.drawRoundRect(box, r, r, glow);
@@ -1916,7 +2167,7 @@ public class MainActivity extends Activity {
         btnRow.addView(heroButton, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
         heroRemove = text(13, Ui.font(this, "semibold"), 1f);
         heroRemove.setShadowLayer(0, 0, 0, 0);
-        heroRemove.setText("\u2715  Remove");
+        heroRemove.setText("\u2715  " + I18n.resourceString(this, R.string.text_remove_8d75c6));
         heroRemove.setGravity(Gravity.CENTER);
         heroRemove.setPadding(dp(16), 0, dp(18), 0);
         heroRemoveBg = new GradientDrawable();
@@ -2071,8 +2322,8 @@ public class MainActivity extends Activity {
         switcher.setFocusable(true);
         tabSuggestBg = new GradientDrawable();
         tabContinueBg = new GradientDrawable();
-        tabSuggest = tab("Suggestions", tabSuggestBg);
-        tabContinue = tab("Continue Watching", tabContinueBg);
+        tabSuggest = tab(I18n.resourceString(this, R.string.text_suggestions), tabSuggestBg);
+        tabContinue = tab(I18n.resourceString(this, R.string.text_continue_watching), tabContinueBg);
         switcher.addView(tabSuggest, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, h - dp(6)));
         switcher.addView(tabContinue, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, h - dp(6)));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, h,
@@ -2149,7 +2400,7 @@ public class MainActivity extends Activity {
             switcher.requestFocus();
         } else if (!folderMode && classicDashboardBox != null && classicDashboardBox.getVisibility() == View.VISIBLE
                 && !classicDashboardCards.isEmpty()) {
-            classicDashboardCards.get(0).requestFocus();
+            focusRememberedClassicDashboardCard();
         } else if (!folderMode && classicCwBox != null && classicCwBox.getVisibility() == View.VISIBLE
                 && !classicCwCards.isEmpty()) {
             classicCwCards.get(0).requestFocus();
@@ -2207,10 +2458,10 @@ public class MainActivity extends Activity {
         boolean show = continueMode() && heroItems.isEmpty() && !folderMode;
         if (show) {
             shelfEmpty.setText(MediaWatchService.granted(this)
-                    ? "Shows and movies you play will appear here."
+                    ? I18n.resourceString(this, R.string.text_shows_and_movies_you_play_will_appear_he)
                     : !Perms.listenerSupported(this)
-                    ? "Continue Watching isn't available on this TV (Android limits it on low-memory TVs)."
-                    : "To see what you watch here, allow it in Settings \u2192 Permissions.");
+                    ? I18n.resourceString(this, R.string.text_continue_watching_isn_t_available_on_thi)
+                    : I18n.resourceString(this, R.string.text_to_see_what_you_watch_here_allow_it_in_s));
         }
         shelfEmpty.animate().alpha(show ? 0.75f : 0f).setDuration(250).start();
     }
@@ -2360,10 +2611,12 @@ public class MainActivity extends Activity {
             List<String> meta = new ArrayList<>();
             meta.add(appLabel(it.pkg));
             if (it.remainingMin > 0) meta.add(it.remainingMin >= 60
-                    ? (it.remainingMin / 60) + " h " + (it.remainingMin % 60) + " min left" : it.remainingMin + " min left");
-            heroMeta.setText(String.join("  \u00B7  ", meta));
+                    ? I18n.resourceString(this, R.string.remaining_hours_minutes,
+                            it.remainingMin / 60, it.remainingMin % 60)
+                    : I18n.resourceString(this, R.string.remaining_minutes, it.remainingMin));
+            heroMeta.setText(android.text.TextUtils.join("  \u00B7  ", meta));
             heroOverview.setText(it.overview);
-            heroBtnText.setText("\u25B6  Resume");
+            heroBtnText.setText("\u25B6  " + I18n.resourceString(this, R.string.text_resume_06852b));
             try {
                 heroProvider.setImageDrawable(getPackageManager().getApplicationIcon(it.pkg));
                 heroProvider.setVisibility(View.VISIBLE);
@@ -2381,7 +2634,7 @@ public class MainActivity extends Activity {
         }
         if ("news".equals(it.type)) {
             // News: section and newsroom, how long ago. No button: stories are read on the shelf.
-            String age = News.age(it.published);
+            String age = News.age(this, it.published);
             heroMeta.setText(it.genres + (age.isEmpty() ? "" : "  \u00B7  " + age));
             heroOverview.setText(it.overview);
             // Stories are for reading: the summary stays visible, up to four lines.
@@ -2408,7 +2661,7 @@ public class MainActivity extends Activity {
         heroMeta.setText(String.join("  \u00B7  ", meta));
         heroOverview.setText(it.overview);
         Suggestions.Provider p = it.provider(this);
-        heroBtnText.setText(p != null && !Suggestions.installed(this, p.pkg) ? "Get" : "\u25B6  Open");
+        heroBtnText.setText(p != null && !Suggestions.installed(this, p.pkg) ? I18n.resourceString(this, R.string.text_get) : "\u25B6  " + I18n.resourceString(this, R.string.text_open_55abf9));
         int icon = p == null ? 0 : getResources().getIdentifier("provider_" + p.jwShort, "drawable", getPackageName());
         heroProvider.setImageResource(icon);
         heroProvider.setVisibility(icon == 0 ? View.GONE : View.VISIBLE);
@@ -2466,8 +2719,10 @@ public class MainActivity extends Activity {
     final List<View> classicCwCards = new ArrayList<>();
     FrameLayout classicDashboardBox;
     final List<View> classicDashboardCards = new ArrayList<>();
+    int focusedClassicDashboardIdx = 0;
     String activeClassicCwPkg = null;
     int classicCwLoadGen = 0;
+    int pendingClassicCwFocusSlot = -1;
 
     void buildClassicShelfOverlays(FrameLayout shelf) {
         if (shelf == null) return;
@@ -2479,7 +2734,7 @@ public class MainActivity extends Activity {
         classicCwBox.setAlpha(0f);
 
         classicCwHeader = text(12f, Ui.font(this, "semibold"), 0.88f);
-        classicCwHeader.setText(I18n.s(this, "Continue watching", "İzlemeye devam et"));
+        classicCwHeader.setText(I18n.resourceString(this, R.string.text_continue_watching_5df929));
         classicCwHeader.setLetterSpacing(0.01f);
         classicCwHeader.setShadowLayer(dp(8), 0, dp(2), 0xCC000000);
         LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
@@ -2513,10 +2768,12 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM | Gravity.START);
         wlp.leftMargin = side - padH;
-        wlp.bottomMargin = dp(26);
+        wlp.bottomMargin = dp(14);
         shelf.addView(classicCwBox, wlp);
 
-        rebuildClassicDashboardBox(shelf);
+        if (!Scenes.isScenesLook(this)) {
+            rebuildClassicDashboardBox(shelf);
+        }
     }
 
     void rebuildClassicDashboardBox(FrameLayout shelf) {
@@ -2526,13 +2783,43 @@ public class MainActivity extends Activity {
         }
         classicDashboardBox = HomeDashboard.buildRow(
                 this, unit, screenW, side, classicDashboardCards, glassSource);
+        for (int i = 0; i < classicDashboardCards.size(); i++) {
+            final int cardIdx = i;
+            final View card = classicDashboardCards.get(i);
+            final View.OnFocusChangeListener prev = card.getOnFocusChangeListener();
+            card.setOnFocusChangeListener((v, has) -> {
+                if (has) focusedClassicDashboardIdx = cardIdx;
+                if (prev != null) prev.onFocusChange(v, has);
+            });
+        }
+        if (focusedClassicDashboardIdx >= classicDashboardCards.size()) {
+            focusedClassicDashboardIdx = Math.max(0, classicDashboardCards.size() - 1);
+        }
         classicDashboardBox.setVisibility(View.GONE);
         classicDashboardBox.setAlpha(0f);
         FrameLayout.LayoutParams dlp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM | Gravity.START);
-        dlp.bottomMargin = dp(32);
+        dlp.bottomMargin = dp(16);
         shelf.addView(classicDashboardBox, dlp);
+    }
+
+    void focusRememberedClassicDashboardCard() {
+        if (classicDashboardCards.isEmpty()) return;
+        int idx = Math.max(0, Math.min(focusedClassicDashboardIdx, classicDashboardCards.size() - 1));
+        focusedClassicDashboardIdx = idx;
+        View target = classicDashboardCards.get(idx);
+        if (idx == 0) {
+            android.view.ViewParent p = target.getParent();
+            while (p instanceof View) {
+                if (p instanceof android.widget.HorizontalScrollView) {
+                    ((android.widget.HorizontalScrollView) p).smoothScrollTo(0, 0);
+                    break;
+                }
+                p = p.getParent();
+            }
+        }
+        target.requestFocus();
     }
 
     void refreshClassicDashboard() {
@@ -2591,15 +2878,14 @@ public class MainActivity extends Activity {
     }
 
     void showClassicDashboard() {
-        if (classicDashboardBox == null) return;
         if (!HomeDashboard.isAnyEnabled(this) || folderMode) {
             hideClassicDashboard();
             return;
         }
-        if (classicDashboardCards.isEmpty() && shelfView != null) {
+        if ((classicDashboardBox == null || classicDashboardCards.isEmpty()) && shelfView != null) {
             rebuildClassicDashboardBox(shelfView);
         }
-        if (classicDashboardCards.isEmpty()) return;
+        if (classicDashboardBox == null || classicDashboardCards.isEmpty()) return;
         classicDashboardBox.animate().cancel();
         if (classicDashboardBox.getVisibility() != View.VISIBLE) {
             classicDashboardBox.setVisibility(View.VISIBLE);
@@ -2653,9 +2939,13 @@ public class MainActivity extends Activity {
                 if (gen != classicCwLoadGen || !pkg.equals(activeClassicCwPkg) || folderMode || Scenes.isScenesLook(this)) {
                     return;
                 }
+                int restoreSlot = pendingClassicCwFocusSlot;
+                pendingClassicCwFocusSlot = -1;
+                classicCwRow.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
                 classicCwRow.removeAllViews();
                 classicCwCards.clear();
                 if (list.isEmpty()) {
+                    classicCwRow.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
                     classicCwBox.animate().cancel();
                     classicCwBox.setAlpha(0f);
                     classicCwBox.setVisibility(View.GONE);
@@ -2664,11 +2954,14 @@ public class MainActivity extends Activity {
                     } else {
                         hideClassicDashboard();
                     }
+                    if (restoreSlot >= 0) {
+                        focusIndex(focusedIndex);
+                    }
                     return;
                 }
                 hideClassicDashboard();
                 if (classicCwHeader != null) {
-                    classicCwHeader.setText(I18n.s(this, "Continue watching", "İzlemeye devam et"));
+                    classicCwHeader.setText(I18n.resourceString(this, R.string.text_continue_watching_5df929));
                 }
                 int cardW = dp(SceneHome.SHELF_CARD_W_DP);
                 int cardH = dp(SceneHome.SHELF_CARD_H_DP);
@@ -2688,6 +2981,10 @@ public class MainActivity extends Activity {
                     classicCwCards.add(card);
                 }
                 if (classicCwScroll != null) classicCwScroll.scrollTo(0, 0);
+                classicCwRow.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+                if (restoreSlot >= 0 && !classicCwCards.isEmpty()) {
+                    classicCwCards.get(Math.min(restoreSlot, classicCwCards.size() - 1)).requestFocus();
+                }
                 classicCwBox.animate().cancel();
                 if (classicCwBox.getVisibility() != View.VISIBLE) {
                     classicCwBox.setVisibility(View.VISIBLE);
@@ -2697,6 +2994,12 @@ public class MainActivity extends Activity {
                 classicCwBox.animate().alpha(1f).translationY(0f).setDuration(210).setInterpolator(EASE).start();
             });
         });
+    }
+
+    void refreshClassicCwAfterRemove(String pkg, int focusSlot) {
+        activeClassicCwPkg = null;
+        pendingClassicCwFocusSlot = Math.max(0, focusSlot);
+        syncClassicTopShelfForIndex(focusedIndex);
     }
 
     void updateStatusClockFormat() {
@@ -2709,6 +3012,7 @@ public class MainActivity extends Activity {
     SearchPanel search;
     android.net.ConnectivityManager.NetworkCallback netCallback;
     WeatherView weatherCard;
+    View classicBibleCard;
     LiquidGlass weatherGlass;
     int avatarSize;
     FrameLayout pickerLayer;
@@ -2790,7 +3094,7 @@ public class MainActivity extends Activity {
         selectRemove(false);
         lastCwSig = "";
         heroVersion = -1;
-        toast("Removed " + it.title);
+        toast(I18n.resourceString(this, R.string.message_removed, it.title));
         loadHero();
     }
 
@@ -2832,9 +3136,9 @@ public class MainActivity extends Activity {
                         Suggestions.Item it = heroItems.get(heroIndex);
                         List<String> l = new ArrayList<>();
                         List<Runnable> act = new ArrayList<>();
-                        l.add("Resume");
+                        l.add(I18n.resourceString(this, R.string.text_resume_06852b));
                         act.add(() -> openHeroItem(it));
-                        l.add("Remove from Continue Watching");
+                        l.add(I18n.resourceString(this, R.string.text_remove_from_continue_watching));
                         act.add(() -> {
                             MediaWatchService.Store.remove(this, it.key);
                             heroItems = new ArrayList<>();
@@ -2890,20 +3194,31 @@ public class MainActivity extends Activity {
             if (k == KeyEvent.KEYCODE_DPAD_LEFT) {
                 if (down) {
                     if (f == avatarView) ccButton.requestFocus();
-                    else if (f == ccButton) searchButton.requestFocus();
-                    else if (f == searchButton) refreshButton.requestFocus();
+                    else if (f == ccButton) {
+                        if (searchButton != null && searchButton.getVisibility() == View.VISIBLE) {
+                            searchButton.requestFocus();
+                        } else {
+                            refreshButton.requestFocus();
+                        }
+                    } else if (f == searchButton) refreshButton.requestFocus();
                     else if (f == refreshButton && classicWeatherButton != null && classicWeatherButton.getVisibility() == View.VISIBLE) {
                         classicWeatherButton.requestFocus();
                     } else if (switcher.getVisibility() == View.VISIBLE) switcher.requestFocus();
                     else if (weatherShown()) weatherCard.requestFocus();
+                    else if (classicBibleCard != null && classicBibleCard.getVisibility() == View.VISIBLE) classicBibleCard.requestFocus();
                 }
                 return true;
             }
             if (k == KeyEvent.KEYCODE_DPAD_RIGHT) {
                 if (down) {
                     if (f == classicWeatherButton) refreshButton.requestFocus();
-                    else if (f == refreshButton) searchButton.requestFocus();
-                    else if (f == searchButton) ccButton.requestFocus();
+                    else if (f == refreshButton) {
+                        if (searchButton != null && searchButton.getVisibility() == View.VISIBLE) {
+                            searchButton.requestFocus();
+                        } else {
+                            ccButton.requestFocus();
+                        }
+                    } else if (f == searchButton) ccButton.requestFocus();
                     else if (f == ccButton && avatarView != null && avatarView.getVisibility() == View.VISIBLE) avatarView.requestFocus();
                 }
                 return true;
@@ -2918,6 +3233,14 @@ public class MainActivity extends Activity {
             switch (k) {
                 case KeyEvent.KEYCODE_DPAD_RIGHT: if (down) focusTop(); return true;
                 case KeyEvent.KEYCODE_DPAD_DOWN:
+                    if (down) {
+                        if (classicBibleCard != null && classicBibleCard.getVisibility() == View.VISIBLE) {
+                            classicBibleCard.requestFocus();
+                        } else {
+                            focusBelowStatus();
+                        }
+                    }
+                    return true;
                 case KeyEvent.KEYCODE_BACK:
                     if (down) {
                         focusBelowStatus();
@@ -2929,8 +3252,40 @@ public class MainActivity extends Activity {
                 default: return false;
             }
         }
+        if (f == classicBibleCard) {
+            switch (k) {
+                case KeyEvent.KEYCODE_DPAD_RIGHT: if (down) focusTop(); return true;
+                case KeyEvent.KEYCODE_DPAD_UP:
+                    if (down) {
+                        if (weatherShown()) weatherCard.requestFocus();
+                        else focusTop();
+                    }
+                    return true;
+                case KeyEvent.KEYCODE_DPAD_DOWN:
+                case KeyEvent.KEYCODE_BACK:
+                    if (down) focusBelowStatus();
+                    return true;
+                case KeyEvent.KEYCODE_DPAD_LEFT:
+                    return true;
+                default: return false;
+            }
+        }
         int dashIdx = classicDashboardCards.indexOf(f);
         if (dashIdx >= 0) {
+            if (HomeDashboard.isMovingWidget()) {
+                if (k == KeyEvent.KEYCODE_DPAD_LEFT) {
+                    if (down) HomeDashboard.moveActiveWidget(this, -1);
+                    return true;
+                }
+                if (k == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                    if (down) HomeDashboard.moveActiveWidget(this, 1);
+                    return true;
+                }
+                if (k == KeyEvent.KEYCODE_BACK || k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    if (down) HomeDashboard.endMovingWidget(this);
+                    return true;
+                }
+            }
             if (k == KeyEvent.KEYCODE_DPAD_LEFT) {
                 if (down && dashIdx > 0) classicDashboardCards.get(dashIdx - 1).requestFocus();
                 return true;
@@ -2993,7 +3348,7 @@ public class MainActivity extends Activity {
                     if (i < cols) {
                         if (!folderMode && classicDashboardBox != null && classicDashboardBox.getVisibility() == View.VISIBLE
                                 && !classicDashboardCards.isEmpty()) {
-                            classicDashboardCards.get(0).requestFocus();
+                            focusRememberedClassicDashboardCard();
                         } else if (!folderMode && classicCwBox != null && classicCwBox.getVisibility() == View.VISIBLE
                                 && !classicCwCards.isEmpty()) {
                             classicCwCards.get(0).requestFocus();
@@ -3145,11 +3500,12 @@ public class MainActivity extends Activity {
             startActivity(a.launch);
             overridePendingTransition(R.anim.app_open_enter, R.anim.app_open_exit);
             final String pkg = a.pkg;
+            lastLaunchedPkg = pkg;
             io.execute(() -> noteLaunched(pkg));
         } catch (ActivityNotFoundException | SecurityException e) {
             clearLaunchDim();
             if (Scenes.isScenesLook(this) && sceneHome != null) sceneHome.sceneView.start();
-            toast(I18n.s(this, "Can't open " + a.label, a.label + " açılamıyor"));
+            toast(I18n.resourceString(this, R.string.message_cannot_open_app, a.label));
         }
     }
 
@@ -3469,7 +3825,7 @@ public class MainActivity extends Activity {
     void goTop() {
         if (Scenes.isScenesLook(this) && sceneHome != null) {
             if (sceneHome.isSheetOpen()) sceneHome.closeSheet();
-            sceneHome.focusDock(sceneHome.focusedDockIdx);
+            sceneHome.focusDockPreserveState(sceneHome.focusedDockIdx);
             return;
         }
         focusIndex(focusedIndex);
@@ -3489,7 +3845,7 @@ public class MainActivity extends Activity {
     AppEntry folderEntry() {
         AppEntry f = new AppEntry();
         f.key = FOLDER_KEY;
-        f.label = I18n.s(this, "Other Apps", "Diğer Uygulamalar");
+        f.label = I18n.resourceString(this, R.string.text_other_apps_bdcc9c);
         f.color = 0xFF3A3A3C;
         f.banner = new BitmapDrawable(getResources(), folderArt());
         f.icon = f.banner;
@@ -3719,10 +4075,11 @@ public class MainActivity extends Activity {
         apps.clear();
         otherApps.clear();
         hiddenApps.clear();
+        boolean scenesLook = Scenes.isScenesLook(this);
         PackageManager pm = getPackageManager();
         Set<String> pkgs = new HashSet<>();
-        addResolved(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, pkgs, true);
-        addResolved(pm, Intent.CATEGORY_LAUNCHER, pkgs, false);
+        addResolved(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, pkgs, true, scenesLook);
+        addResolved(pm, Intent.CATEGORY_LAUNCHER, pkgs, false, scenesLook);
         if (!pkgs.contains(TV_SETTINGS)) addSettingsEntry(pm);
         if (com.techgenius.tvoslauncher.present.Presenter.enabled(this)) addPresentEntry();
         inputs = Inputs.list(this);
@@ -3734,11 +4091,13 @@ public class MainActivity extends Activity {
                 Bitmap cIcon = CustomMedia.getCustomAppIcon(this, e.key, e.pkg);
                 if (cIcon != null && !cIcon.isRecycled()) {
                     e.icon = new BitmapDrawable(getResources(), cIcon);
-                    e.banner = new BitmapDrawable(getResources(), CustomMedia.buildClassicBannerFromCustomIcon(cIcon, e.color));
+                    if (!scenesLook) {
+                        e.banner = new BitmapDrawable(getResources(), CustomMedia.buildClassicBannerFromCustomIcon(cIcon, e.color));
+                    }
                     continue;
                 }
             }
-            if (e.banner == null || TVOS_CARD_PKGS.contains(e.pkg)) {
+            if (!scenesLook && (e.banner == null || TVOS_CARD_PKGS.contains(e.pkg))) {
                 e.banner = new BitmapDrawable(getResources(), tvosCard(e));
             }
         }
@@ -3784,7 +4143,7 @@ public class MainActivity extends Activity {
         AppEntry s = new AppEntry();
         s.key = SETTINGS_KEY;
         s.pkg = TV_SETTINGS;
-        s.defaultLabel = I18n.s(this, "Settings", "Ayarlar");
+        s.defaultLabel = I18n.resourceString(this, R.string.text_settings);
         s.label = getCustomAppName(this, s.key, s.pkg, s.defaultLabel);
         s.system = true;
         s.launch = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -3817,7 +4176,7 @@ public class MainActivity extends Activity {
         AppEntry e = new AppEntry();
         e.key = INPUTS_KEY;
         e.pkg = getPackageName();
-        e.defaultLabel = I18n.s(this, "Inputs", "Girişler");
+        e.defaultLabel = I18n.resourceString(this, R.string.text_inputs);
         e.label = getCustomAppName(this, e.key, null, e.defaultLabel);
         e.system = true;
         e.color = 0xFF48484A;
@@ -3839,7 +4198,7 @@ public class MainActivity extends Activity {
         AppEntry e = new AppEntry();
         e.key = PRESENT_KEY;
         e.pkg = getPackageName();
-        e.defaultLabel = I18n.s(this, "Presentation", "Sunum");
+        e.defaultLabel = I18n.resourceString(this, R.string.text_presentation);
         e.label = getCustomAppName(this, e.key, null, e.defaultLabel);
         e.system = true;
         e.color = 0xFF4370FF;
@@ -3851,7 +4210,7 @@ public class MainActivity extends Activity {
         all.put(e.key, e);
     }
 
-    void addResolved(PackageManager pm, String category, Set<String> pkgs, boolean leanback) {
+    void addResolved(PackageManager pm, String category, Set<String> pkgs, boolean leanback, boolean scenesLook) {
         Intent q = new Intent(Intent.ACTION_MAIN).addCategory(category);
         for (ResolveInfo ri : pm.queryIntentActivities(q, 0)) {
             ActivityInfo ai = ri.activityInfo;
@@ -3861,10 +4220,10 @@ public class MainActivity extends Activity {
             e.pkg = ai.packageName;
             e.key = cn.flattenToShortString();
             e.defaultLabel = TV_SETTINGS.equals(e.pkg)
-                    ? I18n.s(this, "Settings", "Ayarlar")
+                    ? I18n.resourceString(this, R.string.text_settings)
                     : ri.loadLabel(pm).toString();
             e.label = getCustomAppName(this, e.key, e.pkg, e.defaultLabel);
-            e.banner = leanback ? ai.loadBanner(pm) : null;
+            e.banner = (leanback && !scenesLook) ? ai.loadBanner(pm) : null;
             e.icon = ri.loadIcon(pm);
             e.color = tintFrom(e.icon);
             e.system = (ai.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
@@ -3909,7 +4268,9 @@ public class MainActivity extends Activity {
     void reload(String focusKey) {
         loadApps();
         if (folderMode && otherApps.isEmpty()) folderMode = false;
-        buildGrid();
+        if (!Scenes.isScenesLook(this)) {
+            buildGrid();
+        }
         if (sceneHome != null) sceneHome.rebuildDock();
         shelfEntry = null;
         if (Scenes.isScenesLook(this) && sceneHome != null) {
@@ -3957,8 +4318,8 @@ public class MainActivity extends Activity {
             focusIndex(Math.min(i, Math.max(0, shown.size() - 1)));
         }
         toast(toOther
-                ? I18n.s(this, a.label + " moved to Other Apps", a.label + " Diğer Uygulamalar'a taşındı")
-                : I18n.s(this, a.label + " is back on Home", a.label + " Ana Ekran'a geri döndü"));
+                ? I18n.resourceString(this, R.string.message_app_moved_to_other_apps, a.label)
+                : I18n.resourceString(this, R.string.message_app_back_home, a.label));
     }
 
     void ensureInFirstDockRow(String key) {
@@ -4007,9 +4368,8 @@ public class MainActivity extends Activity {
             focusIndex(Math.min(i, Math.max(0, shown.size() - 1)));
         }
         toast(hide
-                ? I18n.s(this, a.label + " hidden (Settings > Apps > Hidden apps)",
-                        a.label + " gizlendi (Ayarlar > Uygulamalar > Gizlenen uygulamalar)")
-                : I18n.s(this, a.label + " is back on Home", a.label + " Ana Ekran'a geri döndü"));
+                ? I18n.resourceString(this, R.string.message_app_hidden, a.label)
+                : I18n.resourceString(this, R.string.message_app_back_home, a.label));
     }
 
     void registerPackageReceiver() {
@@ -4047,9 +4407,9 @@ public class MainActivity extends Activity {
 
         String fallback = (a.defaultLabel != null && !a.defaultLabel.isEmpty()) ? a.defaultLabel : a.label;
         AlertDialog.Builder b = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(I18n.s(this, "Rename App", "Uygulamayı Yeniden Adlandır"))
+                .setTitle(I18n.resourceString(this, R.string.text_rename_app))
                 .setView(box)
-                .setPositiveButton(I18n.s(this, "Save", "Kaydet"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(this, R.string.text_save), (d, w) -> {
                     String n = in.getText().toString().trim();
                     if (n.length() > 32) n = n.substring(0, 32);
                     if (n.isEmpty() || (fallback != null && n.equals(fallback))) {
@@ -4061,7 +4421,7 @@ public class MainActivity extends Activity {
                     }
                     if (onDone != null) onDone.run();
                 })
-                .setNegativeButton(I18n.s(this, "Cancel", "İptal"), (d, w) -> {
+                .setNegativeButton(I18n.resourceString(this, R.string.text_cancel), (d, w) -> {
                     if (onDone != null) onDone.run();
                 })
                 .setOnCancelListener(d -> {
@@ -4069,7 +4429,7 @@ public class MainActivity extends Activity {
                 });
 
         if (hasCustomAppName(this, a.key, a.pkg)) {
-            b.setNeutralButton(I18n.s(this, "Reset", "Sıfırla"), (d, w) -> {
+            b.setNeutralButton(I18n.resourceString(this, R.string.text_reset_a1f27d), (d, w) -> {
                 setCustomAppName(this, a.key, a.pkg, "");
                 if (fallback != null) a.label = fallback;
                 if (onDone != null) onDone.run();
@@ -4107,18 +4467,18 @@ public class MainActivity extends Activity {
         if (a == null) return;
         boolean hasCustom = CustomMedia.hasCustomAppIcon(this, a.key, a.pkg);
         String resetLabel = hasCustom
-                ? I18n.s(this, "Reset to default icon", "Varsayılan simgeye sıfırla")
+                ? I18n.resourceString(this, R.string.text_reset_to_default_icon)
                 : null;
         Runnable onReset = hasCustom ? () -> {
             CustomMedia.clearCustomAppIcon(this, a.key, a.pkg);
             if (sceneHome != null) sceneHome.invalidateAppLogoCache(a);
-            toast(I18n.s(this, "App icon reset to default", "Uygulama simgesi varsayılana sıfırlandı"));
+            toast(I18n.resourceString(this, R.string.text_app_icon_reset_to_default));
             if (onDone != null) onDone.run();
         } : null;
 
         CustomMedia.showImageFilePicker(
                 this,
-                I18n.s(this, "Change app icon", "Uygulama simgesini değiştir") + " — " + a.label,
+                I18n.resourceString(this, R.string.text_change_app_icon) + " — " + a.label,
                 true,
                 512,
                 512,
@@ -4132,7 +4492,7 @@ public class MainActivity extends Activity {
                         editedBmp -> {
                             if (CustomMedia.setCustomAppIcon(this, a.key, a.pkg, editedBmp)) {
                                 if (sceneHome != null) sceneHome.invalidateAppLogoCache(a);
-                                toast(I18n.s(this, "App icon updated", "Uygulama simgesi güncellendi"));
+                                toast(I18n.resourceString(this, R.string.text_app_icon_updated));
                                 if (onDone != null) onDone.run();
                             }
                         }));
@@ -4143,34 +4503,34 @@ public class MainActivity extends Activity {
         View tile = tiles.get(index);
         List<String> labels = new ArrayList<>();
         List<Runnable> actions = new ArrayList<>();
-        labels.add(I18n.s(this, "Open", "Aç"));
+        labels.add(I18n.resourceString(this, R.string.text_open_4f0000));
         actions.add(() -> launchAnimated(tile, a));
         if (!FOLDER_KEY.equals(a.key)) {
-            labels.add(I18n.s(this, "Rename", "Yeniden Adlandır"));
+            labels.add(I18n.resourceString(this, R.string.text_rename_f9a6a6));
             actions.add(() -> promptRenameApp(a, () -> reload(a.key)));
-            labels.add(I18n.s(this, "Change app icon", "Uygulama simgesini değiştir"));
+            labels.add(I18n.resourceString(this, R.string.text_change_app_icon));
             actions.add(() -> promptChangeAppIcon(a, () -> reload(a.key)));
         }
         if (folderMode) {
-            labels.add(I18n.s(this, "Show on Home Screen", "Ana Ekranda Göster"));
+            labels.add(I18n.resourceString(this, R.string.text_show_on_home_screen));
             actions.add(() -> setOtherApp(a, false));
             if (!isSettings(a)) {
-                labels.add(I18n.s(this, "Hide", "Gizle"));
+                labels.add(I18n.resourceString(this, R.string.text_hide));
                 actions.add(() -> setHidden(a, true));
             }
         } else {
-            labels.add(I18n.s(this, "Move", "Taşı"));
+            labels.add(I18n.resourceString(this, R.string.text_move));
             actions.add(() -> startMove(index));
             if (!isSettings(a)) {
-                labels.add(I18n.s(this, "Move to Other Apps", "Diğer Uygulamalara Taşı"));
+                labels.add(I18n.resourceString(this, R.string.text_move_to_other_apps));
                 actions.add(() -> setOtherApp(a, true));
-                labels.add(I18n.s(this, "Hide", "Gizle"));
+                labels.add(I18n.resourceString(this, R.string.text_hide));
                 actions.add(() -> setHidden(a, true));
             }
         }
-        String uninstLabel = I18n.s(this, "Uninstall", "Kaldır");
+        String uninstLabel = I18n.resourceString(this, R.string.text_uninstall_3fd78c);
         if (!isSettings(a) && !INPUTS_KEY.equals(a.key)) {
-            labels.add(I18n.s(this, "App Info", "Uygulama Bilgileri"));
+            labels.add(I18n.resourceString(this, R.string.text_app_info_c575c9));
             actions.add(() -> startSafe(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:" + a.pkg))));
             if (!a.system) {
@@ -4179,7 +4539,7 @@ public class MainActivity extends Activity {
             }
         }
         if (!folderMode) {
-            labels.add(I18n.s(this, "Reset Layout", "Düzeni Sıfırla"));
+            labels.add(I18n.resourceString(this, R.string.text_reset_layout));
             actions.add(() -> {
                 prefs.edit().remove(PREF_ORDER).apply();
                 reload(a.key);
@@ -4367,7 +4727,7 @@ public class MainActivity extends Activity {
     }
 
     String memoryState() {
-        return Math.round(memoryUsed() * 100) + I18n.s(this, "% used  \u00b7  Clean", "% kullanımda  \u00b7  Temizle");
+        return Math.round(memoryUsed() * 100) + I18n.resourceString(this, R.string.text_used_clean);
     }
 
     View memBarFill;
@@ -4413,7 +4773,7 @@ public class MainActivity extends Activity {
         l.remove("");
         l.add(0, pkg);
         while (l.size() > 12) l.remove(l.size() - 1);
-        getSharedPreferences("clean", MODE_PRIVATE).edit().putString("recent", String.join(",", l)).apply();
+        getSharedPreferences("clean", MODE_PRIVATE).edit().putString("recent", android.text.TextUtils.join(",", l)).apply();
     }
 
     List<String> recentApps() {
@@ -4433,7 +4793,7 @@ public class MainActivity extends Activity {
         android.app.ActivityManager am = getSystemService(android.app.ActivityManager.class);
         List<String> apps = recentApps();
         if (apps.isEmpty()) {
-            toast(I18n.s(this, "No apps to close", "Kapatılacak uygulama yok"));
+            toast(I18n.resourceString(this, R.string.text_no_apps_to_close));
             return;
         }
         long before = availMem(am);
@@ -4445,12 +4805,13 @@ public class MainActivity extends Activity {
             }
         }
         Runnable done = () -> {
-            getSharedPreferences("clean", MODE_PRIVATE).edit().remove("recent").apply();
+            RecentAppsOverlay.markPackagesCleaned(this, apps, null);
             long freed = Math.max(0, availMem(am) - before) / (1024 * 1024);
             updateMemoryBar();
-            toast(I18n.s(this,
-                    "Closed " + apps.size() + (apps.size() == 1 ? " app" : " apps") + (freed > 0 ? " \u00b7 freed " + freed + " MB" : ""),
-                    apps.size() + " uygulama kapatıldı" + (freed > 0 ? " \u00b7 " + freed + " MB boşaltıldı" : "")));
+            HomeDashboard.notifyMemoryCleaned();
+            toast(I18n.resourceQuantityString(this, freed > 0
+                    ? R.plurals.message_closed_apps_freed : R.plurals.message_closed_apps,
+                    apps.size(), apps.size(), freed));
         };
         if (PowerService.instance != null) {
             closeProfilePicker();
@@ -4470,22 +4831,22 @@ public class MainActivity extends Activity {
         try {
             android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
             android.net.NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
-            if (nc == null) return I18n.s(this, "Not Connected", "Bağlı Değil");
+            if (nc == null) return I18n.resourceString(this, R.string.text_not_connected_85d0dd);
             if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET)) return "Ethernet";
-            if (!nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) return I18n.s(this, "Connected", "Bağlı");
+            if (!nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) return I18n.resourceString(this, R.string.text_connected);
             android.net.wifi.WifiManager wm = getApplicationContext().getSystemService(android.net.wifi.WifiManager.class);
             String ssid = wm.getConnectionInfo().getSSID();
-            if (ssid == null || ssid.contains("unknown ssid")) return I18n.s(this, "Connected", "Bağlı");
+            if (ssid == null || ssid.contains("unknown ssid")) return I18n.resourceString(this, R.string.text_connected);
             return ssid.replace("\"", "");
         } catch (Exception e) {
-            return I18n.s(this, "Connected", "Bağlı");
+            return I18n.resourceString(this, R.string.text_connected);
         }
     }
 
     String dndState() {
         android.app.NotificationManager nm = getSystemService(android.app.NotificationManager.class);
         return nm.getCurrentInterruptionFilter() > android.app.NotificationManager.INTERRUPTION_FILTER_ALL
-                ? I18n.s(this, "On", "Açık") : I18n.s(this, "Off", "Kapalı");
+                ? I18n.resourceString(this, R.string.status_on) : I18n.resourceString(this, R.string.status_off);
     }
 
     void toggleDnd() {
@@ -4510,12 +4871,12 @@ public class MainActivity extends Activity {
                 default: break;
             }
         }
-        return I18n.s(this, "TV Speakers", "TV Hoparlörü");
+        return I18n.resourceString(this, R.string.text_tv_speakers);
     }
 
     String timerState() {
         int left = SleepReceiver.timerLeft(this);
-        return left > 0 ? left + I18n.s(this, " min left", " dk kaldı") : I18n.s(this, "Off", "Kapalı");
+        return left > 0 ? left + I18n.resourceString(this, R.string.text_min_left) : I18n.resourceString(this, R.string.status_off);
     }
 
     /** Off \u2192 15 \u2192 30 \u2192 60 \u2192 90 \u2192 Off. */
@@ -4557,16 +4918,16 @@ public class MainActivity extends Activity {
         panel.setClipChildren(false);
         List<View> cells = new ArrayList<>();
         TextView title = text(13, Ui.font(this, "semibold"), 0.75f);
-        title.setText(I18n.s(this, "Inputs", "Girişler"));
+        title.setText(I18n.resourceString(this, R.string.text_inputs));
         panel.addView(title, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(20)));
         int top = dp(26);
         for (int i = 0; i < list.size(); i++) {
             Inputs.Input in = list.get(i);
             int x = (i % 2) * (col + gap), y = top + (i / 2) * (cap + gap);
             cells.add(ccTile(panel, x, y, col, cap, Inputs.glyph(in), in.label,
-                    in.disconnected ? () -> I18n.s(this, "Not connected", "Bağlı değil") : null, false, v -> {
+                    in.disconnected ? () -> I18n.resourceString(this, R.string.text_not_connected_ebd8d2) : null, false, v -> {
                         closeProfilePicker();
-                        if (!Inputs.open(this, in)) toast(I18n.s(this, "Can't switch to " + in.label, in.label + " girişine geçilemiyor"));
+                        if (!Inputs.open(this, in)) toast(I18n.resourceString(this, R.string.message_cannot_switch_input, in.label));
                     }));
         }
         int rows = (list.size() + 1) / 2;
@@ -4600,7 +4961,14 @@ public class MainActivity extends Activity {
             }
         };
         try {
-            getSystemService(android.net.ConnectivityManager.class).registerDefaultNetworkCallback(netCallback);
+            android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
+            if (cm != null) {
+                if (android.os.Build.VERSION.SDK_INT >= 24) {
+                    cm.registerDefaultNetworkCallback(netCallback);
+                } else {
+                    cm.registerNetworkCallback(new android.net.NetworkRequest.Builder().build(), netCallback);
+                }
+            }
         } catch (Exception e) {
             netCallback = null;
         }
@@ -4626,18 +4994,34 @@ public class MainActivity extends Activity {
                 // keep full bars
             }
         }
+        boolean wasOffline = netState == 0;
         boolean back = netState == 0 || netState == 1;
         if (state == netState && eth == netEthernet && bars == netBars) return;
         netState = state;
         netEthernet = eth;
         netBars = bars;
         netIcon.setImageBitmap(netGlyph(state, eth, bars, dp(20)));
-        netIcon.setContentDescription(state == 2 ? "Online" : state == 1 ? "No internet" : "Offline");
-        // Back online: refresh what needs the internet.
+        netIcon.setContentDescription(I18n.resourceString(this, state == 2 ? R.string.network_online
+                : state == 1 ? R.string.network_no_internet : R.string.network_offline));
+        // Back online: refresh what needs the internet (including Live News & Home Dashboard widgets!).
         if (state == 2) AirPlayGuard.check(this, back);
         if (state == 2 && back) {
             Weather.refresh(this, true, this::updateWeather);
             loadHero();
+            if (sceneHome != null) {
+                sceneHome.refreshDashboardInPlace();
+            }
+            if (!classicDashboardCards.isEmpty()) {
+                HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+            }
+        } else if (state == 1 && wasOffline && HomeDashboard.needsNewsRefresh(this)) {
+            // Wi-Fi associated right after boot: kick off Live News immediately without waiting for captive-portal validation.
+            if (sceneHome != null) {
+                sceneHome.refreshDashboardInPlace();
+            }
+            if (!classicDashboardCards.isEmpty()) {
+                HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+            }
         }
     }
 
@@ -4763,7 +5147,7 @@ public class MainActivity extends Activity {
         heroItems = new ArrayList<>();
         loadHero();
         Weather.refresh(this, true, this::updateWeather);
-        toast("Refreshing");
+        toast(I18n.resourceString(this, R.string.message_refreshing));
     }
 
     // ---------------------------------------------------------------- built-in ambient mode & idle carousel
@@ -5052,7 +5436,8 @@ public class MainActivity extends Activity {
             boolean showShortcut = bigClock && SceneHome.isWeatherShortcutEnabled(this) && Weather.enabled(this);
             classicWeatherButton.setVisibility(showShortcut ? View.VISIBLE : View.GONE);
         }
-        boolean show = d != null && !Scenes.isScenesLook(this) && !bigClock;
+        boolean show = d != null && !Scenes.isScenesLook(this) && !bigClock
+                && SceneHome.isWeatherShortcutEnabled(this);
         if (!show && weatherCard.isFocused()) focusTop();
         weatherCard.setVisibility(show ? View.VISIBLE : View.GONE);
         weatherCard.setData(d);
@@ -5193,8 +5578,8 @@ public class MainActivity extends Activity {
         col.setClipToPadding(false);
         TextView title = text(30, Ui.font(this, "display"), 1f);
         title.setText(onWake
-                ? I18n.s(this, "Who\u2019s Watching?", "Kim İzliyor?")
-                : I18n.s(this, "Switch Profile", "Profil Değiştir"));
+                ? I18n.resourceString(this, R.string.text_who_s_watching)
+                : I18n.resourceString(this, R.string.text_switch_profile));
         title.setLetterSpacing(-0.02f);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.bottomMargin = dp(34);
@@ -5225,8 +5610,8 @@ public class MainActivity extends Activity {
             cells.add(cell);
         }
         if (Profiles.canAdd(this)) {
-            View add = profileCell(null, I18n.s(this, "Add User", "Kullanıcı Ekle"), true, false);
-            add.setOnClickListener(v -> askName(I18n.s(this, "New Profile", "Yeni Profil"), "", name -> {
+            View add = profileCell(null, I18n.resourceString(this, R.string.text_add_user), true, false);
+            add.setOnClickListener(v -> askName(I18n.resourceString(this, R.string.text_new_profile), "", name -> {
                 if (Profiles.add(this, name) != null) {
                     refreshAvatar();
                     showProfilePicker(false);
@@ -5272,7 +5657,14 @@ public class MainActivity extends Activity {
         dropPicker();
         closeMenu();
         stopSway(null);
-        popoverReturn = searchButton;
+        if (Scenes.isScenesLook(this) && sceneHome != null && sceneHome.searchBtn != null
+                && sceneHome.searchBtn.getVisibility() == View.VISIBLE) {
+            popoverReturn = sceneHome.searchBtn;
+        } else if (!Scenes.isScenesLook(this) && searchButton != null && searchButton.getVisibility() == View.VISIBLE) {
+            popoverReturn = searchButton;
+        } else {
+            popoverReturn = Scenes.isScenesLook(this) && sceneHome != null ? sceneHome.moonBtn : ccButton;
+        }
         search = new SearchPanel(this);
         pickerLayer = search.layer;
         pickerCells = new ArrayList<>();
@@ -5394,12 +5786,35 @@ public class MainActivity extends Activity {
         search = null;
     }
 
+    static void releaseOverlayTreeResources(View v) {
+        if (v == null) return;
+        try {
+            Drawable bg = v.getBackground();
+            if (bg instanceof LiquidGlass) {
+                ((LiquidGlass) bg).releaseBake();
+            }
+            if (v instanceof ImageView) {
+                ((ImageView) v).setImageDrawable(null);
+            }
+            if (v instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) v;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    releaseOverlayTreeResources(vg.getChildAt(i));
+                }
+            }
+        } catch (Throwable ignored) { }
+    }
+
     /** Removes whichever overlay is open (stopping search's work if it was search). */
     void dropPicker() {
         restoreUnderOverlay();
+        pickerCells.clear();
         if (pickerLayer == null) return;
-        if (search != null && pickerLayer == search.layer) releaseSearch();
-        root.removeView(pickerLayer);
+        FrameLayout old = pickerLayer;
+        pickerLayer = null;
+        if (search != null && old == search.layer) releaseSearch();
+        root.removeView(old);
+        releaseOverlayTreeResources(old);
     }
 
     @Override
@@ -5414,6 +5829,11 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(req, perms, results);
         if (req == SearchPanel.REQ_MIC && search != null) {
             search.onMicPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
+        } else if (req == NotesCalendarWidgets.REQ_CALENDAR_PERM) {
+            HomeDashboard.refreshHostDashboardAndFocus(this, HomeDashboard.WIDGET_CALENDAR);
+            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                NotesCalendarWidgets.showCalendarModal(this);
+            }
         } else if (req == 901) {
             if (sceneHome != null && Scenes.isScenesLook(this)) {
                 sceneHome.refreshKeepWatching();
@@ -5552,10 +5972,14 @@ public class MainActivity extends Activity {
 
     void closeProfilePicker() {
         restoreUnderOverlay();
+        pickerCells.clear();
         if (pickerLayer == null) return;
         FrameLayout l = pickerLayer;
         pickerLayer = null;
-        l.animate().alpha(0f).setDuration(220).withEndAction(() -> root.removeView(l)).start();
+        l.animate().alpha(0f).setDuration(220).withEndAction(() -> {
+            root.removeView(l);
+            releaseOverlayTreeResources(l);
+        }).start();
         weatherOpen = false;
         weatherCard.animate().alpha(weatherAlpha()).setDuration(220).start();
         if (popoverReturn != null && popoverReturn.isAttachedToWindow()) popoverReturn.requestFocus();
@@ -5573,24 +5997,24 @@ public class MainActivity extends Activity {
         Profiles.Profile prof = p;
         List<String> l = new ArrayList<>();
         List<Runnable> act = new ArrayList<>();
-        l.add(I18n.s(this, "Rename", "Yeniden Adlandır"));
-        act.add(() -> askName(I18n.s(this, "Rename Profile", "Profili Yeniden Adlandır"), prof.name, name -> {
+        l.add(I18n.resourceString(this, R.string.text_rename_f9a6a6));
+        act.add(() -> askName(I18n.resourceString(this, R.string.text_rename_profile), prof.name, name -> {
             prof.name = name;
             Profiles.update(this, prof);
             refreshAvatar();
             showProfilePicker(false);
         }));
-        l.add(I18n.s(this, "Change Emoji", "Emojiyi Değiştir"));
+        l.add(I18n.resourceString(this, R.string.text_change_emoji));
         act.add(() -> {
             List<String> free = Profiles.freeEmojis(this, prof.id);
             String[] items = new String[free.size()];
             int cur = -1;
             for (int i = 0; i < free.size(); i++) {
-                items[i] = free.get(i) + "   " + Profiles.emojiName(free.get(i));
+                items[i] = free.get(i) + "   " + Profiles.emojiName(this, free.get(i));
                 if (free.get(i).equals(prof.emoji)) cur = i;
             }
             new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle("Emoji")
+                    .setTitle(I18n.resourceString(this, R.string.text_emoji))
                     .setSingleChoiceItems(items, cur, (d, w) -> {
                         prof.emoji = free.get(w);
                         Profiles.update(this, prof);
@@ -5599,10 +6023,10 @@ public class MainActivity extends Activity {
                         showProfilePicker(false);
                     }).show();
         });
-        l.add(I18n.s(this, "Change Colour", "Rengi Değiştir"));
+        l.add(I18n.resourceString(this, R.string.text_change_colour));
         act.add(() -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(I18n.s(this, "Colour", "Renk"))
-                .setSingleChoiceItems(Profiles.COLOR_NAMES, prof.color, (d, w) -> {
+                .setTitle(I18n.resourceString(this, R.string.text_colour))
+                .setSingleChoiceItems(Profiles.colorNames(this), prof.color, (d, w) -> {
                     prof.color = w;
                     Profiles.update(this, prof);
                     refreshAvatar();
@@ -5612,18 +6036,18 @@ public class MainActivity extends Activity {
         int del = -1;
         if (Profiles.list(this).size() > 1) {
             del = l.size();
-            l.add(I18n.s(this, "Delete", "Sil"));
+            l.add(I18n.resourceString(this, R.string.text_delete));
             act.add(() -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(I18n.s(this, "Delete \u201C" + prof.name + "\u201D?", "\u201C" + prof.name + "\u201D silinsin mi?"))
-                    .setMessage(I18n.s(this, "Its layout and Continue Watching list will be removed.", "Düzeni ve İzlemeye Devam Et listesi kaldırılacak."))
-                    .setPositiveButton(I18n.s(this, "Delete", "Sil"), (d, w) -> {
+                    .setTitle(I18n.resourceString(this, R.string.message_delete_profile, prof.name))
+                    .setMessage(I18n.resourceString(this, R.string.text_its_layout_and_continue_watching_list_wi))
+                    .setPositiveButton(I18n.resourceString(this, R.string.text_delete), (d, w) -> {
                         boolean wasCurrent = Profiles.current(this).id.equals(prof.id);
                         Profiles.delete(this, prof.id);
                         if (wasCurrent) switchProfile(Profiles.current(this).id);
                         else refreshAvatar();
                         showProfilePicker(false);
                     })
-                    .setNegativeButton(I18n.s(this, "Cancel", "İptal"), null).show());
+                    .setNegativeButton(I18n.resourceString(this, R.string.text_cancel), null).show());
         }
         showMenu(cell, I18n.profileName(this, prof.name), l, act, del);
     }
@@ -5644,11 +6068,11 @@ public class MainActivity extends Activity {
         AlertDialog dlg = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(title)
                 .setView(box)
-                .setPositiveButton(I18n.s(this, "Save", "Kaydet"), (d, w) -> {
+                .setPositiveButton(I18n.resourceString(this, R.string.text_save), (d, w) -> {
                     String n = in.getText().toString().trim();
                     if (!n.isEmpty()) r.ok(n.length() > 20 ? n.substring(0, 20) : n);
                 })
-                .setNegativeButton(I18n.s(this, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(this, R.string.text_cancel), null)
                 .show();
         Ui.setupDialogEditText(in, dlg);
         in.requestFocus();
@@ -5812,6 +6236,7 @@ public class MainActivity extends Activity {
         if (menuLayer == null) return;
         FrameLayout m = menuLayer;
         menuLayer = null;
+        m.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         m.animate().alpha(0f).setDuration(150).withEndAction(() -> root.removeView(m)).start();
         if (menuReturnFocus != null && menuReturnFocus.isAttachedToWindow()) menuReturnFocus.requestFocus();
         menuReturnFocus = null;
@@ -5821,7 +6246,7 @@ public class MainActivity extends Activity {
         try {
             startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (ActivityNotFoundException e) {
-            toast("Not available on this TV");
+            toast(I18n.resourceString(this, R.string.message_not_available_on_tv));
         }
     }
 
@@ -5832,7 +6257,7 @@ public class MainActivity extends Activity {
         moveIndex = index;
         focusIndex(index);
         startWiggle(tiles.get(index));
-        toast("Use arrows to move \u00b7 OK when done");
+        toast(I18n.resourceString(this, R.string.message_use_arrows_to_move));
     }
 
     void moveTo(int to) {

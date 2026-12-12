@@ -1,0 +1,1684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_dash_now_in_cinemas">現在上映中</string>
+    <string name="cinema_loading">映画を読み込み中…</string>
+    <string name="cinema_unavailable">映画がありません</string>
+    <string name="cinema_unavailable_detail">この国の上映情報はありません。</string>
+    <string name="cinema_failed_detail">上映情報を読み込めませんでした。もう一度お試しください。</string>
+    <string name="cinema_trailer">予告編</string>
+    <string name="cinema_trailer_error">予告編を再生できませんでした。</string>
+    <string name="text_12_hour" formatted="false">"12時間表示"</string>
+    <string name="text_24_hour" formatted="false">"24時間表示"</string>
+    <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"大きなガラス時計と切り替わるシーン"</string>
+    <string name="text_about" formatted="false">"情報"</string>
+    <string name="text_accessibility_service_a268b7" formatted="false">"ユーザー補助サービス"</string>
+    <string name="text_active_42209d" formatted="false">"有効"</string>
+    <string name="text_active_60b543" formatted="false">"有効"</string>
+    <string name="text_active_in_accessibility" formatted="false">"ユーザー補助で有効"</string>
+    <string name="text_ad_blocking_private_dns_adguard" formatted="false">"広告ブロック Private DNS (AdGuard)"</string>
+    <string name="text_adb_connection_status" formatted="false">"ADB接続ステータス"</string>
+    <string name="text_add_a_person_f14c89" formatted="false">"プロフィールを追加"</string>
+    <string name="text_add" formatted="false">"追加"</string>
+    <string name="text_add_new_button_to_remap_7d8e68" formatted="false">"+ 新しいボタンを割り当てる…"</string>
+    <string name="text_add_new_button_to_remap_e322f7" formatted="false">"新しいボタンを割り当てる"</string>
+    <string name="text_advanced_e7d42a" formatted="false">"詳細設定"</string>
+    <string name="text_align_center" formatted="false">"中央"</string>
+    <string name="text_align_left" formatted="false">"左"</string>
+    <string name="text_align_right" formatted="false">"右"</string>
+    <string name="text_all_341_models" formatted="false">"全341モデル"</string>
+    <string name="text_allow" formatted="false">"許可する…"</string>
+    <string name="text_allowed" formatted="false">"許可済み"</string>
+    <string name="text_already_disabled" formatted="false">" [無効化済み]"</string>
+    <string name="text_always_on" formatted="false">"常にオン"</string>
+    <string name="text_ambient_colour_themes_028289" formatted="false">"アンビエントカラーテーマ…"</string>
+    <string name="text_ambient_mode" formatted="false">"アンビエントモード"</string>
+    <string name="text_app_info_3cd62b" formatted="false">"アプリ情報"</string>
+    <string name="text_appearance_and_scenes" formatted="false">"外観とシーン"</string>
+    <string name="text_application" formatted="false">"アプリケーション"</string>
+    <string name="text_applications" formatted="false">"アプリケーション"</string>
+    <string name="text_apps_825c0a" formatted="false">"アプリ"</string>
+    <string name="text_apps_ebb18e" formatted="false">"アプリ"</string>
+    <string name="text_apps_using_nuvio" formatted="false">"Nuvio を使うアプリ"</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_and_t" formatted="false">"各リモコンボタンにシングル(1x)・ダブル(2x)・トリプルタップ(3x)の動作を割り当てて、コントロールパネルや最近のアプリ、任意のアプリを開けます。"</string>
+    <string name="text_assign_single_tap_1x_double_tap_2x_tripl" formatted="false">"シングル(1x)、ダブル(2x)、トリプルタップ(3x)の動作を割り当て"</string>
+    <string name="text_audio" formatted="false">"オーディオ"</string>
+    <string name="text_automatic_from_internet" formatted="false">"自動（インターネットから）"</string>
+    <string name="text_automatic_updates" formatted="false">"自動アップデート"</string>
+    <string name="text_back_to_apps" formatted="false">"アプリ設定に戻る"</string>
+    <string name="text_button_mapper_7fa6e3" formatted="false">"ボタン割り当て"</string>
+    <string name="text_button_mapper_bed8af" formatted="false">"ボタン割り当て"</string>
+    <string name="text_button_mapper_control_panel" formatted="false">"ボタン割り当てとコントロールパネル"</string>
+    <string name="text_cancel" formatted="false">"キャンセル"</string>
+    <string name="text_center" formatted="false">"中央"</string>
+    <string name="text_change_app_icon" formatted="false">"アプリアイコンを変更"</string>
+    <string name="text_change_name_of_input" formatted="false">"入力の名前を変更"</string>
+    <string name="text_changes_the_words_on_the_home_screen_dat" formatted="false">"ホーム画面、日付、天気、設定の表示言語を変更します。"</string>
+    <string name="text_check_for_updates" formatted="false">"アップデートを確認"</string>
+    <string name="text_check_now" formatted="false">"今すぐ確認 ›"</string>
+    <string name="text_check_permissions" formatted="false">"権限を確認"</string>
+    <string name="text_checking" formatted="false">"確認中…"</string>
+    <string name="text_choose_a_background" formatted="false">"背景を選択"</string>
+    <string name="text_choose_a_city" formatted="false">"都市を選択…"</string>
+    <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"アプリの背景に表示する写真またはカラーテーマを選択します。"</string>
+    <string name="text_choose_how_you_want_your_home_screen_to" formatted="false">"ホーム画面の外観を選択してください。"</string>
+    <string name="text_choose_image_44c803" formatted="false">"画像を選択…"</string>
+    <string name="text_choose_tv_model_eb4b40" formatted="false">"テレビのモデルを選択"</string>
+    <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"ガラス時計の背景で切り替わるシーンを選択します。"</string>
+    <string name="text_choose_your_scenes" formatted="false">"シーンを選択"</string>
+    <string name="text_classic" formatted="false">"クラシック"</string>
+    <string name="text_classic_background" formatted="false">"クラシック背景"</string>
+    <string name="text_cleanyourtv_beta" formatted="false">"CLEANYOURTV (ベータ)"</string>
+    <string name="text_clear_aeec76" formatted="false">"快晴"</string>
+    <string name="text_clock" formatted="false">"時計"</string>
+    <string name="text_clock_font" formatted="false">"時計のフォント"</string>
+    <string name="text_clock_position" formatted="false">"時計の位置"</string>
+    <string name="text_close_all" formatted="false">"すべて閉じる"</string>
+    <string name="text_close" formatted="false">"閉じる"</string>
+    <string name="text_connected" formatted="false">"接続済み"</string>
+    <string name="text_continue" formatted="false">"続ける"</string>
+    <string name="text_continue_watching" formatted="false">"視聴を続ける"</string>
+    <string name="text_continue_watching_dnd_permission" formatted="false">"「視聴を続ける」とおやすみモードの権限"</string>
+    <string name="text_control_panel" formatted="false">"コントロールパネル"</string>
+    <string name="text_control_panel_overlay" formatted="false">"コントロールパネル (オーバーレイ)"</string>
+    <string name="text_current_place" formatted="false">"現在の場所"</string>
+    <string name="text_current_version" formatted="false">"現在のバージョン"</string>
+    <string name="text_custom" formatted="false">"カスタム"</string>
+    <string name="text_custom_label" formatted="false">"カスタムラベル"</string>
+    <string name="text_dash_latest_releases" formatted="false">"人気コンテンツ"</string>
+    <string name="text_dash_news" formatted="false">"ライブニュース"</string>
+    <string name="text_dash_top_media" formatted="false">"トップ映画＆シリーズ"</string>
+    <string name="text_debloat_complete" formatted="false">"無効化が完了しました"</string>
+    <string name="text_debloat_status" formatted="false">"デブロート（不要アプリ削除）状態"</string>
+    <string name="text_debloat_tv_3ec289" formatted="false">"テレビの不要アプリを無効化…"</string>
+    <string name="text_default_home_screen_57e442" formatted="false">"デフォルトのホーム画面"</string>
+    <string name="text_detected_automatically" formatted="false">"自動検出"</string>
+    <string name="text_developer" formatted="false">"開発者"</string>
+    <string name="text_disable" formatted="false">"無効にする"</string>
+    <string name="text_disable_selected" formatted="false">"選択した項目を無効化"</string>
+    <string name="text_disabled_31f3e7" formatted="false">" [無効]"</string>
+    <string name="text_disabled_a89c2a" formatted="false">" [無効]"</string>
+    <string name="text_disabled_apps_backup" formatted="false">"無効化したアプリの記録"</string>
+    <string name="text_do_not_disturb" formatted="false">"おやすみモード"</string>
+    <string name="text_dock_rows" formatted="false">"ドックの行数"</string>
+    <string name="text_don_t_show_weather" formatted="false">"天気を表示しない"</string>
+    <string name="text_done" formatted="false">"完了"</string>
+    <string name="text_double_tap_2x" formatted="false">"ダブルタップ (2x)"</string>
+    <string name="text_download_cleanyourtv" formatted="false">"CleanYourTV をダウンロード"</string>
+    <string name="text_each_scene_stays" formatted="false">"シーンの表示時間"</string>
+    <string name="text_enable_adb_debugging" formatted="false">"ADBデバッグを有効化"</string>
+    <string name="text_enable_in_accessibility" formatted="false">"ユーザー補助で有効化…"</string>
+    <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"すべてのアプリでボタン割り当てを使うにはユーザー補助で有効化"</string>
+    <string name="text_enabled" formatted="false">" [有効]"</string>
+    <string name="text_finish_setting_up" formatted="false">"セットアップを完了"</string>
+    <string name="text_get_started" formatted="false">"はじめる"</string>
+    <string name="text_github_release_latest_version" formatted="false">"GitHub最新リリース"</string>
+    <string name="text_go_to_home_screen" formatted="false">"ホーム画面へ"</string>
+    <string name="text_good_afternoon" formatted="false">"こんにちは"</string>
+    <string name="text_good_evening" formatted="false">"こんばんは"</string>
+    <string name="text_good_morning" formatted="false">"おはようございます"</string>
+    <string name="text_good_night" formatted="false">"おやすみなさい"</string>
+    <string name="text_google_tv_wi_fi_warning" formatted="false">"Google TVのWi-Fiに関する注意"</string>
+    <string name="text_hidden_apps" formatted="false">"非表示のアプリ"</string>
+    <string name="text_hide_input" formatted="false">"入力を非表示"</string>
+    <string name="text_home_permissions" formatted="false">"ホームと権限"</string>
+    <string name="text_home_screen" formatted="false">"ホーム画面"</string>
+    <string name="text_home_settings_2f49b8" formatted="false">"ホーム設定"</string>
+    <string name="text_home_settings_c5e57e" formatted="false">"ホーム設定"</string>
+    <string name="text_inputs_app_on_dock" formatted="false">"ドック上の入力アプリ"</string>
+    <string name="text_inputs" formatted="false">"入力切替"</string>
+    <string name="text_inputs_control_panel_dock" formatted="false">"入力切替（コントロールパネルとドック）"</string>
+    <string name="text_language" formatted="false">"言語"</string>
+    <string name="text_language_weather_scenes_apps_and_people" formatted="false">"言語、天気、シーン、アプリ、プロフィール"</string>
+    <string name="text_left" formatted="false">"左"</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"tvOS Launcher をセットアップしましょう。"</string>
+    <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"同じ Nuvio アカウントでサインインする Nuvio のフォーク（Nuvio Native Legacy など）をリンクします。ドックのタイルに Nuvio の「視聴を続ける」が表示され、検索からタイトルを開けます。"</string>
+    <string name="text_live_cricket_scores" formatted="false">"ライブクリケットスコア"</string>
+    <string name="text_location_873ca7" formatted="false">"場所"</string>
+    <string name="text_location_eeea97" formatted="false">"場所"</string>
+    <string name="text_long_press_volume_button_fix" formatted="false">"音量ボタン長押しの修正"</string>
+    <string name="text_look" formatted="false">"外観"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"tvOS Launcher をホーム画面にする"</string>
+    <string name="text_manual_setup" formatted="false">"手動設定"</string>
+    <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"リモコンの任意のボタンにシングル(1x)・ダブル(2x)・トリプルタップ(3x)を割り当てて、コントロールパネルや最近のアプリスイッチャー、任意のアプリを開けます。"</string>
+    <string name="text_memory" formatted="false">"メモリ"</string>
+    <string name="text_min_left" formatted="false">" min"</string>
+    <string name="text_minutes" formatted="false">" 分"</string>
+    <string name="text_move" formatted="false">"移動"</string>
+    <string name="text_move_icon" formatted="false">"移動 icon"</string>
+    <string name="text_move_to_other_apps" formatted="false">"その他のアプリへ移動"</string>
+    <string name="text_name" formatted="false">"名前"</string>
+    <string name="text_navigation_click_sounds" formatted="false">"ナビゲーション効果音"</string>
+    <string name="text_news" formatted="false">"ニュース"</string>
+    <string name="text_news_country_auto" formatted="false">"自動（表示言語と同期）"</string>
+    <string name="text_news_country_setting" formatted="false">"ライブニュースの国"</string>
+    <string name="text_next_9f81b4" formatted="false">"次へ"</string>
+    <string name="text_night_scenes_6b95bc" formatted="false">"ナイトシーン"</string>
+    <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the" formatted="false">"非表示のアプリはありません。ホーム画面のドックでアプリをOK長押しして「非表示」を選択してください。"</string>
+    <string name="text_no_recent_apps_yet" formatted="false">"最近のアプリはまだありません"</string>
+    <string name="text_none" formatted="false">"なし"</string>
+    <string name="text_none_clear_action" formatted="false">"なし（動作をクリア）"</string>
+    <string name="text_none_saved" formatted="false">"記録なし"</string>
+    <string name="text_not_done" formatted="false">"未実行"</string>
+    <string name="text_not_done_select_tv_model_first" formatted="false">"未実行（先にテレビモデルを選択）"</string>
+    <string name="text_not_installed" formatted="false">"未インストール"</string>
+    <string name="text_not_on_this_tv" formatted="false">"このテレビでは利用不可"</string>
+    <string name="status_off" formatted="false">"オフ"</string>
+    <string name="text_official_app" formatted="false">"公式アプリ"</string>
+    <string name="text_ok_to_change_back_to_go_back" formatted="false">"OKで変更、戻るで前の画面へ"</string>
+    <string name="text_ok_to_change_hold_ok_to_move_back_to_go" formatted="false">"OKで変更、OK長押しで移動、戻るで前の画面へ"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OKで開く  ·  OK長押しで復元"</string>
+    <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"OKで開く  ·  OK長押しで復元  ·  戻るで前の画面へ"</string>
+    <string name="status_on" formatted="false">"オン"</string>
+    <string name="text_on_this_tv" formatted="false">"このテレビ内"</string>
+    <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"1枚の写真とアプリのグリッド"</string>
+    <string name="text_one_scene_has_to_stay_on" formatted="false">"少なくとも1つのシーンを有効にする必要があります。"</string>
+    <string name="text_open_4f0000" formatted="false">"開く"</string>
+    <string name="text_open_55abf9" formatted="false">"開く"</string>
+    <string name="text_open_android_tv_settings" formatted="false">"Android TVの設定を開く…"</string>
+    <string name="text_optional" formatted="false">" [任意]"</string>
+    <string name="text_other_apps_5ccac2" formatted="false">"その他のアプリ"</string>
+    <string name="text_other_apps_bdcc9c" formatted="false">"その他のアプリ"</string>
+    <string name="text_packages" formatted="false">"パッケージ"</string>
+    <string name="text_pair_now" formatted="false">"今すぐペアリング"</string>
+    <string name="text_pair_repair_adb_connection" formatted="false">"ADB接続のペアリング / 修復"</string>
+    <string name="text_people_3a2eb8" formatted="false">"プロフィール"</string>
+    <string name="text_power_off" formatted="false">"電源オフ"</string>
+    <string name="text_presentation" formatted="false">"プレゼンテーション"</string>
+    <string name="text_presentation_address_qr_code" formatted="false">"プレゼンテーションアドレスとQRコード"</string>
+    <string name="text_presentation_mode" formatted="false">"プレゼンテーションモード"</string>
+    <string name="text_press_on_an_app_to_close_it" formatted="false">"アプリ上で ▲ を押して終了"</string>
+    <string name="text_press_the_button_on_your_remote_that_you" formatted="false">"割り当てたいリモコンのボタンを押してください…\n\n（十字キー、決定、戻るボタンは通常操作のため維持されます）"</string>
+    <string name="text_quick_settings" formatted="false">"クイック設定"</string>
+    <string name="text_re_added_wi_fi_continue" formatted="false">"✅ Wi-Fi再設定済み（続行）"</string>
+    <string name="text_recent_apps" formatted="false">"最近のアプリ"</string>
+    <string name="text_recent_apps_switcher" formatted="false">"最近のアプリスイッチャー"</string>
+    <string name="text_recent_apps_switcher_overlay" formatted="false">"最近のアプリスイッチャー (オーバーレイ)"</string>
+    <string name="text_recommendations" formatted="false">"おすすめ"</string>
+    <string name="text_recommendations_news" formatted="false">"おすすめとニュース"</string>
+    <string name="text_refresh" formatted="false">"更新"</string>
+    <string name="text_releases_country_auto" formatted="false">"自動（表示言語と同期）"</string>
+    <string name="text_releases_country_setting" formatted="false">"人気コンテンツの国"</string>
+    <string name="text_releases_loading" formatted="false">"タイトルを読み込み中…"</string>
+    <string name="text_remove_button_remap" formatted="false">"ボタンの割り当てを解除"</string>
+    <string name="text_rename_app" formatted="false">"アプリの名前を変更"</string>
+    <string name="text_rename_e8372b" formatted="false">"名前を変更…"</string>
+    <string name="text_rename_f9a6a6" formatted="false">"名前を変更"</string>
+    <string name="text_rename_profile" formatted="false">"プロフィールの名前変更"</string>
+    <string name="text_repair" formatted="false">"修復"</string>
+    <string name="text_reset_043c3c" formatted="false">"リセット"</string>
+    <string name="text_reset_a1f27d" formatted="false">"リセット"</string>
+    <string name="text_reset_control_panel_actions_to_default" formatted="false">"コントロールパネルの動作を初期状態に戻す"</string>
+    <string name="text_reset_settings" formatted="false">"設定をリセットしますか？"</string>
+    <string name="text_reset_settings_to_defaults" formatted="false">"設定を初期状態にリセット"</string>
+    <string name="text_reset_to_default" formatted="false">"デフォルトに戻す"</string>
+    <string name="text_reset_to_default_icon" formatted="false">"デフォルトアイコンに戻す"</string>
+    <string name="text_restore" formatted="false">"復元 ›"</string>
+    <string name="text_restore_all_9e718c" formatted="false">"すべて復元"</string>
+    <string name="text_restore_complete" formatted="false">"復元が完了しました"</string>
+    <string name="text_restore_debloated_apps_3d05c1" formatted="false">"無効化したアプリを復元…"</string>
+    <string name="text_right" formatted="false">"右"</string>
+    <string name="text_run_first_time_setup_again" formatted="false">"初期設定をやり直す…"</string>
+    <string name="text_save" formatted="false">"保存"</string>
+    <string name="text_scan_apps_adb" formatted="false">"アプリをスキャン (ADB)"</string>
+    <string name="text_scenes" formatted="false">"シーン"</string>
+    <string name="text_screensaver" formatted="false">"スクリーンセーバー"</string>
+    <string name="text_scroll_for_more" formatted="false">"スクロールしてもっと見る ›"</string>
+    <string name="text_search_946f53" formatted="false">"検索"</string>
+    <string name="text_search_by_name" formatted="false">"名前で検索"</string>
+    <string name="text_search_def46e" formatted="false">"🔍 検索…"</string>
+    <string name="text_search_for_a_city_or_town" formatted="false">"都市名を検索…"</string>
+    <string name="text_select_all_none" formatted="false">"すべて選択 / 解除"</string>
+    <string name="text_set_as_default" formatted="false">"デフォルトに設定…"</string>
+    <string name="text_set_manually" formatted="false">"手動設定"</string>
+    <string name="text_settings" formatted="false">"設定"</string>
+    <string name="text_settings_kept" formatted="false">"設定の保存先"</string>
+    <string name="text_show_inputs_app_on_dock" formatted="false">"ドックに入力アプリを表示"</string>
+    <string name="text_show_on_home_screen" formatted="false">"ホーム画面に表示"</string>
+    <string name="text_single_tap_1x" formatted="false">"シングルタップ (1x)"</string>
+    <string name="text_skip_setup" formatted="false">"セットアップをスキップ"</string>
+    <string name="text_skip_setupwraith" formatted="false">"🛡️ setupwraithをスキップ"</string>
+    <string name="text_sleep_timer_3ba051" formatted="false">"スリープタイマー"</string>
+    <string name="text_sleep_timer_e034d8" formatted="false">"スリープタイマー"</string>
+    <string name="text_small_clock" formatted="false">"小さい時計"</string>
+    <string name="text_sound" formatted="false">"サウンド"</string>
+    <string name="text_start" formatted="false">"開始 ›"</string>
+    <string name="text_suggested" formatted="false">"おすすめ"</string>
+    <string name="text_tap_to_detect_select" formatted="false">"タップして検出 / 選択…"</string>
+    <string name="text_temperature" formatted="false">"温度単位"</string>
+    <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"外観、シーン、時計、言語の設定をすべて初期状態に戻します。"</string>
+    <string name="text_triple_tap_3x" formatted="false">"トリプルタップ (3x)"</string>
+    <string name="text_turn_off_custom_scene" formatted="false">"カスタムシーンをオフにする"</string>
+    <string name="text_turn_on_custom_scene" formatted="false">"カスタムシーンをオンにする"</string>
+    <string name="text_turn_on_first" formatted="false">"先にオンにしてください"</string>
+    <string name="text_turn_the_tv_off_after" formatted="false">"次の時間後にテレビをオフにする"</string>
+    <string name="text_tv_settings_32ce87" formatted="false">"テレビ設定"</string>
+    <string name="text_tv_settings_95b137" formatted="false">"テレビ設定"</string>
+    <string name="text_uninstall_3fd78c" formatted="false">"アンインストール"</string>
+    <string name="text_uninstall_f2f89e" formatted="false">"アンインストール"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"tvOS Launcher をアンインストール"</string>
+    <string name="text_universal_shortcut_actions" formatted="false">"ユニバーサルショートカット"</string>
+    <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"上下で選択、OKで変更、戻るで閉じる"</string>
+    <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"上下で移動、OKで完了"</string>
+    <string name="text_update_available" formatted="false">"アップデートがあります"</string>
+    <string name="text_update_every" formatted="false">"更新間隔"</string>
+    <string name="text_updates_22906d" formatted="false">"アップデート"</string>
+    <string name="text_updates_3c957c" formatted="false">"アップデート"</string>
+    <string name="text_use_automatic_location" formatted="false">"自動位置情報を使用"</string>
+    <string name="text_use_custom_background" formatted="false">"カスタム背景を使用"</string>
+    <string name="text_use_my_location" formatted="false">"現在地を使用"</string>
+    <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"ホーム画面の天気とローカルニュースに使用されます。"</string>
+    <string name="text_used_recent_apps" formatted="false">"% · 最近のアプリ"</string>
+    <string name="text_version" formatted="false">"バージョン"</string>
+    <string name="text_version_info" formatted="false">"バージョン情報"</string>
+    <string name="text_weather" formatted="false">"天気"</string>
+    <string name="text_weather_a5c8c4" formatted="false">"天気"</string>
+    <string name="text_weather_and_location" formatted="false">"天気と場所"</string>
+    <string name="text_weather_on_the_home_screen" formatted="false">"ホーム画面の天気"</string>
+    <string name="text_weather_source" formatted="false">"天気の情報源"</string>
+    <string name="text_weather_updating" formatted="false">"更新中…"</string>
+    <string name="text_welcome" formatted="false">"ようこそ"</string>
+    <string name="text_wi_fi_picture_sound_and_the_rest_of_the" formatted="false">"Wi-Fi、映像、音声、その他のテレビ設定"</string>
+    <string name="text_wi_fi_settings" formatted="false">"📶 Wi-Fi設定…"</string>
+    <string name="text_you_re_all_set" formatted="false">"準備完了"</string>
+    <string name="weather_condition_sunny">"晴れ"</string>
+    <string name="weather_condition_clear">"快晴"</string>
+    <string name="weather_condition_mostly_sunny">"おおむね晴れ"</string>
+    <string name="weather_condition_mostly_clear">"おおむね快晴"</string>
+    <string name="weather_condition_partly_cloudy">"晴れ時々曇り"</string>
+    <string name="weather_condition_cloudy">"曇り"</string>
+    <string name="weather_condition_foggy">"霧"</string>
+    <string name="weather_condition_drizzle">"霧雨"</string>
+    <string name="weather_condition_rain">"雨"</string>
+    <string name="weather_condition_heavy_rain">"大雨"</string>
+    <string name="weather_condition_sleet">"みぞれ"</string>
+    <string name="weather_condition_snow">"雪"</string>
+    <string name="weather_condition_thunderstorms">"雷雨"</string>
+
+    <string name="remaining_minutes" formatted="false">"%1$s min"</string>
+    <string name="remaining_hours_minutes" formatted="false">"%1$s h %2$s min"</string>
+    <string name="unit_minute_one" formatted="false">"分"</string>
+    <string name="unit_minute_other" formatted="false">"分"</string>
+    <string name="scene_fog" formatted="false">"霧"</string>
+    <string name="scene_golden_hour" formatted="false">"ゴールデンアワー"</string>
+    <string name="scene_night" formatted="false">"夜"</string>
+    <string name="scene_rainforest_dawn" formatted="false">"熱帯雨林の夜明け"</string>
+    <string name="scene_waterline" formatted="false">"水際"</string>
+    <string name="cyt_summary_done" formatted="false">"完了 (%1$s アプリ)"</string>
+    <string name="cyt_summary_not_done" formatted="false">"未実行 (%1$s/%2$s)"</string>
+    <string name="dock_move_tooltip" formatted="false">"移動 %1$s  ·  Left/Right, OK when done"</string>
+    <string name="dock_move_tooltip_empty" formatted="false">"移動   ·  Left/Right, OK when done"</string>
+    <string name="profile_switch_to" formatted="false">"切り替え: %1$s"</string>
+    <string name="profile_switch_to_empty" formatted="false">"切り替え: "</string>
+    <string name="profile_switch_to_manual_setup" formatted="false">"手動設定に切り替え"</string>
+    <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"ドックから削除"</string>
+    <string name="language_option_title" formatted="false">"日本語"</string>
+    <string name="language_option_description" formatted="false">"tvOS Launcher を日本語で使用する"</string>
+    <string name="search_available_on">"%1$s で"</string>
+
+    <!-- Added local feature & UI strings -->
+    <string name="adb_mode_wifi">"ADB WiFi — ワイヤレス デバッグ (Android 11+)"</string>
+    <string name="adb_mode_wifi_port">"ADB WiFi — ワイヤレス デバッグ (ポート %1$d)"</string>
+    <string name="adb_status_wifi_connected">"ADB WiFi 接続済み (ポート %1$d)"</string>
+    <string name="adb_status_wifi_not_paired">"ADB WiFi 未ペアリング · 選択してコードでペア設定"</string>
+    <string name="adb_status_wifi_paired_off">"ADB WiFi ペアリング済み（必要時にワイヤレス デバッグをオン）"</string>
+    <string name="adb_status_wifi_paired_on">"ADB WiFi ペアリング済み · ワイヤレス デバッグ オン"</string>
+    <string name="adb_wifi_autopair_title">"ADB WiFi 自動ペアリング"</string>
+    <string name="adb_wifi_autopairing">"ワイヤレス デバッグと自動ペアリング中…"</string>
+    <string name="adb_wifi_banner_click_start">"🔍「自動ペアリングを開始」を選択して開発者向けオプション上でペア設定"</string>
+    <string name="adb_wifi_banner_handsfree_ready">"✓ 自動ペアリング準備完了（画面のポートと6桁コードを自動読み取り）"</string>
+    <string name="adb_wifi_banner_overlay_ready">"✓ オーバーレイ準備完了（ポート自動検出＋画面キーパッド表示）"</string>
+    <string name="adb_wifi_btn_display_over_apps">"他のアプリの上に重ねて表示"</string>
+    <string name="adb_wifi_btn_grant_manual">"許可 / 手動ペアリング"</string>
+    <string name="adb_wifi_btn_open_a11y">"ユーザー補助設定を開く"</string>
+    <string name="adb_wifi_btn_pair">"ペアリング"</string>
+    <string name="adb_wifi_btn_pair_manual">"手動でペアリング"</string>
+    <string name="adb_wifi_btn_start_overlay">"自動ペアリングを開始 →"</string>
+    <string name="adb_wifi_btn_try_again">"再試行"</string>
+    <string name="adb_wifi_connect_port_found">"✓ ワイヤレス デバッグ オン（接続ポート: %1$d）—「ペア設定コードでペア設定」を開いてください"</string>
+    <string name="adb_wifi_connected_granting_msg">"ペアリングに成功しました。ワイヤレス デバッグのポートを検出し、権限を付与しています…"</string>
+    <string name="adb_wifi_connected_returning_settings">"ポート %1$d に接続しました — 設定に戻ります…"</string>
+    <string name="adb_wifi_connected_returning_setup">"ポート %1$d に接続しました — セットアップに戻ります…"</string>
+    <string name="adb_wifi_connected_title">"ADB WiFi 接続完了"</string>
+    <string name="adb_wifi_detected_pair_port">"✓ ペアリングポートを自動検出: %1$d"</string>
+    <string name="adb_wifi_dialog_title">"ADB WiFi（ワイヤレス デバッグ）"</string>
+    <string name="adb_wifi_enter_6_digits">"画面に表示された6桁の数字をすべて入力してください。"</string>
+    <string name="adb_wifi_enter_port_and_code">"ペアリングポートと6桁のコードを入力するか、「自動ペアリングを開始」を使用してください。"</string>
+    <string name="adb_wifi_hint_code">"6桁コード（手動入力用）"</string>
+    <string name="adb_wifi_hint_connect_port">"接続ポート（自動検出）"</string>
+    <string name="adb_wifi_hint_ip">"IPアドレス（デフォルト: 127.0.0.1）"</string>
+    <string name="adb_wifi_hint_pair_port">"ペアリングポート（手動入力用）"</string>
+    <string name="adb_wifi_instructions">"ADB WiFi 自動ペアリングの手順 (Chromecast Google TV Android 14 / Android 11+):\n1. 開発者向けオプションを有効にします（設定 → システム → デバイス情報 → OSビルドを7回選択）。\n2. 下の「自動ペアリングを開始 →」を選択します（開発者向けオプション上にヘルパーが表示されます）。\n3. ワイヤレス デバッグをオン →「ペア設定コードによるデバイスのペア設定」を開きます。\n4. その画面のままお待ちください。tvOS Launcher がペアリングポートを自動検出し、6桁コードを画面から読み取って自動でペアリングします。"</string>
+    <string name="adb_wifi_invalid_pair_port">"ペアリングポート番号が無効です。"</string>
+    <string name="adb_wifi_keypad_prompt">"右に表示された6桁コードを入力してください（戻るでキーパッドを非表示）:"</string>
+    <string name="adb_wifi_listening">"🔍 ワイヤレス デバッグのペアリングサービスを検出中…"</string>
+    <string name="adb_wifi_overlay_failed">"オーバーレイを表示できませんでした。ユーザー補助または「他のアプリの上に重ねて表示」を有効にしてください。"</string>
+    <string name="adb_wifi_overlay_instr_a11y">"ワイヤレス デバッグ →「ペア設定コードによるデバイスのペア設定」を開いてください。ポートとコードは自動で読み取られます。"</string>
+    <string name="adb_wifi_overlay_instr_keypad">"ワイヤレス デバッグ →「ペア設定コードによるデバイスのペア設定」を開いてください。ポートが自動入力され、キーパッドが表示されます。"</string>
+    <string name="adb_wifi_overlay_perm_msg">"Android TV では設定画面を閉じるとワイヤレス デバッグのペア設定コードが消えてしまうため、tvOS Launcher をペア設定画面の上に重ねて表示する必要があります。\n\n• tvOS Launcher ユーザー補助サービスを有効化（推奨）：入力不要でペアリングポートと6桁コードを画面から自動で読み取ります。\n• または「他のアプリの上に重ねて表示」を許可：mDNS でペアリングポートを検出し、コード画面の上に簡易キーパッドを表示します。"</string>
+    <string name="adb_wifi_overlay_perm_title">"ADB WiFi ペアリングにはオーバーレイ権限が必要です"</string>
+    <string name="adb_wifi_pair_failed_banner">"ペアリングに失敗しました —「ペア設定コードによるデバイスのペア設定」を開いたまま再試行してください。"</string>
+    <string name="adb_wifi_pair_failed_msg">"ワイヤレス デバッグとペアリングできませんでした（%1$s）。\n\nペアリング中もコード画面を閉じないよう「自動ペアリングを開始 →」を使用してください。"</string>
+    <string name="adb_wifi_pair_failed_title">"ADB WiFi ペアリング失敗"</string>
+    <string name="adb_wifi_pair_service_found">"✓ ペアリングサービスを検出（ポート %1$d）— コードを読み取り中…"</string>
+    <string name="adb_wifi_paired_granting">"✓ ペアリング完了！接続して権限を付与しています…"</string>
+    <string name="adb_wifi_paired_short">"✓ ADB WiFi でペアリング完了！"</string>
+    <string name="adb_wifi_paired_success_sub">"ワイヤレス デバッグのペアリングに成功しました"</string>
+    <string name="adb_wifi_pairing_progress_msg">"TLS / SPAKE2 ワイヤレス デバッグのペアリングを実行中…"</string>
+    <string name="adb_wifi_pairing_progress_title">"ADB WiFi をペアリング中…"</string>
+    <string name="adb_wifi_port_code_detail">"ポート: %1$d  ·  コード: %2$s"</string>
+    <string name="adb_wifi_ready_all_granted">"✓ ADB WiFi 準備完了！すべての権限が付与されました。"</string>
+    <string name="adb_wifi_requires_android_11">"ADB WiFi には Android 11 以降が必要です。"</string>
+    <string name="adb_wifi_requires_android_11_detail">"⚠️ ADB WiFi には Android 11+ が必要です（このデバイスは Android %1$s）。"</string>
+    <string name="adb_wifi_returning_settings">"設定に戻っています…"</string>
+    <string name="adb_wifi_returning_setup">"セットアップに戻っています…"</string>
+    <string name="adb_wifi_toast_paired_granted">"ADB WiFi のペアリングが完了し、すべての権限が付与されました！"</string>
+    <string name="adb_wifi_toast_paired_keep_on">"ペアリング完了！権限がまだ付与されていない場合は、ワイヤレス デバッグをオンにしたまま接続ポートを入力してください。"</string>
+    <string name="adb_wifi_waiting_mdns">"mDNS でペアリングポートを待機中…"</string>
+    <string name="bm_search_overlay">"検索（オーバーレイ）"</string>
+    <string name="bm_vol_fix_mode_3">"モード3（Onn TV Box / オーバーシュート防止）"</string>
+    <string name="cal_add_event">"予定を追加"</string>
+    <string name="cal_add_event_dialog_title">"カレンダーの予定を追加"</string>
+    <string name="cal_all_day">"終日"</string>
+    <string name="cal_badge_today">"今日 %1$d件"</string>
+    <string name="cal_badge_upcoming">"今後 %1$d件"</string>
+    <string name="cal_empty_card">"今後の予定はありません · 選択して追加または同期"</string>
+    <string name="cal_event_time_hint">"時刻 HH:MM（任意・空欄＝終日）"</string>
+    <string name="cal_event_title_hint">"予定のタイトル（例：歯医者、夕食）"</string>
+    <string name="cal_google_synced">"Google / デバイス同期済み ✓"</string>
+    <string name="cal_header_today">"今日"</string>
+    <string name="cal_header_tomorrow">"明日"</string>
+    <string name="cal_ical_dialog_msg">"Google カレンダー、Apple iCloud、または Nextcloud の非公開 iCal (.ics) URL を貼り付けてください（空欄で解除）。"</string>
+    <string name="cal_ical_dialog_title">"カレンダー iCal (.ics) URL"</string>
+    <string name="cal_ical_synced">"iCal 同期済み ✓"</string>
+    <string name="cal_ical_url_btn">"iCal (.ics) URL"</string>
+    <string name="cal_loading">"今後の予定を読み込み中…"</string>
+    <string name="cal_no_upcoming_14d">"今後14日間の予定はありません。\n家族の予定を追加するか、Google / デバイスカレンダーを同期、または Google カレンダーの iCal (.ics) URL を貼り付けてください。"</string>
+    <string name="cal_source_device">"Google / デバイスカレンダー"</string>
+    <string name="cal_source_local">"ローカル予定"</string>
+    <string name="cal_sync_google">"Google / デバイスカレンダーを同期"</string>
+    <string name="cal_synced_toast">"カレンダーを同期しました。"</string>
+    <string name="cal_today">"今日"</string>
+    <string name="cal_tomorrow_short">"明日"</string>
+    <string name="notes_add_item_hint">"買い物リスト、タスク、リマインダーを追加…"</string>
+    <string name="notes_all_done">"すべて完了"</string>
+    <string name="notes_clear_done">"完了済みを消去"</string>
+    <string name="notes_empty_card">"選択して買い物リスト、リマインダー、共有メモを追加…"</string>
+    <string name="notes_memo_header">"クイックメモ"</string>
+    <string name="notes_memo_hint">"家族の共有メモをここに入力…"</string>
+    <string name="notes_no_items">"チェックリストに項目がありません。上に入力して「追加」を選択してください。"</string>
+    <string name="notes_remaining_count">"残り %1$d件"</string>
+    <string name="notes_save_and_close">"保存して閉じる"</string>
+    <string name="notes_widget_title_dialog">"メモウィジェットのタイトル"</string>
+    <string name="scene_dock_full">"ドックがいっぱいです（現在のドックサイズでは最大 %1$d 個）。アプリを削除するかドックサイズを変更してください。"</string>
+    <string name="scene_move_dock_arrows">"%1$s を移動  ·  方向キーで移動、OKで決定"</string>
+    <string name="scene_move_to_row">"%1$d行目へ移動"</string>
+    <string name="search_app_shortcut">"アプリ検索ショートカット"</string>
+    <string name="search_empty_hint">"検索ボックスで OK を押してキーボードを開くか、マイクで検索してください。"</string>
+    <string name="search_hint_click_to_type">"選択して入力 — アプリ、映画、YouTube を検索…"</string>
+    <string name="search_keep_typing_all">"入力を続けてアプリ、YouTube、映画、番組を検索"</string>
+    <string name="search_no_results_in_app">"このアプリに検索結果はありません"</string>
+    <string name="search_no_searchable_apps_tv">"このテレビで検索可能なアプリが見つかりませんでした。"</string>
+    <string name="search_open_full_search_in_app">"%1$s で検索結果をすべて開く"</string>
+    <string name="search_open_in_other_apps">"その他のアプリで検索を開く"</string>
+    <string name="search_open_search_in_app">"%1$s で検索を開く"</string>
+    <string name="search_reset_defaults">"デフォルトに戻す"</string>
+    <string name="search_sources_subtitle">"検索タブやアプリ検索に表示するアプリを選択します。"</string>
+    <string name="search_sources_title">"検索可能なアプリ"</string>
+    <string name="search_tab_all">"すべて"</string>
+    <string name="settings_adb_mode_persistent_port">"常時 ADB モード — ネットワーク ADB を常にオン（ポート 5555）"</string>
+    <string name="settings_adb_mode_wifi_opt">"ADB WiFi モード — ワイヤレス デバッグでペアリング (Android 11+ / Chromecast Android 14)"</string>
+    <string name="settings_app_search">"アプリ検索"</string>
+    <string name="settings_calendar_ical_url">"カレンダー iCal (.ics) URL…"</string>
+    <string name="settings_configured_check">"設定済み ✓"</string>
+    <string name="settings_dock_larger_sub">"ドックを拡大 — 収まらないアプリは「その他のアプリ」へ移動"</string>
+    <string name="settings_dock_max_apps">"ドックに最大 %1$d 個のアプリ"</string>
+    <string name="settings_dock_size_set_max">"ドックサイズを %1$d%% に設定しました（最大 %2$d 個）。"</string>
+    <string name="settings_in_app_tab_api">"アプリ内タブ API"</string>
+    <string name="settings_installed_searchable_apps">"インストール済みの検索可能なアプリ"</string>
+    <string name="settings_no_searchable_apps">"このデバイスで検索可能なアプリが見つかりませんでした。"</string>
+    <string name="settings_pair_adb_wifi_sub_paired">"ペアリング済み · 再ペアリングまたは接続ポートを入力 (Android 11+ / Chromecast Android 14) ›"</string>
+    <string name="settings_pair_adb_wifi_sub_unpaired">"6桁コードと手順ガイドでペアリング (Android 11+ / Chromecast) ›"</string>
+    <string name="settings_pair_adb_wifi_title">"ADB WiFi をペアリング（ワイヤレス デバッグ）…"</string>
+    <string name="settings_reset_searchable_apps">"検索可能なアプリをデフォルトに戻す"</string>
+    <string name="settings_reset_searchable_apps_done">"検索可能なアプリをデフォルトに戻しました。"</string>
+    <string name="settings_searchable_apps_heading">"検索可能なアプリ"</string>
+    <string name="settings_searchable_apps_info">"検索タブとアプリ検索に表示するインストール済みアプリを切り替えます。Google Play Store、MX Player、カレンダー、App Manager などはデフォルトでオフになっています。"</string>
+    <string name="settings_searchable_apps_sub">"検索タブと検索結果に表示するアプリを選択 ›"</string>
+    <string name="settings_searchable_apps_title">"検索可能なアプリ…"</string>
+    <string name="settings_show_greeting_line">"あいさつ文を表示"</string>
+    <string name="setup_adb_mode_wifi_desc">"6桁のペア設定コードによるワイヤレス デバッグを使用 — Android 14 でポート 5555 が無効な場合でも動作"</string>
+    <string name="setup_adb_mode_wifi_title">"モード: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
+    <string name="text_dash_calendar">"カレンダー"</string>
+    <string name="text_dash_notes">"共有メモ"</string>
+
+    <!-- Updater ADB-to-manual fallback strings -->
+    <string name="update_adb_fail_auth_required">"ADB の認証が必要または取り消されています。設定 → 詳細設定 → ローカル ADB で再ペアリングするか、下から手動インストールしてください。"</string>
+    <string name="update_adb_fail_blocked">"テレビが ADB 自動インストールをブロックしました（%1$s）。"</string>
+    <string name="update_adb_fail_generic">"ADB 自動インストールを完了できませんでした（%1$s）。"</string>
+    <string name="update_adb_fail_port_closed">"このテレビで ADB ポートに接続できません。"</string>
+    <string name="update_adb_fail_wifi_unavailable">"ワイヤレスデバッグがオフまたは未接続です。開発者向けオプションでオンにするか、下から手動インストールしてください。"</string>
+    <string name="update_adb_failed_title">"ADB 自動アップデート失敗 — v%1$s"</string>
+    <string name="update_manual_btn_allow_unknown">"不明なアプリを許可"</string>
+    <string name="update_manual_btn_alt_installer">"別インストーラー"</string>
+    <string name="update_manual_btn_install">"手動インストール"</string>
+    <string name="update_manual_file_hint">"テレビがアプリ内インストールをブロックする場合は、任意のファイルマネージャーから上記の APK を開いてください。"</string>
+    <string name="update_manual_installer_failed">"インストーラーエラー：%1$s"</string>
+    <string name="update_manual_perm_needed">"tvOS Launcher に「不明なアプリのインストール」を許可してから、ここに戻ってインストールしてください。"</string>
+    <string name="update_manual_saved_apk">"アップデート APK はダウンロード済みでインストール可能です：\n%1$s"</string>
+    <string name="update_manual_title">"手動インストール — v%1$s"</string>
+
+    <!-- Full 100% locale coverage strings -->
+    <string name="button_remap_removed">"%1$s のリマップを削除しました。"</string>
+    <string name="button_remap_removed_empty">"リマップを削除しました。"</string>
+    <string name="control_item_ambient">"アンビエントモード / ロック画面"</string>
+    <string name="control_item_audio">"音声出力"</string>
+    <string name="control_item_inputs">"テレビ入力ショートカット"</string>
+    <string name="control_item_mapper">"ボタンマッパー ショートカット"</string>
+    <string name="control_item_memory">"メモリ / 最近のアプリ"</string>
+    <string name="control_item_power">"電源オフ / 画面オフ"</string>
+    <string name="control_item_search">"検索 / アシスタント ショートカット"</string>
+    <string name="control_item_settings">"設定ショートカット"</string>
+    <string name="control_item_weather_panel">"天気パネル（現在と明日）"</string>
+    <string name="cyt_all_count">"すべて (%1$s)"</string>
+    <string name="cyt_all_system_apps">"すべてのシステムアプリ (%1$s — タップして無効化 / 有効化)"</string>
+    <string name="cyt_all_tv_models">"すべてのテレビモデル (%1$s)"</string>
+    <string name="cyt_brand_oem">"ブランド/OEM: %1$s"</string>
+    <string name="cyt_checking_model">"%1$s のインストール済みパッケージを ADB 経由で確認中…"</string>
+    <string name="cyt_checking_model_empty">"インストール済みパッケージを ADB 経由で確認中…"</string>
+    <string name="cyt_checking_model_wifi">"%1$s のインストール済みパッケージと Wi-Fi 状態を ADB 経由で確認中…"</string>
+    <string name="cyt_checking_model_wifi_empty">"インストール済みパッケージと Wi-Fi 状態を ADB 経由で確認中…"</string>
+    <string name="cyt_closest_matches_scanned">"最も近い一致 (%1$s 個のアプリをスキャン済み)"</string>
+    <string name="cyt_core_package_warning">"%1$s (%2$s) はコアシステムパッケージです。\\n\\n無効にすると、システム設定やテレビ入力が機能しなくなったり、動作が不安定になったりする可能性があります。それでも無効にしますか？"</string>
+    <string name="cyt_core_package_warning_hebrew_fallback">"%1$s (%2$s) はコアシステムパッケージです。\\n\\n無効にすると、システム設定やテレビ入力が機能しなくなったり、動作が不安定になったりする可能性があります。それでも無効にしますか？"</string>
+    <string name="cyt_critical_service_warning">"%1$s (%2$s) はテレビのリモコンおよび Bluetooth 接続に必要な重要システムサービスです。\\n\\nいかなる場合でも無効にできません。"</string>
+    <string name="cyt_critical_service_warning_hebrew_fallback">"%1$s (%2$s) はテレビのリモコンおよび Bluetooth 接続に必要な重要システムサービスです。\\n\\nいかなる場合でも無効にできません。"</string>
+    <string name="cyt_disable_selected_packages">"✅ 選択したパッケージを無効化 (%1$s)"</string>
+    <string name="cyt_disabled_apps">"無効化したアプリ (%1$s — タップして再有効化)"</string>
+    <string name="cyt_disabled_for_model">"%2$s 向けに %1$s 個のパッケージを無効化しました。\\n\\n• ワンタップ復元のために無効化アプリリスト (%3$s 個) を保存しました。\\n• パッケージ状態をディスクに書き込みました (sync)。"</string>
+    <string name="cyt_disabled_for_model_empty">"%1$s 個のパッケージを無効化しました。\\n\\n• ワンタップ復元のために無効化アプリリスト (%3$s 個) を保存しました。\\n• パッケージ状態をディスクに書き込みました (sync)。"</string>
+    <string name="cyt_disabling_progress">"無効化中 (%1$s/%2$s):\\n%3$s"</string>
+    <string name="cyt_enabling_progress">"有効化中 (%1$s/%2$s):\\n%3$s"</string>
+    <string name="cyt_model_search">"検索: \"%1$s\" (%2$s)"</string>
+    <string name="cyt_models_count">"モデル (%1$s)"</string>
+    <string name="cyt_no_direct_model">"%1$s に直接一致するモデル名が見つかりません。上の「ADB でシステムアプリをスキャン」を使用して最も近いテレビプロファイルを検索してください。"</string>
+    <string name="cyt_no_direct_model_empty">"直接一致するモデル名が見つかりません。上の「ADB でシステムアプリをスキャン」を使用して最も近いテレビプロファイルを検索してください。"</string>
+    <string name="cyt_no_model_packages">"%1$s に記載されているパッケージは、このテレビにインストールされていません。"</string>
+    <string name="cyt_no_model_packages_empty">"記載されているパッケージは、このテレビにインストールされていません。"</string>
+    <string name="cyt_no_model_packages_scan">"%1$s (%2$s) に記載されているパッケージは、このテレビにインストールされていません。\\n\\nADB 経由でテレビのインストール済みアプリをスキャンし、最も近いテレビモデルを検索しますか？"</string>
+    <string name="cyt_no_model_packages_scan_hebrew_fallback">"%1$s (%2$s) に記載されているパッケージは、このテレビにインストールされていません。\\n\\nADB 経由でテレビのインストール済みアプリをスキャンし、最も近いテレビモデルを検索しますか？"</string>
+    <string name="cyt_oem_package_match">"%1$s/%2$s OEM パッケージ: %3$s"</string>
+    <string name="cyt_one_model_kept">"1 モデルを保持 (%1$s) · タップしてすべてダウンロード"</string>
+    <string name="cyt_package_match_reason">"%1$s/%2$s 個のアプリ (%3$s)"</string>
+    <string name="cyt_packages_on_tv">"このテレビのパッケージ (%1$s)"</string>
+    <string name="cyt_page_number">"%1$s / %2$s ページ"</string>
+    <string name="cyt_page_range">"ページ %1$s / %2$s (%5$s 件中 %3$s–%4$s)"</string>
+    <string name="cyt_protected_package">"%1$s は保護されたコアシステムパッケージのため、自動的に無効化できません。"</string>
+    <string name="cyt_reenable_model_packages">"%1$s のすべてのパッケージを再有効化"</string>
+    <string name="cyt_reenable_model_packages_empty">"すべてのパッケージを再有効化"</string>
+    <string name="cyt_restore_all_saved_packages">"保存済みパッケージをすべて復元 (%1$s)"</string>
+    <string name="cyt_restore_model_confirmation">"保存された無効化アプリリストが見つかりませんでした。\\n\\n選択中のテレビモデル (%1$s) を使用し、%2$s 個のパッケージを ADB 経由で再有効化します。"</string>
+    <string name="cyt_restore_model_confirmation_empty">"保存された無効化アプリリストが見つかりませんでした。\\n\\n選択中のテレビモデルを使用し、%2$s 個のパッケージを ADB 経由で再有効化します。"</string>
+    <string name="cyt_restore_model_list">"モデルリストを復元 (%1$s)"</string>
+    <string name="cyt_restore_package_count">"復元 (%1$s 件)"</string>
+    <string name="cyt_restore_saved">"保存済みを復元 (%1$s)"</string>
+    <string name="cyt_restore_saved_confirmation">"保存された無効化アプリデータ (%1$s 個のパッケージ) が見つかりました。\\n\\n保存済みの %1$s 個のパッケージをすべて ADB 経由で再有効化しますか？"</string>
+    <string name="cyt_restore_saved_disabled_apps">"保存済みの無効化アプリを復元 (%1$s 個)"</string>
+    <string name="cyt_restore_selected_model">"選択モデルのプロファイルを復元 (%1$s — %2$s 個)"</string>
+    <string name="cyt_restore_selected_model_empty">"選択モデルのプロファイルを復元 (%2$s 個)"</string>
+    <string name="cyt_restore_success">"このテレビで %1$s 個のパッケージを再有効化し、状態をディスクに書き込みました (sync)。"</string>
+    <string name="cyt_select_apps_for_model">"無効化するアプリを選択 — %1$s (%2$s 件)"</string>
+    <string name="cyt_select_apps_for_model_empty">"無効化するアプリを選択 — (%2$s 件)"</string>
+    <string name="cyt_selected_model">"選択中のモデル: %1$s"</string>
+    <string name="cyt_selected_model_empty">"選択中のモデル: "</string>
+    <string name="cyt_similar_apps_scanned">"類似のシステムアプリを持つモデル (%1$s 個スキャン済み)"</string>
+    <string name="cyt_starting_disable">"%1$s 個のパッケージの ADB 無効化を開始中…"</string>
+    <string name="cyt_starting_restore">"%1$s 個のパッケージを ADB 経由で再有効化中…"</string>
+    <string name="folder_no_image_files">"このフォルダーに画像ファイル (%1$s) がありません"</string>
+    <string name="folder_select_shuffle_count">"このフォルダーを選択してシャッフル (%1$s 枚の画像)"</string>
+    <string name="folder_shuffle_enabled">"フォルダーシャッフルを有効にしました: %1$s"</string>
+    <string name="folder_shuffle_enabled_empty">"フォルダーシャッフルを有効にしました: "</string>
+    <string name="football_favorite_team_added">"お気に入りチームを追加しました: %1$s"</string>
+    <string name="launcher_desc_amazon_fire_os_home_button_interceptor">"Amazon Fire OS ホームボタン制御"</string>
+    <string name="launcher_desc_amazon_oem_tv_home_screen">"Amazon OEM テレビ ホーム画面"</string>
+    <string name="launcher_desc_amlogic_oem_tv_box_home_caution_disabling_may_bootloop_some">"Amlogic OEM TV Box ホーム — 注意: 一部の機種でブートループする恐れがあります。まず「デフォルト設定 + 起動時に自動起動」をお試しください"</string>
+    <string name="launcher_desc_coocaa_oem_tv_home_screen">"Coocaa OEM テレビ ホーム画面"</string>
+    <string name="launcher_desc_ffalcon_oem_home_launcher">"FFALCON OEM ホームランチャー"</string>
+    <string name="launcher_desc_google_tv_launcher_watchdog_disable_together_with_launcherx">"Google TV ランチャー監視機能（LauncherX と一緒に無効化）"</string>
+    <string name="launcher_desc_haier_oem_tv_home_screen">"Haier OEM テレビ ホーム画面"</string>
+    <string name="launcher_desc_hisense_oem_tv_home_screen">"Hisense OEM テレビ ホーム画面"</string>
+    <string name="launcher_desc_philips_oem_home_launcher">"Philips OEM ホームランチャー"</string>
+    <string name="launcher_desc_philips_oem_home_screen">"Philips OEM ホーム画面"</string>
+    <string name="launcher_desc_sdmc_oem_tv_home_screen">"SDMC OEM テレビ ホーム画面"</string>
+    <string name="launcher_desc_skyworth_oem_tv_home_screen">"Skyworth OEM テレビ ホーム画面"</string>
+    <string name="launcher_desc_sony_oem_tv_home_menu">"Sony OEM テレビ ホームメニュー"</string>
+    <string name="launcher_desc_stock_android_tv_home_screen">"標準 Android TV ホーム画面"</string>
+    <string name="launcher_desc_stock_android_tv_leanback_launcher">"標準 Android TV Leanback ランチャー"</string>
+    <string name="launcher_desc_stock_google_tv_home_screen_banner_ads">"標準 Google TV ホーム画面とバナー広告"</string>
+    <string name="launcher_desc_tcl_iffalcon_oem_home_launcher">"TCL / iFFALCON OEM ホームランチャー"</string>
+    <string name="launcher_desc_tcl_oem_home_launcher">"TCL OEM ホームランチャー"</string>
+    <string name="launcher_desc_tcl_oem_home_screen">"TCL OEM ホーム画面"</string>
+    <string name="launcher_desc_tcl_oem_tv_home_launcher">"TCL OEM テレビ ホームランチャー"</string>
+    <string name="launcher_desc_xiaomi_oem_tv_home_screen">"Xiaomi OEM テレビ ホーム画面"</string>
+    <string name="launcher_desc_zeasn_oem_tv_home_screen">"Zeasn OEM テレビ ホーム画面"</string>
+    <string name="lock_folder_shuffle_enabled">"ロック画面フォルダーシャッフルを有効にしました: %1$s"</string>
+    <string name="lock_folder_shuffle_enabled_empty">"ロック画面フォルダーシャッフルを有効にしました: "</string>
+    <string name="message_all_1_s_tv_models">"すべての %1$s テレビモデル"</string>
+    <string name="message_app_back_home">"%1$s をホームに戻しました"</string>
+    <string name="message_app_hidden">"%1$s を非表示にしました（設定 &gt; アプリ &gt; 非表示のアプリ）"</string>
+    <string name="message_app_moved_to_other_apps">"%1$s を「その他のアプリ」に移動しました"</string>
+    <string name="message_app_not_installed">"%1$s はこのテレビにインストールされていません"</string>
+    <string name="message_app_restored_home">"%1$s をホーム画面に復元しました。"</string>
+    <string name="message_board_device_1_s">"ボード/デバイス: %1$s"</string>
+    <string name="message_browse_search_all_1_s_tv_models">"📋 全 %1$s テレビモデルを閲覧 / 検索"</string>
+    <string name="message_cannot_open_app">"%1$s を開けません"</string>
+    <string name="message_cannot_switch_input">"%1$s に切り替えられません"</string>
+    <string name="message_choose_closest_tv_model_1_s">"最も近いテレビモデルを選択 — %1$s"</string>
+    <string name="message_cloud_sign_in">"%1$s にサインイン"</string>
+    <string name="message_cloud_sign_in_instructions">"サインインするには、ホーム画面の %1$s タイルにフォーカスして QR コードをスキャンしてください。"</string>
+    <string name="message_cloud_sign_out_details">"ドックの「視聴を続ける」に %1$s の作品が表示されなくなります。%1$s アプリ自体のサインイン状態は維持されます。"</string>
+    <string name="message_cloud_sign_out_question">"%1$s からサインアウトしますか？"</string>
+    <string name="message_cloud_signed_out">"%1$s からサインアウトしました。"</string>
+    <string name="message_cloud_unreachable">"%1$s に接続できませんでした"</string>
+    <string name="message_cloud_unreachable_retry">"%1$s に接続できませんでした。もう一度タイルにフォーカスして再試行してください。"</string>
+    <string name="message_connected_paired_port_1_s_open">"接続・ペアリング済み（ポート %1$s 開放中）"</string>
+    <string name="message_could_not_download_cleanyourtv_from_github_1_s">"GitHub から CleanYourTV をダウンロードできませんでした。\\n\\n%1$s"</string>
+    <string name="message_delete_profile">"“%1$s” を削除しますか？"</string>
+    <string name="message_deleting_unnecessary_model_files_1_s_2_s">"不要なモデルファイルを削除中… (%1$s / %2$s)"</string>
+    <string name="message_downloaded_1_s_tv_models_ready">"ダウンロード完了（%1$s テレビモデル準備完了）"</string>
+    <string name="message_downloading_to_download_folder_1_s">"Download フォルダーにダウンロード中… (%1$s)"</string>
+    <string name="message_exact_tv_model_found_and_selected_automatically">"一致するテレビモデルが見つかり、自動選択されました:\\n\\n• %1$s (%2$s)\\n%3$s"</string>
+    <string name="message_keep_alive_monitors_the_accessibility_service_an">"常駐維持（Keep Alive）はユーザー補助サービスを監視し、テレビ側でオフにされた場合に自動で復元します。\\n\\n✓ このテレビでは WRITE_SECURE_SETTINGS が許可されているため、ネットワーク ADB（ポート 5555）を開いたままにせず、プロセス内で直接ユーザー補助を修復します。"</string>
+    <string name="message_location_set">"地域を %1$s に設定しました。"</string>
+    <string name="message_model_1_s">"モデル: %1$s"</string>
+    <string name="message_no_disabled_app_list_has_been_saved_by_cleanyour">"CleanYourTV に保存された無効化アプリリストはまだありません。\\n\\nデブロートを実行すると、無効化されたすべてのパッケージがここに記録され、個別の確認・再有効化や一括復元が可能になります。"</string>
+    <string name="message_no_place_found">"“%1$s” に一致する場所が見つかりません。"</string>
+    <string name="message_no_saved_disabled_app_backup_was_found_and_no_tv">"保存された無効化アプリのバックアップが見つからず、テレビモデルも選択されていません。\\n\\n復元するパッケージを特定するため、先にテレビモデルを選択してください。"</string>
+    <string name="message_not_available_on_tv">"このテレビでは利用できません"</string>
+    <string name="message_oem_family_1_s">"OEM ファミリー: %1$s"</string>
+    <string name="message_on_google_tv_sets_wi_fi_networks_saved_during_in">"Google TV 端末では、初期設定時に保存された Wi-Fi ネットワークは com.google.android.tungsten.setupwraith に紐づいています。標準の Google TV ランチャーの自動復活を防ぐために setupwraith を無効化すると、setupwraith が所有する Wi-Fi ネットワーク情報が削除されます。\\n\\nsetupwraith を無効化する前に:\\n1. Wi-Fi 設定を開く → ご利用の Wi-Fi ネットワークを選択 →「ネットワークを削除」を実行。\\n2. Wi-Fi ネットワークに再接続（これにより com.android.tv.settings の所有になります）。\\n3. この画面に戻り、「Wi-Fi を削除して再接続済み — 続行」をタップしてください。"</string>
+    <string name="message_persistent_adb_mode_keep_port_1_s_open">"永続 ADB モード（ポート %1$s を開放維持）"</string>
+    <string name="message_port_1_s_open_ready_to_pair">"ポート %1$s 開放中 · ペアリング待機中"</string>
+    <string name="message_product_1_s">"製品名: %1$s"</string>
+    <string name="message_refreshing">"更新中"</string>
+    <string name="message_removed">"%1$s を削除しました"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and">"ADB 経由でインストール済みシステムパッケージをスキャンし、%1$s 種類のテレビモデルと比較中…"</string>
+    <string name="message_security_warning_keep_alive_monitors_and_restore">"⚠️ セキュリティ警告:\\n\\n常駐維持（Keep Alive）は、テレビ側がバックグラウンドで権限をオフにした場合に監視して復元します。\\n\\nWRITE_SECURE_SETTINGS がない場合、ホームネットワーク上でネットワークデバッグ（ポート 5555 の ADB）を有効のままにする必要があります。より安全に使用するには、先にセキュアモードで「ADB をペアリング / 修復」を実行して WRITE_SECURE_SETTINGS を付与し、ポート 5555 を閉じられるようにしてください。\\n\\nそれでも常駐維持を有効にしますか？"</string>
+    <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ 選択したテレビのファイルが見つかりません (%1$s) — CleanYourTV を再ダウンロードしてください"</string>
+    <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"選択中のテレビモデル:\\n%1$s\\n\\nストレージ容量を空けるため、他の不要な CleanYourTV モデルファイルを削除しますか？"</string>
+    <string name="message_sleep_off_in_minutes">"%1$s 分後にオフ"</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"ローカル ADB 経由で \'settings put global adb_enabled 0\' を実行し、ホームネットワーク上でポート 5555 が閉じられたことを確認します。\\n\\nWRITE_SECURE_SETTINGS がすでに付与されている場合、tvOS Launcher は ADB を使わずにプロセス内でユーザー補助の修復を継続できます。\\n\\nヒント: セキュリティを最大限に高めるには、開発者向けオプションを開いて「USB デバッグの認証を取消し」も選択できます。"</string>
+    <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"Download フォルダー内のテレビモデルを展開中… (%1$s ファイル)"</string>
+    <string name="message_update_available_details">"tvOS Launcher の新しいバージョンが GitHub で公開されています。\\n現在のバージョン: v%1$s  →  新しいバージョン: v%2$s\\n\\n%3$s"</string>
+    <string name="message_update_changelog">"更新履歴 — v%1$s"</string>
+    <string name="message_update_current">"最新バージョンです (v%1$s)"</string>
+    <string name="message_update_downloading">"アップデート v%1$s をダウンロード中…"</string>
+    <string name="message_update_installing_adb">"アップデート v%1$s を ADB 経由で自動インストール中…"</string>
+    <string name="message_update_signature_mismatch">"ダウンロードしたアップデート (v%1$s) は、インストール済みアプリとは異なる署名キーで署名されています。\\n\\nAndroid では署名を変更する前に既存アプリをアンインストールする必要があります。インストールするには、「設定 -&gt; バックアップと復元」で設定をバックアップしてから再インストールしてください。"</string>
+    <string name="message_use_arrows_to_move">"矢印キーで移動 · 完了したら OK"</string>
+    <string name="message_warning_manual_debloat_lists_all_system_apps_ins">"警告: 手動デブロートには、テレビにインストールされているすべてのシステムアプリが表示されます。\\n\\n• 内容を正確に理解しているパッケージのみを無効化してください。\\n• Android のコアシステムサービス、テレビ入力/チューナーサービス、または設定パッケージを無効にすると、HDMI 入力、Wi-Fi、リモコンが機能しなくなったり、ブートループが発生したりする可能性があります。\\n\\n自己責任で続行しますか？"</string>
+    <string name="message_write_secure_settings_and_all_launcher_permissio">"WRITE_SECURE_SETTINGS とすべてのランチャー権限が有効になり、セキュリティ保護のため ADB（ポート 5555）を閉じました。\\n\\nヒント: セキュリティを最大限に高めるには、開発者向けオプションで「USB デバッグの認証を取消し」も選択できます。"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"現在の tvOS Launcher 設定を以下に保存しました:\\n\\n%1$s"</string>
+    <string name="network_no_internet">"インターネット未接続"</string>
+    <string name="network_offline">"オフライン"</string>
+    <string name="network_online">"オンライン"</string>
+    <string name="news_age_hours">"%1$s 時間前"</string>
+    <string name="news_age_minutes">"%1$s 分前"</string>
+    <string name="news_age_now">"たった今"</string>
+    <string name="news_age_yesterday">"昨日"</string>
+    <string name="power_service_desc">"techgenius 製の tvOS Launcher がリモコンボタンのリマップ、任意のアプリ上でのコントロールパネル表示、テレビのスリープ（電源オフ、スリープタイマー）、バックグラウンドアプリの終了を行えるようにします。"</string>
+    <string name="presentation_duplicate_id">"スライド %1$d の ID が重複しています"</string>
+    <string name="presentation_image_missing_media">"画像スライドにメディアがありません"</string>
+    <string name="presentation_invalid_duration">"スライド %1$d の表示時間は 1 秒〜24 時間の間で指定してください"</string>
+    <string name="presentation_invalid_scroll_speed">"スライド %1$d のウェブページスクロール速度は毎秒 5〜1000 ピクセルの間で指定してください"</string>
+    <string name="presentation_invalid_url">"スライド %1$d のウェブページ URL は http:// または https:// で始まる必要があります"</string>
+    <string name="presentation_invalid_wait">"スライド %1$d のウェブページ待機時間は 0〜300 秒の間で指定してください"</string>
+    <string name="presentation_media_required">"スライド %1$d にはメディア項目が必要です"</string>
+    <string name="presentation_name_required">"プレイリスト名は必須です"</string>
+    <string name="presentation_name_too_long">"プレイリスト名は 80 文字以内で入力してください"</string>
+    <string name="presentation_negative_order">"スライド %1$d の順序は 0 以上で指定してください"</string>
+    <string name="presentation_type_required">"スライドの種類は必須です"</string>
+    <string name="presentation_video_missing_media">"動画スライドにメディアがありません"</string>
+    <string name="presentation_web_5_seconds_less_bccb7d2e">"5秒短縮"</string>
+    <string name="presentation_web_5_seconds_more_0ff54420">"5秒延長"</string>
+    <string name="presentation_web_add_from_library_e9a0efb1">"ライブラリから追加"</string>
+    <string name="presentation_web_add_images_or_videos_from_your_library_or_a_w_78c8f641">"ライブラリから画像・動画を追加するか、ウェブページを追加します。スライドは順番にループ再生されます。"</string>
+    <string name="presentation_web_add_slide_51dd24ab">"スライドを追加"</string>
+    <string name="presentation_web_add_slides_in_playlist_then_save_to_tv_34d9de3a">"プレイリストにスライドを追加し、「テレビに保存」を押してください。"</string>
+    <string name="presentation_web_add_to_playlist_f659f573">"プレイリストに追加"</string>
+    <string name="presentation_web_add_webpage_fff7d0f1">"ウェブページを追加"</string>
+    <string name="presentation_web_all_a52ace42">"すべて"</string>
+    <string name="presentation_web_auto_scroll_30fb5ec8">"自動スクロール"</string>
+    <string name="presentation_web_base_n_video_scroll_109344e2">"{base} + {n} 動画/スクロール"</string>
+    <string name="presentation_web_can_t_see_the_code_on_the_tv_open_presentatio_8ebb1347">"コードが表示されない場合は、テレビでプレゼンテーションを開き、リモコンの ▲ を押してください。"</string>
+    <string name="presentation_web_choose_another_file_for_this_slide_9084e548">"このスライド用に別のファイルを選択してください。"</string>
+    <string name="presentation_web_choose_files_70deb128">"ファイルを選択"</string>
+    <string name="presentation_web_connecting_72021eb7">"接続中…"</string>
+    <string name="presentation_web_contain_e534a2c2">"全体を表示"</string>
+    <string name="presentation_web_cover_fa8d8456">"画面いっぱいに表示"</string>
+    <string name="presentation_web_delete_name_3cf8146e">"{name} を削除"</string>
+    <string name="presentation_web_delete_name_8e13216a">"“{name}” を削除しますか？"</string>
+    <string name="presentation_web_deleted_b48ff39c">"削除しました"</string>
+    <string name="presentation_web_digit_1_ae93e575">"1桁目"</string>
+    <string name="presentation_web_digit_2_beadac2c">"2桁目"</string>
+    <string name="presentation_web_digit_3_f8b74e73">"3桁目"</string>
+    <string name="presentation_web_digit_4_c36fd656">"4桁目"</string>
+    <string name="presentation_web_digit_5_9d7fe2d6">"5桁目"</string>
+    <string name="presentation_web_digit_6_a4865e85">"6桁目"</string>
+    <string name="presentation_web_drag_to_reorder_ef86a0ed">"ドラッグして並べ替え"</string>
+    <string name="presentation_web_drop_images_or_videos_here_02e76e67">"ここに画像または動画をドロップ"</string>
+    <string name="presentation_web_earlier_e10ae990">"以前"</string>
+    <string name="presentation_web_empty_c6c094bc">"空"</string>
+    <string name="presentation_web_enter_the_6_digit_code_shown_on_the_tv_5bdd16e7">"テレビに表示されている 6 桁のコードを入力してください。"</string>
+    <string name="presentation_web_file_50009ce1">"ファイル"</string>
+    <string name="presentation_web_fill_033955d4">"画面を埋める"</string>
+    <string name="presentation_web_fill_the_screen_cropping_edges_3c4d2350">"端を切り取って画面いっぱいに表示"</string>
+    <string name="presentation_web_fit_9f872ed4">"画面に合わせる"</string>
+    <string name="presentation_web_forget_this_browser_94e93346">"このブラウザの登録を削除"</string>
+    <string name="presentation_web_from_library_b5e37739">"ライブラリから…"</string>
+    <string name="presentation_web_hidden_7e6fefff">"非表示"</string>
+    <string name="presentation_web_image_1aa4cb0b">"画像"</string>
+    <string name="presentation_web_image_d_a95fd646">"画像 · {d}"</string>
+    <string name="presentation_web_images_be7e2f20">"画像"</string>
+    <string name="presentation_web_it_will_be_removed_from_the_tv_along_with_any_f1383104">"このファイルと、それを使用しているすべてのスライドがテレビから削除されます。"</string>
+    <string name="presentation_web_label_slide_n_of_count_4197ebe9">"{label} · スライド {n} / {count}"</string>
+    <string name="presentation_web_later_73b6e48a">"後で"</string>
+    <string name="presentation_web_library_dc20b3d5">"ライブラリ"</string>
+    <string name="presentation_web_loop_d_af1a13c7">"ループ {d}"</string>
+    <string name="presentation_web_m_m_79989309">"{m}分"</string>
+    <string name="presentation_web_m_m_s_s_53e20375">"{m}分 {s}秒"</string>
+    <string name="presentation_web_missing_file_693f5909">"ファイルが見つかりません"</string>
+    <string name="presentation_web_n_files_uploaded_862e4840">"{n} 件のファイルをアップロードしました"</string>
+    <string name="presentation_web_n_of_count_03e1f091">"{n} / {count}"</string>
+    <string name="presentation_web_n_px_s_e1159729">"{n} px/秒"</string>
+    <string name="presentation_web_n_s_8e6df4a0">"{n} 秒"</string>
+    <string name="presentation_web_n_uploads_failed_54a17745">"{n} 件のアップロードに失敗しました"</string>
+    <string name="presentation_web_name_uploaded_2ba2624a">"{name} をアップロードしました"</string>
+    <string name="presentation_web_next_slide_cdc93d1c">"次のスライド"</string>
+    <string name="presentation_web_no_address_yet_7a908fce">"アドレスはまだありません"</string>
+    <string name="presentation_web_no_files_yet_drop_images_or_videos_above_3bfd937b">"ファイルがまだありません。上に画像または動画をドロップしてください。"</string>
+    <string name="presentation_web_no_images_yet_c397a5b4">"画像がまだありません。"</string>
+    <string name="presentation_web_no_slides_yet_b0e09084">"スライドがまだありません"</string>
+    <string name="presentation_web_no_videos_yet_1151b358">"動画がまだありません。"</string>
+    <string name="presentation_web_not_on_screen_797f0f00">"画面に未表示"</string>
+    <string name="presentation_web_nothing_playing_05aed12e">"再生中のものはありません"</string>
+    <string name="presentation_web_now_playing_on_tv_abe04c28">"テレビで再生中"</string>
+    <string name="presentation_web_ok_uploaded_failed_failed_f434f81f">"{ok} 件アップロード完了、{failed} 件失敗"</string>
+    <string name="presentation_web_on_tv_7001d394">"テレビに表示中"</string>
+    <string name="presentation_web_on_tv_now_4b481d71">"テレビで現在再生中"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_slides_11e3db96">"スライドにできるのは画像と動画のみです"</string>
+    <string name="presentation_web_only_images_and_videos_can_be_uploaded_7cf8003d">"アップロードできるのは画像と動画のみです"</string>
+    <string name="presentation_web_open_presentation_on_the_tv_or_turn_on_start_09099f48">"テレビでプレゼンテーションを開くか、設定で「起動時に開始」をオンにしてください。"</string>
+    <string name="presentation_web_or_link_uploads_go_straight_to_the_tv_80b3ef38">"または {link} · アップロードはテレビに直接送信されます"</string>
+    <string name="presentation_web_pair_989da04b">"ペアリング"</string>
+    <string name="presentation_web_pair_this_browser_again_with_the_code_on_the_36a7b9e9">"テレビのコードを使って、このブラウザをもう一度ペアリングしてください。"</string>
+    <string name="presentation_web_pair_with_your_tv_72e248d6">"テレビとペアリング"</string>
+    <string name="presentation_web_paired_with_the_tv_2a24e68a">"テレビとペアリング済み"</string>
+    <string name="presentation_web_pairing_code_1c5ea2f7">"ペアリングコード"</string>
+    <string name="presentation_web_pause_on_each_screen_d6a984d0">"各画面での一時停止"</string>
+    <string name="presentation_web_pct_of_size_7b41a303" formatted="false">"{size} 中 {pct}%"</string>
+    <string name="presentation_web_play_sound_017e4fd8">"音声を再生"</string>
+    <string name="presentation_web_playback_2db1db07">"再生"</string>
+    <string name="presentation_web_playlist_7af36c50">"プレイリスト"</string>
+    <string name="presentation_web_plays_to_the_end_194589fa">"最後まで再生"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"プレゼンテーション · tvOS Launcher"</string>
+    <string name="presentation_web_previous_slide_bfb54922">"前のスライド"</string>
+    <string name="presentation_web_remove_slide_913ae394">"スライドを削除"</string>
+    <string name="presentation_web_request_failed_status_d5f9abf9">"リクエストに失敗しました ({status})"</string>
+    <string name="presentation_web_revert_0026c505">"元に戻す"</string>
+    <string name="presentation_web_s_043a7187">"秒"</string>
+    <string name="presentation_web_s_s_07f67a15">"{s}秒"</string>
+    <string name="presentation_web_save_to_tv_46bc0108">"テレビに保存"</string>
+    <string name="presentation_web_saved_now_playing_on_the_tv_53e2afb1">"保存しました — テレビで再生中"</string>
+    <string name="presentation_web_saving_23e39291">"保存中…"</string>
+    <string name="presentation_web_scroll_291873e3">"スクロール"</string>
+    <string name="presentation_web_scroll_speed_2632882d">"スクロール速度"</string>
+    <string name="presentation_web_seconds_381a8e96">"秒"</string>
+    <string name="presentation_web_sections_9bae918a">"セクション"</string>
+    <string name="presentation_web_show_all_of_it_8b61252d">"全体を表示"</string>
+    <string name="presentation_web_show_code_on_tv_4bb6f289">"テレビにコードを表示"</string>
+    <string name="presentation_web_show_the_address_and_code_on_the_tv_120c6380">"テレビにアドレスとコードを表示"</string>
+    <string name="presentation_web_show_this_slide_47e42125">"このスライドを表示"</string>
+    <string name="presentation_web_showing_the_address_and_code_on_the_tv_7b38bbb2">"テレビにアドレスとコードを表示中"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_84248c8b">"テレビに幅 1920 px のページとして表示"</string>
+    <string name="presentation_web_shown_on_the_tv_as_a_1920_px_wide_page_scroll_71ebcb30">"テレビに幅 1920 px のページとして表示し、下にスクロール"</string>
+    <string name="presentation_web_skipping_dc5420d3">"スキップ"</string>
+    <string name="presentation_web_slide_added_save_to_tv_when_ready_ac4d8f72">"スライドを追加しました — 準備ができたら「テレビに保存」を押してください"</string>
+    <string name="presentation_web_slide_n_choose_a_file_ce3b2b2e">"スライド {n}: ファイルを選択してください。"</string>
+    <string name="presentation_web_slide_n_pause_must_be_between_0_and_300_secon_ee5928bf">"スライド {n}: 一時停止時間は 0〜300 秒の範囲で指定してください。"</string>
+    <string name="presentation_web_slide_n_scroll_speed_must_be_between_5_and_10_7bf1f5cf">"スライド {n}: スクロール速度は 5〜1000 の範囲で指定してください。"</string>
+    <string name="presentation_web_slide_n_time_on_screen_must_be_at_least_1_sec_33e688bf">"スライド {n}: 表示時間は 1 秒以上にしてください。"</string>
+    <string name="presentation_web_slide_n_title_beab46ed">"スライド {n}: {title}"</string>
+    <string name="presentation_web_slide_n_uses_a_deleted_file_59410ac6">"スライド {n}: 削除されたファイルを使用しています。"</string>
+    <string name="presentation_web_slide_n_webpage_address_must_start_with_http_c20d1c1c">"スライド {n}: Web ページのアドレスは http:// または https:// で始まる必要があります。"</string>
+    <string name="presentation_web_slide_settings_430bbbc9">"スライド設定"</string>
+    <string name="presentation_web_slides_a0ffe381">"スライド"</string>
+    <string name="presentation_web_something_went_wrong_ab827e3f">"問題が発生しました"</string>
+    <string name="presentation_web_start_over_5eed7e9f">"最初からやり直す"</string>
+    <string name="presentation_web_starting_aeed4d26">"開始中"</string>
+    <string name="presentation_web_stretch_to_the_screen_0e4fa364">"画面に合わせて引き伸ばす"</string>
+    <string name="presentation_web_the_page_opens_full_screen_on_the_tv_and_scro_cd0e902c">"ページはテレビで全画面表示され、ゆっくりと下にスクロールします。スクロールの設定はスライド設定から変更できます。"</string>
+    <string name="presentation_web_time_on_screen_9fa05c65">"表示時間"</string>
+    <string name="presentation_web_unpair_10be2fd8">"ペアリング解除"</string>
+    <string name="presentation_web_unsaved_changes_a710c2b9">"未保存の変更があります"</string>
+    <string name="presentation_web_until_it_reaches_the_bottom_f3c94373">"最下部に達するまで"</string>
+    <string name="presentation_web_upload_failed_6efc5d27">"アップロードに失敗しました"</string>
+    <string name="presentation_web_upload_failed_check_the_tv_is_on_and_on_the_s_5574c47b">"アップロードに失敗しました。テレビの電源が入っていて同じネットワークに接続されているか確認してください。"</string>
+    <string name="presentation_web_upload_failed_status_08b501ad">"アップロードに失敗しました ({status})"</string>
+    <string name="presentation_web_uploaded_3cc3767e">"アップロード完了"</string>
+    <string name="presentation_web_video_d534be82">"動画"</string>
+    <string name="presentation_web_video_plays_to_the_end_d1317306">"動画 · 最後まで再生"</string>
+    <string name="presentation_web_videos_c9a96394">"動画"</string>
+    <string name="presentation_web_waiting_612ffc5c">"待機中…"</string>
+    <string name="presentation_web_webpage_address_c02cb87f">"Web ページのアドレス"</string>
+    <string name="presentation_web_webpage_address_must_start_with_http_or_https_10e086d4">"Web ページのアドレスは http:// または https:// で始まる必要があります"</string>
+    <string name="presentation_web_webpage_auto_scroll_7b4685ed">"Web ページ · 自動スクロール"</string>
+    <string name="presentation_web_webpage_b1c356d7">"Web ページ…"</string>
+    <string name="presentation_web_webpage_d_5742e375">"Web ページ · {d}"</string>
+    <string name="presentation_web_webpage_dccfc4ad">"Web ページ"</string>
+    <string name="presentation_web_you_have_unsaved_playlist_changes_leave_anywa_794f9b62">"プレイリストに未保存の変更があります。このまま移動しますか？"</string>
+    <string name="presentation_web_your_library_is_empty_upload_images_or_videos_1b1e7e11">"ライブラリが空です。先に画像または動画をアップロードしてください。"</string>
+    <string name="profile_color_lavender">"ラベンダー"</string>
+    <string name="profile_color_lemon">"レモン"</string>
+    <string name="profile_color_mint">"ミント"</string>
+    <string name="profile_color_peach">"ピーチ"</string>
+    <string name="profile_color_pink">"ピンク"</string>
+    <string name="profile_color_silver">"シルバー"</string>
+    <string name="profile_color_sky">"スカイ"</string>
+    <string name="profile_emoji_alien">"エイリアン"</string>
+    <string name="profile_emoji_bear">"クマ"</string>
+    <string name="profile_emoji_bunny">"ウサギ"</string>
+    <string name="profile_emoji_cat">"ネコ"</string>
+    <string name="profile_emoji_cool">"クール"</string>
+    <string name="profile_emoji_cowboy">"カウボーイ"</string>
+    <string name="profile_emoji_dog">"イヌ"</string>
+    <string name="profile_emoji_fox">"キツネ"</string>
+    <string name="profile_emoji_frog">"カエル"</string>
+    <string name="profile_emoji_ghost">"おばけ"</string>
+    <string name="profile_emoji_grin">"にっこり"</string>
+    <string name="profile_emoji_koala">"コアラ"</string>
+    <string name="profile_emoji_lion">"ライオン"</string>
+    <string name="profile_emoji_monkey">"サル"</string>
+    <string name="profile_emoji_panda">"パンダ"</string>
+    <string name="profile_emoji_party">"パーティー"</string>
+    <string name="profile_emoji_pumpkin">"カボチャ"</string>
+    <string name="profile_emoji_robot">"ロボット"</string>
+    <string name="profile_emoji_tiger">"トラ"</string>
+    <string name="profile_emoji_unicorn">"ユニコーン"</string>
+    <string name="profile_name_default">"デフォルト"</string>
+    <string name="profile_name_kids">"キッズ"</string>
+    <string name="profile_name_person">"ユーザー %1$s"</string>
+    <string name="profile_name_profile">"プロフィール %1$s"</string>
+    <string name="scene_custom_lock_image">"カスタムロック画像"</string>
+    <string name="scene_custom_number">"カスタム %1$s"</string>
+    <string name="scene_custom_number_fallback">"カスタム %1$s"</string>
+    <string name="scene_folder_shuffle">"フォルダシャッフル"</string>
+    <string name="scene_gradient_aurora">"@string/wallpaper_aurora"</string>
+    <string name="scene_photo_tessellated">"@string/wallpaper_tessellated_pavement"</string>
+    <string name="search_get_app">"%1$s を入手"</string>
+    <string name="search_keywords_accessibility">"アクセシビリティ ユーザー補助 字幕"</string>
+    <string name="search_keywords_apps">"アプリ アプリケーション アンインストール ストレージ"</string>
+    <string name="search_keywords_bluetooth">"Bluetooth リモコン コントローラー ヘッドホン スピーカー ペアリング"</string>
+    <string name="search_keywords_control_center">"コントロール 電源 スリープ"</string>
+    <string name="search_keywords_date_time">"日付 時刻 時計"</string>
+    <string name="search_keywords_display">"ディスプレイ 解像度 画面 画質"</string>
+    <string name="search_keywords_home_settings">"設定 ランチャー 環境設定"</string>
+    <string name="search_keywords_input">"入力 HDMI AV テレビ ソース"</string>
+    <string name="search_keywords_profile">"プロフィール ユーザー 切り替え"</string>
+    <string name="search_keywords_refresh">"更新 再読み込み ニュース おすすめ"</string>
+    <string name="search_keywords_screen_saver">"スクリーンセーバー アンビエント 待機画面"</string>
+    <string name="search_keywords_sound">"サウンド 音声 音量 スピーカー"</string>
+    <string name="search_keywords_storage">"ストレージ 空き容量 メモリ"</string>
+    <string name="search_keywords_tv_settings">"設定 システム デバイス"</string>
+    <string name="search_keywords_weather">"天気 気温 雨"</string>
+    <string name="search_keywords_wifi">"Wi-Fi ネットワーク インターネット"</string>
+    <string name="search_offer_addons">"アドオン"</string>
+    <string name="search_offer_buy">"購入"</string>
+    <string name="search_offer_free">"無料"</string>
+    <string name="search_offer_free_with_ads">"無料（広告付き）"</string>
+    <string name="search_offer_rent">"レンタル"</string>
+    <string name="search_offer_subscription">"サブスクリプション"</string>
+    <string name="search_open_in">"▶  %1$s で開く"</string>
+    <string name="settings_backup_write_failed">"Download/%2$s%1$s に書き込めませんでした\\n\\nストレージへのアクセスを許可してからもう一度お試しください。"</string>
+    <string name="settings_restore_failed_from_path">"次の場所から設定を復元できませんでした:\\n%1$s"</string>
+    <string name="settings_restore_from_download">"Download/%1$s から復元"</string>
+    <string name="settings_restore_from_folder">"このフォルダ (%1$s) から復元"</string>
+    <string name="settings_restored_from_path">"次の場所から設定を復元しました:\\n%1$s"</string>
+    <string name="setup_adb_close_steps">"1. テレビの「設定」→「システム」→「デバイス情報」を開き、「ビルド」を 7 回クリックして開発者向けオプションを有効にします。\\n2. 「設定」→「システム」→「開発者向けオプション」を開き、「USB デバッグ」または「ネットワーク デバッグ」を有効にします。\\n3. この画面に戻り、「今すぐ権限を付与」を選択します（設定完了後、ADB ポート 5555 は自動的に閉じられます）。"</string>
+    <string name="setup_adb_keep_steps">"1. テレビの「設定」→「システム」→「デバイス情報」を開き、「ビルド」を 7 回クリックして開発者向けオプションを有効にします。\\n2. 「設定」→「システム」→「開発者向けオプション」を開き、「USB デバッグ」または「ネットワーク デバッグ」を有効にします。\\n3. この画面に戻り、「今すぐ権限を付与」を選択します（CleanYourTV 用に ADB は有効のまま維持されます）。"</string>
+    <string name="text_1_set_tvos_launcher_as_default_via_local">"1. ローカル ADB で tvOS Launcher をデフォルトに設定"</string>
+    <string name="text_2_disable_system_launchers_google_tv_and">"2. システムランチャーを無効化 (Google TV / Android TV / OEM)"</string>
+    <string name="text_3_days">"3日間"</string>
+    <string name="text_3_fix_home_button_via_accessibility_butt">"3. ユーザー補助でホームボタンを修正 (Button Mapper)"</string>
+    <string name="text_4_open_android_system_home_settings">"4. Android システムのホーム設定を開く"</string>
+    <string name="text_5_day_forecast">"5日間の天気予報"</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5">"ホーム画面に5日間の天気予報付きの小さな天気ウィジェットを表示します（礼拝時間の位置情報も同期します）。"</string>
+    <string name="text_accessibility">"ユーザー補助"</string>
+    <string name="text_accessibility_service_bb9182">"ユーザー補助サービス"</string>
+    <string name="text_account">"アカウント"</string>
+    <string name="text_actions">"アクション"</string>
+    <string name="text_active_set_as_default_home_launcher">"有効 — デフォルトのホームランチャーに設定済み"</string>
+    <string name="text_active_works_in_all_apps">"有効（すべてのアプリで動作）"</string>
+    <string name="text_activities_in">"アクティビティ: "</string>
+    <string name="text_adb_connection_required">"ADB 接続が必要です"</string>
+    <string name="text_adb_debugging_enabled">"ADB デバッグが有効になりました。"</string>
+    <string name="text_adb_debugging_is_currently_turned_off_pe">"現在 ADB デバッグはオフになっています。常時 ADB モードを使用するには、ADB を有効にする必要があります。\\n\\nADB を有効にして常時 ADB モードに切り替えますか？"</string>
+    <string name="text_adb_debugging_needed">"ADB デバッグが必要です"</string>
+    <string name="text_adb_enabled_and_switched_to_persistent_a">"ADB を有効にし、常時 ADB モードに切り替えました。"</string>
+    <string name="text_adb_enabled_not_paired">"ADB 有効 · 未ペアリング"</string>
+    <string name="text_adb_install_failed_opening_package_insta">"ADB インストールに失敗しました。パッケージインストーラーを開いています…"</string>
+    <string name="text_adb_is_active_selecting_install_will_dow">"ADB が有効です —「インストール」を選択するとアップデートが自動的にダウンロードおよびインストールされます。"</string>
+    <string name="text_adb_is_turned_off_secure_mode_selecting">"ADB がオフ（セキュアモード）です —「インストール」を選択するとアップデートをダウンロードし、システムのパッケージインストーラーを開きます。"</string>
+    <string name="text_adb_mode_required">"ADB モードが必要です"</string>
+    <string name="text_adb_operating_mode_01f44c">"ADB 動作モード"</string>
+    <string name="text_adb_operating_mode_1c02d4">"ADB 動作モード"</string>
+    <string name="text_adb_paired_and_all_permissions_granted">"ADB のペアリングとすべての権限の付与が完了しました！"</string>
+    <string name="text_adb_security_mode">"ADB とセキュリティモード"</string>
+    <string name="text_add_a_person_ef7edb">"メンバーを追加…"</string>
+    <string name="text_add_as_many_custom_wallpapers_as_you_wan">"カスタム壁紙を無制限で好きなだけ追加できます"</string>
+    <string name="text_add_custom_subreddit">"カスタム サブレディットを追加…"</string>
+    <string name="text_add_favorite_football_team_0ba5b6">"お気に入りのサッカーチームを追加…"</string>
+    <string name="text_add_favorite_football_team_56b172">"お気に入りのサッカーチームを追加"</string>
+    <string name="text_add_images_videos_or_webpages_from_a_pho">"同じ Wi-Fi 上のスマートフォンやパソコンから画像、動画、ウェブページを追加します。"</string>
+    <string name="text_add_new_wallpaper">"新しい壁紙を追加…"</string>
+    <string name="text_add_subreddit">"サブレディットを追加"</string>
+    <string name="text_add_user">"ユーザーを追加"</string>
+    <string name="text_added_custom_wallpaper_s" formatted="false">"カスタム壁紙 #%s を追加しました。"</string>
+    <string name="text_adds_a_presentation_card_to_home">"ホームにプレゼンテーションカードを追加します"</string>
+    <string name="text_advanced_981d59">"詳細設定 ›"</string>
+    <string name="text_align_dynamic">"ダイナミック"</string>
+    <string name="text_all_button_mappings_cleared">"すべてのボタン割り当てを消去しました。"</string>
+    <string name="text_all_disabled_s" formatted="false">"すべて無効 (%s)"</string>
+    <string name="text_all_permissions_granted_automatically">"すべての権限が自動的に付与されました！"</string>
+    <string name="text_all_s" formatted="false">"すべて (%s)"</string>
+    <string name="text_ambient_colour_themes_930057">"アンビエントカラーテーマ"</string>
+    <string name="text_ambient_mode_standby">"アンビエントモード / スタンバイ"</string>
+    <string name="text_ambient_themes">"アンビエントテーマ"</string>
+    <string name="text_and_enter">" と入力してください:"</string>
+    <string name="text_android_accessibility_suite_talkback_opt">"Android ユーザー補助ツール / TalkBack（任意）"</string>
+    <string name="text_android_power_menu">"Android 電源メニュー"</string>
+    <string name="text_android_power_menu_shutdown_reboot_stand">"Android 電源メニュー（シャットダウン / 再起動 / スタンバイ）"</string>
+    <string name="text_android_tv_remote_service_optional_keep">"Android TV Remote Service（任意 — Google TV のスマホリモコンを使う場合は残してください）"</string>
+    <string name="text_app_icon_editor">"アプリアイコンエディター"</string>
+    <string name="text_app_icon_reset_to_default">"アプリアイコンをデフォルトにリセットしました"</string>
+    <string name="text_app_icon_updated">"アプリアイコンを更新しました"</string>
+    <string name="text_app_info_c575c9">"アプリ情報"</string>
+    <string name="text_app_layout_reset_to_default">"アプリレイアウトをデフォルトにリセットしました。"</string>
+    <string name="text_app_name_or_package_name">"アプリ名またはパッケージ名…"</string>
+    <string name="text_app_switch_recents_187">"アプリ切り替え / 最近使ったアプリ (187)"</string>
+    <string name="text_appearance">"外観"</string>
+    <string name="text_apply">"適用"</string>
+    <string name="text_apps_settings">"アプリと設定"</string>
+    <string name="text_ask_who_is_watching_on_wake">"スリープ解除時に視聴者を確認する"</string>
+    <string name="text_audio_track_222">"音声トラック (222)"</string>
+    <string name="text_auto">"自動"</string>
+    <string name="text_auto_change_interval">"自動変更の間隔"</string>
+    <string name="text_auto_changing_1080p_4k_wallpapers_from_y">"選択したサブレディットから 1080p/4K 壁紙を自動変更"</string>
+    <string name="text_auto_launch_lock_screen_when_idle">"アイドル時にロック画面を自動起動"</string>
+    <string name="text_automatic_launch_on_boot_disabled">"起動時の自動起動を無効にしました。"</string>
+    <string name="text_automatic_updates_disabled">"自動アップデートを無効にしました。"</string>
+    <string name="text_automatic_updates_enabled">"自動アップデートを有効にしました。"</string>
+    <string name="text_automatically_follows_your_weather_locat">"天気の地域に自動で追従します"</string>
+    <string name="text_back">"戻る"</string>
+    <string name="text_back_4">"戻る (4)"</string>
+    <string name="text_back_to_folders">"フォルダー一覧へ戻る"</string>
+    <string name="text_back_to_parent_folder">"上のフォルダーへ戻る"</string>
+    <string name="text_back_to_return_hold_ok_for_options">"「戻る」で戻る   ·   OK 長押しでオプション"</string>
+    <string name="text_back_to_usage_mode_selection">"使用モード選択に戻る"</string>
+    <string name="text_background_color">"背景色"</string>
+    <string name="text_background_mode">"背景モード"</string>
+    <string name="text_backup_failed">"バックアップに失敗しました"</string>
+    <string name="text_backup_restore">"バックアップと復元"</string>
+    <string name="text_backup_settings_to_download">"設定を Download にバックアップ"</string>
+    <string name="text_big_clock_night_scene_style">"大きな時計（夜景スタイル）"</string>
+    <string name="text_black">"ブラック"</string>
+    <string name="text_bloatware_background_service">"不要アプリ / バックグラウンドサービス"</string>
+    <string name="text_blue">"ブルー"</string>
+    <string name="text_blue_button">"青ボタン"</string>
+    <string name="text_bluetooth">"Bluetooth"</string>
+    <string name="text_bm_inputs_overlay">"TV 入力切替パネル（オーバーレイ）"</string>
+    <string name="text_bookmark_favorite">"ブックマーク / お気に入り"</string>
+    <string name="text_browse_all_341_tv_models">"📋 全 341 種類の TV モデルを閲覧"</string>
+    <string name="text_built_in_actions">"内蔵アクション"</string>
+    <string name="text_button_mapper_accessibility_service">"Button Mapper ユーザー補助サービス"</string>
+    <string name="text_button_mapper_control_panel_accessibilit">"Button Mapper とコントロールパネル（ユーザー補助）"</string>
+    <string name="text_button_remapping">"ボタン割り当て"</string>
+    <string name="text_by_default_live_news_automatically_syncs">"既定では、ライブニュースは選択したランチャーの言語と自動同期します。上で国を選択すると、ニュースウィジェットにその国が優先適用されます。"</string>
+    <string name="text_by_default_most_watched_automatically_sy">"既定では、「人気の作品」は選択した UI 言語と自動同期します。上で国を選択すると、カスタム複数国モードに切り替わります。"</string>
+    <string name="text_by_default_prayer_times_syncs_with_the_w">"既定では、礼拝時刻は初期設定または天気設定で選んだ地域と同期します。上で都市を検索または選択すると、礼拝時刻用に別の地域を設定できます。"</string>
+    <string name="text_caffeine_desc">"Caffeine は Android のアイドルモードを無効化し、Android TV の自動アンビエントモードが起動しないようにして、TV をスリープさせず常時起動状態に保ちます。"</string>
+    <string name="text_caffeine_disabled">"Caffeine を無効にしました。"</string>
+    <string name="text_caffeine_enabled_tv_will_stay_awake_and">"Caffeine を有効にしました — TV はスリープせず、自動アンビエント / スリープモードをブロックします。"</string>
+    <string name="text_caffeine_title">"Caffeine（スリープとアンビエントモードを防止）"</string>
+    <string name="text_can_t_reach_the_internet">"インターネットに接続できません"</string>
+    <string name="text_change_any_of_this_later_in_settings_fro">"これらの設定は後からコントロールセンターの歯車アイコン「設定」で変更できます。"</string>
+    <string name="text_change_colour">"色を変更"</string>
+    <string name="text_change_emoji">"絵文字を変更"</string>
+    <string name="text_change_model">"モデルを変更…"</string>
+    <string name="text_channel_down">"チャンネル -"</string>
+    <string name="text_channel_up">"チャンネル +"</string>
+    <string name="text_channels">"チャンネル"</string>
+    <string name="text_checked_items_are_currently_disabled_dis">"チェックされた項目は現在「無効」です。標準のシステムランチャー（Google TV Home / LauncherX + setupwraith、Android TV Home、TCL/Philips OEM ホームなど）を無効にすると、ホームキーを押したときに Android が強制的に tvOS Launcher を使用するようになります。"</string>
+    <string name="text_checks_github_releases_techgenius1_tvos">"GitHub Releases (techgenius1/tvOS-Launcher) で最新の APK を確認し、TV に直接アップデートをインストールします。"</string>
+    <string name="text_choose_action">"アクションを選択"</string>
+    <string name="text_choose_activity">"アクティビティを選択"</string>
+    <string name="text_choose_background_folder_to_shuffle">"シャッフルする背景フォルダーを選択"</string>
+    <string name="text_choose_city">"都市を選択"</string>
+    <string name="text_choose_custom_background_image">"カスタム背景画像を選択"</string>
+    <string name="text_choose_custom_scene_image">"カスタムシーン画像を選択"</string>
+    <string name="text_choose_folder_768e16">"フォルダーを選択…"</string>
+    <string name="text_choose_folder_840d4f">"フォルダーを選択 ›"</string>
+    <string name="text_choose_folder_to_restore_settings">"設定を復元するフォルダーを選択"</string>
+    <string name="text_choose_image_d3f17f">"画像を選択 ›"</string>
+    <string name="text_choose_lock_screen_folder_to_shuffle">"シャッフルするロック画面フォルダーを選択"</string>
+    <string name="text_choose_lock_screen_image">"ロック画面の画像を選択"</string>
+    <string name="text_choose_tv_model_6fead7">"TV モデルを選択…"</string>
+    <string name="text_choose_tv_model_fcb2e7">"TV モデルを選択…"</string>
+    <string name="text_choose_tvos_launcher_when_asked">"確認が表示されたら tvOS Launcher を選択"</string>
+    <string name="text_choose_wallpaper_folder_to_shuffle">"シャッフルする壁紙フォルダーを選択"</string>
+    <string name="text_chromecast_built_in_google_cast_receiver">"Chromecast built-in / Google Cast レシーバー（任意 — スマホからキャストする場合は残してください）"</string>
+    <string name="text_city_name_e_g_istanbul">"都市名（例: Istanbul）"</string>
+    <string name="text_city_or_country_e_g_istanbul_london">"都市または国名（例: Istanbul, London）"</string>
+    <string name="text_classic_clock_weather">"クラシック時計と天気"</string>
+    <string name="text_classic_custom_wallpaper">"クラシックカスタム壁紙"</string>
+    <string name="text_classic_look">"クラシック外観"</string>
+    <string name="text_classic_photo">"クラシック写真"</string>
+    <string name="text_classic_top_shelf">"クラシックトップシェルフ"</string>
+    <string name="text_classic_wallpapers">"クラシック壁紙"</string>
+    <string name="text_clean_up_space">"空き容量を確保しますか？"</string>
+    <string name="text_cleaning_up_files">"ファイルをクリーンアップ中…"</string>
+    <string name="text_cleanyourtv_beta_runs_the_cleanyourtv_de">"CleanYourTV（ベータ）は、PC 不要でローカル ADB 経由で CleanYourTV の不要アプリ削除プロファイルを TV 上で直接実行します。TV モデルを選択（またはインストール済みシステムアプリをスキャン）して、標準ランチャーや不要アプリを無効化し、ワンタップでいつでも元に戻せます。"</string>
+    <string name="text_cleanyourtv_downloaded_to_download_folde">"CleanYourTV を Download フォルダーにダウンロードしました。"</string>
+    <string name="text_cleanyourtv_files_missing">"⚠️ CleanYourTV ファイルが見つかりません"</string>
+    <string name="text_clear_all_remapped_buttons">"割り当てたボタンをすべて消去"</string>
+    <string name="text_clear_continue_watching_history">"「視聴を続ける」の履歴を消去"</string>
+    <string name="text_clear_filter">"フィルターを解除"</string>
+    <string name="text_clear_filter_show_all">"フィルターを解除（すべて表示）"</string>
+    <string name="text_clock_alignment">"時計の配置"</string>
+    <string name="text_close_adb_disable_port_5555">"ADB を閉じる（ポート 5555 を無効化）"</string>
+    <string name="text_close_adb_now">"今すぐ ADB を閉じる"</string>
+    <string name="text_closing_adb">"ADB を終了中…"</string>
+    <string name="text_colour">"カラー"</string>
+    <string name="text_connecting_to_local_adb_on_port_5555_and">"ポート 5555 でローカル ADB に接続し、権限を付与しています…\\n\\n「USB デバッグを許可しますか？」と表示されたら「常に許可する」にチェックを入れて「許可」を押してください。"</string>
+    <string name="text_continue_watching_5df929">"視聴を続ける"</string>
+    <string name="text_continue_watching_cleared">"「視聴を続ける」を消去しました。"</string>
+    <string name="text_continue_watching_dnd_notification_acces">"視聴を続ける＆サイレントモード（通知へのアクセス）"</string>
+    <string name="text_continue_watching_do_not_disturb">"視聴を続ける＆サイレントモード"</string>
+    <string name="text_continue_watching_isn_t_available_on_thi">"この TV では「視聴を続ける」を利用できません（メモリ容量の少ない TV では Android により制限されます）。"</string>
+    <string name="text_continue_watching_on_dock">"ドックに「視聴を続ける」を表示"</string>
+    <string name="text_control_center">"コントロールセンター"</string>
+    <string name="text_control_panel_actions_and_items_reset_to">"コントロールパネルのアクションと項目をデフォルトにリセットしました。"</string>
+    <string name="text_control_panel_items_show_hide">"コントロールパネル項目（表示 / 非表示）"</string>
+    <string name="text_core_system_package">"⚠️ コアシステムパッケージ"</string>
+    <string name="text_core_system_package_disabling_may_affect">"⚠️ コアシステムパッケージ — 無効にするとシステムの安定性に影響する場合があります"</string>
+    <string name="text_could_not_check_for_updates">"アップデートを確認できませんでした。"</string>
+    <string name="text_could_not_connect_to_adb_enable_usb_netw">"ADB に接続できませんでした — USB/ネットワークデバッグを有効にするか、ステップ 3 / ステップ 4 を使用してください。"</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75">"ポート 5555 でローカル ADB に接続できませんでした。\\n\\n開発者向けオプションで USB デバッグ / ネットワークデバッグがオンになっていることを確認してから再試行するか、手動設定を選択してください。"</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7">"ポート 5555 でローカル ADB に接続できませんでした。\\n\\n1.「設定」→「システム」→「デバイス情報」を開き、ビルドを 7 回クリックします。\\n2.「開発者向けオプション」を開き、USB デバッグ / ネットワークデバッグをオンにします。\\n3. ここに戻り、「ペアリング / 再ペアリング」をもう一度タップしてください。"</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_4d4bb1">"ポート 5555 でローカル ADB に接続できませんでした。\\n先に開発者向けオプションで USB / ネットワークデバッグを有効にし、「ADB のペアリング / 再ペアリング」をタップしてください。"</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_58099e">"ポート 5555 でローカル ADB に接続できませんでした。\\n開発者向けオプションで USB / ネットワークデバッグが有効になっていることを確認し、先に「ADB のペアリング / 再ペアリング」をタップしてください。"</string>
+    <string name="text_could_not_connect_to_local_adb_on_port_5_ac5816">"ポート 5555 でローカル ADB に接続できませんでした。"</string>
+    <string name="text_could_not_decode_image_file">"画像ファイルをデコードできませんでした。"</string>
+    <string name="text_could_not_load_selected_image">"選択した画像を読み込めませんでした。"</string>
+    <string name="text_could_not_start_installer">"インストーラーを起動できませんでした。"</string>
+    <string name="text_couldn_t_search_check_the_internet_conne">"検索できませんでした。インターネット接続を確認してください。"</string>
+    <string name="text_countries_select_one_or_multiple">"国（1 つ以上選択）"</string>
+    <string name="text_country">"国"</string>
+    <string name="text_cp_bg_blurry">"ぼかし（現在のコンテンツをぼかす）"</string>
+    <string name="text_cp_bg_mode">"コントロールパネルの背景"</string>
+    <string name="text_cp_bg_transparent">"透明"</string>
+    <string name="text_create_your_profile">"プロフィールを作成"</string>
+    <string name="text_critical_system_service">"🛑 重要システムサービス"</string>
+    <string name="text_critical_system_service_protected">" [重要システムサービス — 保護済み]"</string>
+    <string name="text_critical_system_service_protected_cannot">"🛑 重要システムサービス — 保護済み（無効化できません）"</string>
+    <string name="text_currently_synced_to_d6cd7b">"現在の同期先: "</string>
+    <string name="text_currently_synced_to_e6a065">"現在の同期先: "</string>
+    <string name="text_custom_background_updated">"カスタム背景を更新しました。"</string>
+    <string name="text_custom_folder_shuffle">"カスタム＆フォルダーシャッフル"</string>
+    <string name="text_custom_image">"カスタム画像"</string>
+    <string name="text_custom_key_code_enter_number">"カスタムキーコード（数値を入力…）"</string>
+    <string name="text_custom_lock_screen_image_updated">"カスタムロック画面の画像を更新しました。"</string>
+    <string name="text_custom_scene_wallpaper_updated">"カスタムシーン壁紙を更新しました。"</string>
+    <string name="text_custom_wallpaper_1e4315">"カスタム壁紙 #"</string>
+    <string name="text_custom_wallpaper_208136">"カスタム壁紙"</string>
+    <string name="text_custom_wallpaper_clock_alignment">"カスタム壁紙の時計の配置"</string>
+    <string name="text_custom_wallpaper_mode_9acb13">"カスタム壁紙モード"</string>
+    <string name="text_custom_wallpaper_mode_f2890b">"カスタム壁紙モード"</string>
+    <string name="text_custom_wallpaper_settings">"カスタム壁紙の設定…"</string>
+    <string name="text_custom_wallpapers_unlimited">"カスタム壁紙（無制限）"</string>
+    <string name="text_dark">"ダーク"</string>
+    <string name="text_dash_football">"サッカーの試合"</string>
+    <string name="text_dash_prayer_times">"礼拝時刻"</string>
+    <string name="text_dashboard_widgets">"ダッシュボードウィジェット"</string>
+    <string name="text_date_time">"日付と時刻"</string>
+    <string name="text_debloat_tv_af7d50">"TV 不要アプリ削除 — "</string>
+    <string name="text_debloating_tv">"TV の不要アプリを削除中…"</string>
+    <string name="text_default">"デフォルト"</string>
+    <string name="text_default_ambient_mode">"デフォルト（アンビエントモード）"</string>
+    <string name="text_default_app_launch_main_activity">"デフォルトのアプリ起動（メインアクティビティ）"</string>
+    <string name="text_default_automatic">"デフォルト（自動）"</string>
+    <string name="text_default_home_launcher_set_via_adb">"ADB 経由でデフォルトのホームランチャーを設定しました！"</string>
+    <string name="text_default_home_screen_3e8523">"デフォルトのホーム画面"</string>
+    <string name="text_default_launcher_setup_tcl_philips_googl">"デフォルトランチャー設定（TCL / Philips / Google TV）"</string>
+    <string name="text_default_playlist_cannot_be_deleted">"デフォルトのプレイリストは削除できません"</string>
+    <string name="text_default_screen_off">"デフォルト（画面オフ）"</string>
+    <string name="text_default_wallpaper_clock_alignment">"デフォルト壁紙の時計の配置"</string>
+    <string name="text_delete">"削除"</string>
+    <string name="text_depth_effect_foreground_png">"深度エフェクト前景 (PNG) #"</string>
+    <string name="text_depth_effect_foreground_removed">"深度エフェクト前景を削除しました。"</string>
+    <string name="text_depth_effect_foreground_updated">"深度エフェクト前景を更新しました。"</string>
+    <string name="text_detected_your_current_wi_fi_network_is_o">"⚠️ 検出: 現在の Wi-Fi ネットワークは setupwraith (cname=com.google.android.tungsten.setupwraith) によって所有されています。\\n\\n"</string>
+    <string name="text_developer_options">"開発者向けオプション…"</string>
+    <string name="text_didn_t_catch_that_press_the_mic_to_try_a">"聞き取れませんでした — マイクボタンを押してやり直してください"</string>
+    <string name="text_disable_all">"すべて無効化 ›"</string>
+    <string name="text_disable_all_stock_launchers">"標準ランチャーをすべて無効化"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau">"標準ランチャーをすべて無効化して tvOS Launcher をホームに設定"</string>
+    <string name="text_disable_anyway">"それでも無効化"</string>
+    <string name="text_disable_stock_tv_launchers_tcl_philips_g">"標準 TV ランチャーを無効化 (TCL / Philips / Google TV)"</string>
+    <string name="text_disable_system_launchers_072c87">"システムランチャーを無効化"</string>
+    <string name="text_disable_system_launchers_13dcb9">"システムランチャーを無効化"</string>
+    <string name="text_disable_system_launchers_e1810e">"システムランチャーを無効化…"</string>
+    <string name="text_disabled_62ff42">"無効"</string>
+    <string name="text_disabled_ae652f">"無効"</string>
+    <string name="text_disabled_apps_record">"無効化したアプリの記録"</string>
+    <string name="text_disabled_tap_to_enable_85233e">" [無効 — タップして有効化]"</string>
+    <string name="text_disabled_tap_to_enable_ad587c">" [無効 — タップして有効化]"</string>
+    <string name="text_disabling_package">"パッケージを無効化中…"</string>
+    <string name="text_disconnected_adb_off">"切断済み (ADB オフ)"</string>
+    <string name="text_display">"ディスプレイ"</string>
+    <string name="text_displayed_when_no_app_is_focused_when_fo">"アプリが選択されていないとき、設定やアプリ以外の項目にフォーカスがあるとき、または選択中のアプリに「視聴を続ける」項目がないときに表示されます。"</string>
+    <string name="text_dock">"ドック"</string>
+    <string name="text_dock_scale_50_to_50" formatted="false">"ドックの拡大率 (-50% 〜 +50%)"</string>
+    <string name="text_dock_size">"ドックのサイズ"</string>
+    <string name="text_down">"下"</string>
+    <string name="text_download">"ダウンロード"</string>
+    <string name="text_download_all_tv_models_again">"すべての TV モデルを再ダウンロードしますか？"</string>
+    <string name="text_download_cleanyourtv_first">"先に CleanYourTV をダウンロードしてください"</string>
+    <string name="text_download_cleanyourtv_now">"今すぐ CleanYourTV をダウンロード"</string>
+    <string name="text_download_cleanyourtv_required">"CleanYourTV のダウンロードが必要です"</string>
+    <string name="text_download_failed">"ダウンロードに失敗しました"</string>
+    <string name="text_downloading_cleanyourtv">"CleanYourTV をダウンロード中…"</string>
+    <string name="text_downloading_to_download_folder">"Download フォルダにダウンロード中…"</string>
+    <string name="text_e_g_85_play_pause_164_mute_178_tv_input">"例: 85 (再生/一時停止)、164 (消音)、178 (TV 入力)"</string>
+    <string name="text_e_g_tcl_philips_sony_hisense_xiaomi">"例: tcl, philips, sony, hisense, xiaomi…"</string>
+    <string name="text_e_g_tcl_sony_hisense_xiaomi_philips_skyw">"例: tcl, sony, hisense, xiaomi, philips, skyworth…"</string>
+    <string name="text_each_person_keeps_their_own_keep_watchin">"各ユーザーが独自の「視聴を続ける」行とアプリの並び順を保持できます。"</string>
+    <string name="text_each_tv_brand_uses_different_package_and">"Wi-Fi、Bluetooth、サウンド、入力、アンビエントモードのパッケージ名とアクティビティ名は TV メーカーごとに異なります。アンビエントモードにロック画面を選択したり（内蔵アンビエントモードがない TV 向け）、コントロールパネルの各項目のオン/オフを切り替えたりできます。"</string>
+    <string name="text_each_wallpaper_stays">"各壁紙の表示時間"</string>
+    <string name="text_emoji">"絵文字"</string>
+    <string name="text_enable_accessibility_service_in_settings">"Android の電源メニューを開くには、設定でユーザー補助サービスを有効にしてください"</string>
+    <string name="text_enable_adb_for_persistent_mode">"常時接続モード用に ADB を有効にしますか？"</string>
+    <string name="text_enable_adb_now">"今すぐ ADB を有効化"</string>
+    <string name="text_enable_adb_switch">"ADB を有効にして切り替え"</string>
+    <string name="text_enable_all">"すべて有効化 ›"</string>
+    <string name="text_enable_button_mapper_in_accessibility">"ユーザー補助でボタンマッパーを有効化…"</string>
+    <string name="text_enable_home_button_fix_accessibility_rem">"ホームボタン修正を有効化 (ユーザー補助リマップ)"</string>
+    <string name="text_enable_home_dashboard">"ホームダッシュボードを有効化"</string>
+    <string name="text_enable_keep_alive_348093">"キープアライブを有効化"</string>
+    <string name="text_enable_keep_alive_5ae818">"キープアライブを有効にしますか？"</string>
+    <string name="text_enable_usb_network_debugging_in_develope">"開発者向けオプションで USB / ネットワークデバッグを有効にする"</string>
+    <string name="text_enable_via_adb">"ADB 経由で有効化"</string>
+    <string name="text_enabled_in_shuffle">"シャッフルで有効"</string>
+    <string name="text_enabled_tap_to_disable_046b6f">" [有効 — タップして無効化]"</string>
+    <string name="text_enabled_tap_to_disable_fff589">" [有効 — タップして無効化]"</string>
+    <string name="text_enabling_adb">"ADB を有効化中…"</string>
+    <string name="text_enabling_adb_debugging">"ADB デバッグを有効化中…"</string>
+    <string name="text_enabling_adb_debugging_and_switching_to">"ADB デバッグを有効化し、常時接続 ADB モードに切り替えています…"</string>
+    <string name="text_enabling_package">"パッケージを有効化中…"</string>
+    <string name="text_endpoint_not_found">"エンドポイントが見つかりません"</string>
+    <string name="text_enter_android_key_code">"Android キーコードを入力"</string>
+    <string name="text_enter_any_club_or_national_team">"クラブチームまたは代表チーム名を入力…"</string>
+    <string name="text_exact_model_code_match">"モデルコード完全一致"</string>
+    <string name="text_exact_model_match">"モデル完全一致"</string>
+    <string name="text_fast_forward">"早送り"</string>
+    <string name="text_fetching_next_reddit_wallpaper">"次の Reddit 壁紙を取得中…"</string>
+    <string name="text_filter_all_matches">"フィルター: すべての試合"</string>
+    <string name="text_filter_b3bfd1">"フィルター"</string>
+    <string name="text_filter_bf262c">"フィルター ›"</string>
+    <string name="text_filter_favorites">"フィルター: ★ お気に入り"</string>
+    <string name="text_filter_system_apps_b26cf2">"🔍 システムアプリを絞り込み…"</string>
+    <string name="text_filter_system_apps_f2c530">"システムアプリを絞り込み"</string>
+    <string name="text_filter_tv_models">"TV モデルを絞り込み"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher">"ホームボタンを修正 (tvOS Launcher を起動)"</string>
+    <string name="text_folder_shuffle">"フォルダシャッフル"</string>
+    <string name="text_football_fav_teams">"お気に入りチーム"</string>
+    <string name="text_football_loading">"試合情報を読み込み中…"</string>
+    <string name="text_football_no_matches">"現在予定されている試合はありません"</string>
+    <string name="text_forecast_provider">"天気予報プロバイダー"</string>
+    <string name="text_found_from_your_internet_connection">"インターネット接続から検出"</string>
+    <string name="text_free_forecast_service_no_account_needed">"無料の天気予報サービス（アカウント不要）"</string>
+    <string name="text_generic_android_tv_google_tv_profile">"汎用 Android TV / Google TV プロファイル"</string>
+    <string name="text_get">"入手"</string>
+    <string name="text_getting_the_weather">"天気を取得中…"</string>
+    <string name="text_google_assistant_voice_search_optional">"Google アシスタント / 音声検索 (任意)"</string>
+    <string name="text_google_play_games_optional">"Google Play ゲーム (任意)"</string>
+    <string name="text_google_telemetry_diagnostics">"Google テレメトリーと診断"</string>
+    <string name="text_google_tv_notice_setupwraith_wi_fi_check">"ℹ️ Google TV のお知らせ (setupwraith Wi-Fi チェック):\\n\\n"</string>
+    <string name="text_google_tv_setup_wizard_launcher_watchdog">"Google TV セットアップウィザード &amp; ランチャー監視"</string>
+    <string name="text_google_tv_store_movies_tv">"Google TV ストア / 映画 &amp; テレビ"</string>
+    <string name="text_google_tv_wi_fi_notice">"GOOGLE TV WI-FI に関するお知らせ"</string>
+    <string name="text_grant_all">"すべて許可 ›"</string>
+    <string name="text_grant_all_files_access">"すべてのファイルへのアクセスを許可…"</string>
+    <string name="text_grant_all_permissions_via_local_adb">"ローカル ADB で全権限を許可"</string>
+    <string name="text_grant_permissions_close_adb_now">"権限を許可して今すぐ ADB を閉じる"</string>
+    <string name="text_grant_permissions_now_keep_adb_open">"今すぐ権限を許可 (ADB を開いたままにする)"</string>
+    <string name="text_grant_permissions_one_by_one_manually_th">"Android TV の設定から権限を1つずつ手動で許可"</string>
+    <string name="text_grant_storage_access">"ストレージへのアクセスを許可…"</string>
+    <string name="text_granting_permissions_via_local_adb_if_an">"ローカル ADB で権限を許可しています…\\n\\n画面に「USB デバッグを許可しますか？」と表示されたら、「常に許可」にチェックを入れて「許可」を押してください。"</string>
+    <string name="text_grants_write_secure_settings_closes_port">"WRITE_SECURE_SETTINGS を許可し、完了後にポート 5555 を閉じます"</string>
+    <string name="text_grants_write_secure_settings_once_to_sel">"ユーザー補助の自動修復用に WRITE_SECURE_SETTINGS を1度許可し、ポート 5555 を閉じます"</string>
+    <string name="text_gray">"グレー"</string>
+    <string name="text_green">"グリーン"</string>
+    <string name="text_green_button">"緑ボタン"</string>
+    <string name="text_guide_button">"番組表ボタン"</string>
+    <string name="text_h">"最高:"</string>
+    <string name="text_headlines_from_your_city_and_the_world">"お住まいの地域と世界のニュース"</string>
+    <string name="text_hide">"非表示"</string>
+    <string name="text_hide_inputs_or_change_name_of_hdmi_tv_in">"HDMI や TV 入力を非表示にしたり名前を変更したりします ›"</string>
+    <string name="text_home_3">"ホーム (3)"</string>
+    <string name="text_home_button_fix_accessibility_enabled">"ホームボタン修正とユーザー補助が有効になりました！"</string>
+    <string name="text_home_button_fix_disabled">"ホームボタン修正を無効にしました。"</string>
+    <string name="text_home_button_fix_enabled_5232e5">"ホームボタン修正を有効にしました。"</string>
+    <string name="text_home_button_fix_enabled_d7a9be">"ホームボタン修正が有効になりました！"</string>
+    <string name="text_home_button_fix_enabled_please_also_enab">"ホームボタン修正を有効にしました — ホームキーを検出できるよう、上のユーザー補助サービスも有効にしてください。"</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi">"ホームボタン修正を有効にしました — ホームを押すと tvOS Launcher が起動します。"</string>
+    <string name="text_home_screen_search_shortcut">"ホーム画面の検索ショートカット"</string>
+    <string name="text_home_screen_weather_shortcut">"ホーム画面の天気ショートカット"</string>
+    <string name="text_home_screen_widget_settings">"ホーム画面ウィジェット設定"</string>
+    <string name="text_home_screen_widgets">"ホーム画面ウィジェット"</string>
+    <string name="text_hourly_forecast">"時間ごとの予報"</string>
+    <string name="text_how_to_watch">"視聴方法"</string>
+    <string name="text_humidity">"湿度 "</string>
+    <string name="text_i_understand_open_manual_debloat">"理解しました — 手動デブロートを開く"</string>
+    <string name="text_images">"画像"</string>
+    <string name="text_images_videos_and_webpages_sent_from_any">"同じ Wi-Fi 上のスマホやパソコンから送られた画像、動画、ウェブページ。この TV の全員で共有できます。"</string>
+    <string name="text_in_control_center_needs_location_access">"コントロールセンター内 (位置情報へのアクセスが必要)"</string>
+    <string name="text_included_in_rotation">"ローテーションに含める"</string>
+    <string name="text_indigo">"インディゴ"</string>
+    <string name="text_info_button">"情報ボタン"</string>
+    <string name="text_input">"入力"</string>
+    <string name="text_install">"インストール"</string>
+    <string name="text_installed_apps">"インストール済みアプリ"</string>
+    <string name="text_installed_system_launchers_on_this_tv_s" formatted="false">"この TV にインストール済みのシステムランチャー (%s)"</string>
+    <string name="text_internal_storage">"内部ストレージ"</string>
+    <string name="text_iphone_duo">"iPhone デュオ"</string>
+    <string name="text_iphone_rounded">"iPhone ラウンド"</string>
+    <string name="text_its_layout_and_continue_watching_list_wi">"レイアウトと「視聴を続ける」リストが削除されます。"</string>
+    <string name="text_just_your_background_for_now">"現在は背景のみ表示"</string>
+    <string name="text_keep_alive_auto_repair_accessibility">"キープアライブ (ユーザー補助の自動修復)"</string>
+    <string name="text_keep_alive_disabled">"キープアライブを無効にしました。"</string>
+    <string name="text_keep_alive_enabled">"キープアライブを有効にしました。"</string>
+    <string name="text_keep_screen_awake">"画面をオンのままにする"</string>
+    <string name="text_keeps_network_adb_enabled_for_cleanyourt">"CleanYourTV のデブロート用にネットワーク ADB を有効のままにします (注: LAN 上でポート 5555 が開いたままになります)"</string>
+    <string name="text_key">"キー: "</string>
+    <string name="text_l">"最低:"</string>
+    <string name="text_last_channel">"前のチャンネル"</string>
+    <string name="text_launch_automatically_on_system_boot">"システム起動時に自動起動する"</string>
+    <string name="text_listening">"聞き取り中…"</string>
+    <string name="text_live_news_headlines">"最新ニュースヘッドライン"</string>
+    <string name="text_loading_cricket_scores">"クリケットのスコアを読み込み中…"</string>
+    <string name="text_loading_imdb_top">"IMDb トップを読み込み中…"</string>
+    <string name="text_loading_next_reddit_wallpaper">"次の Reddit 壁紙を読み込み中…"</string>
+    <string name="text_loading_top_headlines">"トップニュースを読み込み中…"</string>
+    <string name="text_loading_tv_models">"TV モデルを読み込み中…"</string>
+    <string name="text_location_mode">"位置情報モード"</string>
+    <string name="text_lock_now">"今すぐロック"</string>
+    <string name="text_lock_screen">"ロック画面"</string>
+    <string name="text_lock_screen_options">"ロック画面オプション"</string>
+    <string name="text_lock_screen_settings_8b5317">"ロック画面設定…"</string>
+    <string name="text_lock_screen_settings_d4db1f">"ロック画面設定"</string>
+    <string name="text_long_press_volume_fix_disabled_using_nat">"音量ボタン長押し修正を無効にしました (TV 標準の音量操作を使用)。"</string>
+    <string name="text_long_press_volume_fix_enabled_for_tvs_wh">"音量ボタン長押し修正を有効にしました (音量ボタン長押しで連続調整が止まる TV 向け)。"</string>
+    <string name="text_looks_like">"空模様: "</string>
+    <string name="text_m">"分"</string>
+    <string name="text_make_home_screen">"ホーム画面に設定"</string>
+    <string name="text_make_tvos_launcher_default_home">"tvOS Launcher をデフォルトのホームに設定"</string>
+    <string name="text_make_tvos_launcher_your_home_screen">"tvOS Launcher をホーム画面にしますか？"</string>
+    <string name="text_manage_system_apps_in_tv_settings">"TV 設定でシステムアプリを管理…"</string>
+    <string name="text_manual_debloat_all_system_apps_22aced">"手動デブロート (全システムアプリ)"</string>
+    <string name="text_manual_debloat_all_system_apps_99b35c">"手動デブロート (全システムアプリ)…"</string>
+    <string name="text_manual_debloat_warning">"⚠️ 手動デブロートの警告"</string>
+    <string name="text_matching_models_for">"一致するモデル: "</string>
+    <string name="text_matching_places">"一致する場所"</string>
+    <string name="text_media_file_is_missing_for_slide">"スライドのメディアファイルが見つかりません"</string>
+    <string name="text_media_item_not_found">"メディア項目が見つかりません"</string>
+    <string name="text_menu_button">"メニューボタン"</string>
+    <string name="text_min_0240eb">" 分"</string>
+    <string name="text_min_938b57">"分"</string>
+    <string name="text_mode_1_standard_default">"モード 1 (標準 · デフォルト)"</string>
+    <string name="text_mode_1_standard_default_for_most_android">"モード 1 — 標準 (デフォルト、ほとんどの Android TV と赤外線リモコン向け)"</string>
+    <string name="text_mode_2_hy320_projector">"モード 2 (HY320 / プロジェクター)"</string>
+    <string name="text_mode_2_hy320_projector_audioservice_ir_p">"モード 2 — HY320 / プロジェクター (AudioService &amp; 赤外線パルスバーストモード)"</string>
+    <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"モード 3 — Onn TV Box (離した瞬間に高速停止、追加ステップ 0、ADB &amp; セキュアモード)"</string>
+    <string name="text_mode_manual_setup_without_adb">"モード: 手動セットアップ (ADB なし)"</string>
+    <string name="text_mode_persistent_adb_setup_keep_adb_open">"モード: 常時接続 ADB セットアップ (ADB を開いたままにする)"</string>
+    <string name="text_mode_secure_auto_setup_close_adb_recomme">"モード: セキュア自動セットアップ &amp; ADB 終了 (推奨)"</string>
+    <string name="text_models_by_system_app_similarity">"システムアプリの類似度順モデル"</string>
+    <string name="text_movie">"映画"</string>
+    <string name="text_movies_tv">"映画 &amp; テレビ"</string>
+    <string name="text_mute_unmute_164">"消音 / 消音解除 (164)"</string>
+    <string name="text_my_location">"現在地"</string>
+    <string name="text_new_profile">"新しいプロフィール"</string>
+    <string name="text_next_b8f003">"次: "</string>
+    <string name="text_next_page">"次のページ"</string>
+    <string name="text_next_track">"次のトラック"</string>
+    <string name="text_next_wallpaper_b7a1c2">"次の壁紙"</string>
+    <string name="text_next_wallpaper_f38b4f">"次の壁紙"</string>
+    <string name="text_night_scenes_b6104d">"夜景"</string>
+    <string name="text_night_scenes_clock">"夜景時計"</string>
+    <string name="text_night_scenes_custom_wallpaper">"夜景カスタム壁紙"</string>
+    <string name="text_no_apps_to_close">"終了するアプリはありません"</string>
+    <string name="text_no_changelog_text_provided_for_this_rele">"このリリースの変更履歴はありません。"</string>
+    <string name="text_no_disabled_packages_have_been_recorded">"CleanYourTV によって無効化されたパッケージはまだ記録されていません。"</string>
+    <string name="text_no_enabled_slides_in_the_active_playlist">"現在のプレイリストに有効なスライドがありません"</string>
+    <string name="text_no_images_in_this_folder_open_a_subfolde">"このフォルダーに画像がありません（下のサブフォルダーを開いてください）"</string>
+    <string name="text_no_keep_all">"いいえ、すべて残す"</string>
+    <string name="text_no_matching_apps_found">"一致するアプリが見つかりません"</string>
+    <string name="text_no_matching_city_or_country_found">"一致する都市または国が見つかりません。"</string>
+    <string name="text_no_movies_or_shows_found">"映画や番組が見つかりません"</string>
+    <string name="text_no_results">"結果がありません"</string>
+    <string name="text_no_saved_disabled_app_backup_was_found_a">"保存された無効化アプリのバックアップが見つからず、TVモデルもまだ選択されていません。モデル別プロファイルで復元する場合は、先にTVモデルを選択してください。"</string>
+    <string name="text_no_screensaver_or_sleep_while_presenting">"プレゼンテーション中はスクリーンセーバーとスリープを無効にする"</string>
+    <string name="text_no_settings_backup_json_found_in_this_fo">"このフォルダーに設定バックアップ（.json）が見つかりません"</string>
+    <string name="text_no_stock_android_tv_google_tv_launcher_p">"このTVでは標準の Android TV / Google TV ランチャーパッケージが検出されませんでした。"</string>
+    <string name="text_no_stock_android_tv_google_tv_oem_launch">"このTVでは標準の Android TV / Google TV / OEM ランチャーパッケージが検出されませんでした。"</string>
+    <string name="text_no_system_file_picker_available_on_this">"このTVで利用できるシステムファイルピッカーがありません。"</string>
+    <string name="text_no_upcoming_or_live_matches_found_for_yo">"お気に入りチームの今後の試合やライブ試合が見つかりません。"</string>
+    <string name="text_none_choose_png">"なし — PNG を選択 ›"</string>
+    <string name="text_none_found">"見つかりませんでした"</string>
+    <string name="text_none_no_action">"なし（動作なし）"</string>
+    <string name="text_not_allowed">"許可されていません"</string>
+    <string name="text_not_connected_85d0dd">"未接続"</string>
+    <string name="text_not_connected_ebd8d2">"未接続"</string>
+    <string name="text_not_downloaded_tap_to_download">"未ダウンロード · タップしてダウンロード ›"</string>
+    <string name="text_not_now">"今はしない"</string>
+    <string name="text_not_selected">"未選択"</string>
+    <string name="text_not_set">"未設定"</string>
+    <string name="text_not_signed_in">"未サインイン"</string>
+    <string name="text_not_streaming_right_now">"現在ストリーミングされていません。"</string>
+    <string name="text_nothing_to_continue_yet">"視聴を続けるコンテンツはまだありません"</string>
+    <string name="text_nothing_to_present_yet">"表示するコンテンツはまだありません"</string>
+    <string name="text_notifications_83">"通知 (83)"</string>
+    <string name="text_now">"現在"</string>
+    <string name="text_off_tap_to_enable_home_button_remap">"オフ — タップしてホームボタンのリマップを有効化"</string>
+    <string name="text_ok">"OK"</string>
+    <string name="text_ok_to_switch_or_edit">"OK で切り替えまたは編集"</string>
+    <string name="text_on_default">"オン（デフォルト）"</string>
+    <string name="text_on_google_tv_if_you_disable_setupwraith">"Google TV で setupwraith を無効にする場合は、Wi-Fi 設定で Wi-Fi ネットワークが再追加されていることを確認してください。"</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher">"オン — ホームを押すと tvOS Launcher が起動"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"TCL および Philips の Android 11/12 TV では、OEM ファームウェアが Android のデフォルトホーム UI を非表示にし、ホームボタンを押すと標準ランチャーを強制することがよくあります。標準ランチャーを無効化（オプション 2）またはホームボタン修正を有効化（オプション 3）すると、ホームボタンを押したときに常に tvOS Launcher が開きます。"</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"TCL、Philips、および Google TV では、OEM ファームウェアによりホームボタンを押すと標準ランチャーが強制されることがあります。ホームボタンを押したときに常に tvOS Launcher が開くよう以下の手順を実行し、「続行」をクリックしてください。"</string>
+    <string name="text_on_the_lock_screen_only_clock_date_and_g">"ロック画面では、選択した背景の上に時計、日付、挨拶のみが表示されます。リモコンのいずれかのボタンを押すと元の画面に戻ります。"</string>
+    <string name="text_one_tap_actions">"ワンタップ操作"</string>
+    <string name="text_one_wallpaper_has_to_stay_on">"少なくとも1つの壁紙を有効にしておく必要があります。"</string>
+    <string name="text_only_your_currently_selected_tv_model_is">"現在選択中のTVモデルのみが Download フォルダーに保持されます。\\n\\n別のTVモデルを選択するために、すべての CleanYourTV モデルを再ダウンロードしますか？"</string>
+    <string name="text_open_android_default_home_settings">"Android デフォルトホーム設定を開く"</string>
+    <string name="text_open_developer_options">"開発者向けオプションを開く…"</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e">"開発者向けオプションを開き、USB デバッグ / ネットワークデバッグをオンにしてください。"</string>
+    <string name="text_open_developer_options_and_turn_on_usb_d_c22f55">"永続 ADB モードへの切り替えを完了するには、開発者向けオプションを開き、USB デバッグ / ネットワークデバッグをオンにしてください。"</string>
+    <string name="text_open_developer_options_tv_settings">"開発者向けオプション / TV設定を開く…"</string>
+    <string name="text_open_on_a_phone_or_computer_on_the_same">"同じ Wi-Fi に接続されたスマートフォンまたはパソコンで開く:\\n\\n"</string>
+    <string name="text_open_settings">"設定を開く"</string>
+    <string name="text_open_system_file_picker">"システムファイルピッカーを開く…"</string>
+    <string name="text_open_system_selector_if_supported_by_tv">"システムセレクターを開く（TVが対応している場合） ›"</string>
+    <string name="text_open_tv_ambient_mode_screensaver_or_buil">"TV アンビエントモード / スクリーンセーバーを開く（または内蔵フォールバック）"</string>
+    <string name="text_open_wi_fi_settings">"📶 Wi-Fi 設定を開く…"</string>
+    <string name="text_options">"オプション"</string>
+    <string name="text_or_open">"または次を開く: "</string>
+    <string name="text_orange">"オレンジ"</string>
+    <string name="text_page_navigation">"ページ移動"</string>
+    <string name="text_pair_repair_adb">"ADB をペアリング / 再ペアリング"</string>
+    <string name="text_pair_with_the_tv_pin_first">"最初にTVの PIN でペアリングしてください"</string>
+    <string name="text_paired">" ペアリング済み"</string>
+    <string name="text_paired_adb_enabled">"ペアリング済み · ADB 有効"</string>
+    <string name="text_pairing_code_146fc7">"ペアリングコード\\n"</string>
+    <string name="text_pairing_code_216a41">"ペアリングコード"</string>
+    <string name="text_pause">"一時停止"</string>
+    <string name="text_paused">"一時停止中"</string>
+    <string name="text_people_c31d4d">"人物"</string>
+    <string name="text_permission_status">"権限のステータス"</string>
+    <string name="text_permissions_granted_adb_closed">"権限を付与済み・ADB 終了済み"</string>
+    <string name="text_persistent_adb_mode_required">"永続 ADB モードが必要です"</string>
+    <string name="text_persistent_adb_mode_selected_port_5555_s">"永続 ADB モードを選択中 — CleanYourTV および ADB ツール用にポート 5555 を開いたままにします。"</string>
+    <string name="text_persistent_adb_setup">"永続 ADB セットアップ"</string>
+    <string name="text_pictures">"ピクチャ"</string>
+    <string name="text_pink">"ピンク"</string>
+    <string name="text_play">"再生"</string>
+    <string name="text_play_as_soon_as_the_tv_turns_on_signage">"TVの電源が入ったらすぐ再生（サイネージ）"</string>
+    <string name="text_play_pause">"再生 / 一時停止"</string>
+    <string name="text_playing">"再生中"</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv">"tvOS Launcher に「不明なアプリのインストール」を許可してください。"</string>
+    <string name="text_please_download_cleanyourtv_first_it_wil">"先に CleanYourTV をダウンロードしてください。最新リリースが Download フォルダーにダウンロードされ、TVプロファイルが展開されます。"</string>
+    <string name="text_please_enable_usb_debugging_network_debu">"開発者向けオプションで USB デバッグ / ネットワークデバッグを有効にしてから、この画面に戻って手順を実行してください。"</string>
+    <string name="text_popular_cities">"人気の都市"</string>
+    <string name="text_popular_movies_and_series_on_your_stream">"ストリーミングサービスで人気の映画やシリーズ"</string>
+    <string name="text_power_menu">"電源メニュー"</string>
+    <string name="text_power_off_screen_off">"電源オフ（画面オフ）"</string>
+    <string name="text_prayer_asr">"アスル"</string>
+    <string name="text_prayer_calculation_method_92d541">"礼拝時刻の計算方式"</string>
+    <string name="text_prayer_calculation_method_f4f921">"礼拝時刻の計算方式"</string>
+    <string name="text_prayer_dhuhr">"ズフル"</string>
+    <string name="text_prayer_fajr">"ファジュル"</string>
+    <string name="text_prayer_isha">"イシャー"</string>
+    <string name="text_prayer_maghrib">"マグリブ"</string>
+    <string name="text_prayer_method_label">"計算方式"</string>
+    <string name="text_prayer_remaining">"残り"</string>
+    <string name="text_prayer_sunrise">"日の出"</string>
+    <string name="text_prayer_times_location_01fe75">"礼拝時刻の地域"</string>
+    <string name="text_prayer_times_location_3a3188">"礼拝時刻の地域"</string>
+    <string name="text_preparing_cleanyourtv">"CleanYourTV を準備中…"</string>
+    <string name="text_preparing_download_folder">"Download フォルダーを準備中…"</string>
+    <string name="text_preparing_qr_code">"QR コードを準備中…"</string>
+    <string name="text_preparing_to_clean_up_unnecessary_files">"不要なファイルのクリーンアップを準備中…"</string>
+    <string name="text_preparing_uninstall">"アンインストールを準備中…"</string>
+    <string name="text_presentation_isn_t_on_screen">"プレゼンテーションが画面に表示されていません"</string>
+    <string name="text_presentation_isn_t_on_screen_start_it_fr">"プレゼンテーションが画面に表示されていません。TVから開始するか、「起動時に開始」をオンにしてください。"</string>
+    <string name="text_presentation_system">"プレゼンテーションとシステム"</string>
+    <string name="text_press_back_again_to_exit">"終了するにはもう一度「戻る」を押してください"</string>
+    <string name="text_press_ok_to_include_releases_from_this_c">"OK を押してこの国のリリースを含める"</string>
+    <string name="text_press_ok_to_select_this_city">"OK を押してこの都市を選択"</string>
+    <string name="text_press_ok_to_select_this_country">"OK を押してこの国を選択"</string>
+    <string name="text_preview">"プレビュー"</string>
+    <string name="text_preview_lock_screen_now">"今すぐロック画面をプレビュー"</string>
+    <string name="text_previous_page">"前のページ"</string>
+    <string name="text_previous_track">"前のトラック"</string>
+    <string name="text_proceed_to_the_next_setup_step_when_you">"ここでの操作が完了したら次のセットアップ手順に進んでください"</string>
+    <string name="text_profile">"プロファイル "</string>
+    <string name="text_protected_core_package">"保護されたコアパッケージ"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_17de20">"ADB から全アプリ一覧を取得し、システム/OEM パッケージ名でモデルを照合"</string>
+    <string name="text_pull_full_app_list_from_adb_and_match_mo_795599">"ADB から全アプリ一覧を取得し、OEM/システムパッケージでモデルを照合"</string>
+    <string name="text_pulling_full_package_list_from_adb_and_c">"ADB から全パッケージ一覧を取得し、341 のTVモデルとシステム/OEM パッケージ名を比較中…"</string>
+    <string name="text_purple">"パープル"</string>
+    <string name="text_quick_brand_filters">"クイックブランドフィルター"</string>
+    <string name="text_ram_s_used_of_s" formatted="false">"RAM %s / %s 使用中"</string>
+    <string name="text_re_enable_all_packages_disabled_by_clean">"CleanYourTV によって ADB 経由で無効化されたすべてのパッケージを再有効化"</string>
+    <string name="text_re_enable_all_stock_launchers">"すべての標準ランチャーを再有効化"</string>
+    <string name="text_recent_apps_manager_cannot_clear_apps_wh">"セキュア ADB モードが有効な間は、最近使ったアプリ管理でアプリを消去できません。\\n\\n最近使ったアプリ機能を使用するには、設定 › 詳細設定 › ADB 動作モード で永続 ADB モードを有効にしてください。"</string>
+    <string name="text_recent_searches">"最近の検索"</string>
+    <string name="text_record_button">"録画ボタン"</string>
+    <string name="text_red">"レッド"</string>
+    <string name="text_red_button">"赤ボタン"</string>
+    <string name="text_reddit_wallpaper_options">"Reddit 壁紙オプション"</string>
+    <string name="text_reddit_wallpaper_updated">"Reddit 壁紙を更新しました。"</string>
+    <string name="text_reddit_wallpapers">"Reddit 壁紙"</string>
+    <string name="text_refresh_carousel">"カルーセルを更新"</string>
+    <string name="text_refresh_scores">"スコアを更新"</string>
+    <string name="text_refresh_system_app_list">"↻ システムアプリ一覧を更新"</string>
+    <string name="text_region_mode">"地域モード"</string>
+    <string name="text_remapped_buttons_1x_2x_3x_tap">"リマップされたボタン（1回 / 2回 / 3回押し）"</string>
+    <string name="text_remember_what_you_play_in_each_app">"各アプリで再生した内容を記憶する"</string>
+    <string name="text_remove_7e2800">"削除"</string>
+    <string name="text_remove_8d75c6">"削除"</string>
+    <string name="text_remove_foreground_cutout">"前景の切り抜きを削除"</string>
+    <string name="text_remove_from_continue_watching">"「視聴を続ける」から削除"</string>
+    <string name="text_remove_from_keep_watching">"「見続ける」から削除"</string>
+    <string name="text_remove_person">"人物を削除"</string>
+    <string name="text_remove_revoke_all_permissions_0a9dac">"すべての権限を削除 / 取り消し"</string>
+    <string name="text_remove_revoke_all_permissions_c108cc">"すべての権限を削除 / 取り消し"</string>
+    <string name="text_remove_this_wallpaper">"この壁紙を削除"</string>
+    <string name="text_remove_wallpaper">"壁紙を削除 #"</string>
+    <string name="text_rename_person">"人物名を変更"</string>
+    <string name="text_replace_wallpaper">"壁紙を置換 #"</string>
+    <string name="text_required_so_mapped_buttons_work_over_eve">"割り当てたボタンがすべてのアプリ上で動作するために必要です"</string>
+    <string name="text_reset_app_order_unhide_all">"アプリの並び順をリセットしてすべて表示"</string>
+    <string name="text_reset_layout">"レイアウトをリセット"</string>
+    <string name="text_restore_all_0aeae4">"すべて復元 ›"</string>
+    <string name="text_restore_apps_launchers_first">"先にアプリとランチャーを復元"</string>
+    <string name="text_restore_by_selected_tv_model">"選択したTVモデルで復元"</string>
+    <string name="text_restore_debloated_apps_2f2301">"デブロート済みアプリを復元"</string>
+    <string name="text_restore_debloated_apps_43153c">"デブロート済みアプリを復元"</string>
+    <string name="text_restore_debloated_apps_disabled_launcher">"デブロート済みアプリと無効化ランチャーを復元、権限を取り消し、アンインストール ›"</string>
+    <string name="text_restore_failed">"復元に失敗しました"</string>
+    <string name="text_restore_options">"復元オプション"</string>
+    <string name="text_restore_settings_from_folder">"フォルダーから設定を復元…"</string>
+    <string name="text_restoring_apps">"アプリを復元中…"</string>
+    <string name="text_resume_06852b">"再開"</string>
+    <string name="text_resume_45e750">"再開"</string>
+    <string name="text_resume_playback">"再生を再開"</string>
+    <string name="text_retry">"再試行"</string>
+    <string name="text_revoke">"取り消し ›"</string>
+    <string name="text_revoke_all_permissions">"すべての権限を取り消す"</string>
+    <string name="text_revoking_all_permissions">"すべての権限を取り消し中…"</string>
+    <string name="text_revoking_all_permissions_and_opening_and">"すべての権限を取り消して Android のアンインストール画面を開いています…"</string>
+    <string name="text_revoking_permissions">"権限を取り消し中…"</string>
+    <string name="text_rewind">"巻き戻し"</string>
+    <string name="text_rotating_nature_scenes_with_a_glass_cloc">"自然の風景が切り替わる背景にガラス風の時計と下部ドックを表示"</string>
+    <string name="text_run_role_home_set_home_activity">"ROLE_HOME と set-home-activity を実行 ›"</string>
+    <string name="text_run_role_home_set_home_activity_over_loc">"ローカル ADB 経由で ROLE_HOME と set-home-activity を実行 ›"</string>
+    <string name="text_run_via_adb">"ADB 経由で実行 ›"</string>
+    <string name="text_running_settings_put_global_adb_enabled">"settings put global adb_enabled 0 を実行し、ポート 5555 を確認中…"</string>
+    <string name="text_s_active_s_found" formatted="false">"%s 有効 / %s 検出 ›"</string>
+    <string name="text_saved_disabled_packages_tap_to_re_enable">"保存済みの無効化パッケージ（タップで再有効化）"</string>
+    <string name="text_say_a_movie_show_or_app">"映画、番組、またはアプリを話しかけてください"</string>
+    <string name="text_scan_installed_apps">"インストール済みアプリをスキャン"</string>
+    <string name="text_scan_installed_system_apps_to_find_match">"🔍 インストール済みシステムアプリをスキャンして一致するモデルを検索"</string>
+    <string name="text_scan_installed_system_apps_via_adb">"🔍 ADB 経由でインストール済みシステムアプリをスキャン"</string>
+    <string name="text_scan_the_code_or_open_this_address_on_a">"同じ Wi-Fi に接続されたスマートフォンまたはパソコンでコードをスキャンするか、このアドレスを開いてください。"</string>
+    <string name="text_scan_with_your_phone_and_approve">"スマートフォンでスキャンして承認してください。"</string>
+    <string name="text_scanning_tv_system_apps">"TV のシステムアプリをスキャン中…"</string>
+    <string name="text_screen_off">"画面オフ"</string>
+    <string name="text_screen_saver">"スクリーンセーバー"</string>
+    <string name="text_search_button">"検索ボタン"</string>
+    <string name="text_search_city_or_country_65bcc6">"都市または国を検索"</string>
+    <string name="text_search_city_or_country_96234e">"都市または国を検索…"</string>
+    <string name="text_search_city_or_country_e_g_istanbul_lond">"都市または国を検索（例: Istanbul、London）…"</string>
+    <string name="text_search_failed_check_internet_connection">"検索に失敗しました。インターネット接続を確認してください。"</string>
+    <string name="text_search_filter_by_brand_or_model">"🔍 ブランドまたはモデルで検索 / 絞り込み…"</string>
+    <string name="text_search_tv_model_or_brand">"TV モデルまたはブランドを検索"</string>
+    <string name="text_searching">"検索中…"</string>
+    <string name="text_seconds_344f8a">"秒"</string>
+    <string name="text_seconds_ee379b">" 秒"</string>
+    <string name="text_secure_mode_active_adb_not_used_self_rep">"セキュアモード有効（ADB 未使用 · 自己修復対応）"</string>
+    <string name="text_secure_mode_grant_write_secure_settings">"セキュアモード — WRITE_SECURE_SETTINGS を許可して ADB を閉じる（推奨）"</string>
+    <string name="text_secure_mode_needs_one_time_pair_to_grant">"セキュアモード（権限付与に1回限りのペアリングが必要）"</string>
+    <string name="text_secure_mode_selected_adb_will_grant_writ">"セキュアモードが選択されました — ペアリング時に ADB が WRITE_SECURE_SETTINGS を付与し、ポート 5555 を閉じます。"</string>
+    <string name="text_secure_mode_write_secure_settings_close">"セキュアモード — WRITE_SECURE_SETTINGS と ADB を閉じる（推奨）"</string>
+    <string name="text_secure_setup_adb">"セキュアセットアップ (ADB)"</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d">"セキュリティに関する注意: キープアライブはデフォルトで有効です。セキュアモードでは、tvOS Launcher は ADB に触れずにプロセス内で直接 WRITE_SECURE_SETTINGS を使用してユーザー補助を復元します（TV で ADB が有効になっていても同様）。永続 ADB モードでは、キープアライブはポート 5555 のローカル ADB も使用できます。"</string>
+    <string name="text_select_a_folder_and_enable_or_disable_in">"フォルダを選択して、内部の壁紙を個別に有効または無効にします"</string>
+    <string name="text_select_a_usage_mode_for_permissions_butt">"権限（ボタンマッパーのユーザー補助、視聴を続ける、Wi-Fi）の使用モードを選択してください。以下から1つ選択:"</string>
+    <string name="text_select_all_select_none">"すべて選択 / 選択解除"</string>
+    <string name="text_select_at_least_one_package_first">"まず1つ以上のパッケージを選択してください。"</string>
+    <string name="text_select_home_app">"ホームアプリを選択"</string>
+    <string name="text_select_transparent_png_foreground">"透過 PNG 前景を選択"</string>
+    <string name="text_select_tv_model_first">"まず TV モデルを選択"</string>
+    <string name="text_select_wallpaper_folder_0c14ac">"壁紙フォルダを選択"</string>
+    <string name="text_select_wallpaper_folder_9bea6b">"壁紙フォルダを選択…"</string>
+    <string name="text_select_wallpaper_image">"壁紙画像を選択"</string>
+    <string name="text_selected">"選択済み"</string>
+    <string name="text_selected_press_ok_to_toggle">"選択済み — OK を押して切り替え"</string>
+    <string name="text_send_any_android_keyevent_keycode_withou">"サードパーティ製アプリなしで任意の Android KeyEvent キーコードを送信"</string>
+    <string name="text_send_key_code_566257">"キーコードを送信…"</string>
+    <string name="text_send_key_code_fb16e1">"キーコードを送信"</string>
+    <string name="text_send_key_code_remote_media_system">"キーコードを送信（リモコン / メディア / システム）…"</string>
+    <string name="text_send_to_this_tv_535246">"この TV に送信"</string>
+    <string name="text_send_to_this_tv_f2720f">"この TV に送信"</string>
+    <string name="text_series">"シリーズ"</string>
+    <string name="text_set_default_home_launcher">"デフォルトのホームランチャーに設定"</string>
+    <string name="text_set_default_via_local_adb_recommended">"ローカル ADB 経由でデフォルトに設定（推奨）"</string>
+    <string name="text_set_png_cutout">"設定（PNG 切り抜き） ›"</string>
+    <string name="text_setting_default_launcher">"デフォルトランチャーを設定中…"</string>
+    <string name="text_setting_role_home_and_default_home_activ">"ローカル ADB 経由で ROLE_HOME とデフォルトのホームアクティビティを設定中…"</string>
+    <string name="text_settings_602_scan_641">"設定 (#602 · スキャン 641)"</string>
+    <string name="text_settings_backed_up">"設定をバックアップしました"</string>
+    <string name="text_settings_button">"設定ボタン"</string>
+    <string name="text_settings_restored">"設定を復元しました"</string>
+    <string name="text_show_app_names">"アプリ名を表示"</string>
+    <string name="text_show_changelog">"変更履歴を表示"</string>
+    <string name="text_show_clock_date_greeting_over_your_chose">"選択した壁紙の上に時計・日付・あいさつを表示（いずれかのキーで戻る）"</string>
+    <string name="text_show_continue_watching_on_home">"ホームに「視聴を続ける」を表示"</string>
+    <string name="text_show_native_android_shutdown_reboot_and">"Android 標準のシャットダウン・再起動・スタンバイメニューを表示"</string>
+    <string name="text_show_the_wi_fi_name">"Wi-Fi 名を表示"</string>
+    <string name="text_show_widgets_when_selected_app_has_no_co">"選択したアプリに「視聴を続ける」がない場合にウィジェットを表示"</string>
+    <string name="text_shows_and_movies_you_play_will_appear_he">"再生した番組や映画がここに表示されます。"</string>
+    <string name="text_shuffle_folder_86fcb0">"フォルダをシャッフル"</string>
+    <string name="text_shuffle_folder_dc8ec3">"フォルダをシャッフル"</string>
+    <string name="text_sign_out">"サインアウト"</string>
+    <string name="text_signed_in_sign_out">"サインイン中 · サインアウト"</string>
+    <string name="text_similar_model_name">"類似のモデル名"</string>
+    <string name="text_single_multi_wallpapers">"単一 / 複数壁紙"</string>
+    <string name="text_skip_now">"今はスキップ ›"</string>
+    <string name="text_skip_restore_continue">"復元をスキップして続行"</string>
+    <string name="text_skip_this_step">"この手順をスキップ"</string>
+    <string name="text_skip_to_the_next_reddit_wallpaper">"次の Reddit 壁紙へスキップ"</string>
+    <string name="text_skipping_this_slide">"このスライドをスキップ中"</string>
+    <string name="text_sleep_standby_223">"スリープ / スタンバイ (223)"</string>
+    <string name="text_smaller_more_compact_dock">"より小さくコンパクトなドック"</string>
+    <string name="text_sources_input_602_scan_757">"ソース / 入力 (#602 · スキャン 757)"</string>
+    <string name="text_standard_apple_tvos_dock_size">"標準の Apple tvOS ドックサイズ"</string>
+    <string name="text_start_with_the_tv">"TV の起動時に開始"</string>
+    <string name="text_startup_keep_alive">"起動とキープアライブ"</string>
+    <string name="text_step_1_complete_default_home_launcher_se">"手順 1 完了: ADB 経由でデフォルトのホームランチャーを設定しました！"</string>
+    <string name="text_step_1_set_tvos_launcher_as_default_via">"手順 1: ローカル ADB 経由で tvOS Launcher をデフォルトに設定"</string>
+    <string name="text_step_2_disable_system_launchers_google_t">"手順 2: システムランチャーを無効化 (Google TV / Android TV / OEM)"</string>
+    <string name="text_step_3_fix_home_button_via_accessibility">"手順 3: ユーザー補助（ボタンマッパー）でホームボタンを修正"</string>
+    <string name="text_step_4_open_android_system_home_settings">"手順 4: Android システムのホーム設定を開く"</string>
+    <string name="text_stock_android_tv_home_sponsored_rows">"標準の Android TV ホームと広告行"</string>
+    <string name="text_stock_google_tv_home_banner_ads">"標準の Google TV ホームとバナー広告"</string>
+    <string name="text_stop">"停止"</string>
+    <string name="text_storage">"ストレージ"</string>
+    <string name="text_subreddits_select_single_or_multiple">"Subreddit（1つまたは複数選択）"</string>
+    <string name="text_subtitles_cc">"字幕 / CC"</string>
+    <string name="text_suggestions">"おすすめ"</string>
+    <string name="text_switch_between_secure_auto_setup_persist">"セキュア自動セットアップ、永続 ADB、手動セットアップを切り替え"</string>
+    <string name="text_switch_profile">"プロフィールを切り替え"</string>
+    <string name="text_switch_tv_hdmi_inputs_on_screen_even_if">"Google TV ランチャーが無効でも画面上で TV / HDMI 入力を切り替え"</string>
+    <string name="text_sync_with_weather">"天気と同期"</string>
+    <string name="text_sync_with_weather_location">"天気の場所と同期"</string>
+    <string name="text_system_home_launcher_detected_on_this_tv">"この TV で検出されたシステムホームランチャー"</string>
+    <string name="text_system_launchers_83a49b">"システムランチャー"</string>
+    <string name="text_system_launchers_d659b5">"システムランチャー"</string>
+    <string name="text_tall_glass">"トールグラス"</string>
+    <string name="text_tap_actions">"タップ操作"</string>
+    <string name="text_tap_check_for_updates">"「アップデートを確認」をタップ"</string>
+    <string name="text_tap_to_include">"タップして含める"</string>
+    <string name="text_tap_to_set_as_active_wallpaper">"タップして現在の壁紙に設定"</string>
+    <string name="text_tap_to_toggle_in_scene_rotation_long_pre">"タップしてシーンローテーションを切り替え · 長押しまたは下の操作を使用"</string>
+    <string name="text_target_action_application">"対象アクション / アプリ"</string>
+    <string name="text_teal">"ティール"</string>
+    <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"PIN が TV の表示と一致しません。"</string>
+    <string name="text_the_home_button_on_the_remote_will_open">"リモコンのホームボタンで tvOS Launcher が開きます。"</string>
+    <string name="text_the_home_button_opens_tvos_launcher">"ホームボタンで tvOS Launcher を開く"</string>
+    <string name="text_this_tv_does_not_have_a_built_in_accessi">"この TV には内蔵のユーザー補助設定画面がありません。ローカル ADB 経由でボタンマッパーおよびコントロールパネルサービスを自動的に有効にできます。"</string>
+    <string name="text_this_tv_s_settings_have_no_switch_for_th">"この TV の設定にはこの権限用のスイッチがありません。TV を設定した人が、同じネットワーク上のコンピューターから1回だけ有効にできます:\\n\\n"</string>
+    <string name="text_this_will_disable_keep_alive_and_remove">"これによりキープアライブが無効になり、ユーザー補助サービス、通知アクセス、デフォルトホームの役割、ランチャー権限がすべて削除されます（ローカルおよび ADB 経由）。"</string>
+    <string name="text_tip_blur_can_t_be_shown_while_a_video_is">"ヒント: 動画の再生中はぼかしを表示できません。Android はライブ動画をぼかせないため（また DRM 動画はキャプチャできないため）、代わりにパネルの背後で柔らかい陰影付きで再生が続きます。"</string>
+    <string name="text_tip_hold_ok_on_any_app_on_the_home_scree">"ヒント: ホーム画面ドックのアプリ上で OK を長押しすると、移動または非表示にできます。"</string>
+    <string name="text_tip_press_and_hold_ok_on_any_widget_on_t">"ヒント: ホーム画面のウィジェット上で OK を長押しすると、移動（並べ替え）や無効化のメニューが開きます。"</string>
+    <string name="text_tmdb_connected">"TMDB 接続済み"</string>
+    <string name="text_to_see_what_you_watch_here_allow_it_in_s">"視聴履歴をここに表示するには、「設定 → 権限」で許可してください。"</string>
+    <string name="text_today">"今日"</string>
+    <string name="text_tomorrow_short">"明日"</string>
+    <string name="text_top_movies_web_series">"人気映画・Web シリーズ"</string>
+    <string name="text_top_right_search_shortcut">"右上の検索ショートカット"</string>
+    <string name="text_top_right_weather_shortcut">"右上の天気ショートカット"</string>
+    <string name="text_top_shelf_6_column_app_grid_and_custom_w">"トップシェルフ、6列アプリグリッド、カスタム壁紙"</string>
+    <string name="text_top_shelf_content">"トップシェルフのコンテンツ"</string>
+    <string name="text_trending">"トレンド"</string>
+    <string name="text_turn_off_custom_image">"カスタム画像をオフにする"</string>
+    <string name="text_turn_off_folder_shuffle">"フォルダシャッフルをオフにする"</string>
+    <string name="text_turn_off_screen_put_tv_to_sleep">"画面をオフ / TV をスリープにする"</string>
+    <string name="text_turn_on_adb_debugging">"ADB デバッグをオンにする"</string>
+    <string name="text_turn_on_custom_image">"カスタム画像をオンにする"</string>
+    <string name="text_turn_on_folder_shuffle">"フォルダシャッフルをオンにする"</string>
+    <string name="text_turn_on_off_adb">"ADB のオン / オフ"</string>
+    <string name="text_turn_on_presentation_mode_first">"先にプレゼンテーションモードをオンにしてください"</string>
+    <string name="text_turning_on_adb">"ADB をオンにしています…"</string>
+    <string name="text_turning_on_adb_debugging_for_this_troubl">"このトラブルシューティング手順のために ADB デバッグをオンにしています…"</string>
+    <string name="text_tv_input_source">"TV 入力 / ソース"</string>
+    <string name="text_tv_model_matched">"TV モデルが一致しました"</string>
+    <string name="text_tv_speakers">"TV スピーカー"</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on">"システム起動時に tvOS Launcher がすぐに起動します。"</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr">"tvOS Launcher はホーム画面として使うと最適です。これらを1回許可してください（この TV が非対応の項目はスキップされます）。"</string>
+    <string name="text_unexpected_server_error">"予期しないサーバーエラー"</string>
+    <string name="text_unsupported_playback_command">"未対応の再生コマンド"</string>
+    <string name="text_up">"上"</string>
+    <string name="text_up_next">"次のコンテンツ"</string>
+    <string name="text_update_download_failed">"アップデートのダウンロードに失敗しました。"</string>
+    <string name="text_update_installed">"アップデートをインストールしました！"</string>
+    <string name="text_update_signature_mismatch">"アップデートの署名が一致しません"</string>
+    <string name="text_update_signature_mismatch_cannot_update">"アップデートの署名不一致: 上書き更新できません。"</string>
+    <string name="text_updated">"更新: "</string>
+    <string name="text_upload_form_field_named_file_is_required">"file という名前のアップロードフォームフィールドが必要です"</string>
+    <string name="text_usb_storage">"USB / ストレージ"</string>
+    <string name="text_use_built_in_android_tv_shortcut">"内蔵の Android TV ショートカットを使用"</string>
+    <string name="text_use_folder_shuffle_background">"フォルダシャッフル背景を使用"</string>
+    <string name="text_use_presentation">"プレゼンテーションを使用"</string>
+    <string name="text_used_clean" formatted="false">"% 使用済み  ·  クリーン"</string>
+    <string name="text_uses_local_adb_to_grant_permissions_and">"ローカル ADB で権限を付与し、ADB を開いたままにします"</string>
+    <string name="text_video_failed_1_s_2_s">"動画エラー: %1$s\\n%2$s"</string>
+    <string name="text_video_failed_1_s_media_error_2_d_3_d">"動画エラー: %1$s\\nメディアエラー %2$d (%3$d)"</string>
+    <string name="text_view_or_filter_the_complete_list_of_supp">"対応 TV モデルの全一覧を表示または絞り込み"</string>
+    <string name="text_voice_input_isn_t_available_on_this_tv">"この TV では音声入力を利用できません"</string>
+    <string name="text_voice_needs_the_internet">"音声検索にはインターネット接続が必要です"</string>
+    <string name="text_volume_button_fix_mode_28c643">"音量ボタン修正モード"</string>
+    <string name="text_volume_button_fix_mode_87cb31">"音量ボタン修正モード"</string>
+    <string name="text_volume_down_25">"音量を下げる (25)"</string>
+    <string name="text_volume_fix_mode_1_standard_selected">"音量修正モード 1（標準）が選択されました。"</string>
+    <string name="text_volume_fix_mode_2_hy320_projector_select">"音量修正モード 2（HY320 / プロジェクター）が選択されました。"</string>
+    <string name="text_volume_fix_mode_3_onn_tv_box_selected">"音量修正モード 3（Onn TV Box）が選択されました。"</string>
+    <string name="text_volume_up_24">"音量を上げる (24)"</string>
+    <string name="text_waiting_for_approval">"承認を待っています…"</string>
+    <string name="text_wallpapers_in_folder_tap_to_enable_disab">"フォルダ内の壁紙（タップして有効 / 無効）"</string>
+    <string name="text_watching_now_ok_to_switch_or_rename">"視聴中 · OK で切り替えまたは名前変更"</string>
+    <string name="text_weather_forecast_0d1601">"天気予報"</string>
+    <string name="text_weather_forecast_1f637b">"天気予報"</string>
+    <string name="text_weather_from">"天気情報提供:"</string>
+    <string name="text_web_series">"Web シリーズ"</string>
+    <string name="text_webpage_failed_to_load_1_s">"Web ページの読み込みに失敗しました: %1$s"</string>
+    <string name="text_webpage_slide_is_missing_a_url">"Web ページスライドに URL がありません"</string>
+    <string name="text_what_appears_at_the_top_of_home_behind_y">"ホーム画面上部、アプリの背後に表示する内容です。任意、すべて、または「なし」を選択できます。"</string>
+    <string name="text_what_you_were_watching_mixed_into_the_ca">"視聴していたコンテンツをカルーセルに統合"</string>
+    <string name="text_white">"白"</string>
+    <string name="text_who_s_watching">"誰が視聴しますか？"</string>
+    <string name="text_wi_fi">"Wi-Fi"</string>
+    <string name="text_wi_fi_name_location">"Wi-Fi 名（場所）"</string>
+    <string name="text_widget_settings">"ウィジェット設定"</string>
+    <string name="text_wind">"風 "</string>
+    <string name="text_yellow">"黄"</string>
+    <string name="text_yellow_button">"黄ボタン"</string>
+    <string name="text_yes_delete_unnecessary_files">"はい、不要なファイルを削除"</string>
+    <string name="text_you_can_also_configure_buttons_later_in">"ボタンは後から設定で変更することもできます"</string>
+    <string name="text_you_need_the_adb_mode_enabled_for_this_t">"このトラブルシューティング手順には ADB モードを有効にする必要があります。ADB モードは後からいつでも設定で変更できます。\\n\\n今すぐ ADB を有効にしますか、それともこの手順をスキップしますか？"</string>
+    <string name="text_your_home_screen">"あなたのホーム画面"</string>
+    <string name="text_your_name">"名前"</string>
+    <string name="text_your_name_and_an_avatar_each_profile_kee">"名前とアバターを設定します。各プロフィールは独自のアプリ、背景、ホーム画面を保持します。最大3人まで作成できます。"</string>
+    <string name="text_your_selected_tv_model_s_files_in_the_do">"Download フォルダ内の選択した TV モデルのファイルが削除されました。\\n\\n続行するために CleanYourTV を再度ダウンロードしますか？"</string>
+    <string name="text_your_wi_fi_network_is_currently_owned_by">"⚠️ 現在、Wi-Fi ネットワークは setupwraith によって管理されています。setupwraith を無効にする前に、Wi-Fi 設定を開いて Wi-Fi ネットワークを「削除（忘れる）」し、再接続して Wi-Fi 設定が保存されたままになるようにしてください。"</string>
+    <string name="text_youtube_music_optional">"YouTube Music（任意）"</string>
+    <string name="text_zoom">"ズーム"</string>
+    <string name="text_zoom_in">"拡大"</string>
+    <string name="text_zoom_out">"縮小"</string>
+    <string name="uninstall_restore_permissions_explanation">"tvOS Launcher をアンインストールする前に:\\n\\n1. 削除・無効化したアプリやシステムランチャーを再読み込み／再有効化し、TV に動作する標準ホーム画面がある状態にします。\\n2. Android が問題なくアンインストールできるよう、tvOS Launcher のすべての特別な権限（ユーザー補助、キープアライブ、デフォルトホームの役割）を自動的に取り消します。\\n3. tvOS Launcher の Android アプリアンインストール画面を開きます。\\n\\nどのように進めますか？"</string>
+    <string name="unit_hour_one">"時間"</string>
+    <string name="unit_hour_other">"時間"</string>
+    <string name="unit_row_one">"行"</string>
+    <string name="unit_row_other">"行"</string>
+    <string name="wallpaper_albury_storm">"オルベリーの嵐"</string>
+    <string name="wallpaper_aresquiers_beach">"アレスキエビーチ"</string>
+    <string name="wallpaper_aurora">"オーロラ"</string>
+    <string name="wallpaper_graphite">"グラファイト"</string>
+    <string name="wallpaper_grose_valley">"グローズバレー"</string>
+    <string name="wallpaper_midnight">"ミッドナイト"</string>
+    <string name="wallpaper_ocean">"オーシャン"</string>
+    <string name="wallpaper_sunset">"サンセット"</string>
+    <string name="wallpaper_tessellated_pavement">"テッセレーテッド・ペイブメント"</string>
+    <string name="wallpaper_vang_vieng_sunset">"バンビエンの夕焼け"</string>
+    <string name="widget_cleanup_cleaning">"クリーンアップ中…"</string>
+    <string name="widget_cleanup_free_short">"空き %1$s"</string>
+    <string name="widget_cleanup_freed_mb">"%1$d MB 解放済み"</string>
+    <string name="widget_cleanup_optimized">"メモリを最適化しました"</string>
+    <string name="widget_cleanup_tap_clean">"OK を押してメモリをクリーンアップ"</string>
+    <string name="widget_cleanup_title">"メモリクリーンアップ"</string>
+    <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <!-- Plurals -->
+    <plurals name="message_closed_apps">
+        <item quantity="other">"%1$s個のアプリを終了しました"</item>
+    </plurals>
+    <plurals name="message_closed_apps_freed">
+        <item quantity="other">"%1$s個のアプリを終了 · %2$s MB 解放"</item>
+    </plurals>
+    <plurals name="news_age_days">
+        <item quantity="other">"%1$s日前"</item>
+    </plurals>
+</resources>

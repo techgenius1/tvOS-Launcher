@@ -52,11 +52,18 @@ public final class CustomMedia {
 
     private static final String PREF_NAME = "custom_media";
     private static final String KEY_SCENE_WALL_TS = "scene_wall_ts";
+    private static final String KEY_SCENE_FG_TS = "scene_fg_ts";
     private static final String KEY_CLASSIC_WALL_TS = "classic_wall_ts";
+    private static final String KEY_MAX_RES_WALLPAPER = "max_res_wallpaper";
+
+    private static volatile File pendingPickedFile;
+    private static volatile Uri pendingPickedUri;
 
     private static final Map<String, Bitmap> ICON_CACHE = new HashMap<>();
     private static final Map<Integer, Bitmap> cachedSceneWalls = new HashMap<>();
     private static final Map<Integer, Long> cachedSceneWallTs = new HashMap<>();
+    private static final Map<Integer, Bitmap> cachedSceneFgs = new HashMap<>();
+    private static final Map<Integer, Long> cachedSceneFgTs = new HashMap<>();
     private static final Map<Integer, Bitmap> cachedClassicWalls = new HashMap<>();
     private static final Map<Integer, Long> cachedClassicWallTsMap = new HashMap<>();
     private static Bitmap cachedClassicWall;
@@ -70,7 +77,7 @@ public final class CustomMedia {
         "wallpapers", "EarthPorn", "CityPorn", "SkyPorn",
         "amoledbackgrounds", "MinimalWallpaper", "SpacePorn", "ArchitecturePorn"
     };
-    public static final int[] REDDIT_INTERVAL_MINS = { 1, 5, 15, 30, 60, 180 };
+    public static final int[] REDDIT_INTERVAL_MINS = { 1, 2, 3, 5, 10, 15, 20, 25, 30, 60, 180 };
 
     private static final Map<String, Bitmap> redditBmpMap = new HashMap<>();
     private static final Map<String, Long> redditLastFetchMap = new HashMap<>();
@@ -253,20 +260,20 @@ public final class CustomMedia {
             0xFFFF2D55  // Pink
         };
         final String[] bgNames = {
-            I18n.s(activity, "Auto", "Otomatik"),
-            I18n.s(activity, "Dark", "Koyu"),
-            I18n.s(activity, "Black", "Siyah"),
-            I18n.s(activity, "White", "Beyaz"),
-            I18n.s(activity, "Gray", "Gri"),
-            I18n.s(activity, "Red", "Kırmızı"),
-            I18n.s(activity, "Orange", "Turuncu"),
-            I18n.s(activity, "Yellow", "Sarı"),
-            I18n.s(activity, "Green", "Yeşil"),
-            I18n.s(activity, "Teal", "Turkuaz"),
-            I18n.s(activity, "Blue", "Mavi"),
-            I18n.s(activity, "Indigo", "Çivit"),
-            I18n.s(activity, "Purple", "Mor"),
-            I18n.s(activity, "Pink", "Pembe")
+            I18n.resourceString(activity, R.string.text_auto),
+            I18n.resourceString(activity, R.string.text_dark),
+            I18n.resourceString(activity, R.string.text_black),
+            I18n.resourceString(activity, R.string.text_white),
+            I18n.resourceString(activity, R.string.text_gray),
+            I18n.resourceString(activity, R.string.text_red),
+            I18n.resourceString(activity, R.string.text_orange),
+            I18n.resourceString(activity, R.string.text_yellow),
+            I18n.resourceString(activity, R.string.text_green),
+            I18n.resourceString(activity, R.string.text_teal),
+            I18n.resourceString(activity, R.string.text_blue),
+            I18n.resourceString(activity, R.string.text_indigo),
+            I18n.resourceString(activity, R.string.text_purple),
+            I18n.resourceString(activity, R.string.text_pink)
         };
 
         final float bleedBoost = (cornerAlpha < 180 && midEdgeAlpha >= 200) ? 1.06f : 1.0f;
@@ -283,7 +290,7 @@ public final class CustomMedia {
         root.setOrientation(LinearLayout.VERTICAL);
         int padH = Math.round(22 * u);
         int padV = Math.round(18 * u);
-        root.setPadding(padH, padV, padH, padV);
+        root.setPaddingRelative(padH, padV, padH, padV);
         GradientDrawable cardBg = new GradientDrawable();
         cardBg.setCornerRadius(20 * u);
         cardBg.setColor(0xFF1C1C22);
@@ -292,7 +299,7 @@ public final class CustomMedia {
 
         // Title
         TextView titleView = new TextView(activity);
-        titleView.setText(I18n.s(activity, "App Icon Editor", "Uygulama Simgesi Düzenleyici")
+        titleView.setText(I18n.resourceString(activity, R.string.text_app_icon_editor)
                 + (appLabel != null && !appLabel.isEmpty() ? " — " + appLabel : ""));
         titleView.setTextColor(Color.WHITE);
         titleView.setTypeface(Ui.font(activity, "semibold"));
@@ -313,13 +320,13 @@ public final class CustomMedia {
         leftCol.setGravity(Gravity.CENTER_HORIZONTAL);
         LinearLayout.LayoutParams leftLp = new LinearLayout.LayoutParams(
                 Math.round(154 * u), ViewGroup.LayoutParams.WRAP_CONTENT);
-        leftLp.rightMargin = Math.round(20 * u);
+        leftLp.setMarginEnd(Math.round(20 * u));
 
         int prevSize = Math.round(112 * u);
         final float prevRad = 24f * u;
         FrameLayout previewFrame = new FrameLayout(activity);
         int framePad = Math.round(4 * u);
-        previewFrame.setPadding(framePad, framePad, framePad, framePad);
+        previewFrame.setPaddingRelative(framePad, framePad, framePad, framePad);
         GradientDrawable frameBg = new GradientDrawable();
         frameBg.setCornerRadius(prevRad + framePad);
         frameBg.setColor(0x18FFFFFF);
@@ -340,7 +347,7 @@ public final class CustomMedia {
                 prevSize + framePad * 2, prevSize + framePad * 2));
 
         TextView previewCap = new TextView(activity);
-        previewCap.setText(I18n.s(activity, "Preview", "Önizleme"));
+        previewCap.setText(I18n.resourceString(activity, R.string.text_preview));
         previewCap.setTextColor(0xCCFFFFFF);
         previewCap.setTypeface(Ui.font(activity, "medium"));
         Ui.textSize(previewCap, 11.5f);
@@ -397,7 +404,7 @@ public final class CustomMedia {
 
         // 1. Background Color Row
         LinearLayout bgRow = createEditorControlRow(activity, rightCol, u,
-                I18n.s(activity, "Background color", "Arka plan rengi"));
+                I18n.resourceString(activity, R.string.text_background_color));
         TextView prevColorBtn = createEditorButton(activity, u, "◀", () -> {
             bgIdx[0] = (bgIdx[0] - 1 + bgColors.length) % bgColors.length;
             updatePreview.run();
@@ -405,10 +412,10 @@ public final class CustomMedia {
         LinearLayout colorBadge = new LinearLayout(activity);
         colorBadge.setOrientation(LinearLayout.HORIZONTAL);
         colorBadge.setGravity(Gravity.CENTER_VERTICAL);
-        colorBadge.setPadding(Math.round(10 * u), Math.round(5 * u), Math.round(10 * u), Math.round(5 * u));
+        colorBadge.setPaddingRelative(Math.round(10 * u), Math.round(5 * u), Math.round(10 * u), Math.round(5 * u));
         int dotSz = Math.round(14 * u);
         LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dotSz, dotSz);
-        dlp.rightMargin = Math.round(7 * u);
+        dlp.setMarginEnd(Math.round(7 * u));
         colorBadge.addView(colorDot, dlp);
         colorBadge.addView(colorValueTv);
         TextView nextColorBtn = createEditorButton(activity, u, "▶", () -> {
@@ -421,19 +428,19 @@ public final class CustomMedia {
 
         // 2. Zoom Row
         LinearLayout zoomRow = createEditorControlRow(activity, rightCol, u,
-                I18n.s(activity, "Zoom", "Yakınlaştırma"));
+                I18n.resourceString(activity, R.string.text_zoom));
         TextView zoomOutBtn = createEditorButton(activity, u,
-                "－ " + I18n.s(activity, "Zoom out", "Uzaklaştır"), () -> {
+                "－ " + I18n.resourceString(activity, R.string.text_zoom_out), () -> {
                     zoom[0] = Math.max(0.25f, Math.round((zoom[0] - 0.08f) * 100f) / 100f);
                     updatePreview.run();
                 });
         TextView zoomInBtn = createEditorButton(activity, u,
-                "＋ " + I18n.s(activity, "Zoom in", "Yakınlaştır"), () -> {
+                "＋ " + I18n.resourceString(activity, R.string.text_zoom_in), () -> {
                     zoom[0] = Math.min(3.00f, Math.round((zoom[0] + 0.08f) * 100f) / 100f);
                     updatePreview.run();
                 });
         TextView resetBtn = createEditorButton(activity, u,
-                "↺ " + I18n.s(activity, "Reset", "Sıfırla"), () -> {
+                "↺ " + I18n.resourceString(activity, R.string.text_reset_a1f27d), () -> {
                     zoom[0] = 1.0f;
                     offX[0] = 0.0f;
                     offY[0] = 0.0f;
@@ -446,24 +453,24 @@ public final class CustomMedia {
 
         // 3. Move (Left / Right / Up / Down) Row
         LinearLayout moveRow = createEditorControlRow(activity, rightCol, u,
-                I18n.s(activity, "Move icon", "Simgeyi taşı"));
+                I18n.resourceString(activity, R.string.text_move_icon));
         TextView moveLeftBtn = createEditorButton(activity, u,
-                "← " + I18n.s(activity, "Left", "Sol"), () -> {
+                "← " + I18n.resourceString(activity, R.string.text_left), () -> {
                     offX[0] = Math.max(-0.80f, Math.round((offX[0] - 0.04f) * 100f) / 100f);
                     updatePreview.run();
                 });
         TextView moveRightBtn = createEditorButton(activity, u,
-                "→ " + I18n.s(activity, "Right", "Sağ"), () -> {
+                "→ " + I18n.resourceString(activity, R.string.text_right), () -> {
                     offX[0] = Math.min(0.80f, Math.round((offX[0] + 0.04f) * 100f) / 100f);
                     updatePreview.run();
                 });
         TextView moveUpBtn = createEditorButton(activity, u,
-                "↑ " + I18n.s(activity, "Up", "Yukarı"), () -> {
+                "↑ " + I18n.resourceString(activity, R.string.text_up), () -> {
                     offY[0] = Math.max(-0.80f, Math.round((offY[0] - 0.04f) * 100f) / 100f);
                     updatePreview.run();
                 });
         TextView moveDownBtn = createEditorButton(activity, u,
-                "↓ " + I18n.s(activity, "Down", "Aşağı"), () -> {
+                "↓ " + I18n.resourceString(activity, R.string.text_down), () -> {
                     offY[0] = Math.min(0.80f, Math.round((offY[0] + 0.04f) * 100f) / 100f);
                     updatePreview.run();
                 });
@@ -489,9 +496,9 @@ public final class CustomMedia {
                 .create();
 
         TextView cancelBtn = createEditorButton(activity, u,
-                I18n.s(activity, "Cancel", "İptal"), dlg::dismiss);
+                I18n.resourceString(activity, R.string.text_cancel), dlg::dismiss);
         TextView applyBtn = createEditorButton(activity, u,
-                "✓  " + I18n.s(activity, "Apply", "Uygula"), () -> {
+                "✓  " + I18n.resourceString(activity, R.string.text_apply), () -> {
                     int outPx = 512;
                     float baseScale512 = Math.max(outPx / (float) sw, outPx / (float) sh) * bleedBoost;
                     Bitmap finalBmp = renderEditedAppIcon(
@@ -552,7 +559,7 @@ public final class CustomMedia {
         btn.setClickable(true);
         int ph = Math.round(11 * u);
         int pv = Math.round(6 * u);
-        btn.setPadding(ph, pv, ph, pv);
+        btn.setPaddingRelative(ph, pv, ph, pv);
 
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(10 * u);
@@ -569,7 +576,7 @@ public final class CustomMedia {
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.rightMargin = Math.round(6 * u);
+        lp.setMarginEnd(Math.round(6 * u));
         btn.setLayoutParams(lp);
         return btn;
     }
@@ -742,6 +749,98 @@ public final class CustomMedia {
 
     // ---------------------------------------------------------------- Custom Wallpapers (Unlimited Slots + 3 Modes)
 
+    public static boolean isMaxResolutionWallpaperEnabled(Context c) {
+        return c != null && prefs(c).getBoolean(KEY_MAX_RES_WALLPAPER, false);
+    }
+
+    public static void setMaxResolutionWallpaperEnabled(Context c, boolean enabled) {
+        if (c == null) return;
+        prefs(c).edit().putBoolean(KEY_MAX_RES_WALLPAPER, enabled).apply();
+        clearAllWallpaperCaches();
+    }
+
+    public static String getWallpaperQualityLabel(Context c) {
+        return I18n.resourceString(c, isMaxResolutionWallpaperEnabled(c)
+                ? R.string.text_wallpaper_quality_max
+                : R.string.text_wallpaper_quality_compressed);
+    }
+
+    public static int[] getPreferredWallpaperBounds(Context c) {
+        if (!isMaxResolutionWallpaperEnabled(c) || c == null) {
+            return new int[]{1920, 1080};
+        }
+        android.graphics.Point p = Ui.screen(c);
+        int w = Math.min(4096, Math.max(3840, p.x));
+        int h = Math.min(4096, Math.max(2160, p.y));
+        return new int[]{w, h};
+    }
+
+    public static void clearAllWallpaperCaches() {
+        synchronized (cachedSceneWalls) {
+            cachedSceneWalls.clear();
+            cachedSceneWallTs.clear();
+        }
+        synchronized (cachedSceneFgs) {
+            cachedSceneFgs.clear();
+            cachedSceneFgTs.clear();
+        }
+        synchronized (cachedClassicWalls) {
+            cachedClassicWalls.clear();
+            cachedClassicWallTsMap.clear();
+        }
+        cachedClassicWall = null;
+        cachedClassicWallTs = -1L;
+        cachedLockWall = null;
+        cachedLockWallTs = -1L;
+        synchronized (folderDeckMap) {
+            folderCurrentBmpMap.clear();
+        }
+        synchronized (redditBmpMap) {
+            redditBmpMap.clear();
+            redditLastFetchMap.clear();
+        }
+    }
+
+    private static void savePickedOriginalIfPresent(Context c, File dest) {
+        if (c == null || dest == null) return;
+        File srcFile = pendingPickedFile;
+        Uri srcUri = pendingPickedUri;
+        if (srcFile != null && srcFile.exists() && srcFile.isFile()) {
+            try (FileInputStream fis = new FileInputStream(srcFile);
+                 FileOutputStream fos = new FileOutputStream(dest)) {
+                copyStream(fis, fos, 32 * 1024 * 1024);
+                fos.flush();
+            } catch (Throwable ignored) {
+                if (dest.exists()) dest.delete();
+            }
+        } else if (srcUri != null) {
+            try (InputStream is = c.getContentResolver().openInputStream(srcUri);
+                 FileOutputStream fos = new FileOutputStream(dest)) {
+                if (is != null) {
+                    copyStream(is, fos, 32 * 1024 * 1024);
+                    fos.flush();
+                } else if (dest.exists()) {
+                    dest.delete();
+                }
+            } catch (Throwable ignored) {
+                if (dest.exists()) dest.delete();
+            }
+        } else if (dest.exists()) {
+            dest.delete();
+        }
+    }
+
+    private static void copyStream(InputStream is, FileOutputStream fos, int maxBytes) throws Exception {
+        byte[] buf = new byte[16384];
+        int total = 0;
+        int r;
+        while ((r = is.read(buf)) > 0) {
+            total += r;
+            if (total > maxBytes) throw new IllegalStateException("File exceeds limit");
+            fos.write(buf, 0, r);
+        }
+    }
+
     public static boolean isCustomWallpaperEnabled(Context c, String scope) {
         if (c == null || scope == null) return false;
         SharedPreferences sp = prefs(c);
@@ -826,11 +925,11 @@ public final class CustomMedia {
     public static String getCustomWallpaperModeLabel(Context c, String scope) {
         int m = getCustomWallpaperSubMode(c, scope);
         if (m == CUSTOM_MODE_FOLDER_SHUFFLE) {
-            return I18n.s(c, "Shuffle Folder", "Klasörü Karıştır");
+            return I18n.resourceString(c, R.string.text_shuffle_folder_dc8ec3);
         } else if (m == CUSTOM_MODE_REDDIT) {
-            return I18n.s(c, "Reddit Wallpapers", "Reddit Duvar Kağıtları");
+            return I18n.resourceString(c, R.string.text_reddit_wallpapers);
         }
-        return I18n.s(c, "Single / Multi Wallpapers", "Tekli / Çoklu Duvar Kağıdı");
+        return I18n.resourceString(c, R.string.text_single_multi_wallpapers);
     }
 
     public static int getActiveCustomSlot(Context c, String scope) {
@@ -871,9 +970,26 @@ public final class CustomMedia {
         return new File(c.getFilesDir(), name);
     }
 
+    private static File sceneWallOrigFile(Context c, int slot) {
+        int s = Math.max(1, slot);
+        String name = (s == 1) ? "custom_scene_wallpaper_orig.img" : ("custom_scene_wallpaper_orig_" + s + ".img");
+        return new File(c.getFilesDir(), name);
+    }
+
     private static String sceneWallTsKey(int slot) {
         int s = Math.max(1, slot);
         return (s == 1) ? KEY_SCENE_WALL_TS : (KEY_SCENE_WALL_TS + "_" + s);
+    }
+
+    private static File sceneFgFile(Context c, int slot) {
+        int s = Math.max(1, slot);
+        String name = (s == 1) ? "custom_scene_fg.png" : ("custom_scene_fg_" + s + ".png");
+        return new File(c.getFilesDir(), name);
+    }
+
+    private static String sceneFgTsKey(int slot) {
+        int s = Math.max(1, slot);
+        return (s == 1) ? KEY_SCENE_FG_TS : (KEY_SCENE_FG_TS + "_" + s);
     }
 
     private static File classicWallFile(Context c) {
@@ -883,6 +999,12 @@ public final class CustomMedia {
     private static File classicWallFile(Context c, int slot) {
         int s = Math.max(1, slot);
         String name = (s == 1) ? "custom_classic_wallpaper.jpg" : ("custom_classic_wallpaper_" + s + ".jpg");
+        return new File(c.getFilesDir(), name);
+    }
+
+    private static File classicWallOrigFile(Context c, int slot) {
+        int s = Math.max(1, slot);
+        String name = (s == 1) ? "custom_classic_wallpaper_orig.img" : ("custom_classic_wallpaper_orig_" + s + ".img");
         return new File(c.getFilesDir(), name);
     }
 
@@ -916,18 +1038,31 @@ public final class CustomMedia {
     public static boolean setCustomSceneWallpaper(Context c, int slot, Bitmap raw) {
         if (c == null || raw == null) return false;
         int s = Math.max(1, slot);
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        File origFile = sceneWallOrigFile(c, s);
+        savePickedOriginalIfPresent(c, origFile);
         Bitmap cropped = scaleCenterCropOrFit(raw, 1920, 1080, true);
         File f = sceneWallFile(c, s);
         try (FileOutputStream fos = new FileOutputStream(f)) {
             cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
             fos.flush();
+            Bitmap activeBmp = cropped;
+            if (maxRes) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                if (origFile.exists() && origFile.length() > 0) {
+                    Bitmap decodedOrig = decodeBitmapFromFile(origFile, bounds[0], bounds[1]);
+                    if (decodedOrig != null) activeBmp = decodedOrig;
+                } else if (raw.getWidth() > cropped.getWidth() || raw.getHeight() > cropped.getHeight()) {
+                    activeBmp = raw;
+                }
+            }
             long ts = System.currentTimeMillis();
             int curCount = getCustomSlotCount(c, SCOPE_SCENE);
             SharedPreferences.Editor ed = prefs(c).edit().putLong(sceneWallTsKey(s), ts);
             if (s > curCount) ed.putInt("custom_slot_count_" + SCOPE_SCENE, s);
             ed.apply();
             synchronized (cachedSceneWalls) {
-                cachedSceneWalls.put(s, cropped);
+                cachedSceneWalls.put(s, activeBmp);
                 cachedSceneWallTs.put(s, ts);
             }
             return true;
@@ -962,11 +1097,14 @@ public final class CustomMedia {
         if (c == null || slot < 1) return;
         File f = SCOPE_SCENE.equals(scope) ? sceneWallFile(c, slot) : classicWallFile(c, slot);
         if (f.exists()) f.delete();
+        File origF = SCOPE_SCENE.equals(scope) ? sceneWallOrigFile(c, slot) : classicWallOrigFile(c, slot);
+        if (origF.exists()) origF.delete();
         if (SCOPE_SCENE.equals(scope)) {
             synchronized (cachedSceneWalls) {
                 cachedSceneWalls.remove(slot);
                 cachedSceneWallTs.remove(slot);
             }
+            clearCustomSceneForeground(c, slot);
         } else {
             synchronized (cachedClassicWalls) {
                 cachedClassicWalls.remove(slot);
@@ -1015,14 +1153,93 @@ public final class CustomMedia {
                 return cached;
             }
         }
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
         File f = sceneWallFile(c, s);
-        if (!f.exists() || f.length() == 0) return null;
+        File orig = sceneWallOrigFile(c, s);
+        File source = (maxRes && orig.exists() && orig.length() > 0) ? orig : f;
+        if (!source.exists() || source.length() == 0) return null;
         try {
-            Bitmap b = decodeBitmapFromFile(f, Math.max(1280, reqW), Math.max(720, reqH));
+            int[] bounds = getPreferredWallpaperBounds(c);
+            int targetW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+            int targetH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+            Bitmap b = decodeBitmapFromFile(source, targetW, targetH);
             if (b != null) {
                 synchronized (cachedSceneWalls) {
                     cachedSceneWalls.put(s, b);
                     cachedSceneWallTs.put(s, ts);
+                }
+            }
+            return b;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    public static boolean hasCustomSceneForeground(Context c, int slot) {
+        if (c == null) return false;
+        File f = sceneFgFile(c, slot);
+        return f.exists() && f.length() > 0;
+    }
+
+    public static long getCustomSceneForegroundTimestamp(Context c, int slot) {
+        return prefs(c).getLong(sceneFgTsKey(slot), 0L);
+    }
+
+    public static boolean setCustomSceneForeground(Context c, int slot, Bitmap raw) {
+        if (c == null || raw == null) return false;
+        int s = Math.max(1, slot);
+        Bitmap cropped = scaleCenterCropOrFit(raw, 1920, 1080, true);
+        File f = sceneFgFile(c, s);
+        try (FileOutputStream fos = new FileOutputStream(f)) {
+            cropped.compress(Bitmap.CompressFormat.PNG, 100, fos);
+            fos.flush();
+            long ts = System.currentTimeMillis();
+            prefs(c).edit().putLong(sceneFgTsKey(s), ts).apply();
+            synchronized (cachedSceneFgs) {
+                cachedSceneFgs.put(s, cropped);
+                cachedSceneFgTs.put(s, ts);
+            }
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public static void clearCustomSceneForeground(Context c, int slot) {
+        if (c == null) return;
+        int s = Math.max(1, slot);
+        File f = sceneFgFile(c, s);
+        if (f.exists()) f.delete();
+        prefs(c).edit().putLong(sceneFgTsKey(s), System.currentTimeMillis()).apply();
+        synchronized (cachedSceneFgs) {
+            cachedSceneFgs.remove(s);
+            cachedSceneFgTs.remove(s);
+        }
+    }
+
+    public static Bitmap getCustomSceneForeground(Context c, int slot, int reqW, int reqH) {
+        if (c == null) return null;
+        int s = Math.max(1, slot);
+        File f = sceneFgFile(c, s);
+        if (!f.exists() || f.length() == 0) return null;
+        long ts = getCustomSceneForegroundTimestamp(c, s);
+        synchronized (cachedSceneFgs) {
+            Bitmap cached = cachedSceneFgs.get(s);
+            Long cTs = cachedSceneFgTs.get(s);
+            if (cached != null && !cached.isRecycled() && cTs != null && cTs == ts) {
+                return cached;
+            }
+        }
+        try {
+            boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+            int[] bounds = getPreferredWallpaperBounds(c);
+            int targetW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+            int targetH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+            Bitmap b = decodeBitmapFromFile(f, targetW, targetH);
+            if (b != null) {
+                synchronized (cachedSceneFgs) {
+                    cachedSceneFgs.put(s, b);
+                    cachedSceneFgTs.put(s, ts);
                 }
             }
             return b;
@@ -1048,22 +1265,35 @@ public final class CustomMedia {
     public static boolean setCustomClassicWallpaper(Context c, int slot, Bitmap raw) {
         if (c == null || raw == null) return false;
         int s = Math.max(1, slot);
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        File origFile = classicWallOrigFile(c, s);
+        savePickedOriginalIfPresent(c, origFile);
         Bitmap cropped = scaleCenterCropOrFit(raw, 1920, 1080, true);
         File f = classicWallFile(c, s);
         try (FileOutputStream fos = new FileOutputStream(f)) {
             cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
             fos.flush();
+            Bitmap activeBmp = cropped;
+            if (maxRes) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                if (origFile.exists() && origFile.length() > 0) {
+                    Bitmap decodedOrig = decodeBitmapFromFile(origFile, bounds[0], bounds[1]);
+                    if (decodedOrig != null) activeBmp = decodedOrig;
+                } else if (raw.getWidth() > cropped.getWidth() || raw.getHeight() > cropped.getHeight()) {
+                    activeBmp = raw;
+                }
+            }
             long ts = System.currentTimeMillis();
             int curCount = getCustomSlotCount(c, SCOPE_CLASSIC);
             SharedPreferences.Editor ed = prefs(c).edit().putLong(classicWallTsKey(s), ts);
             if (s > curCount) ed.putInt("custom_slot_count_" + SCOPE_CLASSIC, s);
             ed.apply();
             synchronized (cachedClassicWalls) {
-                cachedClassicWalls.put(s, cropped);
+                cachedClassicWalls.put(s, activeBmp);
                 cachedClassicWallTsMap.put(s, ts);
             }
             if (s == 1) {
-                cachedClassicWall = cropped;
+                cachedClassicWall = activeBmp;
                 cachedClassicWallTs = ts;
             }
             return true;
@@ -1087,13 +1317,22 @@ public final class CustomMedia {
                 return cached;
             }
         }
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
         File f = classicWallFile(c, s);
+        File orig = classicWallOrigFile(c, s);
         if (!f.exists() || f.length() == 0) {
-            if (s != 1) f = classicWallFile(c, 1);
+            if (s != 1) {
+                f = classicWallFile(c, 1);
+                orig = classicWallOrigFile(c, 1);
+            }
             if (!f.exists() || f.length() == 0) return null;
         }
+        File source = (maxRes && orig.exists() && orig.length() > 0) ? orig : f;
         try {
-            Bitmap b = decodeBitmapFromFile(f, 1280, 720);
+            int[] bounds = getPreferredWallpaperBounds(c);
+            Bitmap b = maxRes
+                    ? decodeBitmapFromFile(source, bounds[0], bounds[1])
+                    : decodeBitmapFromFile(source, 1280, 720);
             if (b != null) {
                 synchronized (cachedClassicWalls) {
                     cachedClassicWalls.put(s, b);
@@ -1114,6 +1353,12 @@ public final class CustomMedia {
         return new File(dir, "lock_wallpaper.jpg");
     }
 
+    private static File lockWallOrigFile(Context c) {
+        File dir = new File(c.getFilesDir(), "custom_wallpapers");
+        if (!dir.exists()) dir.mkdirs();
+        return new File(dir, "lock_wallpaper_orig.img");
+    }
+
     public static boolean hasCustomLockWallpaper(Context c) {
         if (c == null) return false;
         File f = lockWallFile(c);
@@ -1122,14 +1367,27 @@ public final class CustomMedia {
 
     public static boolean setCustomLockWallpaper(Context c, Bitmap raw) {
         if (c == null || raw == null) return false;
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        File origFile = lockWallOrigFile(c);
+        savePickedOriginalIfPresent(c, origFile);
         Bitmap cropped = scaleCenterCropOrFit(raw, 1920, 1080, true);
         File f = lockWallFile(c);
         try (FileOutputStream fos = new FileOutputStream(f)) {
             cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
             fos.flush();
+            Bitmap activeBmp = cropped;
+            if (maxRes) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                if (origFile.exists() && origFile.length() > 0) {
+                    Bitmap decodedOrig = decodeBitmapFromFile(origFile, bounds[0], bounds[1]);
+                    if (decodedOrig != null) activeBmp = decodedOrig;
+                } else if (raw.getWidth() > cropped.getWidth() || raw.getHeight() > cropped.getHeight()) {
+                    activeBmp = raw;
+                }
+            }
             long ts = System.currentTimeMillis();
             prefs(c).edit().putLong("lock_wall_ts", ts).apply();
-            cachedLockWall = cropped;
+            cachedLockWall = activeBmp;
             cachedLockWallTs = ts;
             return true;
         } catch (Throwable t) {
@@ -1143,11 +1401,37 @@ public final class CustomMedia {
     }
 
     public static Bitmap getCustomLockWallpaper(Context c, int reqW, int reqH) {
-        return getCustomLockWallpaper(c);
+        if (c == null) return null;
+        if (!isMaxResolutionWallpaperEnabled(c)) {
+            return getCustomLockWallpaper(c);
+        }
+        long ts = prefs(c).getLong("lock_wall_ts", 0L);
+        if (cachedLockWall != null && !cachedLockWall.isRecycled() && cachedLockWallTs == ts) {
+            return cachedLockWall;
+        }
+        File orig = lockWallOrigFile(c);
+        File f = lockWallFile(c);
+        File source = (orig.exists() && orig.length() > 0) ? orig : f;
+        if (!source.exists() || source.length() == 0) return null;
+        try {
+            int[] bounds = getPreferredWallpaperBounds(c);
+            Bitmap b = decodeBitmapFromFile(source, Math.max(bounds[0], reqW), Math.max(bounds[1], reqH));
+            if (b != null) {
+                cachedLockWall = b;
+                cachedLockWallTs = ts;
+            }
+            return b;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     public static Bitmap getCustomLockWallpaper(Context c) {
         if (c == null) return null;
+        if (isMaxResolutionWallpaperEnabled(c)) {
+            int[] bounds = getPreferredWallpaperBounds(c);
+            return getCustomLockWallpaper(c, bounds[0], bounds[1]);
+        }
         long ts = prefs(c).getLong("lock_wall_ts", 0L);
         if (cachedLockWall != null && !cachedLockWall.isRecycled() && cachedLockWallTs == ts) {
             return cachedLockWall;
@@ -1267,7 +1551,7 @@ public final class CustomMedia {
     public static String getWallpaperShuffleFolderSummary(Context c, String scope) {
         String path = getWallpaperShuffleFolder(c, scope);
         if (path.isEmpty()) {
-            return I18n.s(c, "Not selected", "Seçilmedi");
+            return I18n.resourceString(c, R.string.text_not_selected);
         }
         File dir = new File(path);
         List<File> all = listFolderImages(dir);
@@ -1277,9 +1561,9 @@ public final class CustomMedia {
         }
         List<File> enabled = listEnabledFolderImages(c, scope, dir);
         if (enabled.size() < count) {
-            return dir.getName() + " (" + enabled.size() + "/" + count + " " + I18n.s(c, "images", "görsel") + ")";
+            return dir.getName() + " (" + enabled.size() + "/" + count + " " + I18n.resourceString(c, R.string.text_images) + ")";
         }
-        return dir.getName() + " (" + count + " " + I18n.s(c, "images", "görsel") + ")";
+        return dir.getName() + " (" + count + " " + I18n.resourceString(c, R.string.text_images) + ")";
     }
 
     public static Bitmap getNextShuffledFolderBitmap(Context c, String scope, int reqW, int reqH, boolean advance) {
@@ -1322,15 +1606,24 @@ public final class CustomMedia {
             }
         }
         if (targetFile == null || !targetFile.exists()) return null;
-        Bitmap raw = decodeBitmapFromFile(targetFile, Math.max(1280, reqW), Math.max(720, reqH));
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        int[] bounds = getPreferredWallpaperBounds(c);
+        int decW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+        int decH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+        Bitmap raw = decodeBitmapFromFile(targetFile, decW, decH);
         if (raw == null) return null;
-        Bitmap cropped = scaleCenterCropOrFit(raw, Math.max(1280, reqW), Math.max(720, reqH), true);
-        if (cropped != raw) raw.recycle();
+        Bitmap result;
+        if (maxRes) {
+            result = raw;
+        } else {
+            result = scaleCenterCropOrFit(raw, decW, decH, true);
+            if (result != raw) raw.recycle();
+        }
         synchronized (folderDeckMap) {
-            folderCurrentBmpMap.put(scope, cropped);
+            folderCurrentBmpMap.put(scope, result);
             folderCurrentFileMap.put(scope, targetFile.getAbsolutePath());
         }
-        return cropped;
+        return result;
     }
 
     // ---------------------------------------------------------------- Reddit Wallpapers Engine
@@ -1436,9 +1729,9 @@ public final class CustomMedia {
         int mins = getRedditIntervalMinutes(c, scope);
         if (mins >= 60 && mins % 60 == 0) {
             int hrs = mins / 60;
-            return hrs + " " + I18n.s(c, hrs == 1 ? "hour" : "hours", "saat");
+            return hrs + " " + I18n.resourceString(c, hrs == 1 ? R.string.unit_hour_one : R.string.unit_hour_other);
         }
-        return mins + " " + I18n.s(c, mins == 1 ? "minute" : "minutes", "dakika");
+        return mins + " " + I18n.resourceString(c, mins == 1 ? R.string.unit_minute_one : R.string.unit_minute_other);
     }
 
     public static boolean isRedditChangeDue(Context c, String scope) {
@@ -1459,6 +1752,12 @@ public final class CustomMedia {
         return new File(dir, "reddit_wall_" + scope + ".jpg");
     }
 
+    private static File redditOrigCacheFile(Context c, String scope) {
+        File dir = new File(c.getFilesDir(), "reddit_wallpapers");
+        if (!dir.exists()) dir.mkdirs();
+        return new File(dir, "reddit_wall_" + scope + "_orig.img");
+    }
+
     private static final java.util.Map<String, List<Runnable>> redditCallbacksMap = new java.util.HashMap<>();
 
     public static Bitmap getRedditWallpaperBitmap(Context c, String scope, int reqW, int reqH) {
@@ -1473,11 +1772,17 @@ public final class CustomMedia {
             lastFetch = redditLastFetchMap.get(scope);
         }
         if (mem == null || mem.isRecycled()) {
+            boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+            File orig = redditOrigCacheFile(c, scope);
             File f = redditCacheFile(c, scope);
-            if (f.exists() && f.length() > 0) {
-                Bitmap disk = decodeBitmapFromFile(f, Math.max(1280, reqW), Math.max(720, reqH));
+            File source = (maxRes && orig.exists() && orig.length() > 0) ? orig : f;
+            if (source.exists() && source.length() > 0) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                int targetW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+                int targetH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+                Bitmap disk = decodeBitmapFromFile(source, targetW, targetH);
                 if (disk != null) {
-                    long diskTs = prefs(c).getLong("reddit_wall_ts_" + scope, f.lastModified());
+                    long diskTs = prefs(c).getLong("reddit_wall_ts_" + scope, source.lastModified());
                     synchronized (redditBmpMap) {
                         redditBmpMap.put(scope, disk);
                         if (lastFetch == null) redditLastFetchMap.put(scope, diskTs);
@@ -1525,6 +1830,7 @@ public final class CustomMedia {
                         redditDeckIdxMap.put(scope, 0);
                     }
                 }
+                byte[] rawBytes = null;
                 Bitmap downloaded = null;
                 int attempts = 0;
                 while (deck != null && idx < deck.size() && attempts < 8) {
@@ -1534,30 +1840,51 @@ public final class CustomMedia {
                     synchronized (redditUrlDeckMap) {
                         redditDeckIdxMap.put(scope, idx);
                     }
-                    downloaded = downloadWallpaperUrl(imgUrl);
+                    rawBytes = downloadWallpaperBytes(imgUrl);
+                    downloaded = decodeDownloadedWallpaperBytes(appCtx, rawBytes);
                     if (downloaded != null) break;
                 }
                 if (downloaded == null) {
-                    // Fallback to curated 1080p landscape wallpapers if deck URLs failed
-                    List<String> fallbackUrls = getFallbackRedditWallpaperUrls();
+                    // Fallback to curated landscape wallpapers if deck URLs failed
+                    List<String> fallbackUrls = getFallbackRedditWallpaperUrls(isMaxResolutionWallpaperEnabled(appCtx));
                     Collections.shuffle(fallbackUrls);
                     for (int i = 0; i < Math.min(4, fallbackUrls.size()); i++) {
-                        downloaded = downloadWallpaperUrl(fallbackUrls.get(i));
+                        rawBytes = downloadWallpaperBytes(fallbackUrls.get(i));
+                        downloaded = decodeDownloadedWallpaperBytes(appCtx, rawBytes);
                         if (downloaded != null) break;
                     }
                 }
                 if (downloaded != null) {
+                    boolean maxRes = isMaxResolutionWallpaperEnabled(appCtx);
+                    File origOut = redditOrigCacheFile(appCtx, scope);
+                    if (rawBytes != null && rawBytes.length > 0) {
+                        try (FileOutputStream fos = new FileOutputStream(origOut)) {
+                            fos.write(rawBytes);
+                            fos.flush();
+                        } catch (Throwable ignored) {
+                            if (origOut.exists()) origOut.delete();
+                        }
+                    } else if (origOut.exists()) {
+                        origOut.delete();
+                    }
                     Bitmap cropped = scaleCenterCropOrFit(downloaded, 1920, 1080, true);
-                    if (cropped != downloaded) downloaded.recycle();
                     File out = redditCacheFile(appCtx, scope);
                     try (FileOutputStream fos = new FileOutputStream(out)) {
                         cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
                         fos.flush();
                     }
+                    Bitmap activeBmp;
+                    if (maxRes) {
+                        activeBmp = downloaded;
+                        if (cropped != downloaded) cropped.recycle();
+                    } else {
+                        activeBmp = cropped;
+                        if (cropped != downloaded) downloaded.recycle();
+                    }
                     long ts = System.currentTimeMillis();
                     prefs(appCtx).edit().putLong("reddit_wall_ts_" + scope, ts).apply();
                     synchronized (redditBmpMap) {
-                        redditBmpMap.put(scope, cropped);
+                        redditBmpMap.put(scope, activeBmp);
                         redditLastFetchMap.put(scope, ts);
                     }
                     final List<Runnable> toRun;
@@ -1629,6 +1956,7 @@ public final class CustomMedia {
                     org.json.JSONObject post = postWrap.optJSONObject("data");
                     if (post == null || post.optBoolean("over_18", false)) continue;
                     String candidate = null;
+                    boolean landscapeOk = true;
                     org.json.JSONObject preview = post.optJSONObject("preview");
                     if (preview != null) {
                         org.json.JSONArray imgs = preview.optJSONArray("images");
@@ -1641,18 +1969,21 @@ public final class CustomMedia {
                                     int h = source.optInt("height", 0);
                                     if (w >= 1000 && w >= h) {
                                         candidate = source.optString("url", "");
+                                    } else if (w > 0 && h > 0) {
+                                        landscapeOk = false;
                                     }
                                 }
                             }
                         }
                     }
-                    if (candidate == null || candidate.isEmpty()) {
-                        String directUrl = post.optString("url_overridden_by_dest", post.optString("url", ""));
-                        String lower = directUrl.toLowerCase(java.util.Locale.US);
-                        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".webp")
-                                || lower.contains("i.redd.it/") || lower.contains("i.imgur.com/")) {
-                            candidate = directUrl;
-                        }
+                    String directUrl = post.optString("url_overridden_by_dest", post.optString("url", ""));
+                    String lower = directUrl.toLowerCase(java.util.Locale.US);
+                    boolean isDirectImage = lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".webp")
+                            || lower.contains("i.redd.it/") || lower.contains("i.imgur.com/");
+                    if (isMaxResolutionWallpaperEnabled(c) && landscapeOk && isDirectImage && !directUrl.isEmpty()) {
+                        candidate = directUrl;
+                    } else if ((candidate == null || candidate.isEmpty()) && isDirectImage) {
+                        candidate = directUrl;
                     }
                     if (candidate != null && !candidate.isEmpty()) {
                         urls.add(candidate.replace("&amp;", "&"));
@@ -1664,44 +1995,68 @@ public final class CustomMedia {
             }
         }
         if (urls.isEmpty()) {
-            urls.addAll(getFallbackRedditWallpaperUrls());
+            urls.addAll(getFallbackRedditWallpaperUrls(isMaxResolutionWallpaperEnabled(c)));
         }
         return urls;
     }
 
-    private static List<String> getFallbackRedditWallpaperUrls() {
+    private static List<String> getFallbackRedditWallpaperUrls(boolean maxRes) {
+        String q = maxRes ? "?w=3840&q=95&fit=crop" : "?w=1920&q=85&fit=crop";
         return new ArrayList<>(Arrays.asList(
-            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=85&fit=crop"
+            "https://images.unsplash.com/photo-1506744038136-46273834b3fb" + q,
+            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05" + q,
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b" + q,
+            "https://images.unsplash.com/photo-1519681393784-d120267933ba" + q,
+            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df" + q,
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa" + q,
+            "https://images.unsplash.com/photo-1493246507139-91e8fad9978e" + q,
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e" + q
         ));
     }
 
-    private static Bitmap downloadWallpaperUrl(String urlStr) {
+    private static byte[] downloadWallpaperBytes(String urlStr) {
         java.net.HttpURLConnection conn = null;
         try {
             conn = (java.net.HttpURLConnection) new java.net.URL(urlStr).openConnection();
             conn.setInstanceFollowRedirects(true);
             conn.setConnectTimeout(8000);
-            conn.setReadTimeout(10000);
+            conn.setReadTimeout(12000);
             conn.setRequestProperty("User-Agent",
                     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");
             byte[] data;
             try (InputStream in = conn.getInputStream()) {
                 data = Suggestions.readAll(in);
             }
-            if (data == null || data.length < 1024) return null;
+            return (data != null && data.length >= 1024) ? data : null;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static Bitmap decodeDownloadedWallpaperBytes(Context c, byte[] data) {
+        if (data == null || data.length < 1024) return null;
+        try {
             BitmapFactory.Options bounds = new BitmapFactory.Options();
             bounds.inJustDecodeBounds = true;
             BitmapFactory.decodeByteArray(data, 0, data.length, bounds);
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+            boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+            int[] maxDim = maxRes ? getPreferredWallpaperBounds(c) : new int[]{2560, 1440};
             int sample = 1;
-            while (bounds.outWidth / sample > 2560 || bounds.outHeight / sample > 1440) {
-                sample *= 2;
+            if (maxRes) {
+                while (bounds.outWidth / (sample * 2) >= maxDim[0]
+                        && bounds.outHeight / (sample * 2) >= maxDim[1]) {
+                    sample *= 2;
+                }
+                while (bounds.outWidth / sample > 4096 || bounds.outHeight / sample > 4096) {
+                    sample *= 2;
+                }
+            } else {
+                while (bounds.outWidth / sample > maxDim[0] || bounds.outHeight / sample > maxDim[1]) {
+                    sample *= 2;
+                }
             }
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
@@ -1709,8 +2064,6 @@ public final class CustomMedia {
             return BitmapFactory.decodeByteArray(data, 0, data.length, opts);
         } catch (Throwable t) {
             return null;
-        } finally {
-            if (conn != null) conn.disconnect();
         }
     }
 
@@ -1792,6 +2145,9 @@ public final class CustomMedia {
             while (bounds.outWidth / (sample * 2) >= maxW && bounds.outHeight / (sample * 2) >= maxH) {
                 sample *= 2;
             }
+            while (bounds.outWidth / sample > 4096 || bounds.outHeight / sample > 4096) {
+                sample *= 2;
+            }
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
             opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
@@ -1809,6 +2165,9 @@ public final class CustomMedia {
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
             int sample = 1;
             while (bounds.outWidth / (sample * 2) >= maxW && bounds.outHeight / (sample * 2) >= maxH) {
+                sample *= 2;
+            }
+            while (bounds.outWidth / sample > 4096 || bounds.outHeight / sample > 4096) {
                 sample *= 2;
             }
             BitmapFactory.Options opts = new BitmapFactory.Options();
@@ -1985,8 +2344,10 @@ public final class CustomMedia {
 
     public static void ensureStoragePermissions(Activity a) {
         if (a == null) return;
-        // Also grant silently via LocalAdb if paired and in Persistent ADB Mode
-        if (LocalAdb.isPaired(a) && LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_PERSISTENT) {
+        // Also grant silently via LocalAdb if paired and in Persistent ADB Mode or ADB WiFi Mode
+        if (LocalAdb.isPaired(a)
+                && (LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_PERSISTENT
+                    || LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_WIFI)) {
             new Thread(() -> {
                 try {
                     String pkg = a.getPackageName();
@@ -2031,10 +2392,17 @@ public final class CustomMedia {
             Bitmap b = decodeImageOrIcoFromUri(pick.activity, uri, pick.maxW, pick.maxH);
             pick.activity.runOnUiThread(() -> {
                 if (b != null) {
-                    pick.callback.onImagePicked(b);
+                    pendingPickedFile = null;
+                    pendingPickedUri = uri;
+                    try {
+                        pick.callback.onImagePicked(b);
+                    } finally {
+                        pendingPickedFile = null;
+                        pendingPickedUri = null;
+                    }
                 } else {
                     android.widget.Toast.makeText(pick.activity,
-                            I18n.s(pick.activity, "Could not load selected image.", "Seçilen görsel yüklenemedi."),
+                            I18n.resourceString(pick.activity, R.string.text_could_not_load_selected_image),
                             android.widget.Toast.LENGTH_SHORT).show();
                 }
             });
@@ -2056,7 +2424,7 @@ public final class CustomMedia {
         showDirectoryBrowser(activity, title, null, allowIco, maxW, maxH, resetLabel, onReset, callback);
     }
 
-    private static Map<String, File> getStorageRoots() {
+    private static Map<String, File> getStorageRoots(Context c) {
         Map<String, File> roots = new LinkedHashMap<>();
         File ext = Environment.getExternalStorageDirectory();
         if (ext == null || !ext.exists()) {
@@ -2067,12 +2435,12 @@ public final class CustomMedia {
         }
         if (ext.exists()) {
             File dl = new File(ext, "Download");
-            if (dl.exists() && dl.isDirectory()) roots.put("📥  Download (" + dl.getAbsolutePath() + ")", dl);
+            if (dl.exists() && dl.isDirectory()) roots.put("\ud83d\udce5  " + I18n.resourceString(c, R.string.text_download) + " (" + dl.getAbsolutePath() + ")", dl);
             File pics = new File(ext, "Pictures");
-            if (pics.exists() && pics.isDirectory()) roots.put("🖼️  Pictures (" + pics.getAbsolutePath() + ")", pics);
+            if (pics.exists() && pics.isDirectory()) roots.put("\ud83d\uddbc\ufe0f  " + I18n.resourceString(c, R.string.text_pictures) + " (" + pics.getAbsolutePath() + ")", pics);
             File dcim = new File(ext, "DCIM");
             if (dcim.exists() && dcim.isDirectory()) roots.put("📷  DCIM (" + dcim.getAbsolutePath() + ")", dcim);
-            roots.put("💾  Internal Storage (" + ext.getAbsolutePath() + ")", ext);
+            roots.put("\ud83d\udcbe  " + I18n.resourceString(c, R.string.text_internal_storage) + " (" + ext.getAbsolutePath() + ")", ext);
         }
         // Check USB drives in /storage and /mnt/media_rw
         String[] mountParents = {"/storage", "/mnt/media_rw", "/mnt/usb", "/mnt/usb_storage"};
@@ -2084,7 +2452,7 @@ public final class CustomMedia {
                 String n = ch.getName();
                 if ("emulated".equals(n) || "self".equals(n) || "enc_emulated".equals(n)) continue;
                 if (ch.isDirectory() && ch.canRead()) {
-                    roots.put("🔌  USB / Storage (" + ch.getAbsolutePath() + ")", ch);
+                    roots.put("\ud83d\udd0c  " + I18n.resourceString(c, R.string.text_usb_storage) + " (" + ch.getAbsolutePath() + ")", ch);
                 }
             }
         }
@@ -2117,13 +2485,13 @@ public final class CustomMedia {
                 labels.add("↺  " + resetLabel);
                 actions.add(onReset);
             }
-            Map<String, File> roots = getStorageRoots();
+            Map<String, File> roots = getStorageRoots(activity);
             for (Map.Entry<String, File> entry : roots.entrySet()) {
                 final File dir = entry.getValue();
                 labels.add(entry.getKey());
                 actions.add(() -> showDirectoryBrowser(activity, title, dir, allowIco, maxW, maxH, resetLabel, onReset, callback));
             }
-            labels.add("📂  " + I18n.s(activity, "Open System File Picker…", "Sistem Dosya Seçicisini Aç…"));
+            labels.add("📂  " + I18n.resourceString(activity, R.string.text_open_system_file_picker));
             actions.add(() -> {
                 try {
                     pendingSystemPick = new PendingSystemPick(activity, allowIco, maxW, maxH, callback);
@@ -2136,12 +2504,12 @@ public final class CustomMedia {
                 } catch (Throwable t) {
                     pendingSystemPick = null;
                     android.widget.Toast.makeText(activity,
-                            I18n.s(activity, "No system file picker available on this TV.", "Bu TV'de sistem dosya seçicisi bulunmuyor."),
+                            I18n.resourceString(activity, R.string.text_no_system_file_picker_available_on_this),
                             android.widget.Toast.LENGTH_SHORT).show();
                 }
             });
             if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
-                labels.add("🔓  " + I18n.s(activity, "Grant All Files Access…", "Tüm Dosyalara Erişim İzni Ver…"));
+                labels.add("🔓  " + I18n.resourceString(activity, R.string.text_grant_all_files_access));
                 actions.add(() -> {
                     try {
                         Intent i = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
@@ -2156,7 +2524,7 @@ public final class CustomMedia {
                 });
             }
         } else {
-            labels.add("⬆️  .. (" + I18n.s(activity, "Back to folders", "Klasörlere dön") + ")");
+            labels.add("⬆️  .. (" + I18n.resourceString(activity, R.string.text_back_to_folders) + ")");
             actions.add(() -> {
                 File parent = currentDir.getParentFile();
                 if (parent != null && parent.canRead() && !currentDir.getAbsolutePath().equals("/storage/emulated/0")
@@ -2194,10 +2562,17 @@ public final class CustomMedia {
                             Bitmap decoded = decodeImageOrIco(img, maxW, maxH);
                             activity.runOnUiThread(() -> {
                                 if (decoded != null) {
-                                    callback.onImagePicked(decoded);
+                                    pendingPickedUri = null;
+                                    pendingPickedFile = img;
+                                    try {
+                                        callback.onImagePicked(decoded);
+                                    } finally {
+                                        pendingPickedFile = null;
+                                        pendingPickedUri = null;
+                                    }
                                 } else {
                                     android.widget.Toast.makeText(activity,
-                                            I18n.s(activity, "Could not decode image file.", "Görsel dosyası okunamadı."),
+                                            I18n.resourceString(activity, R.string.text_could_not_decode_image_file),
                                             android.widget.Toast.LENGTH_SHORT).show();
                                 }
                             });
@@ -2207,8 +2582,7 @@ public final class CustomMedia {
             }
             if (labels.size() == 1) {
                 String exts = allowIco ? ".jpg, .jpeg, .png, .ico" : ".jpg, .jpeg, .png";
-                labels.add("ℹ️  " + I18n.s(activity, "No image files (" + exts + ") in this folder",
-                        "Bu klasörde görsel dosyası (" + exts + ") bulunamadı"));
+                labels.add("ℹ️  " + I18n.resourceString(activity, R.string.folder_no_image_files, exts));
                 actions.add(() -> showDirectoryBrowser(activity, title, currentDir, allowIco, maxW, maxH, resetLabel, onReset, callback));
             }
         }
@@ -2224,7 +2598,7 @@ public final class CustomMedia {
                         actions.get(which).run();
                     }
                 })
-                .setNegativeButton(I18n.s(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .show();
     }
 
@@ -2265,14 +2639,14 @@ public final class CustomMedia {
         List<Runnable> actions = new ArrayList<>();
 
         if (currentDir == null) {
-            Map<String, File> roots = getStorageRoots();
+            Map<String, File> roots = getStorageRoots(activity);
             for (Map.Entry<String, File> entry : roots.entrySet()) {
                 final File dir = entry.getValue();
                 labels.add(entry.getKey());
                 actions.add(() -> showFolderBrowser(activity, title, dir, callback));
             }
             if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
-                labels.add("🔓  " + I18n.s(activity, "Grant All Files Access…", "Tüm Dosyalara Erişim İzni Ver…"));
+                labels.add("🔓  " + I18n.resourceString(activity, R.string.text_grant_all_files_access));
                 actions.add(() -> {
                     try {
                         Intent i = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
@@ -2289,20 +2663,16 @@ public final class CustomMedia {
         } else {
             int imgCount = countImagesInFolder(currentDir);
             if (imgCount > 0) {
-                labels.add("✓  " + I18n.s(activity,
-                        "Select this folder & shuffle (" + imgCount + " images)",
-                        "Bu klasörü seç ve karıştır (" + imgCount + " görsel)"));
+                labels.add("✓  " + I18n.resourceString(activity, R.string.folder_select_shuffle_count, imgCount));
                 actions.add(() -> {
                     if (callback != null) callback.onFolderPicked(currentDir, imgCount);
                 });
             } else {
-                labels.add("ℹ️  " + I18n.s(activity,
-                        "No images in this folder (open a subfolder below)",
-                        "Bu klasörde görsel yok (aşağıdan bir alt klasör açın)"));
+                labels.add("ℹ️  " + I18n.resourceString(activity, R.string.text_no_images_in_this_folder_open_a_subfolde));
                 actions.add(() -> showFolderBrowser(activity, title, currentDir, callback));
             }
 
-            labels.add("⬆️  .. (" + I18n.s(activity, "Back to parent folder", "Üst klasöre dön") + ")");
+            labels.add("⬆️  .. (" + I18n.resourceString(activity, R.string.text_back_to_parent_folder) + ")");
             actions.add(() -> {
                 File parent = currentDir.getParentFile();
                 if (parent != null && parent.canRead() && !currentDir.getAbsolutePath().equals("/storage/emulated/0")
@@ -2325,7 +2695,7 @@ public final class CustomMedia {
                 for (File d : dirs) {
                     int subCount = countImagesInFolder(d);
                     String badge = subCount > 0
-                            ? "  (" + subCount + " " + I18n.s(activity, "images", "görsel") + ")"
+                            ? "  (" + subCount + " " + I18n.resourceString(activity, R.string.text_images) + ")"
                             : "";
                     labels.add("📁  " + d.getName() + badge);
                     actions.add(() -> showFolderBrowser(activity, title, d, callback));
@@ -2344,7 +2714,7 @@ public final class CustomMedia {
                         actions.get(which).run();
                     }
                 })
-                .setNegativeButton(I18n.s(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .show();
     }
 
@@ -2565,23 +2935,16 @@ public final class CustomMedia {
                 if (onDone != null) onDone.run();
                 if (success) {
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                            .setTitle(I18n.s(activity, "Settings Backed Up", "Ayarlar Yedeklendi"))
-                            .setMessage(I18n.s(activity,
-                                    "Your current tvOS Launcher settings have been saved to:\n\n" + finalPath,
-                                    "Mevcut tvOS Launcher ayarlarınız şu konuma kaydedildi:\n\n" + finalPath))
-                            .setPositiveButton(I18n.s(activity, "OK", "Tamam"), null)
+                            .setTitle(I18n.resourceString(activity, R.string.text_settings_backed_up))
+                            .setMessage(I18n.resourceString(activity, R.string.message_your_current_tvos_launcher_settings_have_been_sa, finalPath))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                 } else {
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                            .setTitle(I18n.s(activity, "Backup Failed", "Yedekleme Başarısız"))
-                            .setMessage(I18n.s(activity,
-                                    "Could not write to Download/" + SETTINGS_BACKUP_FILENAME
-                                            + (finalErr != null ? "\n\n" + finalErr : "")
-                                            + "\n\nPlease allow storage access and try again.",
-                                    "Download/" + SETTINGS_BACKUP_FILENAME + " dosyasına yazılamadı"
-                                            + (finalErr != null ? "\n\n" + finalErr : "")
-                                            + "\n\nLütfen depolama erişimine izin verip tekrar deneyin."))
-                            .setPositiveButton(I18n.s(activity, "Grant Storage Access…", "Depolama İzni Ver…"), (d, w) -> {
+                            .setTitle(I18n.resourceString(activity, R.string.text_backup_failed))
+                            .setMessage(I18n.resourceString(activity, R.string.settings_backup_write_failed,
+                                    finalErr != null ? "\n\n" + finalErr : "", SETTINGS_BACKUP_FILENAME))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_grant_storage_access), (d, w) -> {
                                 if (Build.VERSION.SDK_INT >= 30) {
                                     try {
                                         activity.startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
@@ -2592,7 +2955,7 @@ public final class CustomMedia {
                                 }
                                 ensureStoragePermissions(activity);
                             })
-                            .setNegativeButton(I18n.s(activity, "Cancel", "İptal"), null)
+                            .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                             .show();
                 }
             });
@@ -2615,19 +2978,17 @@ public final class CustomMedia {
             File dl = resolveDownloadFolder();
             File defaultBackup = new File(dl, SETTINGS_BACKUP_FILENAME);
             if (defaultBackup.exists() && defaultBackup.isFile()) {
-                labels.add("⚡  " + I18n.s(activity,
-                        "Restore from Download/" + SETTINGS_BACKUP_FILENAME,
-                        "Download/" + SETTINGS_BACKUP_FILENAME + " dosyasından geri yükle"));
+                labels.add("⚡  " + I18n.resourceString(activity, R.string.settings_restore_from_download, SETTINGS_BACKUP_FILENAME));
                 actions.add(() -> restoreSettingsFromFile(activity, defaultBackup, onRestored));
             }
-            Map<String, File> roots = getStorageRoots();
+            Map<String, File> roots = getStorageRoots(activity);
             for (Map.Entry<String, File> entry : roots.entrySet()) {
                 final File dir = entry.getValue();
                 labels.add(entry.getKey());
                 actions.add(() -> showRestoreFolderBrowser(activity, dir, onRestored));
             }
             if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
-                labels.add("🔓  " + I18n.s(activity, "Grant All Files Access…", "Tüm Dosyalara Erişim İzni Ver…"));
+                labels.add("🔓  " + I18n.resourceString(activity, R.string.text_grant_all_files_access));
                 actions.add(() -> {
                     try {
                         Intent i = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
@@ -2644,13 +3005,11 @@ public final class CustomMedia {
         } else {
             File defaultInFolder = new File(currentDir, SETTINGS_BACKUP_FILENAME);
             if (defaultInFolder.exists() && defaultInFolder.isFile()) {
-                labels.add("✓  " + I18n.s(activity,
-                        "Restore from this folder (" + SETTINGS_BACKUP_FILENAME + ")",
-                        "Bu klasörden geri yükle (" + SETTINGS_BACKUP_FILENAME + ")"));
+                labels.add("✓  " + I18n.resourceString(activity, R.string.settings_restore_from_folder, SETTINGS_BACKUP_FILENAME));
                 actions.add(() -> restoreSettingsFromFile(activity, defaultInFolder, onRestored));
             }
 
-            labels.add("⬆️  .. (" + I18n.s(activity, "Back to parent folder", "Üst klasöre dön") + ")");
+            labels.add("⬆️  .. (" + I18n.resourceString(activity, R.string.text_back_to_parent_folder) + ")");
             actions.add(() -> {
                 File parent = currentDir.getParentFile();
                 if (parent != null && parent.canRead() && !currentDir.getAbsolutePath().equals("/storage/emulated/0")
@@ -2691,15 +3050,13 @@ public final class CustomMedia {
                 }
             }
             if (labels.size() == 1) {
-                labels.add("ℹ️  " + I18n.s(activity,
-                        "No settings backup (.json) found in this folder",
-                        "Bu klasörde ayar yedeği (.json) bulunamadı"));
+                labels.add("ℹ️  " + I18n.resourceString(activity, R.string.text_no_settings_backup_json_found_in_this_fo));
                 actions.add(() -> showRestoreFolderBrowser(activity, currentDir, onRestored));
             }
         }
 
         String dlgTitle = currentDir == null
-                ? I18n.s(activity, "Choose Folder to Restore Settings", "Ayarların Geri Yükleneceği Klasörü Seçin")
+                ? I18n.resourceString(activity, R.string.text_choose_folder_to_restore_settings)
                 : currentDir.getAbsolutePath();
 
         new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
@@ -2709,7 +3066,7 @@ public final class CustomMedia {
                         actions.get(which).run();
                     }
                 })
-                .setNegativeButton(I18n.s(activity, "Cancel", "İptal"), null)
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
                 .show();
     }
 
@@ -2735,25 +3092,35 @@ public final class CustomMedia {
                 if (success) {
                     if (onRestored != null) onRestored.run();
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                            .setTitle(I18n.s(activity, "Settings Restored", "Ayarlar Geri Yüklendi"))
-                            .setMessage(I18n.s(activity,
-                                    "Settings were successfully restored from:\n" + file.getAbsolutePath(),
-                                    "Ayarlar şu dosyadan başarıyla geri yüklendi:\n" + file.getAbsolutePath()))
-                            .setPositiveButton(I18n.s(activity, "OK", "Tamam"), (d, w) -> activity.recreate())
+                            .setTitle(I18n.resourceString(activity, R.string.text_settings_restored))
+                            .setMessage(I18n.resourceString(activity, R.string.settings_restored_from_path,
+                                    file.getAbsolutePath()))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), (d, w) -> activity.recreate())
                             .setOnCancelListener(d -> activity.recreate())
                             .show();
                 } else {
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                            .setTitle(I18n.s(activity, "Restore Failed", "Geri Yükleme Başarısız"))
-                            .setMessage(I18n.s(activity,
-                                    "Could not restore settings from:\n" + file.getAbsolutePath()
-                                            + (finalErr != null ? "\n\n" + finalErr : ""),
-                                    "Ayarlar şu dosyadan geri yüklenemedi:\n" + file.getAbsolutePath()
-                                            + (finalErr != null ? "\n\n" + finalErr : "")))
-                            .setPositiveButton(I18n.s(activity, "OK", "Tamam"), null)
+                            .setTitle(I18n.resourceString(activity, R.string.text_restore_failed))
+                            .setMessage(I18n.resourceString(activity, R.string.settings_restore_failed_from_path,
+                                    file.getAbsolutePath() + (finalErr != null ? "\n\n" + finalErr : "")))
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                 }
             });
         }, "settings-restore").start();
+    }
+
+    /** Drops cached static bitmap references on memory trim so GC can reclaim them when backgrounded. */
+    public static void clearTransientCaches() {
+        synchronized (ICON_CACHE) { ICON_CACHE.clear(); }
+        synchronized (cachedSceneWalls) { cachedSceneWalls.clear(); cachedSceneWallTs.clear(); }
+        synchronized (cachedSceneFgs) { cachedSceneFgs.clear(); cachedSceneFgTs.clear(); }
+        synchronized (cachedClassicWalls) { cachedClassicWalls.clear(); cachedClassicWallTsMap.clear(); }
+        cachedClassicWall = null;
+        cachedClassicWallTs = -1L;
+        cachedLockWall = null;
+        cachedLockWallTs = -1L;
+        synchronized (redditBmpMap) { redditBmpMap.clear(); }
+        synchronized (folderCurrentBmpMap) { folderCurrentBmpMap.clear(); }
     }
 }
