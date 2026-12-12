@@ -318,8 +318,8 @@ final class BibleVerseWidget {
 
         LinearLayout col = new LinearLayout(host);
         col.setOrientation(LinearLayout.VERTICAL);
-        int padH = dp(host, 16);
-        int padV = dp(host, 12);
+        int padH = dp(host, 13);
+        int padV = dp(host, 10);
         col.setPadding(padH, padV, padH, padV);
 
         // Header row: gold dot + "Versículo del Día" on the left, biblical reference on the right
@@ -332,21 +332,21 @@ final class BibleVerseWidget {
         dotBg.setShape(GradientDrawable.OVAL);
         dotBg.setColor(0xFFF59E0B);
         dot.setBackground(dotBg);
-        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(host, 7), dp(host, 7));
-        dotLp.setMarginEnd(dp(host, 7));
+        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(host, 6), dp(host, 6));
+        dotLp.setMarginEnd(dp(host, 6));
         head.addView(dot, dotLp);
 
         TextView titleTv = new TextView(host);
-        titleTv.setText("Vers\u00edculo del D\u00eda");
+        titleTv.setText("Vers\u00edculo");
         titleTv.setTextColor(0xD8FFFFFF);
-        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         titleTv.setTypeface(Ui.font(host, "semibold"));
         titleTv.setSingleLine(true);
         head.addView(titleTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         final TextView refTv = new TextView(host);
         refTv.setTextColor(0xFFFDE68A);
-        refTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.2f);
+        refTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.2f);
         refTv.setTypeface(Ui.font(host, "semibold"));
         refTv.setSingleLine(true);
         refTv.setEllipsize(TextUtils.TruncateAt.END);
@@ -360,17 +360,17 @@ final class BibleVerseWidget {
         divider.setBackgroundColor(0x28FFFFFF);
         LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(host, 1)));
-        divLp.topMargin = dp(host, 8);
-        divLp.bottomMargin = dp(host, 8);
+        divLp.topMargin = dp(host, 6);
+        divLp.bottomMargin = dp(host, 6);
         col.addView(divider, divLp);
 
-        // Full verse text (no truncation; auto-adjusts size slightly for longer verses)
+        // Full verse text (variable height, no truncation; auto-adjusts size slightly for longer verses)
         final TextView bodyTv = new TextView(host);
         bodyTv.setTextColor(0xF6FFFFFF);
-        bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.0f);
+        bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.8f);
         bodyTv.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        bodyTv.setLineSpacing(dp(host, 3), 1.0f);
-        bodyTv.setMaxLines(10);
+        bodyTv.setLineSpacing(dp(host, 2.5f), 1.0f);
+        bodyTv.setMaxLines(16);
         col.addView(bodyTv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -383,7 +383,7 @@ final class BibleVerseWidget {
             if (v != null && v.isValid()) {
                 refTv.setText(v.ref.isEmpty() ? "\uD83D\uDCD6" : v.ref);
                 int len = v.text.length();
-                float sp = len <= 110 ? 13.2f : (len <= 180 ? 12.2f : (len <= 260 ? 11.2f : 10.2f));
+                float sp = len <= 110 ? 11.8f : (len <= 180 ? 11.0f : (len <= 260 ? 10.2f : 9.5f));
                 bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
                 bodyTv.setText("\u201C" + v.text + "\u201D");
             } else {

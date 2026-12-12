@@ -1011,7 +1011,7 @@ public class MainActivity extends Activity {
         // Floating top-left Bible Verse of the Day card for Classic mode (adapts below weatherCard)
         classicBibleCard = BibleVerseWidget.createFloatingTopLeftCard(this);
         FrameLayout.LayoutParams classicBibleLp = new FrameLayout.LayoutParams(
-                dp(360), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+                dp(252), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
         classicBibleLp.topMargin = dp(24) + dp(WeatherView.COMPACT_H) + dp(10);
         classicBibleLp.leftMargin = dockOuter;
         root.addView(classicBibleCard, classicBibleLp);

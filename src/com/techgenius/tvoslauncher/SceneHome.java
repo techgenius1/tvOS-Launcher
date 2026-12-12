@@ -471,11 +471,11 @@ final class SceneHome {
         trlp.topMargin = dp(28) - grow;
         overlay.addView(topRightRow, trlp);
 
-        // Top-left floating Liquid Glass Bible Verse of the Day card
+        // Top-left floating Liquid Glass Bible Verse of the Day card (compact width, variable height)
         bibleCard = BibleVerseWidget.createFloatingTopLeftCard(host);
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
-                dp(370), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
-        blp.leftMargin = dp(40);
+                dp(258), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+        blp.leftMargin = dp(28);
         blp.topMargin = Scenes.isSmallClockEnabled(host) ? dp(86) : dp(28);
         overlay.addView(bibleCard, blp);
         refreshBibleCard();
