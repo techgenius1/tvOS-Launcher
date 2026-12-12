@@ -1089,7 +1089,9 @@ public class SettingsActivity extends Activity {
                 row(I18n.resourceString(SettingsActivity.this, R.string.text_custom_wallpaper_settings),
                         () -> CustomMedia.getCustomWallpaperModeLabel(this, CustomMedia.SCOPE_SCENE),
                         () -> openSubMenu("custom_wall:" + CustomMedia.SCOPE_SCENE));
-            } else {
+            }
+            wallpaperQualityRow();
+            if (!customSceneOn) {
                 section(I18n.resourceString(SettingsActivity.this, R.string.text_scenes));
                 List<String> order = Scenes.getSceneOrder(this);
                 for (int i = 0; i < order.size(); i++) {
@@ -1181,7 +1183,9 @@ public class SettingsActivity extends Activity {
                 row(I18n.resourceString(SettingsActivity.this, R.string.text_custom_wallpaper_settings),
                         () -> CustomMedia.getCustomWallpaperModeLabel(this, CustomMedia.SCOPE_CLASSIC),
                         () -> openSubMenu("custom_wall:" + CustomMedia.SCOPE_CLASSIC));
-            } else {
+            }
+            wallpaperQualityRow();
+            if (!customClassicOn) {
                 section(I18n.resourceString(SettingsActivity.this, R.string.text_classic_background));
                 String curWall = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
                 for (int i = 0; i < Scenes.CLASSIC_PHOTOS.length; i++) {
@@ -3013,6 +3017,28 @@ public class SettingsActivity extends Activity {
         in.requestFocus();
     }
 
+    private void wallpaperQualityRow() {
+        row(I18n.resourceString(SettingsActivity.this, R.string.text_wallpaper_quality),
+                () -> CustomMedia.getWallpaperQualityLabel(this),
+                () -> {
+                    boolean next = !CustomMedia.isMaxResolutionWallpaperEnabled(this);
+                    CustomMedia.setMaxResolutionWallpaperEnabled(this, next);
+                    SCENE_THUMB_CACHE.clear();
+                    sCachedBackdropKey = null;
+                    if (next) {
+                        if (CustomMedia.isCustomWallpaperEnabled(this, CustomMedia.SCOPE_SCENE)
+                                && CustomMedia.getCustomWallpaperSubMode(this, CustomMedia.SCOPE_SCENE) == CustomMedia.CUSTOM_MODE_REDDIT) {
+                            CustomMedia.fetchNextRedditWallpaperAsync(this, CustomMedia.SCOPE_SCENE, null);
+                        }
+                        if (CustomMedia.isCustomWallpaperEnabled(this, CustomMedia.SCOPE_CLASSIC)
+                                && CustomMedia.getCustomWallpaperSubMode(this, CustomMedia.SCOPE_CLASSIC) == CustomMedia.CUSTOM_MODE_REDDIT) {
+                            CustomMedia.fetchNextRedditWallpaperAsync(this, CustomMedia.SCOPE_CLASSIC, null);
+                        }
+                    }
+                    refreshAll();
+                });
+    }
+
     private void subMenuCustomWallpaper(final String scope) {
         boolean isScene = CustomMedia.SCOPE_SCENE.equals(scope);
         mainHeadView.setText(isScene
@@ -3045,6 +3071,9 @@ public class SettingsActivity extends Activity {
                     rebuildMainRows();
                 });
 
+        wallpaperQualityRow();
+        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_wallpaper_quality_hint));
+
         if (subMode == CustomMedia.CUSTOM_MODE_SINGLE_MULTI) {
             section(I18n.resourceString(SettingsActivity.this, R.string.text_custom_wallpapers_unlimited));
             row(I18n.resourceString(SettingsActivity.this, R.string.text_auto_change_interval),
@@ -3055,12 +3084,14 @@ public class SettingsActivity extends Activity {
                     });
             row("＋  " + I18n.resourceString(SettingsActivity.this, R.string.text_add_new_wallpaper),
                     () -> I18n.resourceString(SettingsActivity.this, R.string.text_choose_image_d3f17f),
-                    () -> CustomMedia.showImageFilePicker(
+                    () -> {
+                        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
+                        CustomMedia.showImageFilePicker(
                             this,
                             I18n.resourceString(SettingsActivity.this, R.string.text_select_wallpaper_image),
                             false,
-                            1920,
-                            1080,
+                            wb[0],
+                            wb[1],
                             null,
                             null,
                             bmp -> {
@@ -3070,7 +3101,8 @@ public class SettingsActivity extends Activity {
                                 }
                                 rebuildMainRows();
                                 showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_added_custom_wallpaper_s, slot));
-                            }));
+                            });
+                    });
 
             int totalSlots = CustomMedia.getCustomSlotCount(this, scope);
             int activeSlot = CustomMedia.getActiveCustomSlot(this, scope);
@@ -3099,12 +3131,14 @@ public class SettingsActivity extends Activity {
                         });
                 row("   ↻  " + I18n.resourceString(SettingsActivity.this, R.string.text_replace_wallpaper) + slot,
                         () -> I18n.resourceString(SettingsActivity.this, R.string.text_choose_image_d3f17f),
-                        () -> CustomMedia.showImageFilePicker(
+                        () -> {
+                            int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
+                            CustomMedia.showImageFilePicker(
                                 this,
                                 slotTitle,
                                 false,
-                                1920,
-                                1080,
+                                wb[0],
+                                wb[1],
                                 I18n.resourceString(SettingsActivity.this, R.string.text_remove_this_wallpaper),
                                 () -> {
                                     CustomMedia.removeCustomWallpaperSlot(this, scope, slot);
@@ -3118,7 +3152,8 @@ public class SettingsActivity extends Activity {
                                     }
                                     CustomMedia.setActiveCustomSlot(this, scope, slot);
                                     rebuildMainRows();
-                                }));
+                                });
+                        });
                 if (isScene) {
                     final boolean hasFg = CustomMedia.hasCustomSceneForeground(this, slot);
                     row("   ✦  " + I18n.resourceString(SettingsActivity.this, R.string.text_depth_effect_foreground_png) + slot,
@@ -4705,12 +4740,13 @@ public class SettingsActivity extends Activity {
     }
 
     private void pickCustomSceneWallpaper(int slot) {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
         CustomMedia.showImageFilePicker(
                 this,
                 I18n.resourceString(SettingsActivity.this, R.string.text_choose_custom_scene_image) + (slot > 1 ? " (" + slot + ")" : ""),
                 false,
-                1920,
-                1080,
+                wb[0],
+                wb[1],
                 null,
                 null,
                 bmp -> {
@@ -4855,12 +4891,13 @@ public class SettingsActivity extends Activity {
     }
 
     private void pickCustomClassicWallpaper() {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
         CustomMedia.showImageFilePicker(
                 this,
                 I18n.resourceString(SettingsActivity.this, R.string.text_choose_custom_background_image),
                 false,
-                1920,
-                1080,
+                wb[0],
+                wb[1],
                 null,
                 null,
                 bmp -> {
@@ -5308,6 +5345,7 @@ public class SettingsActivity extends Activity {
         }
 
         section(I18n.resourceString(SettingsActivity.this, R.string.text_custom_folder_shuffle));
+        wallpaperQualityRow();
         lockCustomImageRow();
         lockFolderShuffleRow();
 
@@ -5397,12 +5435,13 @@ public class SettingsActivity extends Activity {
     }
 
     private void pickCustomLockWallpaper() {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
         CustomMedia.showImageFilePicker(
                 this,
                 I18n.resourceString(SettingsActivity.this, R.string.text_choose_lock_screen_image),
                 false,
-                1920,
-                1080,
+                wb[0],
+                wb[1],
                 null,
                 null,
                 bmp -> {

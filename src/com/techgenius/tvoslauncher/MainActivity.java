@@ -1374,10 +1374,12 @@ public class MainActivity extends Activity {
     static final String FOLDER_SHUFFLE_WALL_KEY = "folder_shuffle";
 
     Bitmap makeWallpaper(String style) {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
+        int reqW = wb[0], reqH = wb[1];
         if (CustomMedia.isCustomWallpaperEnabled(this, CustomMedia.SCOPE_CLASSIC)) {
             int subMode = CustomMedia.getCustomWallpaperSubMode(this, CustomMedia.SCOPE_CLASSIC);
             if (subMode == CustomMedia.CUSTOM_MODE_REDDIT || Scenes.REDDIT_WALLPAPER_ID.equals(style)) {
-                Bitmap rb = CustomMedia.getRedditWallpaperBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080);
+                Bitmap rb = CustomMedia.getRedditWallpaperBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH);
                 if (rb != null && !rb.isRecycled()) {
                     Bitmap copy = rb.copy(Bitmap.Config.ARGB_8888, true);
                     if (copy != rb) rb.recycle();
@@ -1388,7 +1390,7 @@ public class MainActivity extends Activity {
                     });
                 }
             } else if (subMode == CustomMedia.CUSTOM_MODE_FOLDER_SHUFFLE || FOLDER_SHUFFLE_WALL_KEY.equals(style)) {
-                Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080, true);
+                Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH, true);
                 if (folderBmp != null && !folderBmp.isRecycled()) {
                     Bitmap copy = folderBmp.copy(Bitmap.Config.ARGB_8888, true);
                     if (copy != folderBmp) folderBmp.recycle();
@@ -1403,7 +1405,7 @@ public class MainActivity extends Activity {
             }
         }
         if (FOLDER_SHUFFLE_WALL_KEY.equals(style)) {
-            Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080, true);
+            Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH, true);
             if (folderBmp != null && !folderBmp.isRecycled()) {
                 Bitmap copy = folderBmp.copy(Bitmap.Config.ARGB_8888, true);
                 if (copy != folderBmp) folderBmp.recycle();
@@ -1418,7 +1420,9 @@ public class MainActivity extends Activity {
             }
         }
         if (style != null && style.startsWith("photo:")) {
-            Bitmap ph = Scenes.loadAssetBitmap(this, "backgrounds/" + style.substring(6), 1280, 720);
+            int pW = CustomMedia.isMaxResolutionWallpaperEnabled(this) ? reqW : 1280;
+            int pH = CustomMedia.isMaxResolutionWallpaperEnabled(this) ? reqH : 720;
+            Bitmap ph = Scenes.loadAssetBitmap(this, "backgrounds/" + style.substring(6), pW, pH);
             if (ph != null) {
                 Bitmap copy = ph.copy(Bitmap.Config.ARGB_8888, true);
                 if (copy != ph) ph.recycle();
