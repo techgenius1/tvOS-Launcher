@@ -117,7 +117,7 @@
     <string name="text_advanced_e7d42a" formatted="false">"Дополнительно"</string>
     <string name="text_align_center" formatted="false">"По центру"</string>
     <string name="text_align_dynamic" formatted="false">"Динамическое"</string>
-    <string name="text_align_left" formatted="false">"Слеवा"</string>
+    <string name="text_align_left" formatted="false">"Слева"</string>
     <string name="text_align_right" formatted="false">"Справа"</string>
     <string name="text_all_341_models" formatted="false">"Все 341 модели"</string>
     <string name="text_all_button_mappings_cleared" formatted="false">"Все назначения кнопок сброшены."</string>
@@ -550,7 +550,7 @@
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Язык, погода, сцены, приложения и профили"</string>
     <string name="text_last_channel" formatted="false">"Предыдущий канал"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Автозапуск при включении системы"</string>
-    <string name="text_left" formatted="false">"Слеवा"</string>
+    <string name="text_left" formatted="false">"Слева"</string>
     <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Давайте настроим tvOS Launcher."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Привяжите форки Nuvio (например, Nuvio Native Legacy), вошедшие в тот же аккаунт Nuvio. Их плитка в доке покажет «Продолжить просмотр» Nuvio, а Поиск будет открывать в них фильмы и сериалы."</string>
     <string name="text_listening" formatted="false">"Слушаю…"</string>
