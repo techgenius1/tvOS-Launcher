@@ -1402,6 +1402,7 @@
     <string name="cal_no_upcoming_14d">"Không có sự kiện nào trong 14 ngày tới.\nThêm sự kiện gia đình, đồng bộ Lịch Google / Thiết bị hoặc dán URL iCal (.ics) của Google Lịch."</string>
     <string name="cal_source_device">"Lịch Google / Thiết bị"</string>
     <string name="cal_source_local">"Sự kiện cục bộ"</string>
+    <string name="cal_source_lunar">"Âm lịch"</string>
     <string name="cal_sync_google">"Đồng bộ Lịch Google / Thiết bị"</string>
     <string name="cal_synced_toast">"Đã đồng bộ lịch."</string>
     <string name="cal_today">"Hôm nay"</string>
