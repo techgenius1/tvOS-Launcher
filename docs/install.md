@@ -19,6 +19,18 @@ builds use a local debug key; official releases are signed by the maintainers wi
 Android only installs updates signed with the same key, so switching between a release and a
 development build needs an uninstall first.
 
+## 1-Click Windows Installer (No Manual IP or ADB Commands)
+
+If you are on Windows, double-click [`tools/windows-installer/Install-tvOS-TV.cmd`](../tools/windows-installer/Install-tvOS-TV.cmd) (or [`tools/windows-installer/Uninstall-tvOS-TV.cmd`](../tools/windows-installer/Uninstall-tvOS-TV.cmd) to uninstall & restore) to automatically:
+
+1. Download Android Platform Tools (`adb.exe`) on first run if not installed yet.
+2. Scan your Wi-Fi subnet (ports `5555` and `5070`) and let you choose the target TV IP/port and default setup options before installing or restoring.
+3. Verify TV compatibility (Android 6.0+ / API 23+, TV form-factor check, >= 50 MB free storage, responsive PackageManager) before enabling Install.
+4. Install a local `build/tvos-home.apk` (if present) or download the latest GitHub Release APK.
+5. Grant recommended permissions, set tvOS Launcher as the default Home screen, or cleanly uninstall & restore disabled stock launchers, Accessibility, Notification listeners, and original Home screen.
+
+> Network/USB debugging still needs to be enabled once in the TV's Developer options (and confirmed once on the TV prompt).
+
 ## Install and make it the home screen
 
 ```sh
