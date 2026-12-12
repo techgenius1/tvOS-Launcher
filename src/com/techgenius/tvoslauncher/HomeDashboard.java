@@ -1581,13 +1581,13 @@ public final class HomeDashboard {
 
         int screenW = host.getResources().getDisplayMetrics().widthPixels;
         int sidePad = dp(host, 48);
-        int gap = dp(host, 10);
+        int gap = dp(host, 14);
         int count = Math.max(1, cards.size());
         int totalAvailW = screenW - sidePad * 2 - gap * (Math.min(4, count) - 1);
         int cardW = count <= 4
-                ? Math.min(dp(host, 203), Math.max(dp(host, 136), Math.round((totalAvailW / (float) count) * 0.70f)))
-                : dp(host, 176);
-        int cardH = dp(host, 70);
+                ? Math.min(dp(host, 290), Math.max(dp(host, 180), totalAvailW / count))
+                : dp(host, 252);
+        int cardH = dp(host, 96);
 
         for (int i = 0; i < cards.size(); i++) {
             final int idx = i;
@@ -1737,7 +1737,7 @@ public final class HomeDashboard {
 
         card.setFocusable(true);
         card.setFocusableInTouchMode(false);
-        card.setPadding(dp(host, 9), dp(host, 6), dp(host, 9), dp(host, 6));
+        card.setPadding(dp(host, 12), dp(host, 8), dp(host, 12), dp(host, 8));
         card.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
