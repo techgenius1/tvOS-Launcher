@@ -55,6 +55,9 @@ public final class ControlPanelOverlay {
     private static FrameLayout activeRoot;
     private static List<View> activeCells = new ArrayList<>();
     private static Runnable activeMemoryRefresher;
+    private static View activeMediaHost;
+    private static final java.util.WeakHashMap<View, java.lang.ref.WeakReference<View>> MEDIA_PLAY_PAUSE_MAP =
+            new java.util.WeakHashMap<>();
     private static String overlayForegroundPkg;
     private static final java.util.concurrent.ExecutorService SCREENSHOT_EXEC =
             Ui.newIdlePool(1, 15L, "cp-shot");
@@ -71,6 +74,7 @@ public final class ControlPanelOverlay {
     }
 
     public static void toggle(Context c) {
+        AllAppsOverlay.dismiss();
         if (isShowing()) {
             dismiss();
             return;
@@ -85,6 +89,7 @@ public final class ControlPanelOverlay {
     }
 
     public static void show(Context c) {
+        AllAppsOverlay.dismiss();
         if (isShowing()) {
             dismiss();
         }
@@ -133,11 +138,11 @@ public final class ControlPanelOverlay {
         }
     }
 
-    private interface LiveBlurCallback {
+    interface LiveBlurCallback {
         void onResult(android.graphics.Bitmap blurred);
     }
 
-    private static android.graphics.Bitmap getOverlayGlassBitmap(Context svcCtx, int screenW, int screenH) {
+    static android.graphics.Bitmap getOverlayGlassBitmap(Context svcCtx, int screenW, int screenH) {
         try {
             if (MainActivity.activeInstance != null
                     && MainActivity.activeInstance.resumed
@@ -157,7 +162,7 @@ public final class ControlPanelOverlay {
         return null;
     }
 
-    private static void captureLiveScreenBlurAsync(
+    static void captureLiveScreenBlurAsync(
             android.accessibilityservice.AccessibilityService svc,
             final int screenW,
             final int screenH,
@@ -321,7 +326,9 @@ public final class ControlPanelOverlay {
                 });
 
         FrameLayout.LayoutParams plp = (FrameLayout.LayoutParams) panel.getLayoutParams();
-        plp.topMargin = dp(unit, 58);
+        plp.gravity = Gravity.CENTER_VERTICAL | Gravity.END;
+        plp.topMargin = 0;
+        plp.bottomMargin = 0;
         plp.rightMargin = dp(unit, 24);
         layer.addView(panel, plp);
 
@@ -397,7 +404,7 @@ public final class ControlPanelOverlay {
     }
 
     /** True when the screen is likely showing video (media session / audio playback active). */
-    private static boolean isMediaPlaying(Context c) {
+    static boolean isMediaPlaying(Context c) {
         try {
             AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
             if (am != null && am.isMusicActive()) return true;
@@ -406,7 +413,7 @@ public final class ControlPanelOverlay {
     }
 
     /** Screenshots of DRM / secure video surfaces come back black. */
-    private static boolean isMostlyBlack(android.graphics.Bitmap b) {
+    static boolean isMostlyBlack(android.graphics.Bitmap b) {
         try {
             int w = b.getWidth(), h = b.getHeight();
             int dark = 0, total = 0;
@@ -461,7 +468,11 @@ public final class ControlPanelOverlay {
         int w = 2 * col + gap;
         int pad = 0;
 
-        FrameLayout panel = new FrameLayout(c);
+        if (MediaWatchService.granted(c)) {
+            MediaWatchService.ensureSessionTracking(c);
+        }
+
+        final FrameLayout panel = new FrameLayout(c);
         panel.setClipChildren(false);
         panel.setClipToPadding(false);
 
@@ -470,13 +481,20 @@ public final class ControlPanelOverlay {
             final String title;
             final Status status;
             final View.OnClickListener click;
+            final View.OnLongClickListener longClick;
             final boolean isMemory;
 
             CapsuleSpec(String glyph, String title, Status status, View.OnClickListener click, boolean isMemory) {
+                this(glyph, title, status, click, null, isMemory);
+            }
+
+            CapsuleSpec(String glyph, String title, Status status, View.OnClickListener click,
+                    View.OnLongClickListener longClick, boolean isMemory) {
                 this.glyph = glyph;
                 this.title = title;
                 this.status = status;
                 this.click = click;
+                this.longClick = longClick;
                 this.isMemory = isMemory;
             }
         }
@@ -523,18 +541,25 @@ public final class ControlPanelOverlay {
                     }, false));
         }
         if (isItemEnabled(c, ITEM_POWER)) {
-            boolean nativePowerMenu = isPowerNativeMenuMode(c);
             capsules.add(new CapsuleSpec("power", I18n.resourceString(c, R.string.text_power_off),
-                    () -> nativePowerMenu
-                            ? I18n.resourceString(c, R.string.text_power_menu)
-                            : (hasCustomAction(c, ACTION_POWER)
-                                    ? getActionSummary(c, ACTION_POWER)
-                                    : I18n.resourceString(c, R.string.text_screen_off)),
+                    () -> getPowerTileSubtitle(c),
                     v -> {
                         dismissAll(c);
                         triggerPowerAction(c);
-                    }, false));
+                    },
+                    v -> {
+                        dismissAll(c);
+                        showPowerOptionsOverlay(c);
+                        return true;
+                    },
+                    false));
         }
+
+        final int mediaH = dp(unit, 62);
+        final boolean mediaEnabled = isItemEnabled(c, ITEM_MEDIA_CONTROLS);
+        final MediaWatchService.ActiveMedia initialMedia = mediaEnabled
+                ? MediaWatchService.getActiveMedia(c)
+                : null;
 
         for (int i = 0; i < capsules.size(); i++) {
             CapsuleSpec cs = capsules.get(i);
@@ -545,12 +570,12 @@ public final class ControlPanelOverlay {
             View tile = cs.isMemory
                     ? makeMemoryRingTile(c, panel, x, y, col, cap, unit, screenW, screenH, glassSource)
                     : makeTile(c, panel, x, y, col, cap, unit, screenW, screenH, glassSource,
-                            cs.glyph, cs.title, cs.status, cs.click);
+                            cs.glyph, cs.title, cs.status, cs.click, cs.longClick);
             outCells.add(tile);
         }
 
         int capsuleRows = (capsules.size() + 1) / 2;
-        int y4 = capsuleRows > 0 ? capsuleRows * (cap + gap) : 0;
+        int y4Raw = capsuleRows > 0 ? capsuleRows * (cap + gap) : 0;
 
         String[] itemKeys = {ITEM_INPUTS, ITEM_MAPPER, ITEM_SETTINGS, ITEM_SEARCH};
         String[] icons = {"input", "remote", "gear", "search"};
@@ -575,7 +600,7 @@ public final class ControlPanelOverlay {
                 int i = enabledSmallIdx.get(sIdx);
                 int thisW = btnW + (sIdx < rem ? 1 : 0);
                 final Runnable act = actions[i];
-                outCells.add(makeTile(c, panel, curX, pad + y4, thisW, small, unit, screenW, screenH, glassSource,
+                outCells.add(makeTile(c, panel, curX, pad + y4Raw, thisW, small, unit, screenW, screenH, glassSource,
                         icons[i], null, null, v -> {
                             if (act != null) act.run();
                         }));
@@ -583,24 +608,342 @@ public final class ControlPanelOverlay {
             }
         }
 
-        int totalH = !enabledSmallIdx.isEmpty()
-                ? (y4 + small)
+        int baseH = !enabledSmallIdx.isEmpty()
+                ? (y4Raw + small)
                 : Math.max(0, capsuleRows * (cap + gap) - gap);
 
         if (isItemEnabled(c, ITEM_WEATHER_PANEL)) {
-            int yWeather = totalH > 0 ? (totalH + gap) : 0;
+            int yWeatherRaw = baseH > 0 ? (baseH + gap) : 0;
             int weatherH = dp(unit, 66);
-            View weatherTile = makeWeatherPanelTile(c, panel, pad, pad + yWeather, w, weatherH, unit, screenW, screenH, glassSource);
+            View weatherTile = makeWeatherPanelTile(c, panel, pad, pad + yWeatherRaw, w, weatherH, unit, screenW, screenH, glassSource);
             outCells.add(weatherTile);
-            totalH = yWeather + weatherH;
+            baseH = yWeatherRaw + weatherH;
         }
-        if (totalH <= 0) totalH = cap;
+        final int finalBaseH = baseH > 0 ? baseH : cap;
+        final int yMediaRaw = baseH > 0 ? (baseH + gap) : 0;
 
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(w + 2 * pad, totalH + 2 * pad, Gravity.TOP | Gravity.END);
-        plp.topMargin = dp(unit, 36);
-        plp.rightMargin = dp(unit, 28);
-        panel.setLayoutParams(plp);
+        if (mediaEnabled) {
+            final MediaControlsHolder mediaHolder = buildMediaControlBar(
+                    c, panel, pad, pad + yMediaRaw, w, mediaH, unit, screenW, screenH, glassSource);
+            outCells.addAll(mediaHolder.focusables);
+            final boolean[] showingMedia = {initialMedia != null};
+            if (initialMedia != null) {
+                mediaHolder.bind(initialMedia);
+                mediaHolder.root.setVisibility(View.VISIBLE);
+            } else {
+                mediaHolder.root.setVisibility(View.GONE);
+            }
+
+            int totalH = showingMedia[0] ? (yMediaRaw + mediaH) : finalBaseH;
+            FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(w + 2 * pad, totalH + 2 * pad, Gravity.CENTER_VERTICAL | Gravity.END);
+            plp.topMargin = 0;
+            plp.bottomMargin = 0;
+            plp.rightMargin = dp(unit, 28);
+            panel.setLayoutParams(plp);
+
+            final MediaWatchService.ActiveMediaListener mediaListener = () -> {
+                MediaWatchService.ActiveMedia latest = MediaWatchService.getActiveMedia(c);
+                boolean shouldShow = (latest != null);
+                boolean wasShowing = showingMedia[0];
+                if (shouldShow) {
+                    mediaHolder.bind(latest);
+                }
+                if (shouldShow != wasShowing) {
+                    showingMedia[0] = shouldShow;
+                    mediaHolder.root.setVisibility(shouldShow ? View.VISIBLE : View.GONE);
+                    if (!shouldShow) {
+                        boolean mediaHadFocus = false;
+                        for (View fv : mediaHolder.focusables) {
+                            if (fv.hasFocus()) mediaHadFocus = true;
+                        }
+                        if (mediaHadFocus && !outCells.isEmpty()) {
+                            outCells.get(0).requestFocus();
+                        }
+                    }
+                    ViewGroup.LayoutParams curPlp = panel.getLayoutParams();
+                    if (curPlp != null) {
+                        curPlp.height = (shouldShow ? (yMediaRaw + mediaH) : finalBaseH) + 2 * pad;
+                        panel.setLayoutParams(curPlp);
+                    }
+                }
+            };
+            activeMediaHost = panel;
+            MediaWatchService.setActiveMediaListener(mediaListener);
+            panel.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View v) {
+                    activeMediaHost = panel;
+                    MediaWatchService.setActiveMediaListener(mediaListener);
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View v) {
+                    if (activeMediaHost == panel) {
+                        activeMediaHost = null;
+                        MediaWatchService.setActiveMediaListener(null);
+                    }
+                }
+            });
+        } else {
+            FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(w + 2 * pad, finalBaseH + 2 * pad, Gravity.CENTER_VERTICAL | Gravity.END);
+            plp.topMargin = 0;
+            plp.bottomMargin = 0;
+            plp.rightMargin = dp(unit, 28);
+            panel.setLayoutParams(plp);
+        }
         return panel;
+    }
+
+    private static final class MediaControlsHolder {
+        final LinearLayout root;
+        final List<View> focusables;
+        final ImageView coverIv;
+        final TextView titleTv;
+        final TextView subTv;
+        final ImageView playPauseBtn;
+        final boolean[] isPlayingRef;
+        final MediaWatchService.ActiveMedia[] boundRef;
+        final Context hostCtx;
+        final float unit;
+
+        MediaControlsHolder(
+                LinearLayout root,
+                List<View> focusables,
+                ImageView coverIv,
+                TextView titleTv,
+                TextView subTv,
+                ImageView playPauseBtn,
+                boolean[] isPlayingRef,
+                MediaWatchService.ActiveMedia[] boundRef,
+                Context hostCtx,
+                float unit) {
+            this.root = root;
+            this.focusables = focusables;
+            this.coverIv = coverIv;
+            this.titleTv = titleTv;
+            this.subTv = subTv;
+            this.playPauseBtn = playPauseBtn;
+            this.isPlayingRef = isPlayingRef;
+            this.boundRef = boundRef;
+            this.hostCtx = hostCtx;
+            this.unit = unit;
+        }
+
+        void bind(MediaWatchService.ActiveMedia am) {
+            if (am == null) return;
+            boundRef[0] = am;
+            isPlayingRef[0] = am.playing;
+            titleTv.setText(am.title);
+            subTv.setText(am.subtitle);
+            int iconColor = playPauseBtn.hasFocus() ? 0xFF111318 : Color.WHITE;
+            playPauseBtn.setImageBitmap(Glyphs.get(am.playing ? "media_pause" : "media_play", dp(unit, 15), iconColor));
+
+            android.graphics.Bitmap art = am.artwork;
+            if (art == null && am.pkg != null) {
+                if (MainActivity.activeInstance != null && MainActivity.activeInstance.sceneHome != null) {
+                    for (MainActivity.AppEntry e : MainActivity.activeInstance.all.values()) {
+                        if (e != null && am.pkg.equals(e.pkg)) {
+                            art = MainActivity.activeInstance.sceneHome.getSquareAppIcon(e);
+                            break;
+                        }
+                    }
+                }
+                if (art == null) {
+                    art = SceneHome.loadSquareAppLogoAsset(hostCtx, am.pkg);
+                }
+                if (art == null) {
+                    try {
+                        android.graphics.drawable.Drawable appIcon = hostCtx.getPackageManager().getApplicationIcon(am.pkg);
+                        if (appIcon != null) {
+                            MainActivity.AppEntry tmp = new MainActivity.AppEntry();
+                            tmp.pkg = am.pkg;
+                            tmp.key = am.pkg;
+                            tmp.icon = appIcon;
+                            tmp.color = MainActivity.tintFrom(appIcon);
+                            art = SceneHome.buildFullSquareIcon(tmp);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+            if (art != null && !art.isRecycled()) {
+                coverIv.setBackground(null);
+                coverIv.setScaleType(ImageView.ScaleType.FIT_XY);
+                coverIv.setImageDrawable(SceneHome.createSmoothSquircleDrawable(art, dp(unit, 10), 1.0f, 0xFF1C1E26));
+            } else {
+                GradientDrawable fallbackBg = new GradientDrawable();
+                fallbackBg.setCornerRadius(dp(unit, 10));
+                fallbackBg.setColor(0x28FFFFFF);
+                coverIv.setBackground(fallbackBg);
+                coverIv.setScaleType(ImageView.ScaleType.CENTER);
+                coverIv.setImageBitmap(Glyphs.get("music", dp(unit, 20), 0xEBFFFFFF));
+            }
+        }
+    }
+
+    private static MediaControlsHolder buildMediaControlBar(
+            final Context c,
+            FrameLayout panel,
+            int x,
+            int y,
+            int w,
+            int h,
+            final float unit,
+            int screenW,
+            int screenH,
+            MainActivity.LiquidGlass.Backdrop glassSource) {
+
+        float radius = dp(unit, 18);
+        LinearLayout bar = new LinearLayout(c);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackground(createControlTileBg(c, radius, unit, glassSource, screenW, screenH));
+        bar.setPadding(dp(unit, 8), dp(unit, 6), dp(unit, 8), dp(unit, 6));
+        bar.setClipChildren(false);
+        bar.setClipToPadding(false);
+
+        final MediaWatchService.ActiveMedia[] boundRef = new MediaWatchService.ActiveMedia[1];
+        final boolean[] isPlayingRef = new boolean[1];
+
+        // Left clickable track info area (cover + title + subtitle)
+        final LinearLayout infoBtn = new LinearLayout(c);
+        infoBtn.setOrientation(LinearLayout.HORIZONTAL);
+        infoBtn.setGravity(Gravity.CENTER_VERTICAL);
+        infoBtn.setFocusable(true);
+        infoBtn.setClickable(true);
+        infoBtn.setPadding(dp(unit, 4), dp(unit, 3), dp(unit, 6), dp(unit, 3));
+
+        final GradientDrawable infoFocusBg = new GradientDrawable();
+        infoFocusBg.setCornerRadius(dp(unit, 12));
+        infoFocusBg.setColor(0xF7FFFFFF);
+
+        ImageView coverIv = new ImageView(c);
+        int coverSz = dp(unit, 42);
+        infoBtn.addView(coverIv, new LinearLayout.LayoutParams(coverSz, coverSz));
+
+        LinearLayout textCol = new LinearLayout(c);
+        textCol.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams tclp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tclp.leftMargin = dp(unit, 8);
+
+        final TextView titleTv = new TextView(c);
+        Ui.textSize(titleTv, 12f);
+        titleTv.setTypeface(Ui.font(c, "semibold"));
+        titleTv.setTextColor(Color.WHITE);
+        titleTv.setSingleLine(true);
+        titleTv.setEllipsize(TextUtils.TruncateAt.END);
+        textCol.addView(titleTv);
+
+        final TextView subTv = new TextView(c);
+        Ui.textSize(subTv, 10f);
+        subTv.setTypeface(Ui.font(c, "regular"));
+        subTv.setTextColor(0xCCFFFFFF);
+        subTv.setSingleLine(true);
+        subTv.setEllipsize(TextUtils.TruncateAt.END);
+        textCol.addView(subTv);
+
+        infoBtn.addView(textCol, tclp);
+        infoBtn.setOnFocusChangeListener((v, has) -> {
+            infoBtn.setBackground(has ? infoFocusBg : null);
+            titleTv.setTextColor(has ? 0xFF111318 : Color.WHITE);
+            subTv.setTextColor(has ? 0xB3111318 : 0xCCFFFFFF);
+            v.animate().scaleX(has ? 1.025f : 1f).scaleY(has ? 1.025f : 1f)
+                    .setDuration(150).setInterpolator(MainActivity.EASE).start();
+        });
+        infoBtn.setOnClickListener(v -> {
+            dismissAll(c);
+            MediaWatchService.openActiveMediaApp(c, boundRef[0]);
+        });
+        bar.addView(infoBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        // 3 Circular transport buttons: Prev, Play/Pause, Next
+        final ImageView prevBtn = makeMediaRoundButton(c, unit, 30, 0x22FFFFFF, "media_prev", 13, null);
+        prevBtn.setOnClickListener(v -> MediaWatchService.mediaPrevious(c, boundRef[0]));
+
+        final ImageView playPauseBtn = makeMediaRoundButton(c, unit, 34, 0x38FFFFFF, "media_pause", 15, isPlayingRef);
+        playPauseBtn.setOnClickListener(v -> {
+            MediaWatchService.ActiveMedia cur = boundRef[0];
+            if (cur == null) return;
+            MediaWatchService.mediaPlayPause(c, cur);
+            boolean nextPlaying = !isPlayingRef[0];
+            isPlayingRef[0] = nextPlaying;
+            int colFg = playPauseBtn.hasFocus() ? 0xFF111318 : Color.WHITE;
+            playPauseBtn.setImageBitmap(Glyphs.get(nextPlaying ? "media_pause" : "media_play", dp(unit, 15), colFg));
+        });
+
+        final ImageView nextBtn = makeMediaRoundButton(c, unit, 30, 0x22FFFFFF, "media_next", 13, null);
+        nextBtn.setOnClickListener(v -> MediaWatchService.mediaNext(c, boundRef[0]));
+
+        int[] btnSizes = {30, 34, 30};
+        ImageView[] mediaBtns = {prevBtn, playPauseBtn, nextBtn};
+        for (int i = 0; i < mediaBtns.length; i++) {
+            int sz = dp(unit, btnSizes[i]);
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(sz, sz);
+            blp.leftMargin = dp(unit, 4);
+            bar.addView(mediaBtns[i], blp);
+        }
+
+        FrameLayout.LayoutParams barLp = new FrameLayout.LayoutParams(w, h);
+        barLp.leftMargin = x;
+        barLp.topMargin = y;
+        panel.addView(bar, barLp);
+
+        final List<View> focusables = new ArrayList<>();
+        focusables.add(infoBtn);
+        focusables.add(prevBtn);
+        focusables.add(playPauseBtn);
+        focusables.add(nextBtn);
+        final java.lang.ref.WeakReference<View> ppRef = new java.lang.ref.WeakReference<>(playPauseBtn);
+        for (View fv : focusables) {
+            MEDIA_PLAY_PAUSE_MAP.put(fv, ppRef);
+        }
+        bar.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View v) {
+                for (View fv : focusables) {
+                    MEDIA_PLAY_PAUSE_MAP.put(fv, ppRef);
+                }
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View v) {
+                for (View fv : focusables) {
+                    MEDIA_PLAY_PAUSE_MAP.remove(fv);
+                }
+            }
+        });
+
+        return new MediaControlsHolder(bar, focusables, coverIv, titleTv, subTv, playPauseBtn, isPlayingRef, boundRef, c, unit);
+    }
+
+    private static ImageView makeMediaRoundButton(
+            Context c,
+            float unit,
+            int sizeDp,
+            int idleColor,
+            final String fixedGlyph,
+            final int glyphDp,
+            final boolean[] isPlayingRef) {
+        final ImageView btn = new ImageView(c);
+        btn.setScaleType(ImageView.ScaleType.CENTER);
+        btn.setFocusable(true);
+        btn.setClickable(true);
+        final GradientDrawable idleBg = new GradientDrawable();
+        idleBg.setShape(GradientDrawable.OVAL);
+        idleBg.setColor(idleColor);
+        final GradientDrawable focusBg = new GradientDrawable();
+        focusBg.setShape(GradientDrawable.OVAL);
+        focusBg.setColor(0xF7FFFFFF);
+        btn.setBackground(idleBg);
+        btn.setImageBitmap(Glyphs.get(fixedGlyph, dp(unit, glyphDp), Color.WHITE));
+        btn.setOnFocusChangeListener((v, has) -> {
+            btn.setBackground(has ? focusBg : idleBg);
+            String g = isPlayingRef != null ? (isPlayingRef[0] ? "media_pause" : "media_play") : fixedGlyph;
+            btn.setImageBitmap(Glyphs.get(g, dp(unit, glyphDp), has ? 0xFF111318 : Color.WHITE));
+            v.animate().scaleX(has ? 1.12f : 1f).scaleY(has ? 1.12f : 1f)
+                    .setDuration(150).setInterpolator(MainActivity.EASE).start();
+        });
+        return btn;
     }
 
     private static View makeWeatherPanelTile(
@@ -791,6 +1134,7 @@ public final class ControlPanelOverlay {
     }
 
     public static boolean showWeatherOverlay(final Context c) {
+        AllAppsOverlay.dismiss();
         dismiss();
         dismissWeatherOverlay();
         final Context hostCtx = PowerService.instance != null ? PowerService.instance
@@ -896,6 +1240,26 @@ public final class ControlPanelOverlay {
             String title,
             Status status,
             View.OnClickListener click) {
+        return makeTile(c, panel, x, y, w, h, unit, screenW, screenH, glassSource,
+                glyph, title, status, click, null);
+    }
+
+    private static View makeTile(
+            Context c,
+            FrameLayout panel,
+            int x,
+            int y,
+            int w,
+            int h,
+            float unit,
+            int screenW,
+            int screenH,
+            MainActivity.LiquidGlass.Backdrop glassSource,
+            String glyph,
+            String title,
+            Status status,
+            View.OnClickListener click,
+            View.OnLongClickListener longClick) {
 
         boolean iconOnly = title == null;
         float radius = iconOnly ? dp(unit, 16) : h / 2f;
@@ -983,6 +1347,10 @@ public final class ControlPanelOverlay {
             click.onClick(v);
             if (subRef != null && status != null) subRef.setText(status.get());
         });
+        if (longClick != null) {
+            t.setLongClickable(true);
+            t.setOnLongClickListener(longClick);
+        }
 
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(w, h);
         lp.leftMargin = x;
@@ -1010,7 +1378,7 @@ public final class ControlPanelOverlay {
         View best = null;
         float bestScore = Float.MAX_VALUE;
         for (View v : activeCells) {
-            if (v == cur) continue;
+            if (v == cur || !v.isAttachedToWindow() || !v.isShown()) continue;
             int[] b = new int[2];
             v.getLocationOnScreen(b);
             float dx = b[0] + v.getWidth() / 2f - ax, dy = b[1] + v.getHeight() / 2f - ay;
@@ -1028,7 +1396,50 @@ public final class ControlPanelOverlay {
                 best = v;
             }
         }
+        if (best == null && keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+            best = findBottomRowClosest(activeCells, cur, ax, dp(Ui.unit(c), 24));
+        }
+        best = redirectMediaEntry(cur, best);
         if (best != null) best.requestFocus();
+    }
+
+    static View redirectMediaEntry(View from, View target) {
+        if (target == null) return null;
+        java.lang.ref.WeakReference<View> targetRef = MEDIA_PLAY_PAUSE_MAP.get(target);
+        View playPause = targetRef != null ? targetRef.get() : null;
+        if (playPause == null) return target;
+        java.lang.ref.WeakReference<View> fromRef = from != null ? MEDIA_PLAY_PAUSE_MAP.get(from) : null;
+        if (fromRef != null && fromRef.get() == playPause) return target;
+        if (playPause.isAttachedToWindow() && playPause.isShown()) return playPause;
+        return target;
+    }
+
+    static View findBottomRowClosest(List<View> cells, View cur, float curCenterX, float rowTolerancePx) {
+        if (cells == null || cells.isEmpty()) return null;
+        float maxY = -Float.MAX_VALUE;
+        int[] loc = new int[2];
+        for (View v : cells) {
+            if (v == null || v == cur || !v.isAttachedToWindow() || !v.isShown()) continue;
+            v.getLocationOnScreen(loc);
+            float cy = loc[1] + v.getHeight() * v.getScaleY() / 2f;
+            if (cy > maxY) maxY = cy;
+        }
+        if (maxY == -Float.MAX_VALUE) return null;
+        View best = null;
+        float bestDx = Float.MAX_VALUE;
+        for (View v : cells) {
+            if (v == null || v == cur || !v.isAttachedToWindow() || !v.isShown()) continue;
+            v.getLocationOnScreen(loc);
+            float cx = loc[0] + v.getWidth() * v.getScaleX() / 2f;
+            float cy = loc[1] + v.getHeight() * v.getScaleY() / 2f;
+            if (Math.abs(cy - maxY) > rowTolerancePx) continue;
+            float dx = Math.abs(cx - curCenterX);
+            if (dx < bestDx) {
+                bestDx = dx;
+                best = v;
+            }
+        }
+        return best;
     }
 
     // ---------------------------------------------------------------- Live States & Actions
@@ -1640,6 +2051,8 @@ public final class ControlPanelOverlay {
 
     public static final String POWER_MODE_DEFAULT = "default";
     public static final String POWER_MODE_NATIVE_MENU = "native_menu";
+    public static final String POWER_MODE_REBOOT = "reboot";
+    public static final String POWER_MODE_SHUTDOWN = "shutdown";
     public static final String POWER_MODE_CUSTOM = "custom";
 
     public static final String BG_MODE_BLURRY = "blur";
@@ -1686,6 +2099,9 @@ public final class ControlPanelOverlay {
     public static final String ITEM_SETTINGS = "settings";
     public static final String ITEM_SEARCH = "search";
     public static final String ITEM_WEATHER_PANEL = "weather_panel";
+    public static final String ITEM_MEDIA_CONTROLS = "media_controls";
+    public static final String ITEM_NOTIFICATIONS_PANEL = "notifications_panel";
+    private static final String KEY_NOTIF_HIDDEN_PKGS = "notif_hidden_pkgs";
 
     public static final class ControlPanelItem {
         public final String key;
@@ -1710,7 +2126,9 @@ public final class ControlPanelOverlay {
         new ControlPanelItem(ITEM_MAPPER, R.string.control_item_mapper),
         new ControlPanelItem(ITEM_SETTINGS, R.string.control_item_settings),
         new ControlPanelItem(ITEM_SEARCH, R.string.control_item_search),
-        new ControlPanelItem(ITEM_WEATHER_PANEL, R.string.control_item_weather_panel)
+        new ControlPanelItem(ITEM_WEATHER_PANEL, R.string.control_item_weather_panel),
+        new ControlPanelItem(ITEM_MEDIA_CONTROLS, R.string.control_item_media_controls),
+        new ControlPanelItem(ITEM_NOTIFICATIONS_PANEL, R.string.control_item_notifications_panel)
     };
 
     public static android.content.SharedPreferences cpPrefs(Context c) {
@@ -1736,6 +2154,31 @@ public final class ControlPanelOverlay {
         cpPrefs(c).edit().putBoolean("item_enabled_" + itemKey, enabled).apply();
     }
 
+    public static java.util.Set<String> getHiddenNotificationPackages(Context c) {
+        if (c == null) return java.util.Collections.emptySet();
+        java.util.Set<String> saved = cpPrefs(c).getStringSet(KEY_NOTIF_HIDDEN_PKGS, java.util.Collections.emptySet());
+        return saved != null ? new java.util.HashSet<>(saved) : new java.util.HashSet<>();
+    }
+
+    public static boolean isNotificationAppHidden(Context c, String pkg) {
+        return pkg != null && !pkg.isEmpty() && getHiddenNotificationPackages(c).contains(pkg);
+    }
+
+    public static void setNotificationAppHidden(Context c, String pkg, boolean hidden) {
+        if (c == null || pkg == null || pkg.isEmpty()) return;
+        java.util.Set<String> next = getHiddenNotificationPackages(c);
+        if (hidden) next.add(pkg);
+        else next.remove(pkg);
+        cpPrefs(c).edit().putStringSet(KEY_NOTIF_HIDDEN_PKGS, next).apply();
+        MediaWatchService.notifyNotificationsChanged();
+    }
+
+    public static void clearHiddenNotificationPackages(Context c) {
+        if (c == null) return;
+        cpPrefs(c).edit().remove(KEY_NOTIF_HIDDEN_PKGS).apply();
+        MediaWatchService.notifyNotificationsChanged();
+    }
+
     public static boolean isAmbientLockScreenMode(Context c) {
         if (c == null) return false;
         return AMBIENT_MODE_LOCK_SCREEN.equals(
@@ -1752,28 +2195,41 @@ public final class ControlPanelOverlay {
                 .apply();
     }
 
-    public static boolean isPowerNativeMenuMode(Context c) {
-        if (c == null) return false;
-        return POWER_MODE_NATIVE_MENU.equals(
-                cpPrefs(c).getString("power_mode_type", POWER_MODE_DEFAULT));
+    public static String getPowerModeType(Context c) {
+        if (c == null) return POWER_MODE_DEFAULT;
+        return cpPrefs(c).getString("power_mode_type", POWER_MODE_DEFAULT);
     }
 
-    public static void setPowerNativeMenuMode(Context c, boolean nativeMenu) {
+    public static void setPowerModeType(Context c, String mode) {
         if (c == null) return;
+        String safe = mode != null ? mode : POWER_MODE_DEFAULT;
         cpPrefs(c).edit()
-                .putString("power_mode_type", nativeMenu ? POWER_MODE_NATIVE_MENU : POWER_MODE_DEFAULT)
+                .putString("power_mode_type", safe)
                 .remove(ACTION_POWER + "_pkg")
                 .remove(ACTION_POWER + "_cls")
                 .remove(ACTION_POWER + "_label")
                 .apply();
     }
 
+    public static boolean isPowerNativeMenuMode(Context c) {
+        return POWER_MODE_NATIVE_MENU.equals(getPowerModeType(c));
+    }
+
+    public static void setPowerNativeMenuMode(Context c, boolean nativeMenu) {
+        setPowerModeType(c, nativeMenu ? POWER_MODE_NATIVE_MENU : POWER_MODE_DEFAULT);
+    }
+
     public static boolean hasCustomAction(Context c, String key) {
         if (ACTION_AMBIENT.equals(key) && isAmbientLockScreenMode(c)) {
             return false;
         }
-        if (ACTION_POWER.equals(key) && isPowerNativeMenuMode(c)) {
-            return false;
+        if (ACTION_POWER.equals(key)) {
+            String pm = getPowerModeType(c);
+            if (POWER_MODE_NATIVE_MENU.equals(pm)
+                    || POWER_MODE_REBOOT.equals(pm)
+                    || POWER_MODE_SHUTDOWN.equals(pm)) {
+                return false;
+            }
         }
         String pkg = cpPrefs(c).getString(key + "_pkg", "");
         return pkg != null && !pkg.isEmpty();
@@ -1787,12 +2243,24 @@ public final class ControlPanelOverlay {
         return cpPrefs(c).getString(key + "_cls", "");
     }
 
+    private static String getPowerTileSubtitle(Context c) {
+        String pm = getPowerModeType(c);
+        if (POWER_MODE_NATIVE_MENU.equals(pm)) return I18n.resourceString(c, R.string.text_power_menu);
+        if (POWER_MODE_REBOOT.equals(pm)) return I18n.resourceString(c, R.string.cp_power_mode_reboot);
+        if (POWER_MODE_SHUTDOWN.equals(pm)) return I18n.resourceString(c, R.string.cp_power_mode_shutdown);
+        if (hasCustomAction(c, ACTION_POWER)) return getActionSummary(c, ACTION_POWER);
+        return I18n.resourceString(c, R.string.text_screen_off);
+    }
+
     public static String getActionSummary(Context c, String key) {
         if (ACTION_AMBIENT.equals(key) && isAmbientLockScreenMode(c)) {
             return I18n.resourceString(c, R.string.text_lock_screen);
         }
-        if (ACTION_POWER.equals(key) && isPowerNativeMenuMode(c)) {
-            return I18n.resourceString(c, R.string.text_android_power_menu);
+        if (ACTION_POWER.equals(key)) {
+            String pm = getPowerModeType(c);
+            if (POWER_MODE_NATIVE_MENU.equals(pm)) return I18n.resourceString(c, R.string.text_android_power_menu);
+            if (POWER_MODE_REBOOT.equals(pm)) return I18n.resourceString(c, R.string.cp_power_mode_reboot);
+            if (POWER_MODE_SHUTDOWN.equals(pm)) return I18n.resourceString(c, R.string.cp_power_mode_shutdown);
         }
         String pkg = getCustomPkg(c, key);
         if (pkg == null || pkg.isEmpty()) {
@@ -2139,6 +2607,7 @@ public final class ControlPanelOverlay {
 
     public static void showSearchOverlay(Context c, String query, android.graphics.Bitmap blur) {
         if (c == null) return;
+        AllAppsOverlay.dismiss();
         dismiss();
         dismissInputsOverlay();
         RecentAppsOverlay.dismiss();
@@ -2236,6 +2705,7 @@ public final class ControlPanelOverlay {
     }
 
     public static void showInputsOverlay(final Context c) {
+        AllAppsOverlay.dismiss();
         dismiss();
         dismissInputsOverlay();
         final Context hostCtx = PowerService.instance != null ? PowerService.instance
@@ -2389,23 +2859,46 @@ public final class ControlPanelOverlay {
         }
         int[] a = new int[2];
         cur.getLocationOnScreen(a);
-        float ax = a[0] + cur.getWidth() / 2f, ay = a[1] + cur.getHeight() / 2f;
+        float ax = a[0] + cur.getWidth() * cur.getScaleX() / 2f;
+        float ay = a[1] + cur.getHeight() * cur.getScaleY() / 2f;
+        float curH = cur.getHeight() * cur.getScaleY();
+        boolean horiz = (keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT);
+
+        if (horiz) {
+            boolean goLeft = (keyCode == KeyEvent.KEYCODE_DPAD_LEFT);
+            View sameRowBest = null;
+            float bestDx = Float.MAX_VALUE;
+            for (View v : cellList) {
+                if (v == cur || !v.isAttachedToWindow() || !v.isShown()) continue;
+                int[] b = new int[2];
+                v.getLocationOnScreen(b);
+                float bx = b[0] + v.getWidth() * v.getScaleX() / 2f;
+                float by = b[1] + v.getHeight() * v.getScaleY() / 2f;
+                float vh = v.getHeight() * v.getScaleY();
+                if (Math.abs(by - ay) >= Math.max(curH, vh) * 0.55f) continue;
+                float dx = goLeft ? (ax - bx) : (bx - ax);
+                if (dx > 8f && dx < bestDx) {
+                    bestDx = dx;
+                    sameRowBest = v;
+                }
+            }
+            if (sameRowBest != null) {
+                sameRowBest.requestFocus();
+            }
+            return;
+        }
+
         View best = null;
         float bestScore = Float.MAX_VALUE;
         for (View v : cellList) {
-            if (v == cur) continue;
+            if (v == cur || !v.isAttachedToWindow() || !v.isShown()) continue;
             int[] b = new int[2];
             v.getLocationOnScreen(b);
-            float dx = b[0] + v.getWidth() / 2f - ax, dy = b[1] + v.getHeight() / 2f - ay;
-            float main, cross;
-            switch (keyCode) {
-                case KeyEvent.KEYCODE_DPAD_LEFT: main = -dx; cross = dy; break;
-                case KeyEvent.KEYCODE_DPAD_RIGHT: main = dx; cross = dy; break;
-                case KeyEvent.KEYCODE_DPAD_UP: main = -dy; cross = dx; break;
-                default: main = dy; cross = dx; break;
-            }
-            if (main <= 8) continue;
-            float score = main + Math.abs(cross) * 2.2f;
+            float dx = b[0] + v.getWidth() * v.getScaleX() / 2f - ax;
+            float dy = b[1] + v.getHeight() * v.getScaleY() / 2f - ay;
+            float main = (keyCode == KeyEvent.KEYCODE_DPAD_UP) ? -dy : dy;
+            if (main <= 8f) continue;
+            float score = main + Math.abs(dx) * 2.2f;
             if (score < bestScore) {
                 bestScore = score;
                 best = v;
@@ -2523,14 +3016,177 @@ public final class ControlPanelOverlay {
      */
     private static WindowManager blackoutWm;
     public static void triggerPowerAction(Context c) {
-        if (isPowerNativeMenuMode(c)) {
+        String pm = getPowerModeType(c);
+        if (POWER_MODE_NATIVE_MENU.equals(pm)) {
             openNativePowerMenu(c);
+            return;
+        }
+        if (POWER_MODE_REBOOT.equals(pm)) {
+            rebootDevice(c);
+            return;
+        }
+        if (POWER_MODE_SHUTDOWN.equals(pm)) {
+            powerOffDevice(c);
             return;
         }
         if (launchCustomAction(c, ACTION_POWER)) {
             return;
         }
         SleepReceiver.sleepNow(c);
+    }
+
+    /** Reboots the device via paired Local ADB, falling back to the native Android power menu. */
+    public static void rebootDevice(Context c) {
+        if (c == null) return;
+        dismiss();
+        RecentAppsOverlay.dismiss();
+        SearchOverlayActivity.dismissActive();
+        Context appCtx = c.getApplicationContext();
+        if (LocalAdb.runPowerCommandViaAdbAsync(appCtx, "svc power reboot || reboot")) {
+            return;
+        }
+        openNativePowerMenu(c);
+    }
+
+    /** Powers off the device via paired Local ADB, falling back to the native Android power menu. */
+    public static void powerOffDevice(Context c) {
+        if (c == null) return;
+        dismiss();
+        RecentAppsOverlay.dismiss();
+        SearchOverlayActivity.dismissActive();
+        Context appCtx = c.getApplicationContext();
+        if (LocalAdb.runPowerCommandViaAdbAsync(appCtx, "svc power shutdown || reboot -p")) {
+            return;
+        }
+        openNativePowerMenu(c);
+    }
+
+    /** Shows a compact glass popup with Sleep, Reboot, Power Off, and Android Power Menu actions. */
+    public static void showPowerOptionsOverlay(Context c) {
+        final Context hostCtx = PowerService.instance != null ? PowerService.instance
+                : (c instanceof android.app.Activity ? c : MainActivity.activeInstance);
+        if (hostCtx == null) {
+            triggerPowerAction(c);
+            return;
+        }
+        final WindowManager wm = (WindowManager) hostCtx.getSystemService(Context.WINDOW_SERVICE);
+        if (wm == null) {
+            triggerPowerAction(c);
+            return;
+        }
+        final float u = Ui.unit(hostCtx);
+        final FrameLayout[] rootRef = new FrameLayout[1];
+        final List<View> rows = new ArrayList<>();
+        final Runnable closeSheet = () -> {
+            if (rootRef[0] != null) {
+                try { wm.removeViewImmediate(rootRef[0]); } catch (Exception ignored) {}
+                rootRef[0] = null;
+            }
+        };
+
+        FrameLayout backdrop = new FrameLayout(hostCtx) {
+            @Override
+            public boolean dispatchKeyEvent(KeyEvent ev) {
+                MainActivity.navSound(hostCtx, ev);
+                if (ev.getKeyCode() == KeyEvent.KEYCODE_BACK || ev.getKeyCode() == KeyEvent.KEYCODE_ESCAPE) {
+                    if (ev.getAction() == KeyEvent.ACTION_UP) closeSheet.run();
+                    return true;
+                }
+                return super.dispatchKeyEvent(ev);
+            }
+        };
+        backdrop.setBackgroundColor(isBlurryBgMode(hostCtx) ? 0x66000000 : 0x33000000);
+        backdrop.setClickable(true);
+        backdrop.setOnClickListener(v -> closeSheet.run());
+        rootRef[0] = backdrop;
+
+        LinearLayout card = new LinearLayout(hostCtx);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setClipChildren(true);
+        card.setClipToPadding(true);
+        int pad = dp(u, 8);
+        card.setPadding(pad, pad, pad, pad);
+        GradientDrawable sbg = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                isBlurryBgMode(hostCtx)
+                        ? new int[]{0xED242028, 0xE61A171E}
+                        : new int[]{0xC81C181E, 0xB816141A});
+        sbg.setCornerRadius(dp(u, 18));
+        sbg.setStroke(Math.max(1, dp(u, 1)), 0x38FFFFFF);
+        card.setBackground(sbg);
+
+        String[] glyphs = {"moon", "refresh", "power", "gear"};
+        String[] titles = {
+                I18n.resourceString(hostCtx, R.string.text_screen_off),
+                I18n.resourceString(hostCtx, R.string.cp_power_mode_reboot),
+                I18n.resourceString(hostCtx, R.string.cp_power_mode_shutdown),
+                I18n.resourceString(hostCtx, R.string.text_android_power_menu)
+        };
+        String[] subs = {
+                I18n.resourceString(hostCtx, R.string.text_turn_off_screen_put_tv_to_sleep),
+                I18n.resourceString(hostCtx, R.string.cp_power_mode_reboot_sub),
+                I18n.resourceString(hostCtx, R.string.cp_power_mode_shutdown_sub),
+                I18n.resourceString(hostCtx, R.string.text_show_native_android_shutdown_reboot_and)
+        };
+        Runnable[] actions = {
+                () -> SleepReceiver.sleepNow(hostCtx),
+                () -> rebootDevice(hostCtx),
+                () -> powerOffDevice(hostCtx),
+                () -> openNativePowerMenu(hostCtx)
+        };
+        for (int i = 0; i < titles.length; i++) {
+            final Runnable act = actions[i];
+            View row = makeOverlayGearOptionRow(hostCtx, u, glyphs[i], titles[i], subs[i], () -> {
+                closeSheet.run();
+                act.run();
+            });
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (i > 0) rlp.topMargin = dp(u, 2);
+            card.addView(row, rlp);
+            rows.add(row);
+        }
+        for (int i = 0; i < rows.size(); i++) {
+            final int idx = i;
+            rows.get(i).setOnKeyListener((v, kc, ev) -> {
+                if (ev.getAction() != KeyEvent.ACTION_DOWN) return false;
+                if (kc == KeyEvent.KEYCODE_DPAD_UP) {
+                    rows.get((idx - 1 + rows.size()) % rows.size()).requestFocus();
+                    return true;
+                }
+                if (kc == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    rows.get((idx + 1) % rows.size()).requestFocus();
+                    return true;
+                }
+                return false;
+            });
+        }
+
+        backdrop.addView(card, new FrameLayout.LayoutParams(
+                dp(u, 330), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        int winType = (hostCtx instanceof PowerService)
+                ? WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+                : WindowManager.LayoutParams.TYPE_APPLICATION_PANEL;
+        int flags = WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN;
+        if (isBlurryBgMode(hostCtx) && android.os.Build.VERSION.SDK_INT >= 31) {
+            flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
+        }
+        WindowManager.LayoutParams wlp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
+                winType,
+                flags,
+                PixelFormat.TRANSLUCENT);
+        if (isBlurryBgMode(hostCtx) && android.os.Build.VERSION.SDK_INT >= 31) {
+            try { wlp.setBlurBehindRadius(dp(u, 32)); } catch (Throwable ignored) {}
+        }
+        wm.addView(backdrop, wlp);
+        backdrop.setAlpha(0f);
+        card.setScaleX(0.94f);
+        card.setScaleY(0.94f);
+        backdrop.animate().alpha(1f).setDuration(180).start();
+        card.animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(MainActivity.LIFT).start();
+        if (!rows.isEmpty()) rows.get(0).requestFocus();
     }
 
     public static void openNativePowerMenu(Context c) {

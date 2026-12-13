@@ -27,7 +27,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
-import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
@@ -53,19 +52,6 @@ final class BibleVerseWidget {
     private static final ExecutorService IO = Ui.newIdlePool(1, 15L, "bible-io");
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean FETCHING = new AtomicBoolean(false);
-    private static final WeakHashMap<View, Runnable> FLOATING_REFRESHERS = new WeakHashMap<>();
-
-    static void refreshFloatingCards() {
-        MAIN.post(() -> {
-            for (Runnable r : new java.util.ArrayList<>(FLOATING_REFRESHERS.values())) {
-                if (r != null) {
-                    try {
-                        r.run();
-                    } catch (Throwable ignored) { }
-                }
-            }
-        });
-    }
 
     private static final Pattern META_OG_DESC_1 = Pattern.compile(
             "<meta[^>]+(?:property|name)\\s*=\\s*[\"']og:description[\"'][^>]+content\\s*=\\s*[\"']([^\"']+)[\"']",
@@ -114,8 +100,8 @@ final class BibleVerseWidget {
         return new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date());
     }
 
-    private static String todayPretty() {
-        return new SimpleDateFormat("d 'de' MMMM 'de' yyyy", new Locale("es", "ES")).format(new Date());
+    private static String todayPretty(Context c) {
+        return java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, I18n.locale(c)).format(new Date());
     }
 
     private static long msUntilNextMidnight() {
@@ -281,167 +267,6 @@ final class BibleVerseWidget {
     // WIDGET CARD & LIQUID GLASS MODAL
     // =========================================================================
 
-    static View createFloatingTopLeftCard(final MainActivity host) {
-        final FrameLayout card = new FrameLayout(host) {
-            @Override
-            public boolean hasOverlappingRendering() {
-                return false;
-            }
-        };
-        float r = dp(host, 18);
-        MainActivity.LiquidGlass glass = new MainActivity.LiquidGlass(
-                r, 0x5218181F, host.glassSource, host.screenW, host.screenH, host.unit).adaptive();
-        glass.lens = dp(host, 6);
-        glass.rimStrength = 0.45f;
-        card.setBackground(glass);
-        card.setFocusable(true);
-        card.setClickable(true);
-        card.setPivotX(0);
-        card.setPivotY(0);
-
-        final GradientDrawable focusRing = new GradientDrawable();
-        focusRing.setCornerRadius(r);
-        focusRing.setColor(Color.TRANSPARENT);
-        focusRing.setStroke(dp(host, 2), Color.WHITE);
-
-        card.setOnFocusChangeListener((v, has) -> {
-            glass.setLit(has);
-            v.setForeground(has ? focusRing : null);
-            v.animate()
-                    .scaleX(has ? 1.04f : 1f)
-                    .scaleY(has ? 1.04f : 1f)
-                    .translationZ(has ? dp(host, 10) : 0f)
-                    .setDuration(190)
-                    .setInterpolator(MainActivity.LIFT)
-                    .start();
-        });
-
-        LinearLayout col = new LinearLayout(host);
-        col.setOrientation(LinearLayout.VERTICAL);
-        int padH = dp(host, 13);
-        int padV = dp(host, 10);
-        col.setPadding(padH, padV, padH, padV);
-
-        // Header row: gold dot + "Versículo del Día" on the left, biblical reference on the right
-        LinearLayout head = new LinearLayout(host);
-        head.setOrientation(LinearLayout.HORIZONTAL);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-
-        View dot = new View(host);
-        GradientDrawable dotBg = new GradientDrawable();
-        dotBg.setShape(GradientDrawable.OVAL);
-        dotBg.setColor(0xFFF59E0B);
-        dot.setBackground(dotBg);
-        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(host, 6), dp(host, 6));
-        dotLp.setMarginEnd(dp(host, 6));
-        head.addView(dot, dotLp);
-
-        TextView titleTv = new TextView(host);
-        titleTv.setText("Vers\u00edculo");
-        titleTv.setTextColor(0xD8FFFFFF);
-        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
-        titleTv.setTypeface(Ui.font(host, "semibold"));
-        titleTv.setSingleLine(true);
-        head.addView(titleTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        final TextView refTv = new TextView(host);
-        refTv.setTextColor(0xFFFDE68A);
-        refTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.2f);
-        refTv.setTypeface(Ui.font(host, "semibold"));
-        refTv.setSingleLine(true);
-        refTv.setEllipsize(TextUtils.TruncateAt.END);
-        head.addView(refTv);
-
-        col.addView(head, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        // Subtle horizontal divider (matching the Weather card aesthetic)
-        View divider = new View(host);
-        divider.setBackgroundColor(0x28FFFFFF);
-        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(host, 1)));
-        divLp.topMargin = dp(host, 6);
-        divLp.bottomMargin = dp(host, 6);
-        col.addView(divider, divLp);
-
-        // Full verse text (variable height, no truncation; auto-adjusts size slightly for longer verses)
-        final TextView bodyTv = new TextView(host);
-        bodyTv.setTextColor(0xF6FFFFFF);
-        bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.8f);
-        bodyTv.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        bodyTv.setLineSpacing(dp(host, 2.5f), 1.0f);
-        bodyTv.setMaxLines(16);
-        col.addView(bodyTv, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        card.addView(col, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        final VerseData[] latestRef = new VerseData[1];
-        final Runnable applyUi = () -> {
-            VerseData v = latestRef[0];
-            if (v != null && v.isValid()) {
-                refTv.setText(v.ref.isEmpty() ? "\uD83D\uDCD6" : v.ref);
-                int len = v.text.length();
-                float sp = len <= 110 ? 11.8f : (len <= 180 ? 11.0f : (len <= 260 ? 10.2f : 9.5f));
-                bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
-                bodyTv.setText("\u201C" + v.text + "\u201D");
-            } else {
-                refTv.setText("\uD83D\uDCD6");
-                bodyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.0f);
-                bodyTv.setText("Cargando vers\u00edculo del d\u00eda...");
-            }
-        };
-
-        final Runnable refreshCard = () -> {
-            VerseData cached = getCachedVerse(host);
-            if (cached != null && cached.isValid()) {
-                latestRef[0] = cached;
-                applyUi.run();
-            }
-            if (needsFetch(host)) {
-                fetchVerse(host, false, data -> {
-                    if (data != null && data.isValid()) {
-                        latestRef[0] = data;
-                        applyUi.run();
-                    } else if (latestRef[0] == null) {
-                        refTv.setText("\uD83D\uDCD6");
-                        bodyTv.setText("Sin conexi\u00f3n. Pulsa OK para reintentar.");
-                    }
-                });
-            }
-        };
-
-        final Runnable[] midnightTick = new Runnable[1];
-        midnightTick[0] = () -> {
-            refreshCard.run();
-            MAIN.removeCallbacks(midnightTick[0]);
-            MAIN.postDelayed(midnightTick[0], msUntilNextMidnight());
-        };
-        card.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override
-            public void onViewAttachedToWindow(View v) {
-                FLOATING_REFRESHERS.put(card, refreshCard);
-                refreshCard.run();
-                MAIN.removeCallbacks(midnightTick[0]);
-                MAIN.postDelayed(midnightTick[0], msUntilNextMidnight());
-            }
-
-            @Override
-            public void onViewDetachedFromWindow(View v) {
-                MAIN.removeCallbacks(midnightTick[0]);
-            }
-        });
-
-        FLOATING_REFRESHERS.put(card, refreshCard);
-        latestRef[0] = getCachedVerse(host);
-        applyUi.run();
-        refreshCard.run();
-
-        card.setOnClickListener(v -> showBibleModal(host, latestRef[0]));
-        return card;
-    }
-
     static View createBibleWidgetCard(final MainActivity host) {
         final FrameLayout card = HomeDashboard.createBaseGlassCard(host, 0xFFF59E0B);
 
@@ -454,7 +279,7 @@ final class BibleVerseWidget {
         View dot = new View(host);
         head.addView(dot, new LinearLayout.LayoutParams(dp(host, 6), dp(host, 6)));
         TextView headerTitle = new TextView(host);
-        HomeDashboard.styleUnifiedWidgetHeader(host, dot, headerTitle, "Vers\u00edculo del D\u00eda");
+        HomeDashboard.styleUnifiedWidgetHeader(host, dot, headerTitle, I18n.resourceString(host, R.string.widget_bible_title));
         head.addView(headerTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         final TextView badgeTv = new TextView(host);
@@ -477,7 +302,7 @@ final class BibleVerseWidget {
         refTv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rlp.topMargin = dp(host, 5);
+        rlp.topMargin = dp(host, 4);
         col.addView(refTv, rlp);
 
         final TextView bodyTv = new TextView(host);
@@ -489,7 +314,7 @@ final class BibleVerseWidget {
         bodyTv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = dp(host, 3);
+        blp.topMargin = dp(host, 2);
         col.addView(bodyTv, blp);
 
         card.addView(col, new FrameLayout.LayoutParams(
@@ -499,12 +324,12 @@ final class BibleVerseWidget {
         final Runnable applyUi = () -> {
             VerseData v = latestRef[0];
             if (v != null && v.isValid()) {
-                refTv.setText(v.ref.isEmpty() ? "Biblia" : v.ref);
+                refTv.setText(v.ref.isEmpty() ? I18n.resourceString(host, R.string.widget_bible_fallback_ref) : v.ref);
                 refTv.setVisibility(View.VISIBLE);
                 bodyTv.setText("\u201C" + v.text + "\u201D");
             } else {
                 refTv.setVisibility(View.GONE);
-                bodyTv.setText("Cargando vers\u00edculo del d\u00eda...");
+                bodyTv.setText(I18n.resourceString(host, R.string.widget_bible_loading));
             }
         };
 
@@ -521,7 +346,7 @@ final class BibleVerseWidget {
                         applyUi.run();
                     } else if (latestRef[0] == null) {
                         refTv.setVisibility(View.GONE);
-                        bodyTv.setText("Sin conexi\u00f3n. Pulsa OK para reintentar.");
+                        bodyTv.setText(I18n.resourceString(host, R.string.widget_bible_offline));
                     }
                 });
             }
@@ -555,11 +380,11 @@ final class BibleVerseWidget {
         applyUi.run();
         refreshCard.run();
 
-        card.setOnClickListener(v -> showBibleModal(host, latestRef[0]));
+        card.setOnClickListener(v -> showBibleModal(host, latestRef[0], refreshCard));
         return card;
     }
 
-    static void showBibleModal(final MainActivity host, VerseData initialData) {
+    static void showBibleModal(final MainActivity host, VerseData initialData, final Runnable onUpdated) {
         final Dialog d = HomeDashboard.createNativeGlassDialog(host);
         final LinearLayout panel = HomeDashboard.createModalContainer(host, dp(host, 640));
 
@@ -570,20 +395,20 @@ final class BibleVerseWidget {
         hdr.setClipToPadding(false);
 
         TextView titleTv = new TextView(host);
-        titleTv.setText("\uD83D\uDCD6  Vers\u00edculo del D\u00eda");
+        titleTv.setText("\uD83D\uDCD6  " + I18n.resourceString(host, R.string.widget_bible_title));
         titleTv.setTextColor(Color.WHITE);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17.5f);
         titleTv.setTypeface(Ui.font(host, "semibold"));
         titleTv.setSingleLine(true);
         hdr.addView(titleTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        final TextView refreshBtn = HomeDashboard.createActionPill(host, "Actualizar");
+        final TextView refreshBtn = HomeDashboard.createActionPill(host, I18n.resourceString(host, R.string.text_refresh));
         LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         rblp.setMarginEnd(dp(host, 8));
         hdr.addView(refreshBtn, rblp);
 
-        TextView closeBtn = HomeDashboard.createActionPill(host, "Cerrar");
+        TextView closeBtn = HomeDashboard.createActionPill(host, I18n.resourceString(host, R.string.text_close));
         closeBtn.setOnClickListener(v -> d.dismiss());
         hdr.addView(closeBtn);
 
@@ -591,7 +416,7 @@ final class BibleVerseWidget {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView dateTv = new TextView(host);
-        dateTv.setText(todayPretty());
+        dateTv.setText(todayPretty(host));
         dateTv.setTextColor(0x99FFFFFF);
         dateTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
@@ -636,7 +461,7 @@ final class BibleVerseWidget {
         panel.addView(scroll, slp);
 
         TextView srcTv = new TextView(host);
-        srcTv.setText("Fuente: bible.com/es/verse-of-the-day");
+        srcTv.setText(I18n.resourceString(host, R.string.widget_bible_source, "bible.com/es/verse-of-the-day"));
         srcTv.setTextColor(0x66FFFFFF);
         srcTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         LinearLayout.LayoutParams srclp = new LinearLayout.LayoutParams(
@@ -652,7 +477,7 @@ final class BibleVerseWidget {
                 modalVerseTv.setText("\u201C" + v.text + "\u201D");
                 modalRefTv.setText(v.ref.isEmpty() ? "" : "\u2014 " + v.ref);
             } else {
-                modalVerseTv.setText("No se pudo cargar el vers\u00edculo. Verifica tu conexi\u00f3n a internet y pulsa Actualizar.");
+                modalVerseTv.setText(I18n.resourceString(host, R.string.widget_bible_load_failed));
                 modalRefTv.setText("");
             }
         };
@@ -668,11 +493,12 @@ final class BibleVerseWidget {
         }
 
         refreshBtn.setOnClickListener(v -> {
-            modalVerseTv.setText("Actualizando vers\u00edculo del d\u00eda...");
+            modalVerseTv.setText(I18n.resourceString(host, R.string.widget_bible_refreshing));
             modalRefTv.setText("");
             fetchVerse(host, true, fresh -> {
                 if (fresh != null && fresh.isValid()) {
                     cur[0] = fresh;
+                    if (onUpdated != null) onUpdated.run();
                 }
                 renderRef[0].run();
             });
@@ -681,7 +507,7 @@ final class BibleVerseWidget {
         HomeDashboard.presentNativeGlassDialog(host, d, panel);
         d.setOnDismissListener(dialog -> {
             HomeDashboard.clearActiveDialogRef(d);
-            refreshFloatingCards();
+            if (onUpdated != null) onUpdated.run();
         });
         closeBtn.requestFocus();
     }

@@ -1684,4 +1684,91 @@
         <item quantity="one">"%1$s dag sedan"</item>
         <item quantity="other">"%1$s dagar sedan"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"Månkalender"</string>
+    <string name="text_wallpaper_quality">"Bakgrundsbildskvalitet"</string>
+    <string name="text_wallpaper_quality_compressed">"Standard (Komprimerad)"</string>
+    <string name="text_wallpaper_quality_max">"Maximal (Ursprunglig upplösning)"</string>
+    <string name="text_wallpaper_quality_hint">"Maximal behåller lokala och Reddit-bakgrundsbilder okomprimerade och renderar Nattscener, Låsskärm och klockan i ARGB_8888 i full ursprunglig upplösning. Använder mer RAM på 1 GB TV-boxar."</string>
+    <string name="widget_bible_fallback_ref">"Bibeln"</string>
+    <string name="widget_bible_load_failed">"Kunde inte ladda versen. Kontrollera din internetanslutning och tryck på Uppdatera."</string>
+    <string name="widget_bible_loading">"Laddar dagens vers..."</string>
+    <string name="widget_bible_offline">"Ingen anslutning. Tryck på OK för att försöka igen."</string>
+    <string name="widget_bible_refreshing">"Uppdaterar dagens vers..."</string>
+    <string name="widget_bible_source">"Källa: %1$s"</string>
+    <string name="widget_bible_title">"Dagens vers"</string>
+
+    <string name="bm_open_all_apps">"Öppna alla appar"</string>
+    <string name="bm_reboot_device">"Starta om enhet"</string>
+    <string name="bm_power_off_shutdown">"Stäng av helt"</string>
+    <string name="cp_power_mode_reboot">"Starta om enhet"</string>
+    <string name="cp_power_mode_reboot_sub">"Startar om TV:n direkt via ADB eller öppnar systemets strömmeny"</string>
+    <string name="cp_power_mode_shutdown">"Stäng av helt"</string>
+    <string name="cp_power_mode_shutdown_sub">"Stänger av TV:n helt via ADB eller öppnar systemets strömmeny"</string>
+    <string name="cp_power_options_title">"Strömalternativ"</string>
+    <string name="text_clock_color">"Klockfärg"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Klarvit"</string>
+    <string name="clock_color_gold">"Varm guld"</string>
+    <string name="clock_color_blue">"Isblå"</string>
+    <string name="clock_color_mint">"Mintgrön"</string>
+    <string name="clock_color_rose">"Mjuk rosa"</string>
+    <string name="clock_color_violet">"Lavendel"</string>
+    <string name="text_classic_dock_style">"Dockstil"</string>
+    <string name="text_dock_style_banners">"Banderoller"</string>
+    <string name="text_dock_style_compact">"Kompakt kvadratisk"</string>
+    <string name="notifications_title" formatted="false">"Aviseringar"</string>
+    <string name="notifications_clear_all" formatted="false">"Rensa alla"</string>
+    <string name="notifications_empty_title" formatted="false">"Inga aviseringar"</string>
+    <string name="notifications_empty_desc" formatted="false">"Du är helt uppdaterad"</string>
+    <string name="notifications_access_needed" formatted="false">"Aviseringsåtkomst krävs"</string>
+    <string name="notifications_access_desc" formatted="false">"Tillåt aviseringsåtkomst för att visa och hantera TV-aviseringar här."</string>
+    <string name="notifications_enable_btn" formatted="false">"Aktivera aviseringsåtkomst"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Pågående avisering kan inte avfärdas"</string>
+    <string name="notifications_time_now" formatted="false">"Nu"</string>
+    <string name="control_item_media_controls" formatted="false">"Mediekontroller"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Aviseringspanel"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Dölj appar från aviseringar"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Alla visas"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s dolda"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Välj vilka appar som ska döljas i aviseringspanelen i Snabbinställningar."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Aktiva och dolda aviseringsappar"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Installerade appar"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Dold"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Visas"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Visa alla aviseringsappar"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Alla aviseringsappar återställdes"</string>
+    <string name="applock_title" formatted="false">"Applås"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN ej inställd"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 låsta appar"</string>
+    <string name="applock_status_count" formatted="false">"%s låsta"</string>
+    <string name="applock_pin_saved" formatted="false">"PIN för Applås sparad"</string>
+    <string name="applock_info" formatted="false">"Kräv en 4-siffrig PIN-kod innan valda appar öppnas i launchern."</string>
+    <string name="applock_security_section" formatted="false">"PIN för Applås"</string>
+    <string name="applock_change_pin" formatted="false">"Byt PIN för Applås"</string>
+    <string name="applock_pin_changed" formatted="false">"PIN för Applås ändrad"</string>
+    <string name="applock_remove_pin" formatted="false">"Ta bort PIN för Applås"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"Ta bort Applås-PIN och låsa upp alla appar?"</string>
+    <string name="applock_pin_removed" formatted="false">"Applås inaktiverat"</string>
+    <string name="applock_manage_apps" formatted="false">"Hantera låsta appar"</string>
+    <string name="applock_status_locked" formatted="false">"Låst"</string>
+    <string name="applock_status_unlocked" formatted="false">"Upplåst"</string>
+    <string name="applock_unlock_title" formatted="false">"Lås upp %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"Ange din 4-siffriga Applås-PIN"</string>
+    <string name="profile_unlock_title" formatted="false">"Lås upp %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"Ange den 4-siffriga profil-PIN-koden"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Ange en ny 4-siffrig PIN-kod"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Ange PIN igen för att bekräfta"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Ange nuvarande 4-siffriga PIN"</string>
+    <string name="pin_mismatch_error" formatted="false">"PIN-koderna stämde inte — försök igen"</string>
+    <string name="pin_wrong_error" formatted="false">"Fel PIN — försök igen"</string>
+    <string name="profile_pin_set" formatted="false">"Ange profil-PIN"</string>
+    <string name="profile_pin_set_title" formatted="false">"Ange PIN för %s"</string>
+    <string name="profile_pin_change" formatted="false">"Ändra profil-PIN"</string>
+    <string name="profile_pin_remove" formatted="false">"Ta bort profil-PIN"</string>
+    <string name="profile_pin_saved" formatted="false">"Profil-PIN sparad"</string>
+    <string name="profile_pin_removed" formatted="false">"Profil-PIN borttagen"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Profil-PIN-lås"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4-siffrig PIN inställd · Tryck för att ändra/ta bort"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"Valfritt · Skydda profilbyte med en PIN-kod"</string>
 </resources>

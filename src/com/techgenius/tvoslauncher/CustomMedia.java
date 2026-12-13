@@ -83,6 +83,7 @@ public final class CustomMedia {
     private static final Map<String, Long> redditLastFetchMap = new HashMap<>();
     private static final Map<String, List<String>> redditUrlDeckMap = new HashMap<>();
     private static final Map<String, Integer> redditDeckIdxMap = new HashMap<>();
+    private static final Map<String, String> redditLastUrlMap = new HashMap<>();
     private static final Map<String, Boolean> redditFetchingMap = new HashMap<>();
 
     private static PendingSystemPick pendingSystemPick;
@@ -1653,9 +1654,24 @@ public final class CustomMedia {
         return out;
     }
 
+    private static void invalidateRedditDeckAndCache(Context c, String scope) {
+        if (c != null && scope != null) {
+            prefs(c).edit().putLong("reddit_wall_ts_" + scope, 0L).apply();
+        }
+        synchronized (redditUrlDeckMap) {
+            redditUrlDeckMap.remove(scope);
+            redditDeckIdxMap.remove(scope);
+            redditLastUrlMap.remove(scope);
+        }
+        synchronized (redditBmpMap) {
+            redditBmpMap.remove(scope);
+            redditLastFetchMap.remove(scope);
+        }
+    }
+
     public static void toggleRedditSubreddit(Context c, String scope, String sub) {
         if (c == null || scope == null || sub == null) return;
-        String clean = sub.trim().replaceFirst("^r/", "");
+        String clean = sub.trim().replaceFirst("^/?r/", "");
         if (clean.isEmpty()) return;
         java.util.Set<String> cur = getRedditSubreddits(c, scope);
         String match = null;
@@ -1668,10 +1684,7 @@ public final class CustomMedia {
             cur.add(clean);
         }
         prefs(c).edit().putStringSet("reddit_subs_" + scope, cur).apply();
-        synchronized (redditUrlDeckMap) {
-            redditUrlDeckMap.remove(scope);
-            redditDeckIdxMap.remove(scope);
-        }
+        invalidateRedditDeckAndCache(c, scope);
     }
 
     public static void addCustomRedditSubreddit(Context c, String scope, String sub) {
@@ -1681,10 +1694,7 @@ public final class CustomMedia {
         java.util.Set<String> cur = getRedditSubreddits(c, scope);
         cur.add(clean);
         prefs(c).edit().putStringSet("reddit_subs_" + scope, cur).apply();
-        synchronized (redditUrlDeckMap) {
-            redditUrlDeckMap.remove(scope);
-            redditDeckIdxMap.remove(scope);
-        }
+        invalidateRedditDeckAndCache(c, scope);
     }
 
     public static String getRedditSubredditsSummary(Context c, String scope) {
@@ -1832,8 +1842,9 @@ public final class CustomMedia {
                 }
                 byte[] rawBytes = null;
                 Bitmap downloaded = null;
+                String winningUrl = null;
                 int attempts = 0;
-                while (deck != null && idx < deck.size() && attempts < 8) {
+                while (deck != null && idx < deck.size() && attempts < 10) {
                     String imgUrl = deck.get(idx);
                     idx++;
                     attempts++;
@@ -1841,8 +1852,21 @@ public final class CustomMedia {
                         redditDeckIdxMap.put(scope, idx);
                     }
                     rawBytes = downloadWallpaperBytes(imgUrl);
-                    downloaded = decodeDownloadedWallpaperBytes(appCtx, rawBytes);
-                    if (downloaded != null) break;
+                    Bitmap candidateBmp = decodeDownloadedWallpaperBytes(appCtx, rawBytes);
+                    if (candidateBmp != null) {
+                        if (candidateBmp.getWidth() < candidateBmp.getHeight()) {
+                            candidateBmp.recycle();
+                            continue;
+                        }
+                        downloaded = candidateBmp;
+                        winningUrl = imgUrl;
+                        break;
+                    }
+                }
+                if (winningUrl != null) {
+                    synchronized (redditUrlDeckMap) {
+                        redditLastUrlMap.put(scope, winningUrl);
+                    }
                 }
                 if (downloaded == null) {
                     // Fallback to curated landscape wallpapers if deck URLs failed
@@ -1915,85 +1939,126 @@ public final class CustomMedia {
         }, "reddit-wallpaper-fetch").start();
     }
 
-    private static List<String> fetchRedditImageUrls(Context c, String scope) {
-        List<String> urls = new ArrayList<>();
-        java.util.Set<String> subs = getRedditSubreddits(c, scope);
-        StringBuilder joined = new StringBuilder();
-        for (String s : subs) {
-            if (joined.length() > 0) joined.append("+");
-            joined.append(s.trim());
+    private static String extractRedditPostImageUrl(Context c, org.json.JSONObject post) {
+        if (post == null || post.optBoolean("over_18", false) || post.optBoolean("nsfw", false)) {
+            return null;
         }
-        if (joined.length() == 0) joined.append("wallpapers+EarthPorn");
-        String[] endpoints = {
-            "https://www.reddit.com/r/" + joined + "/hot.json?raw_json=1&limit=75",
-            "https://old.reddit.com/r/" + joined + "/top.json?t=month&raw_json=1&limit=75",
-            "https://api.reddit.com/r/" + joined + "/hot?raw_json=1&limit=75"
-        };
-        for (String apiUrl : endpoints) {
-            if (!urls.isEmpty()) break;
-            java.net.HttpURLConnection conn = null;
-            try {
-                conn = (java.net.HttpURLConnection) new java.net.URL(apiUrl).openConnection();
-                conn.setInstanceFollowRedirects(true);
-                conn.setConnectTimeout(8000);
-                conn.setReadTimeout(8000);
-                conn.setRequestProperty("User-Agent",
-                        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");
-                conn.setRequestProperty("Accept", "application/json,text/plain,*/*");
-                byte[] bytes;
-                try (InputStream in = conn.getInputStream()) {
-                    bytes = Suggestions.readAll(in);
-                }
-                String raw = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
-                org.json.JSONObject root = new org.json.JSONObject(raw);
-                org.json.JSONObject data = root.optJSONObject("data");
-                if (data == null) continue;
-                org.json.JSONArray children = data.optJSONArray("children");
-                if (children == null) continue;
-                for (int i = 0; i < children.length(); i++) {
-                    org.json.JSONObject postWrap = children.optJSONObject(i);
-                    if (postWrap == null) continue;
-                    org.json.JSONObject post = postWrap.optJSONObject("data");
-                    if (post == null || post.optBoolean("over_18", false)) continue;
-                    String candidate = null;
-                    boolean landscapeOk = true;
-                    org.json.JSONObject preview = post.optJSONObject("preview");
-                    if (preview != null) {
-                        org.json.JSONArray imgs = preview.optJSONArray("images");
-                        if (imgs != null && imgs.length() > 0) {
-                            org.json.JSONObject firstImg = imgs.optJSONObject(0);
-                            if (firstImg != null) {
-                                org.json.JSONObject source = firstImg.optJSONObject("source");
-                                if (source != null) {
-                                    int w = source.optInt("width", 0);
-                                    int h = source.optInt("height", 0);
-                                    if (w >= 1000 && w >= h) {
-                                        candidate = source.optString("url", "");
-                                    } else if (w > 0 && h > 0) {
-                                        landscapeOk = false;
-                                    }
-                                }
-                            }
+        String candidate = null;
+        boolean landscapeOk = true;
+        org.json.JSONObject preview = post.optJSONObject("preview");
+        if (preview != null) {
+            org.json.JSONArray imgs = preview.optJSONArray("images");
+            if (imgs != null && imgs.length() > 0) {
+                org.json.JSONObject firstImg = imgs.optJSONObject(0);
+                if (firstImg != null) {
+                    org.json.JSONObject source = firstImg.optJSONObject("source");
+                    if (source != null) {
+                        int w = source.optInt("width", 0);
+                        int h = source.optInt("height", 0);
+                        if (w >= 1000 && w >= h) {
+                            candidate = source.optString("url", "");
+                        } else if (w > 0 && h > 0) {
+                            landscapeOk = false;
                         }
                     }
-                    String directUrl = post.optString("url_overridden_by_dest", post.optString("url", ""));
-                    String lower = directUrl.toLowerCase(java.util.Locale.US);
-                    boolean isDirectImage = lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".webp")
-                            || lower.contains("i.redd.it/") || lower.contains("i.imgur.com/");
-                    if (isMaxResolutionWallpaperEnabled(c) && landscapeOk && isDirectImage && !directUrl.isEmpty()) {
-                        candidate = directUrl;
-                    } else if ((candidate == null || candidate.isEmpty()) && isDirectImage) {
-                        candidate = directUrl;
-                    }
-                    if (candidate != null && !candidate.isEmpty()) {
-                        urls.add(candidate.replace("&amp;", "&"));
-                    }
                 }
-            } catch (Throwable ignored) {
-            } finally {
-                if (conn != null) conn.disconnect();
             }
         }
+        if (!landscapeOk) return null;
+        String directUrl = post.optString("url_overridden_by_dest", post.optString("url", ""));
+        String lower = directUrl.toLowerCase(java.util.Locale.US);
+        boolean isDirectImage = lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+                || lower.endsWith(".png") || lower.endsWith(".webp")
+                || lower.contains("i.redd.it/") || lower.contains("i.imgur.com/");
+        if (isDirectImage && !directUrl.isEmpty()) {
+            candidate = directUrl;
+        }
+        return (candidate != null && !candidate.isEmpty()) ? candidate.replace("&amp;", "&") : null;
+    }
+
+    private static List<String> fetchRedditImageUrls(Context c, String scope) {
+        java.util.LinkedHashSet<String> dedup = new java.util.LinkedHashSet<>();
+        List<String> cleanSubs = new ArrayList<>();
+        for (String rawSub : getRedditSubreddits(c, scope)) {
+            if (rawSub == null) continue;
+            String s = rawSub.trim().replaceFirst("^/?r/", "").replaceAll("[^a-zA-Z0-9_]", "");
+            if (!s.isEmpty() && !cleanSubs.contains(s)) cleanSubs.add(s);
+        }
+        if (cleanSubs.isEmpty()) {
+            cleanSubs.add("wallpapers");
+            cleanSubs.add("EarthPorn");
+        }
+        Collections.shuffle(cleanSubs);
+        int subLimit = Math.min(4, cleanSubs.size());
+        for (int sIdx = 0; sIdx < subLimit; sIdx++) {
+            String sub = cleanSubs.get(sIdx);
+            String encSub;
+            try {
+                encSub = java.net.URLEncoder.encode(sub, "UTF-8");
+            } catch (Exception e) {
+                encSub = sub;
+            }
+            String[] endpoints = {
+                "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=" + sub.toLowerCase(java.util.Locale.US) + "&limit=40",
+                "https://api.pullpush.io/reddit/search/submission/?subreddit=" + encSub + "&size=40&sort=desc",
+                "https://meme-api.com/gimme/" + encSub + "/25",
+                "https://www.reddit.com/r/" + encSub + "/hot.json?raw_json=1&limit=40"
+            };
+            for (String apiUrl : endpoints) {
+                int beforeCount = dedup.size();
+                java.net.HttpURLConnection conn = null;
+                try {
+                    conn = (java.net.HttpURLConnection) new java.net.URL(apiUrl).openConnection();
+                    conn.setInstanceFollowRedirects(true);
+                    conn.setConnectTimeout(8000);
+                    conn.setReadTimeout(8000);
+                    conn.setRequestProperty("User-Agent",
+                            "android:com.techgenius.tvoslauncher:v2.3.0 (by /u/tvoslauncher)");
+                    conn.setRequestProperty("Accept", "application/json,text/plain,*/*");
+                    if (conn.getResponseCode() != 200) continue;
+                    byte[] bytes;
+                    try (InputStream in = conn.getInputStream()) {
+                        bytes = Suggestions.readAll(in);
+                    }
+                    String raw = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
+                    if (raw.trim().startsWith("<")) continue;
+                    org.json.JSONObject root = new org.json.JSONObject(raw);
+                    org.json.JSONArray dataArr = root.optJSONArray("data");
+                    org.json.JSONArray memesArr = root.optJSONArray("memes");
+                    org.json.JSONObject dataObj = root.optJSONObject("data");
+                    org.json.JSONArray childrenArr = dataObj != null ? dataObj.optJSONArray("children") : null;
+                    if (dataArr != null) {
+                        for (int i = 0; i < dataArr.length(); i++) {
+                            String u = extractRedditPostImageUrl(c, dataArr.optJSONObject(i));
+                            if (u != null) dedup.add(u);
+                        }
+                    } else if (memesArr != null) {
+                        for (int i = 0; i < memesArr.length(); i++) {
+                            String u = extractRedditPostImageUrl(c, memesArr.optJSONObject(i));
+                            if (u != null) dedup.add(u);
+                        }
+                    } else if (childrenArr != null) {
+                        for (int i = 0; i < childrenArr.length(); i++) {
+                            org.json.JSONObject wrap = childrenArr.optJSONObject(i);
+                            String u = extractRedditPostImageUrl(c, wrap != null ? wrap.optJSONObject("data") : null);
+                            if (u != null) dedup.add(u);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+                if (dedup.size() > beforeCount) break;
+            }
+        }
+        String lastUrl;
+        synchronized (redditUrlDeckMap) {
+            lastUrl = redditLastUrlMap.get(scope);
+        }
+        if (lastUrl != null && dedup.size() > 1) {
+            dedup.remove(lastUrl);
+        }
+        List<String> urls = new ArrayList<>(dedup);
         if (urls.isEmpty()) {
             urls.addAll(getFallbackRedditWallpaperUrls(isMaxResolutionWallpaperEnabled(c)));
         }

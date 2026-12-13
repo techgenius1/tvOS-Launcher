@@ -1,11 +1,11 @@
-# tvOS Launcher (`v2.3.0`)
+# tvOS Launcher (`v2.5.0`)
 
 > 🇬🇧 **For English documentation and setup guide:** **[README.md (English)](README.md)**  
-> 📦 **En Son APK İndir (`v2.3.0`):** **[GitHub Releases](https://github.com/techgenius1/tvOS-Launcher/releases/latest)**
+> 📦 **En Son APK İndir (`v2.5.0`):** **[GitHub Releases](https://github.com/techgenius1/tvOS-Launcher/releases/latest)**
 
 ![tvOS Launcher Afiş](screenshots_tr/Header_TR.jpg)
 
-Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zamanı (runtime) kütüphanesi kullanılmadan **%100 saf Java** ile geliştirilmiş, hızlı ve ultra hafif **tvOS 26 & macOS** tasarımlı ana ekran başlatıcısı (**~5.7 MB APK boyutu, arka planda `%0.0` CPU kullanımı ve önbelleğe alınmış Liquid Glass ile 60 FPS akıcılık**). **1 GB RAM'li** uygun fiyatlı TV kutularında ve **Android 6.0 (API 23)** cihazlardan **Android 14+** televizyonlara kadar akıcı çalışırken; **boyutlandırılabilir ve çok satırlı macOS Liquid Glass Dock (`%50–%150`, `1–3 satır`)**, **macOS 26 tarzı Uygulama Arşivi (`Diğer Uygulamalar`) penceresi**, **Ana Ekran Arama Kısayollu Yerel Liquid Glass Evrensel Arama Penceresi**, **Özel Ön Plan Derinlik Katmanı Destekli Gece Sahneleri (Büyük Cam Saat veya Küçük Üst Saat seçeneğiyle)**, **7 Etkileşimli Ana Ekran Widget'ı** (**Namaz Vakitleri Ülke/Şehir Seçimi + Hava Durumu Eşitleme** ve **Canlı Haberler Ülke Seçimi** dahil), **Özel Duvar Kağıtları (`Tekli/Çoklu, Klasörden Karışık & Reddit Duvar Kağıtları`)**, **Dahili Kilit Ekranı / Ekran Koruyucu**, **Uygulama Simgesi Değiştirici ve Simge Düzenleyici**, **Otomatik GitHub Uygulama Güncellemeleri**, **bilgisayar gerektirmeyen dahili CleanYourTV Debloat aracı (İsteğe Bağlı GitHub Profil İndirici + Manuel Sistem Uygulaması Debloat + Sistem Başlatıcılarını Devre Dışı Bırakma)**, **Genişletilmiş Hava Durumu Panelli ve Yerel Güç Menüsü Destekli Evrensel Denetim Paneli (`Hızlı Ayarlar`)**, **TV Giriş Yöneticisi (Girişleri Gizleme ve Yeniden Adlandırma)**, **Son Uygulamalar Değiştiricisi**, **çoklu basış (`1x / 2x / 3x`) ScanCode Destekli Kumanda Tuş Atayıcı + Direct-Boot Ana Ekran Tuşu Düzeltmesi**, **Evrensel 3 Modlu Ses Tuşu Basılı Tutma Düzeltmesi (Standart, HY320 Projeksiyon, Onn TV Box)**, **Apple TV Arayüz Ses Efektleri**, **Caffeine Modu** ve **Dinamik Port Algılamalı Çift Modlu Güvenli Yerel ADB Kurulumu** özelliklerini bir araya getirir.
+Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zamanı (runtime) kütüphanesi kullanılmadan **%100 saf Java** ile geliştirilmiş, hızlı ve ultra hafif **tvOS 26 & macOS** tasarımlı ana ekran başlatıcısı (**20 tam dil ile ~7.0 MB APK boyutu, arka planda `%0.0` CPU kullanımı ve önbelleğe alınmış Liquid Glass**). **Android 6.0 (API 23)** cihazlardan **Android 14+** televizyonlara ve **1 GB RAM'li** TV kutularına kadar akıcı çalışırken; **boyutlandırılabilir çok satırlı macOS Liquid Glass Dock (`%50–%150`, `1–3 satır`) ve tvOS 26 şeffaf Liquid Glass Klasik Dock**, **Uygulama Kilidi ve Profil PIN Kilidi (Açılışta Kilit + Liquid Glass Tuş Takımı)**, **Bildirim Paneli ve 1×4 Medya Kontrolleri Destekli Ana Ekran Hızlı Ayarları**, **Sistem Geneli Tüm Uygulamalar Katmanı**, **macOS 26 tarzı Uygulama Arşivi (`Diğer Uygulamalar`)**, **Yerel Liquid Glass Evrensel Arama ve Sistem Geneli Arama Katmanı**, **Özel Ön Plan Derinlik Katmanlı Gece Sahneleri (Büyük veya Küçük Saat)**, **12 Etkileşimli Ana Ekran Widget'ı** (**Bellek Temizliği**, **Vizyondakiler**, **Notlar ve Takvim**, **Günün Ayeti**, **Namaz Vakitleri**, **Futbol**, **Kriket**, **Canlı Haberler**), **Maksimum Doğal Çözünürlük Destekli Özel Duvar Kağıtları**, **Uygulama Simgesi ve İsim Özelleştirme**, **Otomatik GitHub Güncellemeleri**, **CleanYourTV Debloat Aracı**, **Çift Modlu Yerel ADB (Güvenli Mod & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Son Uygulamalar Değiştiricisi**, **ScanCode Destekli Kumanda Tuş Atayıcı** ve **Tek Tıkla Windows TV Yükleyicisi** özelliklerini sunar.
 
 ---
 
@@ -16,34 +16,35 @@ Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zaman
   - **Film ve Dizi** sonuçlarını yalnızca TV'nizde yüklü yayın uygulamalarına ve etkin bölgenize göre filtreler; yüklü uygulamalarda hızlı arama (**Uygulamalarda Ara**) ve **Uygulama İçi Sonuçlar** sunar.
   - Ana ekranda Hava Durumu ve Denetim Paneli butonlarının yanında isteğe bağlı kapatılabilir **Arama kısayolu** (**Ayarlar → Ana Ekran Widget'ları / Hızlı ve Ana Ekran**).
 
-- **Varsayılan Ana Ekran Widget Paneli (7 Etkileşimli ve Özelleştirilebilir Widget)**
-  - Yerel Liquid Glass detay pencerelerine sahip yatay kaydırılabilir 7 widget kartı görüntüler (tümü varsayılan olarak açıktır; herhangi bir widget üzerinde **OK tuşuna basılı tutarak** doğrudan Ana Ekrandan **Taşıyabilir** veya **Devre Dışı Bırakabilirsiniz**; Ana Ekran tuşuna basıldığında yanıp sönme olmadan akıcı kalır):
-    - 🕌 **Namaz Vakitleri**: Günlük namaz vakitleri (İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı), sonraki vakte canlı geri sayım, 10 farklı hesaplama yöntemi ve **Ülke/Şehir seçici** (dünya çapında şehir arama, 20 popüler şehir veya ilk kurulumda/ayarlarda seçilen **Hava Durumu konumuyla otomatik eşitleme**).
-    - ⚽ **Etkileşimli Futbol Maçları**: Favori takımlarınızın tüm lig ve turnuvalardaki (Şampiyonlar Ligi, Avrupa Ligi, Süper Lig, Premier Lig, LaLiga, Serie A, Bundesliga, Ligue 1 vb.) yaklaşan ve canlı maçları, her iki takımın logosu, canlı maç içi skorlar ve Sol/Sağ yön tuşlarıyla maçlar arasında gezinme.
-    - 🎬 **Çok İzlenenler (Son Çıkanlar)**: JustWatch altyapısıyla en popüler yayın platformlarındaki popüler film ve diziler; varsayılan olarak arayüz diliyle eşitlenir ve istenirse birden fazla ülke seçilebilir.
-    - ⛅ **Hava Durumu**: Anlık sıcaklık, hava durumu ikonu, konum adı ve bugün/yarın tahmini.
+- **Ana Ekran Widget Paneli (12 Etkileşimli ve Özelleştirilebilir Widget)**
+  - Yerel Liquid Glass detay pencerelerine sahip yatay kaydırılabilir widget kartları görüntüler (herhangi bir widget üzerinde **OK tuşuna basılı tutarak** doğrudan Ana Ekrandan **Taşıyabilir** veya **Devre Dışı Bırakabilirsiniz**):
+    - 🧠 **Bellek Temizliği**: Dairesel yüzde halkası ve kullanılan/toplam bellek göstergesi ile Son Uygulamalarla eşzamanlı tek tuş bellek temizliği.
+    - 🎥 **Vizyondakiler**: Güncel sinema filmleri, afişler, IMDb puanları ve dahili tam ekran fragman oynatıcısı.
+    - 📝 **Notlar ve Takvim**: Hızlı TV notları ve yerel / iCal / cihaz takvim etkinlikleri (`vi` dili seçiliyken Vietnam Ay Takvimi desteğiyle).
+    - 📖 **Günün Ayeti**: Widget satırında yer alan ve gece yarısı/açılışta yenilenen günlük ayet widget'ı (Namaz Vakitleri ile birlikte varsayılan olarak kapalıdır, Ayarlardan açılabilir).
+    - 🕌 **Namaz Vakitleri**: Günlük namaz vakitleri, sonraki vakte canlı geri sayım, 10 hesaplama yöntemi ve **Ülke/Şehir seçici** veya **Hava Durumu konumuyla otomatik eşitleme** (varsayılan olarak kapalıdır, Kurulum veya Ayarlardan açılabilir).
+    - ⚽ **Etkileşimli Futbol Maçları**: Tüm lig ve turnuvalardaki yaklaşan ve canlı maçlar, çift takım logosu ve Sol/Sağ tuşlarıyla gezinme.
+    - 🎬 **Çok İzlenenler**: JustWatch altyapısıyla arayüz diliniz veya seçtiğiniz ülkelere göre popüler film ve diziler.
+    - ⛅ **Hava Durumu**: Anlık sıcaklık, hava durumu ikonu, konum ve bugün/yarın tahmini.
     - 🏏 **Canlı Kriket Skorları**: Uluslararası ve lig kriket maçlarının anlık skorları.
-    - 📰 **Canlı Haberler**: Güncel son dakika başlıkları ve **Ülke seçici** (varsayılan olarak arayüz diliyle otomatik eşitlenir).
+    - 📰 **Canlı Haberler**: Güncel son dakika başlıkları ve **Ülke seçici** (`VN:vi` dahil, varsayılan olarak arayüz dilinizle eşitlenir).
     - 🍿 **En İyi Film ve Diziler**: En yüksek puanlı popüler film ve dizi önerileri.
   - Hem **Gece Sahneleri** hem de **Klasik Görünüm** ile tam uyumludur.
 
+- **Uygulama Kilidi, Profil PIN Kilidi ve Açılış Kilidi (Liquid Glass Tuş Takımı)**
+  - **Uygulama Kilidi (`Ayarlar → Uygulamalar → Uygulama Kilidi`)**: 4 haneli PIN belirleyip seçtiğiniz uygulamaları Ana Ekran, Dock, Son Uygulamalar, Tüm Uygulamalar Katmanı, Arama ve Bildirimler dahil her yerde koruma altına alın.
+  - **Profil PIN ve Açılış Kilidi**: İlk Kurulumda isteğe bağlı veya **Ayarlar → Kişiler** bölümünden her profil için 4 haneli PIN ayarlayın. PIN'li profiller hem Klasik hem Gece Sahneleri modunda cihaz açılışında/yeniden başlatmada ve profil değiştirirken bulanık **Liquid Glass** tuş takımıyla PIN sorar (normal kullanımda veya uyku sonrası tekrar sormaz).
+
 - **Çift Görünüm Modu (`Gece Sahneleri` & `Klasik`) + Çok Satırlı Dock**
-  - **Gece Sahneleri (Night Scenes)**: Dağ ve manzara katmanlarının arkasında duran dev cam saat (*iPhone Duo*, *iPhone Rounded*, *Tall Glass*) veya sol üst köşede **Küçük Saat** seçeneği, derinlikli arka plan sahneleri (*Gece*, *Altın Saat*, *Su Çizgisi*, *Sis*, *Yağmur Ormanı Şafağı*), özel duvar kağıtları için **Özel Ön Plan PNG Derinlik Katmanı** desteği, arka plan iş parçacığında yumuşak sahne geçişleri, kişisel karşılama mesajı, tarih, canlı hava durumu ve dinamik boyutlanan **macOS Liquid Glass Dock (`%50` – `%150`, `1–3 satır` seçeneği)**. Simgeler pürüzsüz squircle köşelere, beyaz köşeli simgelerde otomatik siyah odak halkasına ve her zaman en üstte görünen uygulama adı etiketlerine sahiptir.
-  - **macOS 26 Uygulama Arşivi (`Diğer Uygulamalar`) & Gizli Uygulamalar**: 5 sütunlu kaydırılabilir ızgaraya sahip buzlu cam açılır pencere. Herhangi bir uygulamaya **OK basılı tutarak** yeniden adlandırabilir, simgesini değiştirebilir, taşıyabilir, *Diğer Uygulamalara Taşı* (ana dock'u küçültür) veya gizleyebilirsiniz.
-  - **Klasik Görünüm (Classic)**: Apple tvOS tarzı yuvarlatılmış köşelere sahip 6 sütunlu uygulama ızgarası ve ortalanmış cam dock.
-  - **Klasik Görünüm İçin Büyük Saat**: Gece Sahnelerindeki dev cam saat, tarih, karşılama mesajı ve sağ üst hava durumu kısayolunu Klasik görünüme taşır ve **Saat Hizalaması (`Sol / Orta / Sağ`)** seçeneği sunar.
-  - **Dinamik ve Özel Duvar Kağıdı Saat Hizalaması**: Varsayılan gece sahnelerinde her duvar kağıdına göre otomatik değişen dinamik hizalama, özel duvar kağıtlarında ise Sol / Orta / Sağ hizalama seçeneği.
+  - **Gece Sahneleri (Night Scenes)**: Dağ ve manzara katmanlarının arkasında duran dev cam saat veya sol üstte **Küçük Saat** seçeneği, **Özel Ön Plan PNG Derinlik Katmanı** desteği, canlı hava durumu ve dinamik boyutlanan **macOS Liquid Glass Dock (`%50` – `%150`, `1–3 satır`)**.
+  - **macOS 26 Uygulama Arşivi, Sistem Geneli Tüm Uygulamalar Katmanı & Gizli Uygulamalar**: **Düğme Eşleyici** ile her ekranın üzerinde bulanık veya şeffaf cam olarak açılabilen **Tüm Uygulamalar Katmanı** (gizli uygulamalar hariç tüm uygulamaları gösterir). Herhangi bir uygulamada **OK basılı tutarak** yeniden adlandırabilir, simgesini değiştirebilir, taşıyabilir veya gizleyebilirsiniz.
+  - **Klasik Görünüm (tvOS 26 Şeffaf Liquid Glass Dock)**: Orijinal tvOS 26 tarzı `15dp` yuvarlatılmış kutucuklar, `24dp` boşluk, eşmerkezli `29dp` optik kırılmalı şeffaf Liquid Glass dock, isteğe bağlı **Kompakt Kare Dock** görünümü ve `Sol / Orta / Sağ` hizalamalı **Büyük Cam Saat**.
 
-- **Gelişmiş Özel Duvar Kağıdı Motoru (`1–60 Dakika Değişim Aralığı`)**
-  - **Tekli ve Çoklu Duvar Kağıdı**: Dahili depolama veya USB'den sınırsız görsel ve isteğe bağlı ön plan derinlik PNG katmanı seçebilme.
-  - **Klasörden Karıştır**: Seçilen herhangi bir klasördeki tüm duvar kağıtlarını otomatik döngüde rastgele oynatma.
-  - **Reddit Duvar Kağıtları**: Seçilen subreddit'lerden (örn. `wallpapers`, `EarthPorn`) yüksek çözünürlüklü duvar kağıtlarını otomatik çekme, `1, 2, 3, 5, 10, 15, 20, 25, 30 ve 60 dakika` değişim aralığı seçenekleri ve anında "Sonraki Duvar Kağıdı"na geçebilme.
+- **Gelişmiş Özel Duvar Kağıdı Motoru (`1–60 Dakika` & Maksimum Doğal Çözünürlük Seçeneği)**
+  - Yerel görseller, klasörden rastgele karıştırma ve Reddit duvar kağıtları; ek olarak **Görünüm ve Sahneler** ayarlarından seçilebilen **Maksimum Doğal Çözünürlük** desteği.
 
-- **Tüm Medya Uygulamaları İçin Evrensel İzlemeye Devam Et Desteği**
-  - Yüklü medya uygulamalarıyla (YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa ve üçüncü parti TV kanalı uygulamaları vb.) Android TV `TvContract` EPG / Watch Next / Preview kanalları, `MediaSessionManager` aktif oturum takibi ve bildirim dinleyicileri üzerinden entegre çalışır.
-  - **Dock ile Eşzamanlı Filtreleme**: Yalnızca dock'ta üzerinde durulan uygulamanın içeriklerini gösterir.
-  - **Stremio & Nuvio Dock Açılır Pencereleri**: Dock simgeleri üzerinde yerel önbellek, QR kodlu giriş, Nuvio fork bağlama ve profil geçişi destekli pencereler.
-  - **Doğrudan Derin Bağlantı (Deep Link)**: Karta tıklandığında doğrudan videoyu başlatır.
+- **Tüm Medya Uygulamaları İçin Evrensel İzlemeye Devam Et (Varsayılan Açık)**
+  - Kurulumdan itibaren varsayılan olarak açıktır; YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa ve TV kanallarıyla tam entegre çalışır.
 
 - **Bağımsız TV Girişleri (Inputs) Paneli & Giriş Yöneticisi (`Ayarlar → Denetim Paneli → Girişler`)**
   - Kumanda Tuş Atayıcı veya Denetim Panelinden açılabilen cam tasarımlı giriş paneli.
@@ -52,15 +53,14 @@ Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zaman
 - **Caffeine Modu (`Ayarlar → Gelişmiş`)**
   - Android'in boşta kalma (idle) modunu reddeder ve Android TV'nin otomatik Ortam Modu'nun / ekran koruyucusunun devreye girmesini önleyerek TV'nizi uyanık tutar.
 
-- **Evrensel Cam Denetim Paneli (`Hızlı Ayarlar`), Yerel Güç Menüsü & Apple TV Arayüz Sesleri**
-  - Ana ekrandan veya herhangi bir uygulamanın üzerindeyken **Bulanık** veya **Şeffaf** arka plan moduyla açılabilir.
-  - Denetim Panelinden tek tıkla açılıp kapatılabilen orijinal **Apple TV Arayüz Ses Efektleri** (*Gezinme*, *Tıklama*, *Geri*).
-  - **Özelleştirilebilir Güç Kutucuğu**: **Ekranı Kapat**, Android'in **Yerel Güç Menüsü** (Erişilebilirlik veya ADB uzun basma ile) veya özel bir eylem arasında seçim yapabilme.
-  - **Genişletilmiş Hava Durumu Paneli**: Alt kısımda yer alan 4 sütun genişliğinde panel bugünkü ve yarınki hava durumunu gösterir (tıklandığında 5 günlük detaylı hava durumu açılır).
-  - **Wi-Fi**, **Bluetooth**, **RAM / Son Uygulamalar**, **Rahatsız Etmeyin**, **Ses Çıkışı**, **Uyku Zamanlayıcısı**, **Ortam Modu**, **Kapat / Ekranı Kapat**, **Girişler (HDMI)**, **Tuş Atayıcı**, **Ayarlar** ve **Arama** kısayollarını içerir.
+- **Evrensel Cam Denetim Paneli (`Hızlı Ayarlar`), Bildirim Paneli & 1×4 Medya Kontrolleri**
+  - Ana ekrandan veya herhangi bir uygulamanın üzerindeyken **Bulanık** veya **Şeffaf** arka plan moduyla, dikey ortalanmış hizalamayla ve en üst satırdan **Yukarı** basıldığında en alt satıra döngüsel geçişle açılır.
+  - **Bildirim Paneli (Ana Ekran Hızlı Ayarları)**: Hızlı Ayarların sol yanında aktif TV bildirimlerini görüntüleyin, odaklı bildirimin üzerindeyken tekrar **Sol** tuşuna basarak kaydırıp silin veya başlık yanındaki ayar simgesinden **Bildirimlerde Gizlenecek Uygulamalar** menüsüne ulaşın.
+  - **1×4 Medya Kontrol Widget'ı**: Arka planda medya çalarken hem Ana Ekran hem Katman Denetim Panelinde Hava Durumu altında otomatik görünür; albüm kapağı, parça adı ve önce **Oynat/Duraklat** odaklı kontrol butonları (`|<`, `||`, `>|`) sunar. Hem Bildirim Paneli hem Medya Kontrolleri **Ayarlar → Denetim Paneli** altından açılıp kapatılabilir.
+  - Orijinal **Apple TV Arayüz Ses Efektleri**, dairesel **RAM / Son Uygulamalar** kutucuğu, özelleştirilebilir **Güç Kutucuğu**, **Genişletilmiş Hava Durumu**, **Girişler**, **Tuş Atayıcı**, **Ayarlar** ve **Arama** kısayollarını içerir.
 
 - **Son Uygulamalar Değiştiricisi (Recent Apps Switcher) & RAM Temizleyici**
-  - Atanmış kumanda tuşuyla veya Denetim Panelindeki **RAM** kutucuğundan her uygulamanın üzerinde açılır; pürüzsüz kart kapanış animasyonu, **Yukarı (DPAD UP)** tuşuyla tekil uygulama kapatma (`force-stop`), **Tümünü Kapat** butonu ve Güvenli ADB Modu bilgilendirmesi içerir.
+  - Atanmış kumanda tuşuyla veya Denetim Panelindeki **RAM** kutucuğuna basılı tutarak açılır; özelleştirilmiş uygulama adları ve özel simgelerle tam eşitlenmiştir, pürüzsüz kart kapanış animasyonu, **Yukarı (DPAD UP)** ile tekil uygulama kapatma, **Tümünü Kapat** ve bellek temizlemede ön plan uygulaması koruması içerir.
 
 - **Çoklu Basış Kumanda Tuş Atayıcı, ScanCode Desteği & 3 Modlu Ses Tuşu Düzeltmesi**
   - Kullanıcı kilidi açıldıktan sonra çalışan Erişilebilirlik Servisi ile kumandadaki tuşlara **Tek Basış (1x)**, **Çift Basış (2x)** ve **Üçlü Basış (3x)** için bağımsız görevler veya **Tuş Kodu Gönder** atayabilirsiniz. Keep Alive, etkin ama bağlanmamış servisi yeniden bağlayabilir.
@@ -82,8 +82,8 @@ Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zaman
 - **Otomatik ve Manuel GitHub Güncellemeleri (`Ayarlar → Güncellemeler`)**
   - Güncellemeleri `Download/tvOSLauncherUpdates` klasörüne indirir (aynı sürümü tekrar indirmez), Kalıcı ADB Modunda arka planda otomatik olarak (`pm install -r`), Güvenli Modda ise paket yükleyici ile kurar ve güncelleme sonrası ilk açılışta kurulum dosyalarını otomatik temizler.
 
-- **Dinamik Port Algılamalı Çift Modlu Güvenli Yerel ADB Mimarisi**
-  - Tek bir RSA anahtarı kullanarak TV kutunuzun kullandığı yerel ADB portunu (`5555`, `5070`, `adb.tcp.port` vb.) otomatik bulur ve bağlanır.
+- **Dinamik Port Algılamalı Çift Modlu Güvenli Yerel ADB ve Android 11+ ADB Wi-Fi (TLS/SPAKE2)**
+  - Yerel ADB portunu (`5555`, `5070`, `adb.tcp.port`) otomatik bulur ve bağlanır; port `5555`'i kapalı **Android 11–14+ Google TV** cihazlar içinse BoringSSL uyumlu TLS 1.3 + SPAKE2 **Kablosuz Hata Ayıklama (ADB Wi-Fi)** eşleştirme desteği sunar.
   - **Güvenli Mod (Varsayılan & Önerilen)**: İzinleri tek seferde verip ağ ADB portunu hemen kapatır.
   - **Kalıcı ADB Modu**: Çalışma zamanında debloat, Son Uygulamalar yönetimi ve sessiz otomatik güncellemeler için portu açık tutar.
 
@@ -161,6 +161,9 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ./build.sh
 # Çıktı APK -> build/tvos-home.apk
 ```
+
+### Tek Tıkla Windows TV Yükleyicisi
+Wi-Fi üzerinden TV'leri (`5555` / `5070`) otomatik bulmak, uyumluluğu doğrulamak ve APK'yı kurup varsayılan ana ekran yapmak için [`tools/windows-installer/Install-tvOS-TV.cmd`](tools/windows-installer/Install-tvOS-TV.cmd) dosyasına çift tıklayabilirsiniz (temiz kaldırma için [`Uninstall-tvOS-TV.cmd`](tools/windows-installer/Uninstall-tvOS-TV.cmd)).
 
 ### ADB ile Kurulum
 ```sh

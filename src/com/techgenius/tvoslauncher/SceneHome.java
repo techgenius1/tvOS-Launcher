@@ -56,7 +56,6 @@ final class SceneHome {
     final List<WatchPopup> watchPopups = new ArrayList<>();
 
     LinearLayout whoBar;
-    View bibleCard;
     LinearLayout weatherBtn;
     ImageView weatherIcon;
     LinearLayout searchBtn;
@@ -223,7 +222,6 @@ final class SceneHome {
     }
 
     void invalidateSceneGlass() {
-        if (bibleCard != null) bibleCard.invalidate();
         if (whoBar != null) whoBar.invalidate();
         if (weatherBtn != null) weatherBtn.invalidate();
         if (searchBtn != null) searchBtn.invalidate();
@@ -300,12 +298,11 @@ final class SceneHome {
             List<Profiles.Profile> ps = Profiles.list(host);
             if (ps.size() == 2) {
                 String cur = Profiles.current(host).id;
-                String next = ps.get(0).id.equals(cur) ? ps.get(1).id : ps.get(0).id;
-                host.switchProfile(next);
-                refreshWhoBar();
-                refreshKeepWatching();
-                rebuildDock();
-                whoBar.requestFocus();
+                Profiles.Profile nextProfile = ps.get(0).id.equals(cur) ? ps.get(1) : ps.get(0);
+                PinLock.guardProfileSwitch(host, nextProfile, false, () -> {
+                    host.switchProfile(nextProfile.id);
+                    whoBar.requestFocus();
+                });
             } else {
                 host.showProfilePicker(false);
             }
@@ -470,32 +467,6 @@ final class SceneHome {
         trlp.rightMargin = dp(40) - grow;
         trlp.topMargin = dp(28) - grow;
         overlay.addView(topRightRow, trlp);
-
-        // Top-left floating Liquid Glass Bible Verse of the Day card (compact width, variable height)
-        bibleCard = BibleVerseWidget.createFloatingTopLeftCard(host);
-        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
-                dp(258), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
-        blp.leftMargin = dp(28);
-        blp.topMargin = Scenes.isSmallClockEnabled(host) ? dp(86) : dp(28);
-        overlay.addView(bibleCard, blp);
-        refreshBibleCard();
-    }
-
-    void refreshBibleCard() {
-        if (bibleCard == null) return;
-        boolean show = HomeDashboard.isWidgetBibleEnabled(host);
-        if (bibleCard.getLayoutParams() instanceof FrameLayout.LayoutParams) {
-            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) bibleCard.getLayoutParams();
-            int targetTop = Scenes.isSmallClockEnabled(host) ? dp(86) : dp(28);
-            if (lp.topMargin != targetTop) {
-                lp.topMargin = targetTop;
-                bibleCard.setLayoutParams(lp);
-            }
-        }
-        bibleCard.setVisibility(show ? View.VISIBLE : View.GONE);
-        if (show) {
-            BibleVerseWidget.refreshFloatingCards();
-        }
     }
 
     void refreshWhoBar() {
@@ -1293,7 +1264,7 @@ final class SceneHome {
                         d.thumb = bmp;
                         host.handler.post(() -> {
                             if (thumbIv.isAttachedToWindow()) {
-                                thumbIv.setImageBitmap(bmp);
+                                applyWatchThumbBitmap(thumbIv, bmp, host);
                             }
                         });
                     }
@@ -1305,6 +1276,25 @@ final class SceneHome {
 
     /** Tag on a watch card's thumbnail ImageView, for art that loads after the card is built. */
     static final String WATCH_THUMB = "watch_thumb";
+
+    static void applyWatchThumbBitmap(ImageView thumb, Bitmap bmp, Context c) {
+        if (thumb == null) return;
+        thumb.setImageBitmap(bmp);
+        if (bmp == null || c == null || bmp.getWidth() <= 0 || bmp.getHeight() <= 0) return;
+        ViewGroup.LayoutParams lp = thumb.getLayoutParams();
+        if (lp == null) return;
+        float unit = Ui.unit(c);
+        int baseH = Math.max(1, Math.round(48f * unit));
+        float aspect = (float) bmp.getWidth() / (float) bmp.getHeight();
+        int minW = Math.round(30f * unit);
+        int maxW = Math.round(86f * unit);
+        int targetW = Math.max(minW, Math.min(maxW, Math.round(baseH * aspect)));
+        if (lp.width != targetW || lp.height != baseH) {
+            lp.width = targetW;
+            lp.height = baseH;
+            thumb.setLayoutParams(lp);
+        }
+    }
 
     /**
      * The Keep Watching glass card: thumbnail, app name, title, subtitle, progress bar.
@@ -1333,7 +1323,7 @@ final class SceneHome {
         focusRing.setColor(Color.TRANSPARENT);
         focusRing.setStroke(dp(2), Color.WHITE);
 
-        // Left thumbnail (16:9)
+        // Left thumbnail (adapts width to preserve original image aspect ratio: 16:9, 1:1, 9:16, etc.)
         int tw = dp(84), th = dp(48);
         ImageView thumb = new ImageView(host);
         thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -1344,8 +1334,8 @@ final class SceneHome {
         thumb.setOutlineProvider(host.roundedOutline(new float[]{dp(8.5f)}));
         thumb.setClipToOutline(true);
         thumb.setTag(WATCH_THUMB);
-        if (d.thumb != null) thumb.setImageBitmap(d.thumb);
         card.addView(thumb, new LinearLayout.LayoutParams(tw, th));
+        if (d.thumb != null) applyWatchThumbBitmap(thumb, d.thumb, host);
 
         // Right text column + progress bar
         LinearLayout body = new LinearLayout(host);
@@ -1404,8 +1394,10 @@ final class SceneHome {
         subTxt.setText(d.subtitle);
         body.addView(subTxt);
 
-        // Progress bar
-        FrameLayout barTrack = new FrameLayout(host);
+        // Progress bar (weight-based so it adapts automatically when thumbnail width changes)
+        LinearLayout barTrack = new LinearLayout(host);
+        barTrack.setOrientation(LinearLayout.HORIZONTAL);
+        barTrack.setWeightSum(1f);
         GradientDrawable trBg = new GradientDrawable();
         trBg.setCornerRadius(dp(1.5f));
         trBg.setColor(0x2EFFFFFF);
@@ -1415,9 +1407,8 @@ final class SceneHome {
         flBg.setCornerRadius(dp(1.5f));
         flBg.setColor(0xEBFFFFFF);
         barFill.setBackground(flBg);
-        int maxBarW = cardW - tw - dp(30);
-        int fillW = Math.max(dp(6), Math.round(maxBarW * Math.max(0.05f, Math.min(1f, d.progress))));
-        barTrack.addView(barFill, new FrameLayout.LayoutParams(fillW, ViewGroup.LayoutParams.MATCH_PARENT));
+        float fillFrac = Math.max(0.05f, Math.min(1f, d.progress));
+        barTrack.addView(barFill, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, fillFrac));
         LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(2.5f));
         prlp.topMargin = dp(4.5f);
@@ -3143,7 +3134,21 @@ final class SceneHome {
         return bmp;
     }
 
-    private Bitmap buildFullSquareIcon(MainActivity.AppEntry a) {
+    static Bitmap resolveSquareAppIcon(Context ctx, MainActivity.AppEntry a) {
+        if (a == null) return null;
+        if (ctx != null && CustomMedia.hasCustomAppIcon(ctx, a.key, a.pkg)) {
+            Bitmap custom = CustomMedia.getCustomAppIcon(ctx, a.key, a.pkg);
+            if (custom != null && !custom.isRecycled()) {
+                return ((custom.getPixel(0, 0) >>> 24) == 255)
+                        ? Bitmap.createScaledBitmap(custom, 192, 192, true)
+                        : CustomMedia.prepareFullBleedAppIcon(custom, 192, 192);
+            }
+        }
+        Bitmap bmp = ctx != null ? loadSquareAppLogoAsset(ctx, a.pkg) : null;
+        return bmp != null ? bmp : buildFullSquareIcon(a);
+    }
+
+    static Bitmap buildFullSquareIcon(MainActivity.AppEntry a) {
         int s = 192;
         Bitmap out = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
@@ -3278,10 +3283,17 @@ final class SceneHome {
     Bitmap getSquareAppLogo(String pkg) {
         if (pkg == null || pkg.isEmpty()) return null;
         if (logoCache.containsKey(pkg)) return logoCache.get(pkg);
+        Bitmap bmp = loadSquareAppLogoAsset(host, pkg);
+        logoCache.put(pkg, bmp);
+        return bmp;
+    }
+
+    static Bitmap loadSquareAppLogoAsset(Context ctx, String pkg) {
+        if (ctx == null || pkg == null || pkg.isEmpty()) return null;
         String assetName = mapPkgToLogoAsset(pkg);
         Bitmap bmp = null;
         if (assetName != null) {
-            Bitmap raw = Scenes.loadAssetBitmap(host, "app-logos/" + assetName, 192, 192);
+            Bitmap raw = Scenes.loadAssetBitmap(ctx, "app-logos/" + assetName, 192, 192);
             if (raw != null) {
                 int s = 192;
                 Bitmap out = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
@@ -3303,7 +3315,6 @@ final class SceneHome {
                 bmp = out;
             }
         }
-        logoCache.put(pkg, bmp);
         return bmp;
     }
 
@@ -3809,19 +3820,13 @@ final class SceneHome {
         }
 
         // Top Bar navigation
-        boolean bibleVisible = bibleCard != null && bibleCard.getVisibility() == View.VISIBLE;
         boolean whoVisible = whoBar != null && whoBar.getVisibility() == View.VISIBLE;
         boolean wxVisible = weatherBtn != null && weatherBtn.getVisibility() == View.VISIBLE;
         boolean searchVisible = searchBtn != null && searchBtn.getVisibility() == View.VISIBLE;
-        if (f == bibleCard || f == whoBar || f == weatherBtn || f == searchBtn || f == moonBtn) {
+        if (f == whoBar || f == weatherBtn || f == searchBtn || f == moonBtn) {
             if (k == KeyEvent.KEYCODE_DPAD_RIGHT) {
                 if (down) {
-                    if (f == bibleCard) {
-                        if (whoVisible) whoBar.requestFocus();
-                        else if (wxVisible) weatherBtn.requestFocus();
-                        else if (searchVisible) searchBtn.requestFocus();
-                        else moonBtn.requestFocus();
-                    } else if (f == whoBar) {
+                    if (f == whoBar) {
                         if (wxVisible) weatherBtn.requestFocus();
                         else if (searchVisible) searchBtn.requestFocus();
                         else moonBtn.requestFocus();
@@ -3840,16 +3845,11 @@ final class SceneHome {
                         if (searchVisible) searchBtn.requestFocus();
                         else if (wxVisible) weatherBtn.requestFocus();
                         else if (whoVisible) whoBar.requestFocus();
-                        else if (bibleVisible) bibleCard.requestFocus();
                     } else if (f == searchBtn) {
                         if (wxVisible) weatherBtn.requestFocus();
                         else if (whoVisible) whoBar.requestFocus();
-                        else if (bibleVisible) bibleCard.requestFocus();
-                    } else if (f == weatherBtn) {
-                        if (whoVisible) whoBar.requestFocus();
-                        else if (bibleVisible) bibleCard.requestFocus();
-                    } else if (f == whoBar && bibleVisible) {
-                        bibleCard.requestFocus();
+                    } else if (f == weatherBtn && whoVisible) {
+                        whoBar.requestFocus();
                     }
                 }
                 return true;
@@ -3897,10 +3897,7 @@ final class SceneHome {
                 return true;
             }
             if (k == KeyEvent.KEYCODE_DPAD_UP) {
-                if (down) {
-                    if (dbIdx == 0 && bibleVisible) bibleCard.requestFocus();
-                    else moonBtn.requestFocus();
-                }
+                if (down) moonBtn.requestFocus();
                 return true;
             }
             if (k == KeyEvent.KEYCODE_DPAD_DOWN) {

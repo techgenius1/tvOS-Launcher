@@ -1679,4 +1679,90 @@
     <string name="widget_cleanup_tap_clean">"Nhấn OK để dọn dẹp bộ nhớ"</string>
     <string name="widget_cleanup_title">"Dọn dẹp bộ nhớ"</string>
     <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <string name="text_wallpaper_quality">"Chất lượng hình nền"</string>
+    <string name="text_wallpaper_quality_compressed">"Mặc định (Đã nén)"</string>
+    <string name="text_wallpaper_quality_max">"Tối đa (Độ phân giải gốc)"</string>
+    <string name="text_wallpaper_quality_hint">"Tối đa giữ nguyên hình nền cục bộ và Reddit không nén, đồng thời hiển thị Cảnh đêm, Màn hình khóa và đồng hồ ở định dạng ARGB_8888 với độ phân giải gốc đầy đủ. Sử dụng nhiều RAM hơn trên TV Box 1 GB."</string>
+    <string name="widget_bible_fallback_ref">"Kinh Thánh"</string>
+    <string name="widget_bible_load_failed">"Không thể tải câu Kinh Thánh. Vui lòng kiểm tra kết nối internet và nhấn Làm mới."</string>
+    <string name="widget_bible_loading">"Đang tải câu Kinh Thánh trong ngày..."</string>
+    <string name="widget_bible_offline">"Không có kết nối. Nhấn OK để thử lại."</string>
+    <string name="widget_bible_refreshing">"Đang làm mới câu Kinh Thánh trong ngày..."</string>
+    <string name="widget_bible_source">"Nguồn: %1$s"</string>
+    <string name="widget_bible_title">"Câu Kinh Thánh trong ngày"</string>
+
+    <string name="bm_open_all_apps">"Mở tất cả ứng dụng"</string>
+    <string name="bm_reboot_device">"Khởi động lại thiết bị"</string>
+    <string name="bm_power_off_shutdown">"Tắt nguồn hoàn toàn"</string>
+    <string name="cp_power_mode_reboot">"Khởi động lại thiết bị"</string>
+    <string name="cp_power_mode_reboot_sub">"Khởi động lại TV trực tiếp qua ADB hoặc mở menu nguồn hệ thống"</string>
+    <string name="cp_power_mode_shutdown">"Tắt nguồn hoàn toàn"</string>
+    <string name="cp_power_mode_shutdown_sub">"Tắt nguồn hoàn toàn TV qua ADB hoặc mở menu nguồn hệ thống"</string>
+    <string name="cp_power_options_title">"Tùy chọn nguồn"</string>
+    <string name="text_clock_color">"Màu đồng hồ"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Trắng sắc nét"</string>
+    <string name="clock_color_gold">"Vàng ấm"</string>
+    <string name="clock_color_blue">"Xanh băng"</string>
+    <string name="clock_color_mint">"Xanh bạc hà"</string>
+    <string name="clock_color_rose">"Hồng dịu"</string>
+    <string name="clock_color_violet">"Oải hương"</string>
+    <string name="text_classic_dock_style">"Kiểu thanh dock"</string>
+    <string name="text_dock_style_banners">"Biểu ngữ ngang"</string>
+    <string name="text_dock_style_compact">"Ô vuông gọn"</string>
+    <string name="notifications_title" formatted="false">"Thông báo"</string>
+    <string name="notifications_clear_all" formatted="false">"Xóa tất cả"</string>
+    <string name="notifications_empty_title" formatted="false">"Không có thông báo"</string>
+    <string name="notifications_empty_desc" formatted="false">"Bạn đã xem hết thông báo"</string>
+    <string name="notifications_access_needed" formatted="false">"Cần quyền truy cập thông báo"</string>
+    <string name="notifications_access_desc" formatted="false">"Cho phép truy cập thông báo để xem và quản lý thông báo TV tại đây."</string>
+    <string name="notifications_enable_btn" formatted="false">"Bật quyền truy cập thông báo"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Không thể bỏ qua thông báo đang diễn ra"</string>
+    <string name="notifications_time_now" formatted="false">"Vừa xong"</string>
+    <string name="control_item_media_controls" formatted="false">"Điều khiển phương tiện"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Bảng thông báo"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Ẩn ứng dụng khỏi thông báo"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Hiển thị tất cả"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"Đã ẩn %s"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Chọn ứng dụng cần ẩn khỏi bảng thông báo trong Cài đặt nhanh."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Ứng dụng đang báo &amp; đã ẩn"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Ứng dụng đã cài đặt"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Đã ẩn"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Đang hiển thị"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Hiển thị lại tất cả thông báo"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Đã khôi phục tất cả ứng dụng thông báo"</string>
+    <string name="applock_title" formatted="false">"Khóa ứng dụng"</string>
+    <string name="applock_status_not_set" formatted="false">"Chưa đặt mã PIN"</string>
+    <string name="applock_status_no_apps" formatted="false">"Đã khóa 0 ứng dụng"</string>
+    <string name="applock_status_count" formatted="false">"Đã khóa %s"</string>
+    <string name="applock_pin_saved" formatted="false">"Đã lưu mã PIN khóa ứng dụng"</string>
+    <string name="applock_info" formatted="false">"Yêu cầu mã PIN 4 chữ số trước khi mở các ứng dụng đã chọn."</string>
+    <string name="applock_security_section" formatted="false">"Mã PIN khóa ứng dụng"</string>
+    <string name="applock_change_pin" formatted="false">"Đổi mã PIN khóa ứng dụng"</string>
+    <string name="applock_pin_changed" formatted="false">"Đã đổi mã PIN khóa ứng dụng"</string>
+    <string name="applock_remove_pin" formatted="false">"Xóa mã PIN khóa ứng dụng"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"Xóa mã PIN khóa ứng dụng và mở khóa tất cả ứng dụng?"</string>
+    <string name="applock_pin_removed" formatted="false">"Đã tắt khóa ứng dụng"</string>
+    <string name="applock_manage_apps" formatted="false">"Quản lý ứng dụng bị khóa"</string>
+    <string name="applock_status_locked" formatted="false">"Đã khóa"</string>
+    <string name="applock_status_unlocked" formatted="false">"Chưa khóa"</string>
+    <string name="applock_unlock_title" formatted="false">"Mở khóa %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"Nhập mã PIN 4 chữ số để mở ứng dụng"</string>
+    <string name="profile_unlock_title" formatted="false">"Mở khóa %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"Nhập mã PIN 4 chữ số của hồ sơ"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Nhập mã PIN 4 chữ số mới"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Nhập lại mã PIN để xác nhận"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Nhập mã PIN 4 chữ số hiện tại"</string>
+    <string name="pin_mismatch_error" formatted="false">"Mã PIN không khớp — hãy thử lại"</string>
+    <string name="pin_wrong_error" formatted="false">"Sai mã PIN — hãy thử lại"</string>
+    <string name="profile_pin_set" formatted="false">"Đặt mã PIN hồ sơ"</string>
+    <string name="profile_pin_set_title" formatted="false">"Đặt PIN cho %s"</string>
+    <string name="profile_pin_change" formatted="false">"Đổi mã PIN hồ sơ"</string>
+    <string name="profile_pin_remove" formatted="false">"Xóa mã PIN hồ sơ"</string>
+    <string name="profile_pin_saved" formatted="false">"Đã lưu mã PIN hồ sơ"</string>
+    <string name="profile_pin_removed" formatted="false">"Đã xóa mã PIN hồ sơ"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Khóa PIN hồ sơ"</string>
+    <string name="setup_profile_pin_set" formatted="false">"Đã đặt PIN 4 số · Nhấn để đổi hoặc xóa"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"Tùy chọn · Bảo vệ chuyển đổi hồ sơ bằng mã PIN"</string>
 </resources>

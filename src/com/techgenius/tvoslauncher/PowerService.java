@@ -149,6 +149,35 @@ public class PowerService extends AccessibilityService {
         return s != null ? s : fallback;
     }
 
+    /**
+     * Repairs Accessibility Service on unlocked boot / package update (fixes MIUI TV resetting
+     * enabled_accessibility_services on reboot or adb install -r) and reports whether Home
+     * should be forced to foreground because FallbackHome or Home Fix is active.
+     */
+    public static boolean onBootOrPackageReplaced(Context c, boolean isLockedBoot) {
+        if (c == null || isLockedBoot) return false;
+        Context appCtx = c.getApplicationContext();
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                android.os.UserManager um = (android.os.UserManager) appCtx.getSystemService(Context.USER_SERVICE);
+                if (um != null && !um.isUserUnlocked()) return false;
+            } catch (Throwable ignored) {
+            }
+        }
+        try {
+            LocalAdb.ensureKeepAliveWatchdog(appCtx);
+            LocalAdb.checkAndRepairPermissionsIfNeeded(appCtx, true);
+            LocalAdb.scheduleKeepAliveRepair(appCtx, 4_000L);
+            LocalAdb.scheduleKeepAliveRepair(appCtx, 12_000L);
+        } catch (Throwable ignored) {
+        }
+        try {
+            return ButtonMapper.isHomeFixEnabled(appCtx) || Perms.isFallbackHomeActive(appCtx);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     private void setKeyFilteringEnabled(boolean enable) {
         if (keyFilterCurrentlyEnabled == enable) return;
         try {
@@ -1395,74 +1424,103 @@ public class PowerService extends AccessibilityService {
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
         if (e != null && e.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && e.getPackageName() != null) {
-            String fgPkg = e.getPackageName().toString();
-            String clsName = e.getClassName() != null ? e.getClassName().toString() : "";
-            // Ignore system UI overlays (volume dialog, toast, status bar) when updating game/foreground state
-            if (!isTransientOverlayOrIme(fgPkg)) {
-                boolean isOwnOverlay = fgPkg.equals(getPackageName())
-                        && (ControlPanelOverlay.isShowing()
-                            || RecentAppsOverlay.isShowing()
-                            || clsName.startsWith("android.widget."));
-                if (!isOwnOverlay) {
-                    lastForegroundAppPackage = fgPkg;
-                    if (!fgPkg.equals(getPackageName())) {
-                        lastExternalForegroundPackage = fgPkg;
+            try {
+                String fgPkg = e.getPackageName().toString();
+                String clsName = e.getClassName() != null ? e.getClassName().toString() : "";
+                // Ignore system UI overlays (volume dialog, toast, status bar) when updating game/foreground state
+                if (!isTransientOverlayOrIme(fgPkg)) {
+                    boolean isOwnOverlay = fgPkg.equals(getPackageName())
+                            && (ControlPanelOverlay.isShowing()
+                                || RecentAppsOverlay.isShowing()
+                                || AllAppsOverlay.isShowing()
+                                || PinLock.isShowing()
+                                || clsName.startsWith("android.widget."));
+                    if (!isOwnOverlay) {
+                        lastForegroundAppPackage = fgPkg;
+                        if (!fgPkg.equals(getPackageName())) {
+                            lastExternalForegroundPackage = fgPkg;
+                        }
                     }
+                    boolean isGame = isGameOrEmulatorPackage(this, fgPkg);
+                    foregroundIsGame = isGame;
+                    setKeyFilteringEnabled(!isGame);
                 }
-                boolean isGame = isGameOrEmulatorPackage(this, fgPkg);
-                foregroundIsGame = isGame;
-                setKeyFilteringEnabled(!isGame);
-            }
-            RecentAppsOverlay.recordAppUsed(this, fgPkg);
-            MediaWatchService.pollActiveSessionsAsync(this);
+                try {
+                    RecentAppsOverlay.recordAppUsed(this, fgPkg);
+                } catch (Throwable ignored) {
+                }
+                try {
+                    MediaWatchService.pollActiveSessionsAsync(this);
+                } catch (Throwable ignored) {
+                }
 
-            // Caffeine Mode: deny Android TV's automatic Ambient Mode / Backdrop / Dream screensaver
-            if (isCaffeineEnabled(this)
-                    && ("com.google.android.backdrop".equals(fgPkg)
-                        || clsName.contains("Somnambulator")
-                        || clsName.contains("DreamService"))) {
-                ensureCaffeineWakeLock(getApplicationContext(), true);
-                performGlobalAction(GLOBAL_ACTION_BACK);
-                return;
-            }
-
-            // OEM Home Button Fix (Fire TV, Google TV, Android TV):
-            // On Google TV & Fire OS, the OS intercepts KEYCODE_HOME before onKeyEvent and launches the stock launcher.
-            // When Home Button Fix is enabled, intercept its window immediately!
-            if (ButtonMapper.isHomeFixEnabled(this)) {
-                if (Perms.isAnySystemLauncherPackage(this, fgPkg)) {
-                    CharSequence cls = e.getClassName();
-                    if ("com.google.android.apps.tv.launcherx".equals(fgPkg)
-                            && (cls == null || !cls.toString().contains("HomeActivity"))) {
-                        // Allow Google TV Dashboard / Quick Settings and ReauthActivity through
-                    } else {
+                // Escape Android FallbackHome (e.g. Xiaomi MiTV-ASTP0 when stock launcher is disabled)
+                String lowCls = clsName.toLowerCase(java.util.Locale.US);
+                if (lowCls.contains("fallbackhome")) {
+                    boolean unlocked = true;
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        try {
+                            android.os.UserManager um = (android.os.UserManager) getSystemService(Context.USER_SERVICE);
+                            if (um != null && !um.isUserUnlocked()) unlocked = false;
+                        } catch (Throwable ignored) { }
+                    }
+                    if (unlocked) {
                         BootReceiver.launchHomeImmediately(this);
                         return;
                     }
                 }
-            }
 
-            // Fast boot guard: during the first 60s after system boot, if "Launch on System Boot" is enabled
-            // and any stock OEM/Chinese TV launcher pops to the foreground, immediately bring tvOS Launcher to front!
-            if (SystemClock.elapsedRealtime() < 180_000L
-                    && (SystemClock.elapsedRealtime() - serviceConnectedElapsedMs) < 60_000L
-                    && BootReceiver.isLaunchOnBootEnabled(this)) {
-                if (Perms.isAnySystemLauncherPackage(this, fgPkg)) {
-                    CharSequence cls = e.getClassName();
-                    if ("com.google.android.apps.tv.launcherx".equals(fgPkg)
-                            && (cls == null || !cls.toString().contains("HomeActivity"))) {
-                        // Allow Google TV settings/dialogs
-                    } else {
-                        BootReceiver.launchHomeImmediately(this);
-                        return;
+                // Caffeine Mode: deny Android TV's automatic Ambient Mode / Backdrop / Dream screensaver
+                if (isCaffeineEnabled(this)
+                        && ("com.google.android.backdrop".equals(fgPkg)
+                            || clsName.contains("Somnambulator")
+                            || clsName.contains("DreamService"))) {
+                    ensureCaffeineWakeLock(getApplicationContext(), true);
+                    performGlobalAction(GLOBAL_ACTION_BACK);
+                    return;
+                }
+
+                // OEM Home Button Fix (Fire TV, Google TV, Android TV):
+                // On Google TV & Fire OS, the OS intercepts KEYCODE_HOME before onKeyEvent and launches the stock launcher.
+                // When Home Button Fix is enabled, intercept its window immediately!
+                if (ButtonMapper.isHomeFixEnabled(this)) {
+                    if (Perms.isAnySystemLauncherPackage(this, fgPkg)) {
+                        CharSequence cls = e.getClassName();
+                        if ("com.google.android.apps.tv.launcherx".equals(fgPkg)
+                                && (cls == null || !cls.toString().contains("HomeActivity"))) {
+                            // Allow Google TV Dashboard / Quick Settings and ReauthActivity through
+                        } else {
+                            BootReceiver.launchHomeImmediately(this);
+                            return;
+                        }
                     }
                 }
+
+                // Fast boot guard: during the first 60s after system boot, if "Launch on System Boot" is enabled
+                // and any stock OEM/Chinese TV launcher pops to the foreground, immediately bring tvOS Launcher to front!
+                if (SystemClock.elapsedRealtime() < 180_000L
+                        && (SystemClock.elapsedRealtime() - serviceConnectedElapsedMs) < 60_000L
+                        && BootReceiver.isLaunchOnBootEnabled(this)) {
+                    if (Perms.isAnySystemLauncherPackage(this, fgPkg)) {
+                        CharSequence cls = e.getClassName();
+                        if ("com.google.android.apps.tv.launcherx".equals(fgPkg)
+                                && (cls == null || !cls.toString().contains("HomeActivity"))) {
+                            // Allow Google TV settings/dialogs
+                        } else {
+                            BootReceiver.launchHomeImmediately(this);
+                            return;
+                        }
+                    }
+                }
+            } catch (Throwable t) {
+                android.util.Log.w("tvOSLauncher", "onAccessibilityEvent error", t);
             }
         }
         if (current == null) return;
-        AccessibilityNodeInfo root = getRootInActiveWindow();
-        if (root == null) return;
+        AccessibilityNodeInfo root = null;
         try {
+            root = getRootInActiveWindow();
+            if (root == null) return;
             if (!clickedStop) {
                 AccessibilityNodeInfo stop = findButton(root,
                         "force stop", "force_stop", "forcestop",
@@ -1491,8 +1549,12 @@ public class PowerService extends AccessibilityService {
                     handler.postDelayed(timeout, 250);
                 }
             }
+        } catch (Throwable t) {
+            android.util.Log.w("tvOSLauncher", "onAccessibilityEvent forceStop error", t);
         } finally {
-            root.recycle();
+            if (root != null) {
+                try { root.recycle(); } catch (Throwable ignored) { }
+            }
         }
     }
 

@@ -588,8 +588,8 @@ final class LocalAdb {
     };
 
     private static void reconnectDisconnectedService(Context c) {
-        if (!shouldAutoRepairAccessibility(c) || setupGrantInProgress || PowerService.instance != null
-                || !ButtonMapper.isServiceEnabled(c)) return;
+        if (!shouldAutoRepairAccessibility(c) || setupGrantInProgress || serviceReconnectInProgress
+                || PowerService.instance != null || !ButtonMapper.isServiceEnabled(c)) return;
         android.content.ContentResolver cr = c.getContentResolver();
         android.content.ComponentName ourService = new android.content.ComponentName(c, PowerService.class);
         try {
@@ -1569,6 +1569,31 @@ final class LocalAdb {
                 }
             }
         }, "local-adb-longpress").start();
+        return true;
+    }
+
+    /**
+     * Executes a power command (such as {@code svc power reboot} or {@code svc power shutdown})
+     * asynchronously over paired Local ADB when not in Secure Close mode.
+     */
+    static boolean runPowerCommandViaAdbAsync(Context c, String shellCmd) {
+        if (c == null || getAdbMode(c) == ADB_MODE_SECURE_CLOSE || shellCmd == null || shellCmd.isEmpty() || !isPaired(c)) {
+            return false;
+        }
+        final Context appCtx = c.getApplicationContext();
+        new Thread(() -> {
+            String[] hosts = {"127.0.0.1", localLanIp()};
+            for (String h : hosts) {
+                if (h == null || h.isEmpty()) continue;
+                int port = resolveOpenPort(appCtx, h, 500);
+                if (port <= 0) continue;
+                try {
+                    runShellCommand(appCtx, h, port, shellCmd);
+                    return;
+                } catch (Exception ignored) {
+                }
+            }
+        }, "local-adb-power").start();
         return true;
     }
 

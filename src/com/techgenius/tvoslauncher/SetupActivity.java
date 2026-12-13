@@ -538,19 +538,70 @@ public class SetupActivity extends Activity {
         rlp.bottomMargin = u(14);
         page.addView(row, rlp);
         LinearLayout l2 = list();
+        boolean hasPin = PinLock.hasProfilePin(this, p.id);
+        View pinRow = option(
+                l2,
+                I18n.resourceString(SetupActivity.this, R.string.setup_profile_pin_title),
+                hasPin
+                        ? I18n.resourceString(SetupActivity.this, R.string.setup_profile_pin_set)
+                        : I18n.resourceString(SetupActivity.this, R.string.setup_profile_pin_optional),
+                hasPin,
+                () -> {
+                    if (!PinLock.hasProfilePin(this, p.id)) {
+                        PinLock.promptSetPin(
+                                this,
+                                I18n.resourceString(SetupActivity.this, R.string.setup_profile_pin_title),
+                                pin -> {
+                                    PinLock.setProfilePin(this, p.id, pin);
+                                    show(index, 0);
+                                });
+                    } else {
+                        String[] opts = {
+                                I18n.resourceString(SetupActivity.this, R.string.profile_pin_change),
+                                I18n.resourceString(SetupActivity.this, R.string.profile_pin_remove)
+                        };
+                        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                                .setTitle(I18n.resourceString(SetupActivity.this, R.string.setup_profile_pin_title))
+                                .setItems(opts, (d, w) -> {
+                                    if (w == 0) {
+                                        PinLock.promptSetPin(
+                                                this,
+                                                I18n.resourceString(SetupActivity.this, R.string.profile_pin_change),
+                                                newPin -> {
+                                                    PinLock.setProfilePin(this, p.id, newPin);
+                                                    show(index, 0);
+                                                });
+                                    } else {
+                                        PinLock.clearProfilePin(this, p.id);
+                                        show(index, 0);
+                                    }
+                                })
+                                .setNegativeButton(I18n.resourceString(SetupActivity.this, R.string.text_cancel), null)
+                                .show();
+                    }
+                });
+        int pinId = View.generateViewId();
+        pinRow.setId(pinId);
+
         View contRow = option(l2, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
         int contId = View.generateViewId();
         contRow.setId(contId);
 
         if (activeEmojiId != View.NO_ID) {
             nameRow.setNextFocusDownId(activeEmojiId);
-            contRow.setNextFocusUpId(activeEmojiId);
+            pinRow.setNextFocusUpId(activeEmojiId);
+            pinRow.setNextFocusDownId(contId);
+            contRow.setNextFocusUpId(pinId);
             for (int i = 0; i < count; i++) {
                 emojiViews[i].setNextFocusUpId(nameId);
-                emojiViews[i].setNextFocusDownId(contId);
+                emojiViews[i].setNextFocusDownId(pinId);
                 if (i > 0) emojiViews[i].setNextFocusLeftId(emojiIds[i - 1]);
                 if (i + 1 < count) emojiViews[i].setNextFocusRightId(emojiIds[i + 1]);
             }
+        } else {
+            pinRow.setNextFocusUpId(nameId);
+            pinRow.setNextFocusDownId(contId);
+            contRow.setNextFocusUpId(pinId);
         }
         nameRow.requestFocus();
         dots();

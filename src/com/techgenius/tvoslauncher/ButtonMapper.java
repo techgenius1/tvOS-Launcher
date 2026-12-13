@@ -39,8 +39,11 @@ public final class ButtonMapper {
     public static final String TARGET_SEARCH_OVERLAY = "search_overlay";
     public static final String TARGET_AMBIENT = "ambient";
     public static final String TARGET_LOCK_SCREEN = "lock_screen";
+    public static final String TARGET_ALL_APPS = "all_apps";
     public static final String TARGET_STANDBY = "standby";
     public static final String TARGET_POWER_OFF = "power_off";
+    public static final String TARGET_REBOOT = "reboot";
+    public static final String TARGET_SHUTDOWN = "shutdown";
     public static final String TARGET_APP_PREFIX = "app:";
     public static final String TARGET_KEYCODE_PREFIX = "keycode:";
     public static final String TARGET_PICK_KEYCODE = "__pick_keycode__";
@@ -516,8 +519,17 @@ public final class ButtonMapper {
         if (TARGET_LOCK_SCREEN.equals(target)) {
             return I18n.resourceString(c, R.string.text_lock_screen);
         }
+        if (TARGET_ALL_APPS.equals(target)) {
+            return I18n.resourceString(c, R.string.bm_open_all_apps);
+        }
         if (TARGET_POWER_OFF.equals(target)) {
             return I18n.resourceString(c, R.string.text_power_off_screen_off);
+        }
+        if (TARGET_REBOOT.equals(target)) {
+            return I18n.resourceString(c, R.string.bm_reboot_device);
+        }
+        if (TARGET_SHUTDOWN.equals(target)) {
+            return I18n.resourceString(c, R.string.bm_power_off_shutdown);
         }
         if (target.startsWith(TARGET_KEYCODE_PREFIX)) {
             try {
@@ -696,27 +708,32 @@ public final class ButtonMapper {
         if (target == null || target.isEmpty()) return;
         if (TARGET_CONTROL_PANEL.equals(target)) {
             RecentAppsOverlay.dismiss();
+            AllAppsOverlay.dismiss();
             ControlPanelOverlay.toggle(c);
             return;
         }
         if (TARGET_RECENT_APPS.equals(target)) {
             ControlPanelOverlay.dismiss();
+            AllAppsOverlay.dismiss();
             RecentAppsOverlay.toggle(c);
             return;
         }
         if (TARGET_INPUTS_OVERLAY.equals(target)) {
             RecentAppsOverlay.dismiss();
+            AllAppsOverlay.dismiss();
             SearchOverlayActivity.dismissActive();
             ControlPanelOverlay.toggleInputsOverlay(c);
             return;
         }
         if (TARGET_SEARCH_OVERLAY.equals(target)) {
+            AllAppsOverlay.dismiss();
             ControlPanelOverlay.toggleSearchOverlay(c);
             return;
         }
         if (TARGET_AMBIENT.equals(target) || TARGET_STANDBY.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            AllAppsOverlay.dismiss();
             SearchOverlayActivity.dismissActive();
             ControlPanelOverlay.startAmbientMode(c);
             return;
@@ -724,15 +741,29 @@ public final class ButtonMapper {
         if (TARGET_LOCK_SCREEN.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            AllAppsOverlay.dismiss();
             SearchOverlayActivity.dismissActive();
             MainActivity.triggerLockScreen(c);
+            return;
+        }
+        if (TARGET_ALL_APPS.equals(target)) {
+            AllAppsOverlay.toggle(c);
             return;
         }
         if (TARGET_POWER_OFF.equals(target)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            AllAppsOverlay.dismiss();
             SearchOverlayActivity.dismissActive();
             SleepReceiver.sleepNow(c);
+            return;
+        }
+        if (TARGET_REBOOT.equals(target)) {
+            ControlPanelOverlay.rebootDevice(c);
+            return;
+        }
+        if (TARGET_SHUTDOWN.equals(target)) {
+            ControlPanelOverlay.powerOffDevice(c);
             return;
         }
         if (target.startsWith(TARGET_KEYCODE_PREFIX)) {
@@ -745,18 +776,25 @@ public final class ButtonMapper {
         if (target.startsWith(TARGET_APP_PREFIX)) {
             ControlPanelOverlay.dismiss();
             RecentAppsOverlay.dismiss();
+            AllAppsOverlay.dismiss();
             SearchOverlayActivity.dismissActive();
-            String pkg = target.substring(TARGET_APP_PREFIX.length());
-            RecentAppsOverlay.recordAppUsed(c, pkg);
-            PackageManager pm = c.getPackageManager();
-            Intent launch = pm.getLeanbackLaunchIntentForPackage(pkg);
-            if (launch == null) launch = pm.getLaunchIntentForPackage(pkg);
-            if (launch != null) {
-                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-                try {
-                    c.startActivity(launch);
-                } catch (Exception ignored) { }
-            }
+            final String pkg = target.substring(TARGET_APP_PREFIX.length());
+            final PackageManager pm = c.getPackageManager();
+            String label = pkg;
+            try {
+                label = pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+            } catch (Throwable ignored) { }
+            PinLock.guardAppLaunch(c, pkg, label, () -> {
+                RecentAppsOverlay.recordAppUsed(c, pkg);
+                Intent launch = pm.getLeanbackLaunchIntentForPackage(pkg);
+                if (launch == null) launch = pm.getLaunchIntentForPackage(pkg);
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                    try {
+                        c.startActivity(launch);
+                    } catch (Exception ignored) { }
+                }
+            });
         }
     }
 
@@ -887,13 +925,21 @@ public final class ButtonMapper {
         labels.add("🔍  " + I18n.resourceString(a, R.string.bm_search_overlay));
         targets.add(TARGET_SEARCH_OVERLAY);
 
+        // 2d. Open All Apps
+        labels.add("⊞  " + I18n.resourceString(a, R.string.bm_open_all_apps));
+        targets.add(TARGET_ALL_APPS);
+
         // 3. Ambient Mode / StandBy
         labels.add("🌙  " + I18n.resourceString(a, R.string.text_ambient_mode_standby));
         targets.add(TARGET_AMBIENT);
 
-        // 4. Power Off (Screen Off)
+        // 4. Power Off (Screen Off), Reboot, Shutdown
         labels.add("⏻  " + I18n.resourceString(a, R.string.text_power_off_screen_off));
         targets.add(TARGET_POWER_OFF);
+        labels.add("↻  " + I18n.resourceString(a, R.string.bm_reboot_device));
+        targets.add(TARGET_REBOOT);
+        labels.add("⏻  " + I18n.resourceString(a, R.string.bm_power_off_shutdown));
+        targets.add(TARGET_SHUTDOWN);
 
         // 5. Send Key Code (Media, Mute, Input, Subtitles, Custom KeyCode...)
         labels.add("⌨  " + I18n.resourceString(a, R.string.text_send_key_code_566257));
