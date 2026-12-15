@@ -781,7 +781,9 @@ public class SetupActivity extends Activity {
             next();
         });
         if (city.isEmpty()) Weather.refresh(this, true, () -> {
-            if (index == 3) show(3, 0);  // show the detected city
+            // Only redraw once a city was found: redrawing on a failed lookup starts another lookup,
+            // and the endless redraws steal the remote's focus.
+            if (index == 3 && !Weather.place(this).isEmpty()) show(3, 0);  // show the detected city
         });
         dots();
     }
