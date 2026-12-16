@@ -745,6 +745,7 @@ public final class HomeDashboard {
     // =========================================================================
 
     public static final class PrayerData {
+        private String zoneId = "";
         public String city = "";
         public String fajr = "05:15";
         public String sunrise = "06:42";
@@ -954,6 +955,8 @@ public final class HomeDashboard {
             JSONObject timings = data.optJSONObject("timings");
             if (timings == null) return null;
             PrayerData d = new PrayerData();
+            JSONObject meta = data.optJSONObject("meta");
+            if (meta != null) d.zoneId = meta.optString("timezone", "");
             d.city = city != null ? city : "";
             d.fajr = cleanTime(timings.optString("Fajr", "05:15"));
             d.sunrise = cleanTime(timings.optString("Sunrise", "06:42"));
@@ -1788,6 +1791,51 @@ public final class HomeDashboard {
     // -------------------------------------------------------------------------
     // WIDGET 1: PRAYER TIMES CARD
     // -------------------------------------------------------------------------
+    // Civil-day estimates. Local moon-sighting announcements can differ.
+    private static final class EidDates {
+        final String date;
+        final int fitr, adha;
+
+        EidDates(PrayerData prayer) {
+            android.icu.util.TimeZone zone = android.icu.util.TimeZone.getDefault();
+            if (!prayer.zoneId.isEmpty()) {
+                android.icu.util.TimeZone city = android.icu.util.TimeZone.getTimeZone(prayer.zoneId);
+                if (!"Etc/Unknown".equals(city.getID())) zone = city;
+            }
+            android.icu.util.IslamicCalendar today = new android.icu.util.IslamicCalendar(zone);
+            today.setCalculationType(android.icu.util.IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);
+            today.setTimeInMillis(System.currentTimeMillis());
+            String[] months = { "Muharram", "Safar", "Rabi I", "Rabi II", "Jumada I",
+                    "Jumada II", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah" };
+            date = today.get(Calendar.DAY_OF_MONTH) + " " + months[today.get(Calendar.MONTH)]
+                    + " " + today.get(Calendar.YEAR) + " H";
+            fitr = daysUntil(today, 9, 1);
+            adha = daysUntil(today, 11, 10);
+        }
+
+        private static int daysUntil(android.icu.util.Calendar today, int month, int day) {
+            android.icu.util.Calendar target = (android.icu.util.Calendar) today.clone();
+            target.set(Calendar.DAY_OF_MONTH, 1);
+            target.set(Calendar.MONTH, month);
+            target.set(Calendar.DAY_OF_MONTH, day);
+            int start = today.get(android.icu.util.Calendar.JULIAN_DAY);
+            if (target.get(android.icu.util.Calendar.JULIAN_DAY) < start) target.add(Calendar.YEAR, 1);
+            return target.get(android.icu.util.Calendar.JULIAN_DAY) - start;
+        }
+
+        String remaining(int days) {
+            boolean id = "id".equals(Locale.getDefault().getLanguage())
+                    || "in".equals(Locale.getDefault().getLanguage());
+            if (days == 0) return id ? "hari ini" : "today";
+            return id ? "H-" + days : days + "d";
+        }
+
+        String summary() {
+            return "≈ " + date + "   ·   Eid al-Fitr " + remaining(fitr)
+                    + "   ·   Eid al-Adha " + remaining(adha);
+        }
+    }
+
     private static View createPrayerWidgetCard(final MainActivity host) {
         final FrameLayout card = createBaseGlassCard(host, 0xFF34D399);
         LinearLayout col = new LinearLayout(host);
@@ -1860,11 +1908,14 @@ public final class HomeDashboard {
                 int remMin = next[1];
                 int hrs = remMin / 60;
                 int mins = remMin % 60;
-                nextPrayerTv.setText(labels[nextIdx] + "  " + times[nextIdx]);
                 String remStr = hrs > 0
                         ? (hrs + "h " + mins + "m " + I18n.resourceString(host, R.string.text_prayer_remaining))
                         : (mins + "m " + I18n.resourceString(host, R.string.text_prayer_remaining));
-                countdownTv.setText(remStr);
+                EidDates eid = new EidDates(d);
+                nextPrayerTv.setText(labels[nextIdx] + "  " + times[nextIdx] + "   ·   " + remStr);
+                countdownTv.setEllipsize(TextUtils.TruncateAt.END);
+                countdownTv.setText("≈ " + eid.date + "  ·  Fitri " + eid.remaining(eid.fitr)
+                        + "  ·  Adha " + eid.remaining(eid.adha));
 
                 String stripSig = nextIdx + "|" + d.fajr + "|" + d.dhuhr + "|" + d.asr + "|" + d.maghrib + "|" + d.isha;
                 if (stripSig.equals(lastStripSig[0]) && strip.getChildCount() == 5) {
@@ -3167,6 +3218,12 @@ public final class HomeDashboard {
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
+
+        TextView hijri = new TextView(host);
+        hijri.setText(new EidDates(pd).summary());
+        hijri.setTextColor(0xDCFFFFFF);
+        hijri.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        panel.addView(hijri);
 
         int[] next = computeNextPrayer(pd);
         String[] labels = {
