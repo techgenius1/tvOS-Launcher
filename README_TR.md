@@ -166,7 +166,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```sh
 adb connect <tv-ip>:5555
 adb install -r build/tvos-home.apk
-adb shell am start -n com.techgenius.tvoslauncher/.MainActivity
+adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity
 ```
 
 ---

@@ -119,5 +119,5 @@ same Android string resource rather than keeping another copy of its translation
   caused ~1 s freezes moving to/from the dock).
 - Legibility gradients are baked into the wallpaper and artwork; the window background is removed
   to avoid hidden full-screen fills.
-- Measure with `adb shell dumpsys gfxinfo com.techgenius.tvoslauncher` — dock navigation runs at a 16 ms
+- Measure with `adb shell dumpsys gfxinfo pt.oficinaos.tvlauncher` — dock navigation runs at a 16 ms
   median; full-screen transitions are limited by the GPU's fill rate (~30 fps on this box).

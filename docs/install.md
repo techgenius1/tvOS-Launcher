@@ -26,9 +26,11 @@ TV=192.168.1.13:5555
 adb connect $TV
 adb -s $TV install -r build/tvos-home.apk
 
-# Android TV keeps its own launcher in front unless it is disabled:
+adb -s $TV shell pm set-home-activity pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
+
+# Android TV keeps its own launcher in front unless it is disabled — only after
+# checking the Home key opens tvOS-Launcher:
 adb -s $TV shell pm disable-user --user 0 com.google.android.tvlauncher
-adb -s $TV shell pm set-home-activity com.techgenius.tvoslauncher/.MainActivity
 ```
 
 Press Home on the remote — tvOS Launcher opens.
@@ -41,10 +43,9 @@ last resort for TVs that have no such screen.
 
 | Feature | Command |
 |---|---|
-| Continue Watching + Do Not Disturb | `adb shell cmd notification allow_listener com.techgenius.tvoslauncher/com.techgenius.tvoslauncher.MediaWatchService` |
-| Power Off + Sleep Timer | `adb shell dpm set-active-admin com.techgenius.tvoslauncher/.SleepReceiver\$Admin` |
-| Wi-Fi name in Control Center | `adb shell pm grant com.techgenius.tvoslauncher android.permission.ACCESS_FINE_LOCATION` |
-| Search dictation (microphone) | `adb shell pm grant com.techgenius.tvoslauncher android.permission.RECORD_AUDIO` — not normally needed: without it, Search uses the TV's own voice prompt |
+| Continue Watching + Do Not Disturb | `adb shell cmd notification allow_listener pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MediaWatchService` |
+| Wi-Fi name in Control Center | `adb shell pm grant pt.oficinaos.tvlauncher android.permission.ACCESS_FINE_LOCATION` |
+| Search dictation (microphone) | `adb shell pm grant pt.oficinaos.tvlauncher android.permission.RECORD_AUDIO` — not normally needed: without it, Search uses the TV's own voice prompt |
 
 ## Optional: recommendation source
 
@@ -54,7 +55,7 @@ Nuvio when only Nuvio is installed) and **TMDB**. For TMDB, enter a free API key
 easiest to type with a remote. It can also be set from a computer:
 
 ```sh
-adb shell am start -n com.techgenius.tvoslauncher/.SettingsActivity --es tmdb_token <token>
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SettingsActivity --es tmdb_token <token>
 ```
 
 ## Optional: AirPlay receiver
@@ -77,5 +78,5 @@ version 0.0.36 on a Mi Box (Android 12) and an Android 9 TV.
 
 ```sh
 adb shell pm enable com.google.android.tvlauncher     # bring back the stock launcher
-adb uninstall com.techgenius.tvoslauncher
+adb uninstall pt.oficinaos.tvlauncher
 ```

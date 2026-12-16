@@ -72,7 +72,7 @@ about 15 seconds. If a tool is missing it says which one and how to get it.
 ```sh
 adb connect <tv-ip>:5555          # accept the "Allow debugging?" prompt on the TV
 adb install -r build/tvos-home.apk
-adb shell am start -n com.techgenius.tvoslauncher/.MainActivity
+adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity
 ```
 
 3. First launch runs the setup pages. To make tvOS Launcher the home screen, finish setup (it offers this),
@@ -116,17 +116,17 @@ Open any screen without clicking through the UI:
 
 | Command | Opens |
 |---|---|
-| `adb shell am start -n com.techgenius.tvoslauncher/.MainActivity --es panel cc` | Control Center (`inputs`, `weather`, `present` also work) |
-| `adb shell am start -n com.techgenius.tvoslauncher/.MainActivity --es panel search --es q panchayat` | Search, with a query typed in |
-| `adb shell am start -n com.techgenius.tvoslauncher/.MainActivity --ez pick_profile true` | Profile switcher |
-| `adb shell am start -n com.techgenius.tvoslauncher/.SettingsActivity --es page "Top Shelf"` | A Settings page by its title |
-| `adb shell am start -n com.techgenius.tvoslauncher/.SetupActivity --ei step 3` | Setup page 0–7 |
-| `adb shell am start -n com.techgenius.tvoslauncher/.SetupActivity --ez skip true` | Marks setup as done |
-| `adb shell am start -n com.techgenius.tvoslauncher/.SettingsActivity --es tmdb_token <key>` | Sets a TMDB key |
-| `adb shell am start -n com.techgenius.tvoslauncher/.MainActivity --es perf weather` | Hides one layer to measure its GPU cost (`status`, `hero`, `dockglass`, `shadows`; `reset` restores) |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --es panel cc` | Control Center (`inputs`, `weather`, `present` also work) |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --es panel search --es q panchayat` | Search, with a query typed in |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --ez pick_profile true` | Profile switcher |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SettingsActivity --es page "Top Shelf"` | A Settings page by its title |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SetupActivity --ei step 3` | Setup page 0–7 |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SetupActivity --ez skip true` | Marks setup as done |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SettingsActivity --es tmdb_token <key>` | Sets a TMDB key |
+| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --es perf weather` | Hides one layer to measure its GPU cost (`status`, `hero`, `dockglass`, `shadows`; `reset` restores) |
 
 Useful logs: `adb logcat -s TvHome` (tvOS Launcher's own messages) and
-`adb shell dumpsys gfxinfo com.techgenius.tvoslauncher` (frame times; see CONTRIBUTING.md).
+`adb shell dumpsys gfxinfo pt.oficinaos.tvlauncher` (frame times; see CONTRIBUTING.md).
 
 ## Troubleshooting
 
@@ -134,7 +134,7 @@ Useful logs: `adb logcat -s TvHome` (tvOS Launcher's own messages) and
 |---|---|
 | `Missing …/aapt2` | Install `build-tools;34.0.0` and `platforms;android-34`, or set `ANDROID_HOME` |
 | `javac not found` | Install JDK 17+ or set `JAVA_HOME` |
-| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed copy was signed with a different key (e.g. a release build): `adb uninstall com.techgenius.tvoslauncher` first (this clears its settings) |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed copy was signed with a different key (e.g. a release build): `adb uninstall pt.oficinaos.tvlauncher` first (this clears its settings) |
 | `adb: device offline` / `unauthorized` | Accept the prompt on the TV; `adb disconnect` then `adb connect` again |
 | Home button still opens the old launcher | Finish setup's *Make tvOS Launcher the Home Screen*, or see install.md |
 | Install over Wi-Fi is very slow | Normal for 1 MB+ over a busy network; it finishes — don't wrap it in fixed sleeps |

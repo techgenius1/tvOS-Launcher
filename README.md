@@ -1,7 +1,7 @@
 # tvOS Launcher (`v2.3.0`)
 
 > 🇹🇷 **Türkçe dokümantasyon ve kurulum rehberi için:** **[README_TR.md (Türkçe)](README_TR.md)**  
-> 📦 **Download Latest APK (`v2.3.0`):** **[GitHub Releases](https://github.com/techgenius1/tvOS-Launcher/releases/latest)**
+> 📦 **Download Latest APK (`v2.3.0`):** **[GitHub Releases](https://github.com/braindeadpt/tvOS-LauncherTuga/releases/latest)**
 
 ![tvOS Launcher Header](screenshots_en/Header_EN.jpg)
 
@@ -171,7 +171,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```sh
 adb connect <tv-ip>:5555
 adb install -r build/tvos-home.apk
-adb shell am start -n com.techgenius.tvoslauncher/.MainActivity
+adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity
 ```
 
 ---

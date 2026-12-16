@@ -21,7 +21,8 @@ covers how to work on it; to set up your machine first, see
 ## 1. Project in one page
 
 ```
-AndroidManifest.xml      package com.techgenius.tvoslauncher, activities/services/receivers
+AndroidManifest.xml      package com.techgenius.tvoslauncher in the source (renamed to
+                         pt.oficinaos.tvlauncher at link time), activities/services/receivers
 build.sh                 the whole build (aapt2 → javac → d8 → zipalign → apksigner)
 src/com/techgenius/tvoslauncher/   the launcher (≈9,400 lines of Java)
 src/com/techgenius/tvoslauncher/present/   Presentation mode: HTTP server, player, storage
@@ -118,9 +119,9 @@ near a 16 ms median frame time.
 Measure before and after any visual change:
 
 ```sh
-adb shell dumpsys gfxinfo com.techgenius.tvoslauncher reset
+adb shell dumpsys gfxinfo pt.oficinaos.tvlauncher reset
 # …press Right/Left along the dock a few times…
-adb shell dumpsys gfxinfo com.techgenius.tvoslauncher | grep -E "Janky|50th|90th"
+adb shell dumpsys gfxinfo pt.oficinaos.tvlauncher | grep -E "Janky|50th|90th"
 ```
 
 Include the numbers in your PR. `--es perf <layer>` (see getting-started) helps find costly layers.
