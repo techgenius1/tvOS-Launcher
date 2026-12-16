@@ -37,6 +37,33 @@ final class LocalAdb {
     // whether the hidden API policy reset actually ran (it only exists in the ADB shell path).
     static final String REVOKE_HIDDEN_API_RESET_OK = "RESET_OK:";
     static final String REVOKE_HIDDEN_API_NOT_RESET = "NO_ADB:";
+
+    /** SHA-256 of a file as lowercase hex, or null on any error. Used to prove two paths hold the same bytes. */
+    private static String sha256File(File f) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] buf = new byte[65536];
+            FileInputStream in = new FileInputStream(f);
+            try {
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    md.update(buf, 0, n);
+                }
+            } finally {
+                try { in.close(); } catch (Throwable ignored) { }
+            }
+            byte[] dig = md.digest();
+            StringBuilder sb = new StringBuilder(dig.length * 2);
+            for (byte b : dig) {
+                sb.append(Character.forDigit((b >> 4) & 0xF, 16));
+                sb.append(Character.forDigit(b & 0xF, 16));
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static final int A_CNXN = 0x4e584e43;
     private static final int A_AUTH = 0x48545541;
     private static final int A_STLS = 0x534c5453;
@@ -1542,8 +1569,16 @@ final class LocalAdb {
         final String apkAbsPath = apkFile.getAbsolutePath();
         final String sdcardUpdatesPath = "/storage/emulated/0/Download/tvOSLauncherUpdates/" + apkFile.getName();
         final File sdcardFile = new File(sdcardUpdatesPath);
-        final String apkPath = (sdcardFile.isFile() && sdcardFile.length() == apkSize)
-                ? sdcardUpdatesPath : apkAbsPath;
+        // The public staging file is only a valid substitute when it is byte-identical to the
+        // verified APK — same name and size prove nothing. Hash both and compare; otherwise the
+        // shell could stream bytes that never passed the update checksum verification.
+        boolean useSdcard = false;
+        if (sdcardFile.isFile() && sdcardFile.length() == apkSize) {
+            String verifiedHash = sha256File(apkFile);
+            String stagedHash = sha256File(sdcardFile);
+            useSdcard = verifiedHash != null && verifiedHash.equals(stagedHash);
+        }
+        final String apkPath = useSdcard ? sdcardUpdatesPath : apkAbsPath;
 
         // 1. Resolve a single reachable ADB endpoint cleanly once
         final int adbMode = getAdbMode(c);

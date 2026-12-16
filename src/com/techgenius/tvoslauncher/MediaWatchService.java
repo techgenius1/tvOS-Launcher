@@ -142,7 +142,12 @@ public class MediaWatchService extends NotificationListenerService {
         trackedAppCtx = appCtx;
         MAIN_HANDLER.post(() -> {
             try {
-                if (!granted(appCtx) && LocalAdb.hasWriteSecureSettings(appCtx)) {
+                // Automatic repair must never run while an intentional revoke/uninstall is in
+                // progress: this poll would re-grant the listener and re-write the hidden API
+                // overrides within seconds of the cleanup having removed them. Explicit grant
+                // flows clear the intentional-revoke flag first, so they are unaffected.
+                if (!granted(appCtx) && LocalAdb.hasWriteSecureSettings(appCtx)
+                        && !LocalAdb.isIntentionalRevokeActive(appCtx)) {
                     LocalAdb.repairPermissionsViaSecureSettings(appCtx);
                 }
                 if (!granted(appCtx)) return;

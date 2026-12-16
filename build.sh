@@ -57,6 +57,61 @@ done > build/aapt2_keep.cfg
     --collapse-resource-names --shorten-resource-paths \
     --resources-config-path build/aapt2_keep.cfg build/linked.apk
 
+# Windows aapt2 writes nested asset entries with '\' separators (assets/present\app.js), which
+# the Android runtime cannot open — the zip format expects '/'. When detected, rewrite the
+# archive entry names in place with a small JDK tool (java is guaranteed: it built the classes).
+if jar tf build/unsigned.apk 2>/dev/null | grep -q '\\'; then
+    echo "aapt2 produced backslash asset entries (Windows) — rewriting archive entry names"
+    cat > build/FixZipSeparators.java <<'FIXEOF'
+import java.io.*;
+import java.util.*;
+import java.util.zip.*;
+
+public class FixZipSeparators {
+    public static void main(String[] args) throws Exception {
+        ZipFile zf = new ZipFile(new File(args[0]));
+        ZipOutputStream zo = new ZipOutputStream(new FileOutputStream(new File(args[1])));
+        Enumeration<? extends ZipEntry> en = zf.entries();
+        while (en.hasMoreElements()) {
+            ZipEntry e = en.nextElement();
+            byte[] data = readAll(zf.getInputStream(e));
+            ZipEntry ne = new ZipEntry(e.getName().replace('\\', '/'));
+            ne.setTime(e.getTime());
+            if (e.getMethod() == ZipEntry.STORED) {
+                ne.setMethod(ZipEntry.STORED);
+                ne.setSize(data.length);
+                ne.setCompressedSize(data.length);
+                CRC32 crc = new CRC32();
+                crc.update(data);
+                ne.setCrc(crc.getValue());
+            } else {
+                ne.setMethod(ZipEntry.DEFLATED);
+            }
+            zo.putNextEntry(ne);
+            zo.write(data);
+            zo.closeEntry();
+        }
+        zo.close();
+        zf.close();
+    }
+    static byte[] readAll(InputStream in) throws IOException {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        byte[] buf = new byte[65536];
+        int n;
+        while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+        in.close();
+        return bos.toByteArray();
+    }
+}
+FIXEOF
+    java build/FixZipSeparators.java build/unsigned.apk build/unsigned-fixed.apk
+    mv build/unsigned-fixed.apk build/unsigned.apk
+    if jar tf build/unsigned.apk 2>/dev/null | grep -q '\\'; then
+        echo "BUILD REFUSED: could not repair the backslash asset entries — do not ship this build." >&2
+        exit 1
+    fi
+fi
+
 javac -encoding UTF-8 --release 11 -classpath "$JAR" \
     -d build/classes $(find src build/gen -name '*.java')
 # d8 gets one jar instead of hundreds of .class paths — the Windows command-line length limit
@@ -67,6 +122,12 @@ jar cf build/classes.jar -C build/classes .
 (cd build/dex && jar uf ../unsigned.apk classes.dex)
 
 "$BT/zipalign$EXE" -f 4 build/unsigned.apk build/aligned.apk
+
+# Final assertion: no archive entry may use a '\' separator — the runtime would never find it.
+if jar tf build/aligned.apk 2>/dev/null | grep -q '\\'; then
+    echo "BUILD REFUSED: the APK still has asset entries with '\\' separators — do not ship this build." >&2
+    exit 1
+fi
 
 # Normalize a certificate fingerprint for comparison: lowercase, no colons or spaces.
 norm_fp() { echo "$1" | tr -d ': ' | tr 'A-F' 'a-f'; }
