@@ -93,7 +93,11 @@ final class News {
                 if (!chosen.contains(s.id)) continue;
                 String url = sec.equals(INDIA) ? s.india : sec.equals(WORLD) ? s.world : s.local;
                 if (url == null) continue;
-                String label = sec.equals(LOCAL) ? "Desporto" : sec.equals(WORLD) ? "Mundo" : "Portugal";
+                String label = sec.equals(LOCAL)
+                        ? I18n.resourceString(c, R.string.news_section_sports)
+                        : sec.equals(WORLD)
+                        ? I18n.resourceString(c, R.string.news_section_world)
+                        : I18n.resourceString(c, R.string.news_section_portugal);
                 try {
                     long maxAge = 2 * 86400000L;
                     List<Suggestions.Item> l = read(url, label + "  \u00b7  " + s.name, maxAge);

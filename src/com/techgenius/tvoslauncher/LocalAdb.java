@@ -1306,6 +1306,12 @@ final class LocalAdb {
             cmds.add("cmd notification disallow_listener " + pkg + "/" + MediaWatchService.class.getName() + " 2>/dev/null");
             cmds.add("cmd role remove-role-holder --user 0 android.app.role.HOME " + pkg + " 2>/dev/null");
             cmds.add("cmd package clear-package-preferred-activities " + pkg + " 2>/dev/null");
+            // Undo the hidden-API relaxation the ADB setup applied: delete the overrides so the
+            // device goes back to its factory enforcement (a plain put of any value would itself
+            // be an override; there is no delete in the public Settings API, hence the shell).
+            cmds.add("settings delete global hidden_api_policy 2>/dev/null");
+            cmds.add("settings delete global hidden_api_policy_p_apps 2>/dev/null");
+            cmds.add("settings delete global hidden_api_policy_pre_p_apps 2>/dev/null");
 
             String[] hosts = {"127.0.0.1", localLanIp()};
             boolean adbRan = false;

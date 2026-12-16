@@ -32,18 +32,19 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * Checks GitHub Releases (https://api.github.com/repos/braindeadpt/tvOS-LauncherTuga/releases/latest)
- * and downloads/installs the latest APK either automatically or manually from Settings -> Updates.
+ * and downloads/installs the latest APK from Settings -> Updates. Automatic checking is off by
+ * default; every install needs an explicit on-screen tap and the downloaded APK is verified
+ * against the SHA-256 published in the release's SHA256SUMS asset before installing.
  */
 public final class AppUpdater {
     public static final String GITHUB_API_LATEST =
             "https://api.github.com/repos/braindeadpt/tvOS-LauncherTuga/releases/latest";
-    public static final String GITHUB_FALLBACK_APK =
-            "https://github.com/braindeadpt/tvOS-LauncherTuga/releases/latest/download/tvos-home.apk";
-
     private static final String PREF_NAME = "updates";
     private static final String KEY_AUTO_UPDATE = "auto_update";
     private static final String KEY_LATEST_VER = "latest_version";
     private static final String KEY_LATEST_URL = "latest_apk_url";
+    private static final String KEY_LATEST_APK_NAME = "latest_apk_name";
+    private static final String KEY_LATEST_SUMS_URL = "latest_sums_url";
     private static final String KEY_LATEST_CHANGELOG = "latest_changelog";
     private static final String KEY_LAST_CHECK = "last_check_ms";
     private static final String KEY_INCOMPATIBLE_VER = "incompatible_sig_version";
@@ -72,7 +73,9 @@ public final class AppUpdater {
     }
 
     public static boolean isAutoUpdateEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_AUTO_UPDATE, true);
+        // Off by default: the launcher only looks for updates after the user turns this on
+        // in Settings -> Updates, and even then every install needs an on-screen confirmation.
+        return prefs(c).getBoolean(KEY_AUTO_UPDATE, false);
     }
 
     public static void setAutoUpdateEnabled(Context c, boolean enabled) {
@@ -96,7 +99,7 @@ public final class AppUpdater {
     }
 
     public static String getCachedDownloadUrl(Context c) {
-        return prefs(c).getString(KEY_LATEST_URL, GITHUB_FALLBACK_APK);
+        return prefs(c).getString(KEY_LATEST_URL, "");
     }
 
     public static String getCachedChangelog(Context c) {
@@ -184,23 +187,33 @@ public final class AppUpdater {
                 }
                 String cleanTag = cleanVersion(tag);
                 String changelog = json.optString("body", "").trim();
-                String apkUrl = GITHUB_FALLBACK_APK;
+                String apkUrl = "";
+                String apkName = "";
+                String sumsUrl = "";
                 JSONArray assets = json.optJSONArray("assets");
                 if (assets != null) {
                     for (int i = 0; i < assets.length(); i++) {
                         JSONObject asset = assets.optJSONObject(i);
                         if (asset == null) continue;
-                        String name = asset.optString("name", "").toLowerCase();
+                        String name = asset.optString("name", "");
                         String dl = asset.optString("browser_download_url", "");
-                        if (name.endsWith(".apk") && !dl.isEmpty()) {
+                        if (dl.isEmpty()) continue;
+                        if (name.toLowerCase(java.util.Locale.ROOT).endsWith(".apk") && apkUrl.isEmpty()) {
                             apkUrl = dl;
-                            break;
+                            apkName = name;
+                        } else if ("SHA256SUMS".equals(name)) {
+                            sumsUrl = dl;
                         }
                     }
+                }
+                if (apkUrl.isEmpty()) {
+                    throw new Exception("Release has no APK asset");
                 }
                 prefs(appCtx).edit()
                         .putString(KEY_LATEST_VER, cleanTag)
                         .putString(KEY_LATEST_URL, apkUrl)
+                        .putString(KEY_LATEST_APK_NAME, apkName)
+                        .putString(KEY_LATEST_SUMS_URL, sumsUrl)
                         .putString(KEY_LATEST_CHANGELOG, changelog)
                         .putLong(KEY_LAST_CHECK, System.currentTimeMillis())
                         .apply();
@@ -710,7 +723,10 @@ public final class AppUpdater {
                         try { partFile.delete(); } catch (Throwable ignored) {}
                     }
 
-                    String currentUrl = (apkUrl != null && !apkUrl.isEmpty()) ? apkUrl : GITHUB_FALLBACK_APK;
+                    if (apkUrl == null || apkUrl.isEmpty()) {
+                        throw new Exception("No download URL known for this release");
+                    }
+                    String currentUrl = apkUrl;
                     for (int redirects = 0; redirects < 6; redirects++) {
                         conn = (HttpURLConnection) new URL(currentUrl).openConnection();
                         conn.setInstanceFollowRedirects(true);
@@ -761,6 +777,34 @@ public final class AppUpdater {
                     updatesDir.setReadable(true, false);
                     apkFile.setReadable(true, false);
                 } catch (Throwable ignored) {
+                }
+
+                // Mandatory integrity verification: the downloaded APK must match the SHA-256
+                // published in the release's SHA256SUMS asset. No sums, no match, no install.
+                String sumsUrl = prefs(appCtx).getString(KEY_LATEST_SUMS_URL, "");
+                String apkAssetName = prefs(appCtx).getString(KEY_LATEST_APK_NAME, "");
+                String verifyError = verifyAgainstPublishedSums(apkFile, sumsUrl, apkAssetName);
+                if (verifyError != null) {
+                    downloading = false;
+                    try { if (apkFile.exists()) apkFile.delete(); } catch (Throwable ignored) {
+                    }
+                    if (onUiRefresh != null) MAIN.post(onUiRefresh);
+                    final String finalVerifyError = verifyError;
+                    MAIN.post(() -> {
+                        if (activity != null && !activity.isFinishing()) {
+                            new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                                    .setTitle(I18n.resourceString(activity, R.string.text_update_verification_failed))
+                                    .setMessage(I18n.resourceString(activity,
+                                            R.string.message_update_verification_failed, finalVerifyError))
+                                    .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
+                                    .show();
+                        } else {
+                            Toast.makeText(appCtx,
+                                    I18n.resourceString(appCtx, R.string.text_update_verification_failed),
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
+                    return;
                 }
 
                 // Verify package signature compatibility before attempting to install
@@ -830,6 +874,106 @@ public final class AppUpdater {
                 if (conn != null) conn.disconnect();
             }
         }, "github-apk-download").start();
+    }
+
+    /**
+     * Verifies the downloaded APK against the SHA-256 published in the release's SHA256SUMS asset.
+     * Returns null when the hash matches, or a short machine-readable reason otherwise.
+     * Fails closed: any problem fetching or parsing the sums means refusal.
+     */
+    private static String verifyAgainstPublishedSums(File apkFile, String sumsUrl, String apkAssetName) {
+        try {
+            if (sumsUrl == null || sumsUrl.isEmpty()) return "SHA256SUMS missing from the release";
+            if (apkAssetName == null || apkAssetName.isEmpty()) return "APK asset name unknown";
+            String sums = downloadSmallText(sumsUrl, 64 * 1024);
+            if (sums == null) return "could not download SHA256SUMS";
+            String expected = null;
+            for (String line : sums.split("\r?\n")) {
+                String t = line.trim();
+                if (t.isEmpty() || t.startsWith("#")) continue;
+                // sha256sum format: "<hex>  <name>" (text mode) or "<hex> *<name>" (binary mode)
+                int sp = t.indexOf(' ');
+                if (sp <= 0) continue;
+                String hex = t.substring(0, sp).trim();
+                String name = t.substring(sp).trim();
+                if (name.startsWith("*")) name = name.substring(1);
+                int slash = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
+                if (slash >= 0) name = name.substring(slash + 1);
+                if (name.equals(apkAssetName) && hex.matches("[0-9a-fA-F]{64}")) {
+                    expected = hex.toLowerCase(java.util.Locale.ROOT);
+                    break;
+                }
+            }
+            if (expected == null) return "no SHA256SUMS entry for " + apkAssetName;
+            String actual = sha256Hex(apkFile);
+            if (actual == null) return "could not hash the downloaded APK";
+            if (!expected.equals(actual)) return "hash mismatch";
+            return null;
+        } catch (Throwable t) {
+            return "verification error";
+        }
+    }
+
+    private static String downloadSmallText(String urlStr, int maxBytes) {
+        HttpURLConnection conn = null;
+        try {
+            String currentUrl = urlStr;
+            for (int redirects = 0; redirects < 6; redirects++) {
+                conn = (HttpURLConnection) new URL(currentUrl).openConnection();
+                conn.setInstanceFollowRedirects(true);
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(15000);
+                conn.setRequestProperty("User-Agent", "tvOS-Launcher-Updater");
+                int status = conn.getResponseCode();
+                if (status == HttpURLConnection.HTTP_MOVED_TEMP
+                        || status == HttpURLConnection.HTTP_MOVED_PERM
+                        || status == HttpURLConnection.HTTP_SEE_OTHER
+                        || status == 307 || status == 308) {
+                    String loc = conn.getHeaderField("Location");
+                    conn.disconnect();
+                    if (loc == null || loc.isEmpty()) return null;
+                    currentUrl = loc;
+                    continue;
+                }
+                break;
+            }
+            if (conn == null || conn.getResponseCode() != 200) return null;
+            StringBuilder sb = new StringBuilder();
+            try (BufferedReader br = new BufferedReader(
+                    new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                char[] buf = new char[4096];
+                int r;
+                while ((r = br.read(buf)) > 0) {
+                    sb.append(buf, 0, r);
+                    if (sb.length() > maxBytes) return null;
+                }
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static String sha256Hex(File f) {
+        try (FileInputStream in = new FileInputStream(f)) {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] buf = new byte[32768];
+            int r;
+            while ((r = in.read(buf)) > 0) {
+                md.update(buf, 0, r);
+            }
+            byte[] digest = md.digest();
+            StringBuilder hex = new StringBuilder(digest.length * 2);
+            for (byte b : digest) {
+                hex.append(Character.forDigit((b >> 4) & 0xF, 16));
+                hex.append(Character.forDigit(b & 0xF, 16));
+            }
+            return hex.toString();
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private static void copyFile(File src, File dst) throws Exception {

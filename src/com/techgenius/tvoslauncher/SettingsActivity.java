@@ -4122,7 +4122,7 @@ public class SettingsActivity extends Activity {
                     for (CleanYourTv.DebloatItem it : launchers) {
                         toDisable.add(it.pkg);
                     }
-                    CleanYourTv.executeDebloatPackages(this, I18n.resourceString(SettingsActivity.this, R.string.text_system_launchers_d659b5), toDisable, () -> {
+                    CleanYourTv.confirmDisableBatchThenRun(this, I18n.resourceString(SettingsActivity.this, R.string.text_system_launchers_d659b5), toDisable, () -> {
                         cytLaunchersSyncedAdb = false;
                         rebuildMainRows();
                     });

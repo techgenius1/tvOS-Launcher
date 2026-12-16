@@ -2136,7 +2136,8 @@ public final class HomeDashboard {
                 if (sReleaseIdx >= itemsRef.size()) sReleaseIdx = 0;
                 final Suggestions.Item it = itemsRef.get(sReleaseIdx);
                 titleTv.setText(it.title != null ? it.title : "");
-                String typeBadge = "tv".equalsIgnoreCase(it.type) || "series".equalsIgnoreCase(it.type) ? "Série" : "Filme";
+                boolean isSeries = "tv".equalsIgnoreCase(it.type) || "series".equalsIgnoreCase(it.type);
+                String typeBadge = I18n.resourceString(host, isSeries ? R.string.badge_series : R.string.badge_movie);
                 StringBuilder sb = new StringBuilder(typeBadge);
                 if (it.year != null && !it.year.isEmpty()) sb.append(" • ").append(it.year);
                 if (it.rating > 0) sb.append(String.format(Locale.US, " • ★ %.1f", it.rating));
