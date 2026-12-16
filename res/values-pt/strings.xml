@@ -1739,4 +1739,15 @@ Queres analisar?"</string>
     <string name="cyt_confirm_dns_off_msg" formatted="false">"Desligar o DNS privado AdGuard e voltar ao DNS predefinido da rede?"</string>
     <string name="cyt_confirm_dns_turn_on" formatted="false">"Ligar"</string>
     <string name="cyt_confirm_dns_turn_off" formatted="false">"Desligar"</string>
+    <string name="text_permissions_revoked_hidden_api_reset">Permissões revogadas. Os overrides de hidden API policy foram repostos — o equipamento voltou à política de fábrica.</string>
+    <string name="text_permissions_revoked_hidden_api_pending">Permissões revogadas, mas os overrides de hidden API policy não puderam ser repostos: não havia ligação ADB disponível. Ficam relaxados até serem repostos manualmente.</string>
+    <string name="text_uninstall_hidden_api_not_reset_title">Hidden API policy por repor</string>
+    <string name="message_uninstall_hidden_api_manual_steps">Os overrides de hidden API policy aplicados na configuração por ADB continuam ativos e não foi possível repô-los a partir da app (sem ligação ADB disponível). Depois de desinstalar, repõe-os a partir de um computador com:
+
+adb shell settings delete global hidden_api_policy
+adb shell settings delete global hidden_api_policy_p_apps
+adb shell settings delete global hidden_api_policy_pre_p_apps
+
+A receita de reversão do OficinaDiag já faz isto por ti.</string>
+    <string name="text_continue_uninstall">Continuar desinstalação</string>
 </resources>

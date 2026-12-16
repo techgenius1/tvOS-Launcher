@@ -52,7 +52,7 @@ New-Item -ItemType Directory -Force -Path "build\gen", "build\classes", "build\d
 
 # Android expands relative component names against the RENAMED package at install time, so the
 # class names in the manifest must be fully qualified here (aapt2 does not expand them).
-$manifestText = (Get-Content "AndroidManifest.xml" -Raw) -replace 'android:name="\.', 'android:name="com.techgenius.tvoslauncher.'
+$manifestText = (Get-Content "AndroidManifest.xml" -Raw -Encoding UTF8) -replace 'android:name="\.', 'android:name="com.techgenius.tvoslauncher.'
 [System.IO.File]::WriteAllText((Join-Path (Get-Location) "build\AndroidManifest.xml"), $manifestText, (New-Object System.Text.UTF8Encoding $false))
 
 & "$BT\aapt2.exe" compile --dir res -o build\res.zip
@@ -179,7 +179,7 @@ if ($env:RELEASE_KEYSTORE) {
 
     $apkName = Split-Path $OUT -Leaf
     $hash = (Get-FileHash -Algorithm SHA256 (Resolve-Path $OUT).Path).Hash.ToLowerInvariant()
-    "$hash  $apkName" | Set-Content -Encoding ascii "release\SHA256SUMS"
+    [System.IO.File]::WriteAllText((Join-Path (Get-Location) "release\SHA256SUMS"), "$hash  $apkName`n", (New-Object System.Text.UTF8Encoding $false))
     Write-Host "Signed with the release key (certificate verified against the expected SHA-256)"
     Write-Host "Built $OUT + release\SHA256SUMS"
 } else {

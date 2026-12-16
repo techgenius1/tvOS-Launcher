@@ -691,6 +691,12 @@ public final class AppUpdater {
         if (onUiRefresh != null) MAIN.post(onUiRefresh);
         final Context appCtx = activity.getApplicationContext();
         final String cleanVer = cleanVersion(version);
+        // Snapshot the checksum metadata of the release the user tapped Install on. A later
+        // update check can overwrite these preferences while this download is still running;
+        // verifying this APK against a NEWER release's sums would fail (or worse) — so the
+        // values captured here travel with this download and are never re-read from prefs.
+        final String sumsUrl = prefs(appCtx).getString(KEY_LATEST_SUMS_URL, "");
+        final String apkAssetName = prefs(appCtx).getString(KEY_LATEST_APK_NAME, "");
 
         new Thread(() -> {
             HttpURLConnection conn = null;
@@ -781,8 +787,6 @@ public final class AppUpdater {
 
                 // Mandatory integrity verification: the downloaded APK must match the SHA-256
                 // published in the release's SHA256SUMS asset. No sums, no match, no install.
-                String sumsUrl = prefs(appCtx).getString(KEY_LATEST_SUMS_URL, "");
-                String apkAssetName = prefs(appCtx).getString(KEY_LATEST_APK_NAME, "");
                 String verifyError = verifyAgainstPublishedSums(apkFile, sumsUrl, apkAssetName);
                 if (verifyError != null) {
                     downloading = false;

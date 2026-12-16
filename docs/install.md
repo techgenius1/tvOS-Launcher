@@ -24,7 +24,7 @@ development build needs an uninstall first.
 ```sh
 TV=192.168.1.13:5555
 adb connect $TV
-adb -s $TV install -r build/tvos-home.apk
+adb -s $TV install -r build/tvos-launcher-debug.apk
 
 adb -s $TV shell pm set-home-activity pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
 

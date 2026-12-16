@@ -2460,7 +2460,7 @@ public class SettingsActivity extends Activity {
                             list.postDelayed(this::refreshAll, 350);
                             list.postDelayed(this::refreshAll, 900);
                         }
-                        showStatusMsg(msg);
+                        showStatusMsg(stripRevokeToken(msg));
                     }));
                 })
                 .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
@@ -2504,21 +2504,47 @@ public class SettingsActivity extends Activity {
                 progress.dismiss();
             } catch (Throwable ignored) {
             }
-            android.net.Uri pkgUri = android.net.Uri.parse("package:" + getPackageName());
-            Intent uninstall = new Intent(Intent.ACTION_DELETE, pkgUri)
+            if (msg != null && msg.startsWith(LocalAdb.REVOKE_HIDDEN_API_NOT_RESET)) {
+                // The hidden API policy overrides could not be reset without ADB: do not pretend
+                // they were. Tell the user exactly what is still applied and how to reset it
+                // manually before continuing to the uninstall.
+                dialog(I18n.resourceString(SettingsActivity.this, R.string.text_uninstall_hidden_api_not_reset_title))
+                        .setMessage(I18n.resourceString(SettingsActivity.this, R.string.message_uninstall_hidden_api_manual_steps))
+                        .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_continue_uninstall), (d, w) -> openUninstallIntent())
+                        .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
+                        .show();
+                return;
+            }
+            openUninstallIntent();
+        }));
+    }
+
+    private static String stripRevokeToken(String msg) {
+        if (msg == null) return null;
+        if (msg.startsWith(LocalAdb.REVOKE_HIDDEN_API_RESET_OK)) {
+            return msg.substring(LocalAdb.REVOKE_HIDDEN_API_RESET_OK.length());
+        }
+        if (msg.startsWith(LocalAdb.REVOKE_HIDDEN_API_NOT_RESET)) {
+            return msg.substring(LocalAdb.REVOKE_HIDDEN_API_NOT_RESET.length());
+        }
+        return msg;
+    }
+
+    private void openUninstallIntent() {
+        android.net.Uri pkgUri = android.net.Uri.parse("package:" + getPackageName());
+        Intent uninstall = new Intent(Intent.ACTION_DELETE, pkgUri)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (!Suggestions.start(this, uninstall)) {
+            Intent uninstallAlt = new Intent(Intent.ACTION_UNINSTALL_PACKAGE, pkgUri)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            if (!Suggestions.start(this, uninstall)) {
-                Intent uninstallAlt = new Intent(Intent.ACTION_UNINSTALL_PACKAGE, pkgUri)
+            if (!Suggestions.start(this, uninstallAlt)) {
+                Intent details = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkgUri)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                if (!Suggestions.start(this, uninstallAlt)) {
-                    Intent details = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkgUri)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    if (!Suggestions.start(this, details)) {
-                        Suggestions.start(this, new Intent(Settings.ACTION_APPLICATION_SETTINGS));
-                    }
+                if (!Suggestions.start(this, details)) {
+                    Suggestions.start(this, new Intent(Settings.ACTION_APPLICATION_SETTINGS));
                 }
             }
-        }));
+        }
     }
 
     private void promptManualDebloatWarning() {

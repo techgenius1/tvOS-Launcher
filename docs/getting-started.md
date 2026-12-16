@@ -54,7 +54,7 @@ Put `ANDROID_HOME` (and `JAVA_HOME` if `javac` isn't on your `PATH`) in your she
 ```sh
 git clone http://10.0.0.220/marketing/tvOS-Launcher.git    # or your fork
 cd tvOS-Launcher
-./build.sh                                                 # → build/tvos-home.apk
+./build.sh                                                 # → build/tvos-launcher-debug.apk
 VERSION_CODE=88 VERSION_NAME=7.5 ./build.sh                 # release builds set a version
 ```
 
@@ -71,8 +71,8 @@ about 15 seconds. If a tool is missing it says which one and how to get it.
 
 ```sh
 adb connect <tv-ip>:5555          # accept the "Allow debugging?" prompt on the TV
-adb install -r build/tvos-home.apk
-adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity
+adb install -r build/tvos-launcher-debug.apk
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
 ```
 
 3. First launch runs the setup pages. To make tvOS Launcher the home screen, finish setup (it offers this),
@@ -96,7 +96,7 @@ sdkmanager --list | grep "android-tv"          # pick an Android TV image for yo
 sdkmanager "emulator" "system-images;android-<api>;android-tv;<abi>"
 avdmanager create avd -n tv -k "system-images;android-<api>;android-tv;<abi>" -d tv_1080p
 emulator -avd tv &
-adb install -r build/tvos-home.apk
+adb install -r build/tvos-launcher-debug.apk
 ```
 
 The emulator is fine for layout and logic. It does **not** show real performance (its GPU is far
@@ -105,7 +105,7 @@ faster than a TV box's), and it has no HDMI inputs, so check those on hardware.
 ## 6. Your first change
 
 1. Pick a small thing, e.g. a label in `SettingsActivity.java`.
-2. Build and install: `./build.sh && adb install -r build/tvos-home.apk`.
+2. Build and install: `./build.sh && adb install -r build/tvos-launcher-debug.apk`.
 3. Jump straight to the screen you changed with the developer shortcuts below, and take a
    screenshot: `adb exec-out screencap -p > shot.png`.
 4. Read **[CONTRIBUTING.md](../CONTRIBUTING.md)** before opening a pull request.
@@ -116,14 +116,14 @@ Open any screen without clicking through the UI:
 
 | Command | Opens |
 |---|---|
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --es panel cc` | Control Center (`inputs`, `weather`, `present` also work) |
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --es panel search --es q panchayat` | Search, with a query typed in |
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --ez pick_profile true` | Profile switcher |
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SettingsActivity --es page "Top Shelf"` | A Settings page by its title |
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SetupActivity --ei step 3` | Setup page 0–7 |
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SetupActivity --ez skip true` | Marks setup as done |
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.SettingsActivity --es tmdb_token <key>` | Sets a TMDB key |
-| `adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity --es perf weather` | Hides one layer to measure its GPU cost (`status`, `hero`, `dockglass`, `shadows`; `reset` restores) |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es panel cc` | Control Center (`inputs`, `weather`, `present` also work) |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es panel search --es q panchayat` | Search, with a query typed in |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --ez pick_profile true` | Profile switcher |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SettingsActivity --es page "Top Shelf"` | A Settings page by its title |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity --ei step 3` | Setup page 0–7 |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity --ez skip true` | Marks setup as done |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SettingsActivity --es tmdb_token <key>` | Sets a TMDB key |
+| `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es perf weather` | Hides one layer to measure its GPU cost (`status`, `hero`, `dockglass`, `shadows`; `reset` restores) |
 
 Useful logs: `adb logcat -s TvHome` (tvOS Launcher's own messages) and
 `adb shell dumpsys gfxinfo pt.oficinaos.tvlauncher` (frame times; see CONTRIBUTING.md).

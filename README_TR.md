@@ -153,20 +153,20 @@ Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zaman
 ### Windows'ta Derleme (PowerShell)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# Çıktı APK -> build\tvos-home.apk
+# Çıktı APK -> build\tvos-launcher-debug.apk
 ```
 
 ### macOS / Linux'ta Derleme
 ```sh
 ./build.sh
-# Çıktı APK -> build/tvos-home.apk
+# Çıktı APK -> build/tvos-launcher-debug.apk
 ```
 
 ### ADB ile Kurulum
 ```sh
 adb connect <tv-ip>:5555
-adb install -r build/tvos-home.apk
-adb shell am start -n pt.oficinaos.tvlauncher/pt.oficinaos.tvlauncher.MainActivity
+adb install -r build/tvos-launcher-debug.apk
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
 ```
 
 ---

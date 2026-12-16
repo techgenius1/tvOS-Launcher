@@ -58,9 +58,20 @@ A app pede o essencial no próprio assistente. O caminho adb (equivalente ao que
 
 ```
 adb shell pm grant pt.oficinaos.tvlauncher android.permission.WRITE_SECURE_SETTINGS
-adb shell settings put secure enabled_accessibility_services pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.PowerService
 adb shell settings put secure accessibility_enabled 1
 adb shell cmd notification allow_listener pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MediaWatchService
+```
+
+Acessibilidade — **cirúrgico, nunca destrutivo**: a lista `enabled_accessibility_services` pode já
+ter serviços do cliente (noutra box qualquer). Guardar a lista atual no inventário do passo 2 e
+**acrescentar** o componente, nunca substituir a lista inteira:
+
+```
+adb shell settings get secure enabled_accessibility_services      # guardar o resultado no registo
+# se vazio/null:
+adb shell settings put secure enabled_accessibility_services pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.PowerService
+# se já houver entradas, concatenar com ':' em vez de substituir:
+adb shell settings put secure enabled_accessibility_services "<lista-guardada>:pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.PowerService"
 ```
 
 `WRITE_SECURE_SETTINGS` não pode ser concedido pela própria app — é sempre este passo adb.
@@ -109,6 +120,11 @@ Depois do arranque: Home abre o tvOS-Launcher, widgets carregam, apps do cliente
 Tudo se desfaz, pela ordem inversa:
 
 ```
+# 0. Parar o launcher ANTES de tudo: com o Keep Alive ativo (por omissão), a app em
+#    execução observa as concessões e volta a aplicá-las — incluindo o hidden_api_policy —
+#    a meio da reversão. Tem de ficar parada até à desinstalação.
+adb shell am force-stop pt.oficinaos.tvlauncher
+
 # 1. Reativar todos os pacotes registados no passo 7/8 (um de cada vez)
 adb shell pm enable <pacote>
 
@@ -116,8 +132,11 @@ adb shell pm enable <pacote>
 adb shell cmd package set-home-activity --user 0 <launcher-de-fabrica>/<classe>
 adb shell cmd role remove-role-holder --user 0 android.app.role.HOME pt.oficinaos.tvlauncher
 
-# 3. Limpar as concessões feitas à app
-adb shell settings put secure enabled_accessibility_services ""
+# 3. Limpar as concessões feitas à app — remover APENAS o componente desta app:
+#    repor a lista de acessibilidade guardada no inventário do passo 2/5,
+#    nunca limpar a lista inteira às cegas
+adb shell settings put secure enabled_accessibility_services "<lista-original-guardada>"
+#    (se a lista original era vazia/null: adb shell settings delete secure enabled_accessibility_services)
 adb shell cmd notification disallow_listener pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MediaWatchService
 
 # 4. Repor o hidden_api_policy (a configuração adb da app relaxa estes valores;

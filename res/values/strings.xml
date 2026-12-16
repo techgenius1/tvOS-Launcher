@@ -1714,4 +1714,15 @@
     <string name="cyt_confirm_dns_off_msg" formatted="false">"Turn off AdGuard private DNS and go back to the network's default DNS?"</string>
     <string name="cyt_confirm_dns_turn_on" formatted="false">"Turn on"</string>
     <string name="cyt_confirm_dns_turn_off" formatted="false">"Turn off"</string>
+    <string name="text_permissions_revoked_hidden_api_reset">Permissions revoked. The hidden API policy overrides were reset — the device is back to factory enforcement.</string>
+    <string name="text_permissions_revoked_hidden_api_pending">Permissions revoked, but the hidden API policy overrides could not be reset: no ADB connection was available. They stay relaxed until reset manually.</string>
+    <string name="text_uninstall_hidden_api_not_reset_title">Hidden API policy not reset</string>
+    <string name="message_uninstall_hidden_api_manual_steps">The hidden API policy overrides applied during ADB setup are still active and could not be reset from the app (no ADB connection available). After uninstalling, reset them from a computer with:
+
+adb shell settings delete global hidden_api_policy
+adb shell settings delete global hidden_api_policy_p_apps
+adb shell settings delete global hidden_api_policy_pre_p_apps
+
+The OficinaDiag reversal recipe already does this for you.</string>
+    <string name="text_continue_uninstall">Continue uninstall</string>
 </resources>

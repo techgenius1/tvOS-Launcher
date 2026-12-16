@@ -15,14 +15,16 @@ SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
 [ -d "$SDK" ] || SDK="$HOME/Android/Sdk"  # Linux default
 BT="$SDK/build-tools/34.0.0"
 JAR="$SDK/platforms/android-34/android.jar"
-for f in "$BT/aapt2" "$BT/d8" "$JAR"; do
+
+# Windows (Git Bash/MSYS): d8 and apksigner are .bat, aapt2 and zipalign are .exe.
+EXT=""
+EXE=""
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) EXT=".bat"; EXE=".exe" ;; esac
+
+for f in "$BT/aapt2$EXE" "$BT/d8$EXT" "$JAR"; do
     [ -e "$f" ] || { echo "Missing $f — install build-tools 34.0.0 and platform android-34 (sdkmanager), or set ANDROID_HOME." >&2; exit 1; }
 done
 command -v javac >/dev/null || { echo "javac not found — install JDK 17+ or set JAVA_HOME." >&2; exit 1; }
-
-# Windows (Git Bash/MSYS): d8 and apksigner are .bat, not bare binaries.
-EXT=""
-case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) EXT=".bat" ;; esac
 
 VERSION_CODE="${VERSION_CODE:-18}"
 VERSION_NAME="${VERSION_NAME:-2.3.0}"
@@ -40,8 +42,8 @@ rm -rf build && mkdir -p build/gen build/classes build/dex
 # class names in the manifest must be fully qualified here (aapt2 does not expand them).
 sed 's/android:name="\./android:name="com.techgenius.tvoslauncher./g' AndroidManifest.xml > build/AndroidManifest.xml
 
-"$BT/aapt2" compile --dir res -o build/res.zip
-"$BT/aapt2" link -o build/linked.apk -I "$JAR" --manifest build/AndroidManifest.xml \
+"$BT/aapt2$EXE" compile --dir res -o build/res.zip
+"$BT/aapt2$EXE" link -o build/linked.apk -I "$JAR" --manifest build/AndroidManifest.xml \
     --rename-manifest-package "$APP_ID" \
     -A assets --java build/gen --min-sdk-version 23 --target-sdk-version 34 \
     --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" build/res.zip
@@ -51,16 +53,20 @@ find res -type f -name 'provider_*' | while read -r f; do
     echo "drawable/${base%.*}#no_collapse"
 done > build/aapt2_keep.cfg
 
-"$BT/aapt2" optimize -o build/unsigned.apk \
+"$BT/aapt2$EXE" optimize -o build/unsigned.apk \
     --collapse-resource-names --shorten-resource-paths \
     --resources-config-path build/aapt2_keep.cfg build/linked.apk
 
 javac -encoding UTF-8 --release 11 -classpath "$JAR" \
     -d build/classes $(find src build/gen -name '*.java')
-"$BT/d8$EXT" --release --min-api 23 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
-(cd build/dex && zip -q ../unsigned.apk classes.dex)
+# d8 gets one jar instead of hundreds of .class paths — the Windows command-line length limit
+# kills the expansion otherwise.
+jar cf build/classes.jar -C build/classes .
+"$BT/d8$EXT" --release --min-api 23 --lib "$JAR" --output build/dex build/classes.jar
+# jar (always present with the JDK) updates the zip in place — plain zip is missing on Git Bash.
+(cd build/dex && jar uf ../unsigned.apk classes.dex)
 
-"$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
+"$BT/zipalign$EXE" -f 4 build/unsigned.apk build/aligned.apk
 
 # Normalize a certificate fingerprint for comparison: lowercase, no colons or spaces.
 norm_fp() { echo "$1" | tr -d ': ' | tr 'A-F' 'a-f'; }
@@ -87,7 +93,14 @@ if [ -n "${RELEASE_KEYSTORE:-}" ]; then
         exit 1
     fi
     "$BT/apksigner$EXT" verify "$OUT"
-    (cd release && sha256sum "$(basename "$OUT")" > SHA256SUMS)
+    if command -v sha256sum >/dev/null 2>&1; then
+        (cd release && sha256sum "$(basename "$OUT")" > SHA256SUMS)
+    elif command -v shasum >/dev/null 2>&1; then
+        (cd release && shasum -a 256 "$(basename "$OUT")" > SHA256SUMS)
+    else
+        echo "Install sha256sum (GNU coreutils) or shasum to build the release." >&2
+        exit 1
+    fi
     echo "Signed with the release key (certificate verified against the expected SHA-256)"
     echo "Built $OUT + release/SHA256SUMS"
 else

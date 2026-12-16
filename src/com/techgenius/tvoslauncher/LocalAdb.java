@@ -33,6 +33,10 @@ import javax.crypto.Cipher;
  * automatically during Easy Setup when ADB / Network Debugging is enabled on the TV.
  */
 final class LocalAdb {
+    // Result tokens prefixed to the revokeAllPermissions callback message: they tell the caller
+    // whether the hidden API policy reset actually ran (it only exists in the ADB shell path).
+    static final String REVOKE_HIDDEN_API_RESET_OK = "RESET_OK:";
+    static final String REVOKE_HIDDEN_API_NOT_RESET = "NO_ADB:";
     private static final int A_CNXN = 0x4e584e43;
     private static final int A_AUTH = 0x48545541;
     private static final int A_STLS = 0x534c5453;
@@ -1325,7 +1329,15 @@ final class LocalAdb {
                     break;
                 } catch (Exception ignored) { }
             }
-            if (cb != null) cb.onResult(true, (adbRan || localUpdated) ? "ADB_AND_LOCAL" : "LOCAL_ONLY");
+            // Honest reporting: the hidden_api_policy reset only exists in the shell commands,
+            // so it only happened when ADB was reachable. Settings.Global has no delete in the
+            // public API and writing any value would itself be an override — the caller must
+            // know when the reset did NOT run instead of hearing a blanket success.
+            String token = adbRan ? REVOKE_HIDDEN_API_RESET_OK : REVOKE_HIDDEN_API_NOT_RESET;
+            int msgRes = adbRan
+                    ? R.string.text_permissions_revoked_hidden_api_reset
+                    : R.string.text_permissions_revoked_hidden_api_pending;
+            if (cb != null) cb.onResult(true, token + I18n.resourceString(appCtx, msgRes));
         }, "local-adb-revoke").start();
     }
 
