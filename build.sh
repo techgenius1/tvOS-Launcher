@@ -1,5 +1,7 @@
 #!/bin/bash
-# Builds and signs build/tvos-home.apk with plain SDK tools (no Gradle).
+# Builds and signs the tvOS-Launcher APK with plain SDK tools (no Gradle).
+# Debug output: build/tvos-launcher-debug.apk. Release output (RELEASE_KEYSTORE set):
+# release/tvos-launcher-<versionName>.apk plus release/SHA256SUMS.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -18,12 +20,31 @@ for f in "$BT/aapt2" "$BT/d8" "$JAR"; do
 done
 command -v javac >/dev/null || { echo "javac not found — install JDK 17+ or set JAVA_HOME." >&2; exit 1; }
 
+# Windows (Git Bash/MSYS): d8 and apksigner are .bat, not bare binaries.
+EXT=""
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) EXT=".bat" ;; esac
+
+VERSION_CODE="${VERSION_CODE:-18}"
+VERSION_NAME="${VERSION_NAME:-2.3.0}"
+
+# The applicationId the APK is distributed under. The Java packages stay com.techgenius.tvoslauncher
+# (upstream layout); only the package id is renamed at link time.
+APP_ID="pt.oficinaos.tvlauncher"
+# SHA-256 of the owner's release signing certificate (public value, see docs/release.md).
+# RELEASE_CERT_SHA256 may override this ONLY to test the signing pipeline with a throwaway key.
+EXPECTED_CERT_SHA256="${RELEASE_CERT_SHA256:-40:2A:88:D5:9F:FB:D6:3E:3F:EF:4B:5B:ED:20:76:A5:72:AB:40:0B:4B:F6:52:66:79:5C:73:02:B4:F1:6C:FD}"
+
 rm -rf build && mkdir -p build/gen build/classes build/dex
 
+# Android expands relative component names against the RENAMED package at install time, so the
+# class names in the manifest must be fully qualified here (aapt2 does not expand them).
+sed 's/android:name="\./android:name="com.techgenius.tvoslauncher./g' AndroidManifest.xml > build/AndroidManifest.xml
+
 "$BT/aapt2" compile --dir res -o build/res.zip
-"$BT/aapt2" link -o build/linked.apk -I "$JAR" --manifest AndroidManifest.xml \
+"$BT/aapt2" link -o build/linked.apk -I "$JAR" --manifest build/AndroidManifest.xml \
+    --rename-manifest-package "$APP_ID" \
     -A assets --java build/gen --min-sdk-version 23 --target-sdk-version 34 \
-    --version-code "${VERSION_CODE:-18}" --version-name "${VERSION_NAME:-2.3.0}" build/res.zip
+    --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" build/res.zip
 
 find res -type f -name 'provider_*' | while read -r f; do
     base="$(basename "$f")"
@@ -36,28 +57,47 @@ done > build/aapt2_keep.cfg
 
 javac -encoding UTF-8 --release 11 -classpath "$JAR" \
     -d build/classes $(find src build/gen -name '*.java')
-"$BT/d8" --release --min-api 23 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
+"$BT/d8$EXT" --release --min-api 23 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
 (cd build/dex && zip -q ../unsigned.apk classes.dex)
 
 "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 
-# Signing. Release builds: RELEASE_KEYSTORE + RELEASE_KEYSTORE_PASS (the private key lives in the
-# separate, private tvOS-Launcher-signing repo). Development builds: a local debug key, created on
+# Normalize a certificate fingerprint for comparison: lowercase, no colons or spaces.
+norm_fp() { echo "$1" | tr -d ': ' | tr 'A-F' 'a-f'; }
+
+# Signing. Release builds: RELEASE_KEYSTORE + RELEASE_KEYSTORE_PASS (the keystore lives outside
+# this repo, with the owner — never commit either). Debug builds: a local debug key, created on
 # first use and never committed (it's in .gitignore).
 if [ -n "${RELEASE_KEYSTORE:-}" ]; then
-    [ -n "${RELEASE_KEYSTORE_PASS:-}" ] || { echo "Set RELEASE_KEYSTORE_PASS for $RELEASE_KEYSTORE" >&2; exit 1; }
-    "$BT/apksigner" sign --ks "$RELEASE_KEYSTORE" --ks-pass env:RELEASE_KEYSTORE_PASS \
-        --ks-key-alias "${RELEASE_KEY_ALIAS:-tvos-release}" --out build/tvos-home.apk build/aligned.apk
-    echo "Signed with the release key"
+    [ -f "$RELEASE_KEYSTORE" ] || { echo "RELEASE_KEYSTORE not found: $RELEASE_KEYSTORE" >&2; exit 1; }
+    [ -n "${RELEASE_KEYSTORE_PASS:-}" ] || { echo "Set RELEASE_KEYSTORE_PASS for $RELEASE_KEYSTORE (environment variable, never a command argument)" >&2; exit 1; }
+    ALIAS="${RELEASE_KEY_ALIAS:-tvlauncher-release}"
+    mkdir -p release
+    OUT="release/tvos-launcher-${VERSION_NAME}.apk"
+    "$BT/apksigner$EXT" sign --ks "$RELEASE_KEYSTORE" --ks-pass env:RELEASE_KEYSTORE_PASS \
+        --ks-key-alias "$ALIAS" --out "$OUT" build/aligned.apk
+
+    # Refuse the release if the signing certificate is not the owner's release certificate.
+    CERT_LINE="$("$BT/apksigner$EXT" verify --print-certs "$OUT" | grep "certificate SHA-256 digest" | head -1)"
+    CERT_SHA256="$(echo "$CERT_LINE" | awk -F': ' '{print $NF}' | tr -d '[:space:]')"
+    if [ "$(norm_fp "$CERT_SHA256")" != "$(norm_fp "$EXPECTED_CERT_SHA256")" ]; then
+        echo "RELEASE REFUSED: the signing certificate SHA-256 ($CERT_SHA256) is not the expected" >&2
+        echo "release certificate. Wrong keystore or wrong alias — the APK was deleted." >&2
+        rm -f "$OUT" "$OUT.idsig"
+        exit 1
+    fi
+    "$BT/apksigner$EXT" verify "$OUT"
+    (cd release && sha256sum "$(basename "$OUT")" > SHA256SUMS)
+    echo "Signed with the release key (certificate verified against the expected SHA-256)"
+    echo "Built $OUT + release/SHA256SUMS"
 else
     KS=debug.keystore
     if [ ! -f "$KS" ]; then
         keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias debug \
             -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=tvOS Launcher debug" >/dev/null
     fi
-    "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-        --out build/tvos-home.apk build/aligned.apk
-    echo "Signed with the local debug key (development build)"
+    "$BT/apksigner$EXT" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
+        --out build/tvos-launcher-debug.apk build/aligned.apk
+    echo "Signed with the local debug key (development build — not for customer devices)"
+    echo "Built build/tvos-launcher-debug.apk"
 fi
-
-echo "Built build/tvos-home.apk"

@@ -86,7 +86,7 @@ final class Perms {
         if (tryStart(a, new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))) return;
         if (tryStart(a, new Intent("android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS"))) return;
         lastResort(a, I18n.resourceString(a, R.string.text_continue_watching_do_not_disturb),
-                "adb shell cmd notification allow_listener com.techgenius.tvoslauncher/com.techgenius.tvoslauncher.MediaWatchService");
+                "adb shell cmd notification allow_listener " + a.getPackageName() + "/" + MediaWatchService.class.getName());
     }
 
     /** Starts a system screen if the TV really has it (many TVs map settings actions to empty stubs). */
@@ -293,8 +293,8 @@ final class Perms {
                                     }
                                 } else {
                                     lastResort(a, I18n.resourceString(a, R.string.text_home_screen),
-                                            "adb shell cmd role add-role-holder --user 0 android.app.role.HOME com.techgenius.tvoslauncher\n"
-                                            + "adb shell cmd package set-home-activity com.techgenius.tvoslauncher/.MainActivity\n"
+                                            "adb shell cmd role add-role-holder --user 0 android.app.role.HOME " + a.getPackageName() + "\n"
+                                            + "adb shell cmd package set-home-activity " + a.getPackageName() + "/" + MainActivity.class.getName() + "\n"
                                             + "adb shell pm disable-user --user 0 com.google.android.tvlauncher");
                                 }
                             }));

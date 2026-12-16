@@ -1109,8 +1109,7 @@ final class LocalAdb {
                 cmds.add("cmd role add-role-holder --user 0 android.app.role.HOME " + pkg + " 1 2>/dev/null");
                 cmds.add("cmd role add-role-holder --user 0 android.app.role.HOME " + pkg + " 2>/dev/null");
                 cmds.add("cmd package set-home-activity --user 0 " + pkg + "/" + MainActivity.class.getName() + " 2>/dev/null");
-                cmds.add("cmd package set-home-activity --user 0 " + pkg + "/.MainActivity 2>/dev/null");
-                cmds.add("cmd package set-home-activity " + pkg + "/" + MainActivity.class.getName() + " 2>/dev/null");
+                    cmds.add("cmd package set-home-activity " + pkg + "/" + MainActivity.class.getName() + " 2>/dev/null");
                 cmds.add("pm set-home-activity --user 0 " + pkg + "/" + MainActivity.class.getName() + " 2>/dev/null");
 
                 // 6. If Secure Mode (closeAdbAfter) was requested, close ADB right at the end of setup

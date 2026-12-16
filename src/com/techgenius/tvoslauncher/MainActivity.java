@@ -388,7 +388,7 @@ public class MainActivity extends Activity {
             }
             return;
         }
-        // adb hook for screenshots: am start -n com.techgenius.tvoslauncher/.MainActivity --es panel cc|inputs|weather|recents
+        // adb hook for screenshots: am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es panel cc|inputs|weather|recents
         String panel = intent.getStringExtra("panel");
         if (panel != null) {
             closeMenu();

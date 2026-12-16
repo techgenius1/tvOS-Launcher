@@ -49,7 +49,7 @@ public final class AppUpdater {
     private static final String KEY_INCOMPATIBLE_VER = "incompatible_sig_version";
 
     private static final String ACTION_INSTALL_STATUS =
-            "com.techgenius.tvoslauncher.ACTION_INSTALL_STATUS";
+            "pt.oficinaos.tvlauncher.ACTION_INSTALL_STATUS";
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static volatile boolean checking = false;
