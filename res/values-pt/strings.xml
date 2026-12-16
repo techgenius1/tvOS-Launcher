@@ -1748,6 +1748,6 @@ adb shell settings delete global hidden_api_policy
 adb shell settings delete global hidden_api_policy_p_apps
 adb shell settings delete global hidden_api_policy_pre_p_apps
 
-A receita de reversão do OficinaDiag já faz isto por ti.</string>
+Se um técnico te instalou este launcher, as ferramentas dele normalmente fazem este reset como parte da remoção.</string>
     <string name="text_continue_uninstall">Continuar desinstalação</string>
 </resources>
