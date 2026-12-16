@@ -1149,6 +1149,7 @@ public final class HomeDashboard {
     }
 
     public static final String[] POPULAR_TEAMS = {
+            "Indonesia", "Persija", "Persib Bandung", "Persijap",
         "Qarabağ", "Neftçi", "Sabah", "Zirə", "Turan Tovuz",
         "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor", "Başakşehir",
         "Real Madrid", "Barcelona", "Atlético Madrid", "Real Sociedad", "Athletic Club",
@@ -1162,6 +1163,9 @@ public final class HomeDashboard {
 
     public static final String[][] LEAGUES = {
         { "all", "All Leagues & Cups (Worldwide)" },
+            { "starred", "★ Followed competitions" },
+            { "idn.1", "Indonesia Super League" },
+            { "timnas", "Indonesia (Timnas)" },
         { "uefa.champions", "UEFA Champions League" },
         { "uefa.europa", "UEFA Europa League" },
         { "uefa.europa.conf", "UEFA Conference League" },
@@ -1221,8 +1225,10 @@ public final class HomeDashboard {
     }
 
     public static void setSelectedLeague(Context c, String code) {
+        sMemMatches = Collections.emptyList();
         prefs(c).edit()
                 .putString(KEY_FOOTBALL_LEAGUE, code)
+                .remove(KEY_FOOTBALL_CACHE_JSON)
                 .putLong(KEY_FOOTBALL_CACHE_TS, 0L)
                 .apply();
     }
@@ -1231,7 +1237,7 @@ public final class HomeDashboard {
         void onResult(List<MatchItem> matches);
     }
 
-    private static List<MatchItem> sMemMatches = new ArrayList<MatchItem>();
+    private static volatile List<MatchItem> sMemMatches = new ArrayList<MatchItem>();
 
     public static List<MatchItem> getCachedMatches(Context c) {
         if (!sMemMatches.isEmpty()) return new ArrayList<MatchItem>(sMemMatches);
@@ -1249,6 +1255,9 @@ public final class HomeDashboard {
     // ESPN's site API stopped accepting a date *range* ("dates=YYYYMMDD-YYYYMMDD"): every league now
     // answers HTTP 400 "Failed to get events endpoint." for it, so the widget never received matches.
     // A single day ("dates=YYYYMMDD") and no dates param (the league's current window) still work.
+    private static final String INDONESIA_SCHEDULE =
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/4895/schedule";
+    private static final String INDONESIA_FIXTURES = INDONESIA_SCHEDULE + "?fixture=true";
     private static final int FOOTBALL_DAYS_AHEAD = 7;
 
     private static String scoreboardUrl(String code, String yyyymmdd) {
@@ -1258,6 +1267,9 @@ public final class HomeDashboard {
 
     /** No-dates URL (current matchday / window) first, then one URL per day for the coming week. */
     private static List<String> scoreboardUrlsForLeague(String code) {
+        if ("timnas".equals(code)) {
+            return java.util.Arrays.asList(INDONESIA_FIXTURES, INDONESIA_SCHEDULE);
+        }
         List<String> urls = new ArrayList<String>();
         urls.add(scoreboardUrl(code, null));
         SimpleDateFormat fmt = new SimpleDateFormat("yyyyMMdd", Locale.US);
@@ -1272,6 +1284,9 @@ public final class HomeDashboard {
     public static void fetchFootballMatches(final Context c, final boolean force, final FootballCallback cb) {
         final SharedPreferences sp = prefs(c);
         long now = System.currentTimeMillis();
+        final String league = getSelectedLeague(c);
+        final boolean followed = "starred".equals(league);
+        final Set<String> stars = getFavoriteTeams(c);
         long lastTs = sp.getLong(KEY_FOOTBALL_CACHE_TS, 0L);
         boolean hasLive = false;
         for (MatchItem m : sMemMatches) {
@@ -1288,24 +1303,44 @@ public final class HomeDashboard {
         EXEC.execute(() -> {
             List<MatchItem> all = new ArrayList<MatchItem>();
             Set<String> seenIds = new HashSet<String>();
-            String league = getSelectedLeague(c);
             try {
-                if ("all".equals(league)) {
+                if ("all".equals(league) || followed) {
                     String[] codes = {
                         "all",
                         "uefa.champions", "uefa.europa", "uefa.europa.conf", "uefa.nations",
                         "fifa.world", "eng.1", "eng.fa", "esp.1", "esp.copa_del_rey",
-                        "tur.1", "tur.cup", "ita.1", "ger.1", "fra.1",
+                        "idn.1", "tur.1", "tur.cup", "ita.1", "ger.1", "fra.1",
                         "aze.1", "ned.1", "por.1", "ksa.1"
                     };
                     String firstRaw = null;
+                    if (followed) {
+                        // A generic scoreboard can mix unrelated competitions.
+                        Set<String> selected = new java.util.LinkedHashSet<>();
+                        if (!stars.isEmpty()) {
+                            for (String[] entry : LEAGUES) {
+                                String id = entry[0];
+                                if (!"all".equals(id) && !"starred".equals(id)
+                                        && !"timnas".equals(id)) selected.add(id);
+                            }
+                            if (isTeamFav("Indonesia", stars)) selected.add("timnas");
+                        }
+                        codes = selected.toArray(new String[0]);
+                    }
                     for (String code : codes) {
+                        if (!league.equals(getSelectedLeague(c))) return;
                         try {
-                            String json = httpGet(scoreboardUrl(code, null));
+                            String json = httpGet("timnas".equals(code) ? INDONESIA_FIXTURES : scoreboardUrl(code, null));
                             if (firstRaw == null && json != null && json.contains("\"events\"")) {
                                 firstRaw = json;
                             }
                             List<MatchItem> sub = parseEspnEvents(c, json, "all".equals(code) ? "" : code);
+                            if (followed) {
+                                boolean found = false;
+                                for (MatchItem match : sub) {
+                                    if (match.isFav) { found = true; break; }
+                                }
+                                if (!found) continue;
+                            }
                             for (MatchItem m : sub) {
                                 String key = (m.id != null && !m.id.isEmpty())
                                         ? m.id : (m.homeTeam + "|" + m.awayTeam + "|" + m.startEpochMs);
@@ -1320,7 +1355,7 @@ public final class HomeDashboard {
                             }
                         } catch (Throwable ignored) {}
                     }
-                    if (firstRaw != null) {
+                    if (!followed && firstRaw != null && league.equals(getSelectedLeague(c))) {
                         sp.edit()
                                 .putString(KEY_FOOTBALL_CACHE_JSON, firstRaw)
                                 .putLong(KEY_FOOTBALL_CACHE_TS, System.currentTimeMillis())
@@ -1332,7 +1367,10 @@ public final class HomeDashboard {
                         try {
                             String json = httpGet(url);
                             List<MatchItem> sub = parseEspnEvents(c, json, league);
-                            if (firstRaw == null && !sub.isEmpty()) firstRaw = json;
+                            if (INDONESIA_SCHEDULE.equals(url) && sub.size() > 5) {
+                                sub = sub.subList(0, 5);
+                            }
+                            if (firstRaw == null && !sub.isEmpty() && !"timnas".equals(league)) firstRaw = json;
                             for (MatchItem m : sub) {
                                 String key = (m.id != null && !m.id.isEmpty())
                                         ? m.id : (m.homeTeam + "|" + m.awayTeam + "|" + m.startEpochMs);
@@ -1340,7 +1378,7 @@ public final class HomeDashboard {
                             }
                         } catch (Throwable ignored) {}
                     }
-                    if (firstRaw != null) {
+                    if (!followed && firstRaw != null && league.equals(getSelectedLeague(c))) {
                         sp.edit()
                                 .putString(KEY_FOOTBALL_CACHE_JSON, firstRaw)
                                 .putLong(KEY_FOOTBALL_CACHE_TS, System.currentTimeMillis())
@@ -1349,6 +1387,12 @@ public final class HomeDashboard {
                 }
             } catch (Throwable ignored) {}
 
+            if (!league.equals(getSelectedLeague(c)) || (followed && !stars.equals(getFavoriteTeams(c)))) return;
+            if (followed || "timnas".equals(league)) {
+                sMemMatches = Collections.emptyList();
+                sp.edit().remove(KEY_FOOTBALL_CACHE_JSON)
+                        .putLong(KEY_FOOTBALL_CACHE_TS, System.currentTimeMillis()).apply();
+            }
             sortMatches(c, all);
             if (!all.isEmpty()) {
                 sMemMatches = all;
@@ -1371,7 +1415,8 @@ public final class HomeDashboard {
                 if (a.isFav != b.isFav) return a.isFav ? -1 : 1;
                 if (a.isLive != b.isLive) return a.isLive ? -1 : 1;
                 if (a.isFinished != b.isFinished) return a.isFinished ? 1 : -1;
-                return Long.compare(a.startEpochMs, b.startEpochMs);
+                return a.isFinished ? Long.compare(b.startEpochMs, a.startEpochMs)
+                        : Long.compare(a.startEpochMs, b.startEpochMs);
             }
         });
     }
@@ -1380,7 +1425,10 @@ public final class HomeDashboard {
         if (teamName == null || favs == null) return false;
         String lower = normalizeTeamName(teamName);
         for (String f : favs) {
-            if (f != null && !f.isEmpty() && lower.contains(normalizeTeamName(f))) {
+            if (f == null || f.trim().isEmpty()) continue;
+            String needle = normalizeTeamName(f.trim());
+            if ("persija".equals(needle) && lower.startsWith("persijap")) continue;
+            if (lower.contains(needle)) {
                 return true;
             }
         }
@@ -1390,6 +1438,8 @@ public final class HomeDashboard {
     private static String normalizeTeamName(String s) {
         if (s == null) return "";
         return s.toLowerCase(Locale.ROOT)
+                .replace("manchester united", "man utd").replace("man united", "man utd")
+                .replace("fc barcelona", "barcelona").replace("persija jakarta", "persija")
                 .replace('ğ', 'g').replace('ə', 'e').replace('ı', 'i')
                 .replace('ş', 's').replace('ç', 'c').replace('ö', 'o').replace('ü', 'u');
     }
@@ -1443,7 +1493,9 @@ public final class HomeDashboard {
                             }
                         }
                     }
-                    String score = teamEntry.optString("score", "0");
+                JSONObject scoreObject = teamEntry.optJSONObject("score");
+                String score = scoreObject == null ? teamEntry.optString("score", "0")
+                        : scoreObject.optString("displayValue", "0");
                     if ("home".equalsIgnoreCase(homeAway)) {
                         item.homeTeam = tName;
                         item.homeLogo = tLogo;
