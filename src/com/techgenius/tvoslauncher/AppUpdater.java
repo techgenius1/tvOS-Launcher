@@ -52,6 +52,11 @@ public final class AppUpdater {
     private static final String ACTION_INSTALL_STATUS =
             "pt.oficinaos.tvlauncher.ACTION_INSTALL_STATUS";
 
+    // Public SHA-256 fingerprint of the owner's release signing certificate. Debug builds are
+    // expected to fail this check: they are development builds and never form the release chain.
+    private static final String EXPECTED_RELEASE_CERT_SHA256 =
+            "40:2A:88:D5:9F:FB:D6:3E:3F:EF:4B:5B:ED:20:76:A5:72:AB:40:0B:4B:F6:52:66:79:5C:73:02:B4:F1:6C:FD";
+
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static volatile boolean checking = false;
     private static volatile boolean downloading = false;
@@ -160,13 +165,7 @@ public final class AppUpdater {
         new Thread(() -> {
             HttpURLConnection conn = null;
             try {
-                URL url = new URL(GITHUB_API_LATEST);
-                conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("GET");
-                conn.setConnectTimeout(10000);
-                conn.setReadTimeout(10000);
-                conn.setRequestProperty("Accept", "application/vnd.github+json");
-                conn.setRequestProperty("User-Agent", "tvOS-Launcher-Updater");
+                conn = openHttpsConnection(GITHUB_API_LATEST, 10000, 10000, "application/vnd.github+json");
 
                 int code = conn.getResponseCode();
                 if (code != 200) {
@@ -732,26 +731,7 @@ public final class AppUpdater {
                     if (apkUrl == null || apkUrl.isEmpty()) {
                         throw new Exception("No download URL known for this release");
                     }
-                    String currentUrl = apkUrl;
-                    for (int redirects = 0; redirects < 6; redirects++) {
-                        conn = (HttpURLConnection) new URL(currentUrl).openConnection();
-                        conn.setInstanceFollowRedirects(true);
-                        conn.setConnectTimeout(15000);
-                        conn.setReadTimeout(30000);
-                        conn.setRequestProperty("User-Agent", "tvOS-Launcher-Updater");
-                        int status = conn.getResponseCode();
-                        if (status == HttpURLConnection.HTTP_MOVED_TEMP
-                                || status == HttpURLConnection.HTTP_MOVED_PERM
-                                || status == HttpURLConnection.HTTP_SEE_OTHER
-                                || status == 307 || status == 308) {
-                            String loc = conn.getHeaderField("Location");
-                            conn.disconnect();
-                            if (loc == null || loc.isEmpty()) break;
-                            currentUrl = loc;
-                            continue;
-                        }
-                        break;
-                    }
+                    conn = openHttpsConnection(apkUrl, 15000, 30000);
                     if (conn == null || conn.getResponseCode() != 200) {
                         throw new Exception("Download failed");
                     }
@@ -918,29 +898,56 @@ public final class AppUpdater {
         }
     }
 
+    /**
+     * Opens an HTTPS connection and follows redirects manually. Automatic redirect following is
+     * deliberately not used here: it can silently downgrade a release download from https:// to
+     * http://, and this updater must fail closed instead.
+     */
+    private static HttpURLConnection openHttpsConnection(String urlStr, int connectTimeoutMs, int readTimeoutMs) throws Exception {
+        return openHttpsConnection(urlStr, connectTimeoutMs, readTimeoutMs, null);
+    }
+
+    private static HttpURLConnection openHttpsConnection(String urlStr, int connectTimeoutMs, int readTimeoutMs, String accept) throws Exception {
+        String currentUrl = urlStr;
+        for (int redirects = 0; redirects < 6; redirects++) {
+            URL url = new URL(currentUrl);
+            if (!"https".equalsIgnoreCase(url.getProtocol())) {
+                throw new Exception("Refusing non-HTTPS download URL");
+            }
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setInstanceFollowRedirects(false);
+            conn.setConnectTimeout(connectTimeoutMs);
+            conn.setReadTimeout(readTimeoutMs);
+            conn.setRequestProperty("User-Agent", "tvOS-Launcher-Updater");
+            if (accept != null && !accept.isEmpty()) {
+                conn.setRequestProperty("Accept", accept);
+            }
+            int status = conn.getResponseCode();
+            if (status == HttpURLConnection.HTTP_MOVED_TEMP
+                    || status == HttpURLConnection.HTTP_MOVED_PERM
+                    || status == HttpURLConnection.HTTP_SEE_OTHER
+                    || status == 307 || status == 308) {
+                String loc = conn.getHeaderField("Location");
+                conn.disconnect();
+                if (loc == null || loc.isEmpty()) {
+                    throw new Exception("Redirect without Location");
+                }
+                URL next = new URL(url, loc);
+                if (!"https".equalsIgnoreCase(next.getProtocol())) {
+                    throw new Exception("Refusing non-HTTPS redirect");
+                }
+                currentUrl = next.toExternalForm();
+                continue;
+            }
+            return conn;
+        }
+        throw new Exception("Too many redirects");
+    }
+
     private static String downloadSmallText(String urlStr, int maxBytes) {
         HttpURLConnection conn = null;
         try {
-            String currentUrl = urlStr;
-            for (int redirects = 0; redirects < 6; redirects++) {
-                conn = (HttpURLConnection) new URL(currentUrl).openConnection();
-                conn.setInstanceFollowRedirects(true);
-                conn.setConnectTimeout(10000);
-                conn.setReadTimeout(15000);
-                conn.setRequestProperty("User-Agent", "tvOS-Launcher-Updater");
-                int status = conn.getResponseCode();
-                if (status == HttpURLConnection.HTTP_MOVED_TEMP
-                        || status == HttpURLConnection.HTTP_MOVED_PERM
-                        || status == HttpURLConnection.HTTP_SEE_OTHER
-                        || status == 307 || status == 308) {
-                    String loc = conn.getHeaderField("Location");
-                    conn.disconnect();
-                    if (loc == null || loc.isEmpty()) return null;
-                    currentUrl = loc;
-                    continue;
-                }
-                break;
-            }
+            conn = openHttpsConnection(urlStr, 10000, 15000);
             if (conn == null || conn.getResponseCode() != 200) return null;
             StringBuilder sb = new StringBuilder();
             try (BufferedReader br = new BufferedReader(
@@ -1439,50 +1446,78 @@ public final class AppUpdater {
     /**
      * Checks whether the downloaded APK has a signing certificate compatible with the installed app.
      * Android strictly forbids replacing an installed app with an APK signed with a different key
-     * (INSTALL_FAILED_UPDATE_INCOMPATIBLE).
+     * (INSTALL_FAILED_UPDATE_INCOMPATIBLE). The updater is stricter than Android on purpose:
+     * the archive must also carry the owner's release certificate fingerprint, and every parsing
+     * problem fails closed.
      */
     public static boolean isSignatureCompatible(Context c, File apk) {
-        if (c == null || apk == null || !apk.exists()) return true;
+        if (c == null || apk == null || !apk.exists()) return false;
         try {
             android.content.pm.PackageManager pm = c.getPackageManager();
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                PackageInfo curPi = pm.getPackageInfo(c.getPackageName(), android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES);
-                PackageInfo arcPi = pm.getPackageArchiveInfo(apk.getAbsolutePath(), android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES);
-                if (curPi != null && curPi.signingInfo != null && arcPi != null && arcPi.signingInfo != null) {
-                    android.content.pm.Signature[] curSigs = curPi.signingInfo.hasMultipleSigners()
-                            ? curPi.signingInfo.getApkContentsSigners()
-                            : curPi.signingInfo.getSigningCertificateHistory();
-                    android.content.pm.Signature[] arcSigs = arcPi.signingInfo.hasMultipleSigners()
-                            ? arcPi.signingInfo.getApkContentsSigners()
-                            : arcPi.signingInfo.getSigningCertificateHistory();
-                    if (curSigs != null && arcSigs != null && curSigs.length > 0 && arcSigs.length > 0) {
-                        for (android.content.pm.Signature cs : curSigs) {
-                            for (android.content.pm.Signature as : arcSigs) {
-                                if (cs.equals(as)) return true;
-                            }
-                        }
-                        return false;
-                    }
-                }
+            int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                    ? android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES
+                    : android.content.pm.PackageManager.GET_SIGNATURES;
+            PackageInfo curPi = pm.getPackageInfo(c.getPackageName(), flags);
+            PackageInfo arcPi = pm.getPackageArchiveInfo(apk.getAbsolutePath(), flags);
+            android.content.pm.Signature[] curSigs = extractSigners(curPi, false);
+            android.content.pm.Signature[] arcSigs = extractSigners(arcPi, false);
+            android.content.pm.Signature[] arcContentSigs = extractSigners(arcPi, true);
+            if (curSigs == null || curSigs.length == 0 || arcSigs == null || arcSigs.length == 0) {
+                return false;
             }
-            // Fallback for API < 28 or if signingInfo was not populated
-            PackageInfo curPiLegacy = pm.getPackageInfo(c.getPackageName(), android.content.pm.PackageManager.GET_SIGNATURES);
-            PackageInfo arcPiLegacy = pm.getPackageArchiveInfo(apk.getAbsolutePath(), android.content.pm.PackageManager.GET_SIGNATURES);
-            if (curPiLegacy != null && curPiLegacy.signatures != null
-                    && arcPiLegacy != null && arcPiLegacy.signatures != null) {
-                if (curPiLegacy.signatures.length > 0 && arcPiLegacy.signatures.length > 0) {
-                    for (android.content.pm.Signature cs : curPiLegacy.signatures) {
-                        for (android.content.pm.Signature as : arcPiLegacy.signatures) {
-                            if (cs.equals(as)) return true;
-                        }
-                    }
-                    return false;
+            if (!hasExpectedReleaseCertificate(arcContentSigs)) {
+                return false;
+            }
+            for (android.content.pm.Signature cs : curSigs) {
+                for (android.content.pm.Signature as : arcSigs) {
+                    if (cs.equals(as)) return true;
                 }
             }
         } catch (Throwable t) {
-            return true;
+            return false;
         }
-        return true;
+        return false;
+    }
+
+    private static android.content.pm.Signature[] extractSigners(PackageInfo pi, boolean apkContentsOnly) {
+        if (pi == null) return null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && pi.signingInfo != null) {
+            if (apkContentsOnly || pi.signingInfo.hasMultipleSigners()) {
+                return pi.signingInfo.getApkContentsSigners();
+            }
+            return pi.signingInfo.getSigningCertificateHistory();
+        }
+        return pi.signatures;
+    }
+
+    private static boolean hasExpectedReleaseCertificate(android.content.pm.Signature[] signatures) {
+        if (signatures == null || signatures.length == 0) return false;
+        String expected = normalizeFingerprint(EXPECTED_RELEASE_CERT_SHA256);
+        for (android.content.pm.Signature signature : signatures) {
+            if (signature == null) continue;
+            String actual = sha256Hex(signature.toByteArray());
+            if (expected.equals(actual)) return true;
+        }
+        return false;
+    }
+
+    private static String normalizeFingerprint(String fingerprint) {
+        return fingerprint == null ? "" : fingerprint.replace(":", "").replace(" ", "")
+                .toLowerCase(java.util.Locale.ROOT);
+    }
+
+    private static String sha256Hex(byte[] data) {
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(data);
+            StringBuilder hex = new StringBuilder(digest.length * 2);
+            for (byte b : digest) {
+                hex.append(Character.forDigit((b >> 4) & 0xF, 16));
+                hex.append(Character.forDigit(b & 0xF, 16));
+            }
+            return hex.toString();
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private static String statusNameForCode(int status) {

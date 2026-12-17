@@ -844,6 +844,7 @@ final class Suggestions {
 
     static boolean start(Context c, Intent i) {
         try {
+            LaunchTrust.markIfInternal(c, i);
             c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             return true;
         } catch (ActivityNotFoundException | SecurityException e) {

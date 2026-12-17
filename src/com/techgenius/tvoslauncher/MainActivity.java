@@ -217,6 +217,7 @@ public class MainActivity extends Activity {
     int moveIndex = -1;
     boolean folderMode;
     public boolean resumed;
+    private boolean currentIntentTrusted;
     /** Package of the last app the launcher opened; read and cleared on the next resume. */
     String lastLaunchedPkg;
     ObjectAnimator wiggle;
@@ -280,7 +281,9 @@ public class MainActivity extends Activity {
         // (this Mali-450 GPU is fill-rate bound, so every hidden full-screen layer costs frames).
         getWindow().setBackgroundDrawable(null);
         prefs = Profiles.homePrefs(this);
-        String initLang = getIntent() != null ? getIntent().getStringExtra("lang") : null;
+        boolean trustedLaunch = LaunchTrust.isInitialLaunchTrusted(this, getIntent());
+        currentIntentTrusted = trustedLaunch;
+        String initLang = trustedLaunch && getIntent() != null ? getIntent().getStringExtra("lang") : null;
         if (initLang != null && !initLang.isEmpty()) {
             I18n.setLang(this, initLang);
         }
@@ -346,8 +349,8 @@ public class MainActivity extends Activity {
                 if (resumed) {
                     showProfilePicker(true);
                 } else {
-                    startActivity(new Intent(c, MainActivity.class).putExtra("pick_profile", true)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    startActivity(LaunchTrust.markInternal(new Intent(c, MainActivity.class).putExtra("pick_profile", true)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
                 }
             }
         };
@@ -359,24 +362,25 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent.hasExtra("dock_scale")) {
+        boolean trustedIntent = LaunchTrust.isNewIntentTrusted(this, intent);
+        if (trustedIntent && intent.hasExtra("dock_scale")) {
             Scenes.setDockScalePercent(this, intent.getIntExtra("dock_scale", 100));
         }
-        String lang = intent.getStringExtra("lang");
+        String lang = trustedIntent ? intent.getStringExtra("lang") : null;
         if (lang != null && !lang.isEmpty()) {
             I18n.setLang(this, lang);
             activeLang = I18n.getLang(this);
             recreate();
             return;
         }
-        if (intent.getBooleanExtra("pick_profile", false)) {
+        if (trustedIntent && intent.getBooleanExtra("pick_profile", false)) {
             closeMenu();
             if (launchOverlay != null) finishLaunchReturn();
             showProfilePicker(true);
             return;
         }
         // adb perf probe: --es perf weather|status|hero|dockglass|shadows hides one layer to measure its GPU cost.
-        String perf = intent.getStringExtra("perf");
+        String perf = trustedIntent ? intent.getStringExtra("perf") : null;
         if (perf != null) {
             switch (perf) {
                 case "weather": weatherCard.setVisibility(View.GONE); break;
@@ -389,25 +393,19 @@ public class MainActivity extends Activity {
             return;
         }
         // adb hook for screenshots: am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es panel cc|inputs|weather|recents
-        String panel = intent.getStringExtra("panel");
+        String panel = trustedIntent ? intent.getStringExtra("panel") : null;
         if (panel != null) {
-            closeMenu();
-            HomeDashboard.dismissActiveDialog();
-            RecentAppsOverlay.dismiss();
-            ControlPanelOverlay.dismiss();
-            if (panel.equals("cc")) showControlCenter();
-            else if (panel.equals("recents")) RecentAppsOverlay.showInActivity(this);
-            else if (panel.equals("inputs")) ControlPanelOverlay.showInputsOverlay(this);
-            else if (panel.equals("weather")) showWeather();
-            else if (panel.equals("present")) com.techgenius.tvoslauncher.present.Presenter.open(this);
-            else if (panel.equals("search")) showSearch(intent.getStringExtra("q"));
-            else if (panel.equals("ambient")) {
+            if (panel.equals("ambient")) {
                 setIntent(intent);
+                currentIntentTrusted = true;
                 enterAmbientShowcase();
             } else if (panel.equals("lock")) {
                 boolean ext = intent.getBooleanExtra("lock_from_external", false);
                 setIntent(intent);
+                currentIntentTrusted = true;
                 enterLockScreen(ext);
+            } else {
+                openTrustedPanel(panel, intent.getStringExtra("q"));
             }
             return;
         }
@@ -448,6 +446,23 @@ public class MainActivity extends Activity {
             fromHomeNewIntent = !wasAmbient;
             goTop();
         }
+    }
+
+    /**
+     * Opens one of the launcher panels. Only call this with a panel name taken from a trusted
+     * intent (the app itself, the shell or root) — never with extras of unknown provenance.
+     */
+    private void openTrustedPanel(String panel, String query) {
+        closeMenu();
+        HomeDashboard.dismissActiveDialog();
+        RecentAppsOverlay.dismiss();
+        ControlPanelOverlay.dismiss();
+        if (panel.equals("cc")) showControlCenter();
+        else if (panel.equals("recents")) RecentAppsOverlay.showInActivity(this);
+        else if (panel.equals("inputs")) ControlPanelOverlay.showInputsOverlay(this);
+        else if (panel.equals("weather")) showWeather();
+        else if (panel.equals("present")) com.techgenius.tvoslauncher.present.Presenter.open(this);
+        else if (panel.equals("search")) showSearch(query);
     }
 
     /** A different display, resolution or density: rebuild so every size is recomputed. */
@@ -579,14 +594,21 @@ public class MainActivity extends Activity {
         LocalAdb.ensureKeepAliveWatchdog(this);
         LocalAdb.scheduleKeepAliveRepair(this, 1000L);
         AppUpdater.checkAutoUpdateIfNeeded(this);
-        if (ambientShowcase || (getIntent() != null && "ambient".equals(getIntent().getStringExtra("panel")))) {
+        if (ambientShowcase || (currentIntentTrusted && getIntent() != null && "ambient".equals(getIntent().getStringExtra("panel")))) {
             if (getIntent() != null) getIntent().removeExtra("panel");
             enterAmbientShowcase();
-        } else if (getIntent() != null && "lock".equals(getIntent().getStringExtra("panel"))) {
+        } else if (currentIntentTrusted && getIntent() != null && "lock".equals(getIntent().getStringExtra("panel"))) {
             boolean ext = getIntent().getBooleanExtra("lock_from_external", false);
             getIntent().removeExtra("panel");
             getIntent().removeExtra("lock_from_external");
             enterLockScreen(ext);
+        } else if (currentIntentTrusted && getIntent() != null && getIntent().getStringExtra("panel") != null) {
+            // Trusted initial launch (own app, shell or root): adb screenshots and the Diag recipes
+            // open panels with am start --es panel … on a fresh process, where onNewIntent never runs.
+            String trustedPanel = getIntent().getStringExtra("panel");
+            String trustedQuery = getIntent().getStringExtra("q");
+            getIntent().removeExtra("panel");
+            openTrustedPanel(trustedPanel, trustedQuery);
         }
     }
 
@@ -4523,8 +4545,8 @@ public class MainActivity extends Activity {
                     popoverReturn = null;
                     weatherOpen = false;
                     returningFromSettings = true;
-                    startActivity(new Intent(this, SettingsActivity.class)
-                            .putExtra("page", SettingsActivity.BUTTON_MAPPER));
+                    startActivity(LaunchTrust.markInternal(new Intent(this, SettingsActivity.class)
+                            .putExtra("page", SettingsActivity.BUTTON_MAPPER)));
                 },
                 () -> {
                     View ret = popoverReturn != null ? popoverReturn : ccButton;
@@ -5110,7 +5132,7 @@ public class MainActivity extends Activity {
             Intent i = new Intent(c, MainActivity.class)
                     .putExtra("panel", "ambient")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            c.startActivity(i);
+            c.startActivity(LaunchTrust.markInternal(i));
         } catch (Exception ignored) {
         }
     }
@@ -5124,7 +5146,7 @@ public class MainActivity extends Activity {
             Intent i = new Intent(c, MainActivity.class)
                     .putExtra("panel", "lock")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            c.startActivity(i);
+            c.startActivity(LaunchTrust.markInternal(i));
         } catch (Exception ignored) {
         }
     }
