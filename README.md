@@ -1,7 +1,7 @@
 # tvOS Launcher (`v2.3.0`)
 
 > 🇹🇷 **Türkçe dokümantasyon ve kurulum rehberi için:** **[README_TR.md (Türkçe)](README_TR.md)**  
-> 📦 **Download Latest APK (`v2.3.0`):** **[GitHub Releases](https://github.com/techgenius1/tvOS-Launcher/releases/latest)**
+> 📦 **Download Latest APK (`v2.3.0`):** **[GitHub Releases](https://github.com/braindeadpt/tvOS-LauncherTuga/releases/latest)**
 
 ![tvOS Launcher Header](screenshots_en/Header_EN.jpg)
 
@@ -158,20 +158,20 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
 ### Build on Windows (PowerShell)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# Output APK -> build\tvos-home.apk
+# Output APK -> build\tvos-launcher-debug.apk
 ```
 
 ### Build on macOS / Linux
 ```sh
 ./build.sh
-# Output APK -> build/tvos-home.apk
+# Output APK -> build/tvos-launcher-debug.apk
 ```
 
 ### Install via ADB
 ```sh
 adb connect <tv-ip>:5555
-adb install -r build/tvos-home.apk
-adb shell am start -n com.techgenius.tvoslauncher/.MainActivity
+adb install -r build/tvos-launcher-debug.apk
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
 ```
 
 ---

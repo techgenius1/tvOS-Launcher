@@ -28,7 +28,7 @@ import java.util.Map;
  * Builds the Continue Watching list. Android's own Watch Next list is reserved for system
  * launchers, so instead this listens to the media sessions apps publish while they play (title,
  * artwork, position) and remembers the latest per title. Requires notification-listener access:
- *   adb shell cmd notification allow_listener com.techgenius.tvoslauncher/com.techgenius.tvoslauncher.MediaWatchService
+ *   adb shell cmd notification allow_listener pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MediaWatchService
  */
 public class MediaWatchService extends NotificationListenerService {
 
@@ -142,7 +142,12 @@ public class MediaWatchService extends NotificationListenerService {
         trackedAppCtx = appCtx;
         MAIN_HANDLER.post(() -> {
             try {
-                if (!granted(appCtx) && LocalAdb.hasWriteSecureSettings(appCtx)) {
+                // Automatic repair must never run while an intentional revoke/uninstall is in
+                // progress: this poll would re-grant the listener and re-write the hidden API
+                // overrides within seconds of the cleanup having removed them. Explicit grant
+                // flows clear the intentional-revoke flag first, so they are unaffected.
+                if (!granted(appCtx) && LocalAdb.hasWriteSecureSettings(appCtx)
+                        && !LocalAdb.isIntentionalRevokeActive(appCtx)) {
                     LocalAdb.repairPermissionsViaSecureSettings(appCtx);
                 }
                 if (!granted(appCtx)) return;

@@ -21,7 +21,7 @@ import java.util.List;
  * tvOS-Launcher-*.apk update files to Android's system PackageInstaller via content:// URIs.
  */
 public final class UpdateFileProvider extends ContentProvider {
-    public static final String AUTHORITY = "com.techgenius.tvoslauncher.updateprovider";
+    public static final String AUTHORITY = "pt.oficinaos.tvlauncher.updateprovider";
     public static final String APK_MIME = "application/vnd.android.package-archive";
 
     public static Uri getUriForApk(File apkFile) {

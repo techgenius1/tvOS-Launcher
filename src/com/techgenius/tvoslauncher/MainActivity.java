@@ -388,7 +388,7 @@ public class MainActivity extends Activity {
             }
             return;
         }
-        // adb hook for screenshots: am start -n com.techgenius.tvoslauncher/.MainActivity --es panel cc|inputs|weather|recents
+        // adb hook for screenshots: am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es panel cc|inputs|weather|recents
         String panel = intent.getStringExtra("panel");
         if (panel != null) {
             closeMenu();
@@ -2616,7 +2616,7 @@ public class MainActivity extends Activity {
         }
         List<String> meta = new ArrayList<>();
         if (!it.year.isEmpty()) meta.add(it.year);
-        meta.add(it.type.equals("tv") ? "Série" : "Filme");
+        meta.add(I18n.resourceString(this, it.type.equals("tv") ? R.string.badge_series : R.string.badge_movie));
         if (!it.genres.isEmpty()) meta.add(it.genres);
         if (it.rating > 0) meta.add(String.format(java.util.Locale.US, "\u2605 %.1f", it.rating));
         heroMeta.setText(String.join("  \u00B7  ", meta));

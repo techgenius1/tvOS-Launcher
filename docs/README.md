@@ -1,6 +1,6 @@
 # tvOS Launcher documentation
 
-tvOS Launcher (`com.techgenius.tvoslauncher`) replaces the Android TV home screen with one modelled on
+tvOS Launcher (`pt.oficinaos.tvlauncher`) replaces the Android TV home screen with one modelled on
 Apple tvOS 26. Every element was measured against Apple's own tvOS 26 screenshots and the Human
 Interface Guidelines, then tuned to run at 60 fps on a low-end Mali-450 GPU.
 

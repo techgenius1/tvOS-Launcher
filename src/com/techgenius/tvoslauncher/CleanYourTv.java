@@ -86,6 +86,7 @@ public final class CleanYourTv {
     private static final Set<String> NEVER_DISABLE_EXACT = new HashSet<>();
     static {
         NEVER_DISABLE_EXACT.add("com.techgenius.tvoslauncher");
+        NEVER_DISABLE_EXACT.add("pt.oficinaos.tvlauncher");
         NEVER_DISABLE_EXACT.add("com.cltv.mal");
         NEVER_DISABLE_EXACT.add("com.mediatek.tis");
         NEVER_DISABLE_EXACT.add("com.mediatek.tv.service");
@@ -2281,8 +2282,8 @@ public final class CleanYourTv {
         new Thread(() -> {
             List<String> cmds = new ArrayList<>();
             if (disable) {
-                cmds.add("cmd role add-role-holder --user 0 android.app.role.HOME com.techgenius.tvoslauncher");
-                cmds.add("cmd package set-home-activity --user 0 com.techgenius.tvoslauncher/.MainActivity");
+                cmds.add("cmd role add-role-holder --user 0 android.app.role.HOME " + activity.getPackageName());
+                cmds.add("cmd package set-home-activity --user 0 " + activity.getPackageName() + "/" + MainActivity.class.getName());
                 cmds.add("pm disable-user --user 0 " + pkg);
             } else {
                 cmds.add("pm enable --user 0 " + pkg);
@@ -2349,7 +2350,7 @@ public final class CleanYourTv {
                         if (it.checked) toDisable.add(it.pkg);
                     }
                     if (!toDisable.isEmpty()) {
-                        executeDebloatPackages(activity, I18n.resourceString(activity, R.string.text_system_launchers_83a49b), toDisable, onChanged);
+                        confirmDisableBatchThenRun(activity, I18n.resourceString(activity, R.string.text_system_launchers_83a49b), toDisable, onChanged);
                     }
                 })
                 .setNegativeButton(I18n.resourceString(activity, R.string.text_close), null)
@@ -2671,6 +2672,29 @@ public final class CleanYourTv {
         }
     }
 
+    /**
+     * Explicit per-list confirmation gate required before any batch disable: shows exactly which
+     * packages are about to be disabled and only proceeds on the user's Disable tap. Automatic
+     * one-tap batch actions must go through here; the interactive checklist is exempt because it
+     * already is a per-item review screen.
+     */
+    public static void confirmDisableBatchThenRun(Activity activity, String titleLabel,
+                                                  List<String> packagesToDisable, Runnable onChanged) {
+        if (activity == null || activity.isFinishing() || packagesToDisable == null || packagesToDisable.isEmpty()) return;
+        StringBuilder listText = new StringBuilder();
+        for (String pkg : packagesToDisable) {
+            if (listText.length() > 0) listText.append('\n');
+            listText.append(resolvePackageLabel(activity, pkg)).append('\n').append(pkg);
+        }
+        dialog(activity, I18n.resourceString(activity, R.string.cyt_confirm_disable_batch_title))
+                .setMessage(I18n.resourceString(activity, R.string.cyt_confirm_disable_batch_msg,
+                        packagesToDisable.size(), listText.toString()))
+                .setPositiveButton(I18n.resourceString(activity, R.string.text_disable), (d, w) ->
+                        executeDebloatPackages(activity, titleLabel, packagesToDisable, onChanged))
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
+                .show();
+    }
+
     public static void executeDebloatPackages(Activity activity, String titleLabel,
                                               List<String> packagesToDisable, Runnable onChanged) {
         String slug = getSelectedModelSlug(activity);
@@ -2713,7 +2737,7 @@ public final class CleanYourTv {
         new Thread(() -> {
             List<String> commands = new ArrayList<>(safePkgs.size() + 2);
             // Set tvOS Launcher as default home role holder too
-            commands.add("cmd role add-role-holder --user 0 android.app.role.HOME com.techgenius.tvoslauncher");
+            commands.add("cmd role add-role-holder --user 0 android.app.role.HOME " + activity.getPackageName());
             for (String pkg : safePkgs) {
                 commands.add("pm disable-user --user 0 " + pkg);
             }
@@ -2957,6 +2981,21 @@ public final class CleanYourTv {
 
     public static void toggleAdguardDns(Activity activity, Runnable onChanged) {
         boolean currentlyOn = isAdguardDnsActive(activity);
+        // Private DNS is a device-wide network change: never applied without an explicit
+        // on-screen confirmation saying what is about to change.
+        dialog(activity, I18n.resourceString(activity, R.string.cyt_confirm_dns_title))
+                .setMessage(I18n.resourceString(activity, currentlyOn
+                        ? R.string.cyt_confirm_dns_off_msg
+                        : R.string.cyt_confirm_dns_on_msg))
+                .setPositiveButton(I18n.resourceString(activity, currentlyOn
+                        ? R.string.cyt_confirm_dns_turn_off
+                        : R.string.cyt_confirm_dns_turn_on), (d, w) ->
+                        applyAdguardDns(activity, currentlyOn, onChanged))
+                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
+                .show();
+    }
+
+    private static void applyAdguardDns(Activity activity, boolean currentlyOn, Runnable onChanged) {
         new Thread(() -> {
             List<String> cmds = new ArrayList<>();
             if (currentlyOn) {

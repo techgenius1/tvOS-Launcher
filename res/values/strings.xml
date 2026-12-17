@@ -1700,4 +1700,29 @@
     <string name="widget_cleanup_tap_clean">"Press OK to clean memory"</string>
     <string name="widget_cleanup_title">"Memory Cleanup"</string>
     <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+    <string name="text_update_verification_failed">"Update verification failed"</string>
+    <string name="message_update_verification_failed">"The update was not installed: %1$s. Every update must match the SHA-256 published in this release's SHA256SUMS file. The downloaded file was deleted."</string>
+    <string name="news_section_portugal" formatted="false">"Portugal"</string>
+    <string name="news_section_world" formatted="false">"World"</string>
+    <string name="news_section_sports" formatted="false">"Sports"</string>
+    <string name="badge_movie" formatted="false">"Movie"</string>
+    <string name="badge_series" formatted="false">"Series"</string>
+    <string name="cyt_confirm_disable_batch_title" formatted="false">"Disable these apps?"</string>
+    <string name="cyt_confirm_disable_batch_msg">"These %1$d apps will be disabled:\n\n%2$s\n\nYou can re-enable them later in CleanYourTV or Settings."</string>
+    <string name="cyt_confirm_dns_title" formatted="false">"Private DNS (AdGuard)"</string>
+    <string name="cyt_confirm_dns_on_msg" formatted="false">"Turn on AdGuard private DNS (dns.adguard-dns.com) for the whole device? Most ads in apps and on the web will be blocked. You can turn it off here at any time."</string>
+    <string name="cyt_confirm_dns_off_msg" formatted="false">"Turn off AdGuard private DNS and go back to the network's default DNS?"</string>
+    <string name="cyt_confirm_dns_turn_on" formatted="false">"Turn on"</string>
+    <string name="cyt_confirm_dns_turn_off" formatted="false">"Turn off"</string>
+    <string name="text_permissions_revoked_hidden_api_reset">Permissions revoked. The hidden API policy overrides were reset — the device is back to factory enforcement.</string>
+    <string name="text_permissions_revoked_hidden_api_pending">Permissions revoked, but the hidden API policy overrides could not be reset: no ADB connection was available. They stay relaxed until reset manually.</string>
+    <string name="text_uninstall_hidden_api_not_reset_title">Hidden API policy not reset</string>
+    <string name="message_uninstall_hidden_api_manual_steps">The hidden API policy overrides applied during ADB setup are still active and could not be reset from the app (no ADB connection available). After uninstalling, reset them from a computer with:
+
+adb shell settings delete global hidden_api_policy
+adb shell settings delete global hidden_api_policy_p_apps
+adb shell settings delete global hidden_api_policy_pre_p_apps
+
+If a technician installed this launcher for you, their tooling normally does this reset as part of the removal.</string>
+    <string name="text_continue_uninstall">Continue uninstall</string>
 </resources>

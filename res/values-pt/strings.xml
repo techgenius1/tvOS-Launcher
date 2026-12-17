@@ -1725,4 +1725,29 @@ Queres analisar?"</string>
         <item quantity="one">"Há %1$s dia"</item>
         <item quantity="other">"Há %1$s dias"</item>
     </plurals>
+    <string name="text_update_verification_failed">"Falha na verificação da atualização"</string>
+    <string name="message_update_verification_failed">"A atualização não foi instalada: %1$s. Cada atualização tem de corresponder ao SHA-256 publicado no ficheiro SHA256SUMS desta versão. O ficheiro transferido foi eliminado."</string>
+    <string name="news_section_portugal" formatted="false">"Portugal"</string>
+    <string name="news_section_world" formatted="false">"Mundo"</string>
+    <string name="news_section_sports" formatted="false">"Desporto"</string>
+    <string name="badge_movie" formatted="false">"Filme"</string>
+    <string name="badge_series" formatted="false">"Série"</string>
+    <string name="cyt_confirm_disable_batch_title" formatted="false">"Desativar estas aplicações?"</string>
+    <string name="cyt_confirm_disable_batch_msg">"Estas %1$d aplicações vão ser desativadas:\n\n%2$s\n\nPode reativá-las depois no CleanYourTV ou nas Definições."</string>
+    <string name="cyt_confirm_dns_title" formatted="false">"DNS privado (AdGuard)"</string>
+    <string name="cyt_confirm_dns_on_msg" formatted="false">"Ligar o DNS privado AdGuard (dns.adguard-dns.com) para todo o equipamento? A maioria dos anúncios nas aplicações e na web fica bloqueada. Pode desligar aqui a qualquer momento."</string>
+    <string name="cyt_confirm_dns_off_msg" formatted="false">"Desligar o DNS privado AdGuard e voltar ao DNS predefinido da rede?"</string>
+    <string name="cyt_confirm_dns_turn_on" formatted="false">"Ligar"</string>
+    <string name="cyt_confirm_dns_turn_off" formatted="false">"Desligar"</string>
+    <string name="text_permissions_revoked_hidden_api_reset">Permissões revogadas. Os overrides de hidden API policy foram repostos — o equipamento voltou à política de fábrica.</string>
+    <string name="text_permissions_revoked_hidden_api_pending">Permissões revogadas, mas os overrides de hidden API policy não puderam ser repostos: não havia ligação ADB disponível. Ficam relaxados até serem repostos manualmente.</string>
+    <string name="text_uninstall_hidden_api_not_reset_title">Hidden API policy por repor</string>
+    <string name="message_uninstall_hidden_api_manual_steps">Os overrides de hidden API policy aplicados na configuração por ADB continuam ativos e não foi possível repô-los a partir da app (sem ligação ADB disponível). Depois de desinstalar, repõe-os a partir de um computador com:
+
+adb shell settings delete global hidden_api_policy
+adb shell settings delete global hidden_api_policy_p_apps
+adb shell settings delete global hidden_api_policy_pre_p_apps
+
+Se um técnico te instalou este launcher, as ferramentas dele normalmente fazem este reset como parte da remoção.</string>
+    <string name="text_continue_uninstall">Continuar desinstalação</string>
 </resources>

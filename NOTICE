@@ -14,3 +14,39 @@ This product includes third-party components under their own licences:
   (assets/fonts/Inter-LICENSE.txt)
 - QR Code generator library (Java) — Copyright (c) Project Nayuki — MIT License
   (src/io/nayuki/qrcodegen)
+
+---
+
+Alterações neste fork / Changes in this fork (Apache-2.0 §4b)
+============================================================
+
+This repository (braindeadpt/tvOS-LauncherTuga) is a fork of
+techgenius1/tvOS-Launcher, modified as follows. The upstream source files were
+changed where these features touch them; this summary is the §4b notice of
+modification, and the version control history has the detail of every change.
+
+- Distributed under the applicationId `pt.oficinaos.tvlauncher` instead of
+  `com.techgenius.tvoslauncher` (the Java package names are unchanged), so it can
+  coexist with upstream installs and be signed with the distributor's own key.
+- News sources replaced with Portuguese newsrooms (RTP, Notícias ao Minuto,
+  CNN Portugal); the sports section repurposes the upstream "local" slot.
+  News section labels and the movie/series type badges are translatable
+  resources instead of hard-coded text.
+- Football widget defaults to Liga Portugal; cricket and prayer-times widgets
+  removed from the default home lineup.
+- Streaming provider selection and search localised for Portugal
+  (JustWatch country PT), with a hand-curated European Portuguese (pt-PT)
+  translation of the full user interface.
+- Automatic update checking is OFF by default and only runs when enabled in
+  Settings; the downloaded APK is verified against the SHA-256 published in the
+  release's SHA256SUMS asset before any install, and every install requires an
+  explicit on-screen confirmation.
+- CleanYourTV batch package disabling and the AdGuard private DNS toggle now
+  require explicit on-screen confirmation listing exactly what will change.
+- Uninstalling the launcher from its own Settings restores the hidden API
+  policy overrides applied during ADB setup.
+- Release signing pipeline (build.sh/build.ps1) that refuses to produce a
+  release APK unless the signing certificate matches the expected SHA-256
+  published in docs/release.md.
+
+This fork is not affiliated with or endorsed by the upstream author.
