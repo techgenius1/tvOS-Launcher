@@ -1,11 +1,10 @@
-# tvOS Launcher (`v2.5.0`)
+# TV Bela (`v2.5.0`)
 
-> 🇹🇷 **Türkçe dokümantasyon ve kurulum rehberi için:** **[README_TR.md (Türkçe)](README_TR.md)**  
 > 📦 **Download Latest APK:** **[GitHub Releases](https://github.com/braindeadpt/tvOS-LauncherTuga/releases/latest)**
 
-![tvOS Launcher Header](screenshots_en/Header_EN.jpg)
+![TV Bela Header](screenshots_en/Header_EN.jpg)
 
-A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Google TV — built in pure Java with zero third-party runtime dependencies (**~7.0 MB APK with 20 full languages, `0.0%` background CPU, baked Liquid Glass rendering**). Designed to stay smooth from **Android 6.0 (API 23)** to **Android 14+** even on 1 GB RAM TV boxes while bringing a **resizable Multi-Row Liquid Glass Dock (`50%–150%`, `1–3 rows`) + tvOS 26 Clear Liquid Glass Classic Dock**, **App Lock & Profile PIN Lock (with Boot Lock & Liquid Glass Keypad)**, a **Home Quick Settings Notifications Panel with 1×4 Media Controls**, a **System-Wide All Apps Overlay**, a **macOS 26–inspired Applications Popup**, a **Native Liquid Glass Universal Search & Overlay Search**, rotating **Night Scenes** with **Custom Foreground Depth Cutouts** and **Big Glass Clock or Small Header Clock**, **11 Interactive Home Dashboard Widgets** (including **Memory Cleanup**, **Now in Cinemas**, **Notes & Calendar**, **Prayer Times**, **Football**, **Cricket**, **Live News**), **Custom Wallpapers (`Single/Multi, Folder Shuffle & Reddit Wallpapers` with a Max Resolution option on capable devices)**, a **Built-In Lock Screen / Idle Screensaver**, an **App Icon Changer & Interactive Icon Editor**, **Automatic GitHub App Updates**, a **built-in PC-free CleanYourTV Debloater**, **Dual-Mode Local ADB (Secure Mode & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Recent Apps Switcher (synced with custom names, icons & RAM cleaner)**, **multi-tap (`1x / 2x / 3x`) ScanCode Button Mapper**.
+A fast, lightweight, macOS–inspired home screen for Android TV & Google TV — built in pure Java with zero third-party runtime dependencies (**~7.0 MB APK with 20 full languages, `0.0%` background CPU, baked Liquid Glass rendering**). Designed to stay smooth from **Android 6.0 (API 23)** to **Android 14+** even on 1 GB RAM TV boxes while bringing a **resizable Multi-Row Liquid Glass Dock (`50%–150%`, `1–3 rows`) + Clear Liquid Glass Classic Dock**, **App Lock & Profile PIN Lock (with Boot Lock & Liquid Glass Keypad)**, a **Home Quick Settings Notifications Panel with 1×4 Media Controls**, a **System-Wide All Apps Overlay**, a **macOS 26–inspired Applications Popup**, a **Native Liquid Glass Universal Search & Overlay Search**, rotating **Night Scenes** with **Custom Foreground Depth Cutouts** and **Big Glass Clock or Small Header Clock**, **11 Interactive Home Dashboard Widgets** (including **Memory Cleanup**, **Now in Cinemas**, **Notes & Calendar**, **Prayer Times**, **Football**, **Cricket**, **Live News**), **Custom Wallpapers (`Single/Multi, Folder Shuffle & Reddit Wallpapers` with a Max Resolution option on capable devices)**, a **Built-In Lock Screen / Idle Screensaver**, an **App Icon Changer & Interactive Icon Editor**, **Automatic GitHub App Updates**, a **built-in PC-free CleanYourTV Debloater**, **Dual-Mode Local ADB (Secure Mode & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Recent Apps Switcher (synced with custom names, icons & RAM cleaner)**, **multi-tap (`1x / 2x / 3x`) ScanCode Button Mapper**.
 
 ---
 
@@ -37,7 +36,7 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
 - **Dual Appearance Modes (`Night Scenes` & `Classic`) + Multi-Row Dock**
   - **Night Scenes**: Layered foreground/background depth scenes (*Night*, *Golden Hour*, *Waterline*, *Fog*, *Rainforest Dawn*) or custom wallpapers (including **Custom Foreground PNG Depth Cutouts**) with a giant glass clock (*iPhone Duo*, *iPhone Rounded*, *Tall Glass*) or optional **Small Clock**, personalized greeting, date, live weather, and a dynamically resizing **Liquid Glass Dock (`50%` to `150%`, `1 to 3 rows`)** with smooth squircle icons.
   - **macOS 26 Applications Popup (`Other Apps`), System-Wide All Apps Overlay & Hidden Apps Vault**: Centered frosted-glass Applications modal (also assignable to any remote button via **Button Mapper** as a transparent/blurry **All Apps Overlay** showing all non-hidden apps). Hold **OK** on any app to **Rename**, **Change app icon**, **Move**, **Move to Other Apps**, or **Hide**.
-  - **Classic Appearance (tvOS 26 Clear Liquid Glass Dock)**: Crisp `15dp` rounded app tiles, `24dp` spacing, concentric `29dp` translucent optical Liquid Glass dock with specular rim, optional **Compact Square Dock** layout, **Big Clock** with `Left / Center / Right` alignment, and dynamic clock positioning.
+  - **Classic Appearance (Clear Liquid Glass Dock)**: Crisp `15dp` rounded app tiles, `24dp` spacing, concentric `29dp` translucent optical Liquid Glass dock with specular rim, optional **Compact Square Dock** layout, **Big Clock** with `Left / Center / Right` alignment, and dynamic clock positioning.
 
 - **Expanded Custom Wallpaper Engine (`1–60 Min Intervals` & Max Resolution on Capable Devices)**
   - **Single & Multi-Wallpaper**: Unlimited wallpaper selection from internal storage or USB drives, custom foreground PNG cutouts, and, on devices with enough memory, an optional **Max Native Resolution** mode (`Settings → Appearance & Scenes`) for local and Reddit wallpapers.
@@ -66,7 +65,7 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
 - **Multi-Tap Remote Button Mapper, ScanCode Discrimination & 3-Mode Volume Button Hold Fix**
   - Accessibility Service available after user unlock that intercepts remote buttons with independent actions for **Single Tap (1x)**, **Double Tap (2x)**, and **Triple Tap (3x)**, plus **Send Key Code**. Keep Alive can reconnect an enabled service that has failed to bind.
   - **Hardware ScanCode Support & Bluetooth Remote Safety**: Distinguishes buttons that share the same Android keyCode (such as Philips TV *Sources* `scanCode 757` and *Settings* `scanCode 641` on keyCode `#602`) while passing standard gamepad controller buttons and keyboard D-Pad hold inputs through untouched without blocking Bluetooth TV remotes.
-  - **Fix Home Button & Instant Boot Priority**: Intercepts Home key presses and launches tvOS Launcher after boot/unlock, without waiting for the OEM launcher.
+  - **Fix Home Button & Instant Boot Priority**: Intercepts Home key presses and launches TV Bela after boot/unlock, without waiting for the OEM launcher.
   - **Universal Volume Button Hold Fix**:
     - **Mode 1 (Standard — Default)**: Smooth volume repeat (`320ms` delay, `85ms` repeat) and instant stopping (`<= 45ms`) on Android 9–14 TVs.
     - **Mode 2 (HY320 / Projector)**: Binder dump watcher with IR pulse-burst handling tailored for Magcubic HY320 and Android 9–12 projectors.
@@ -76,7 +75,7 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
   - Downloads the latest **[CleanYourTV](https://github.com/Gathin23/cleanyourtv)** release archive on demand into `Download/cleanyourtv`, extracts TV debloat profiles with a live progress popup, and lets you clean up unneeded model files after selecting your TV to keep storage usage minimal.
   - **Smart OEM Model Detection & ADB Package Similarity Scanner**: Automatically identifies exact or similar models from hardware properties or scans installed vendor packages.
   - **One-Tap Stock Launcher Disabler & Manual Debloater**: Disable stock launchers (*Google TV Home / LauncherX, Android TV Home / Leanback, TCL, Philips, Xiaomi, Sony, Amlogic/Droidlogic*) with safety confirmations and one-tap restore.
-  - **Safe Uninstall Helper**: Dedicated **Uninstall tvOS Launcher** option in Advanced Settings that offers to restore debloated apps and re-enable OEM launchers, revokes special permissions cleanly, and opens the system uninstall screen.
+  - **Safe Uninstall Helper**: Dedicated **Uninstall TV Bela** option in Advanced Settings that offers to restore debloated apps and re-enable OEM launchers, revokes special permissions cleanly, and opens the system uninstall screen.
 
 - **Settings Backup & Restore (`Settings → System / About / Quick & Home`)**
   - Full backup of launcher preferences, dock order, custom app names, custom icons, button remapping, and scene settings to `Download/tvos-launcher-settings.json`.
@@ -197,7 +196,9 @@ adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainAc
 
 ## 🙌 Credits & Acknowledgements
 
-Special thanks to the open-source projects that inspired and contributed to **tvOS Launcher**:
+**TV Bela** is a fork of **[tvOS Launcher](https://github.com/techgenius1/tvOS-Launcher)** by **techgenius1**, the original author, licensed under Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+
+Special thanks to the open-source projects that inspired and contributed to **TV Bela**:
 
 - **[Hume Launcher](https://github.com/petrobot-admin/hume-launcher)** by [@petrobot-admin](https://github.com/petrobot-admin) — Foundation for the zero-dependency Android TV Java architecture, Classic home layout, and system integrations.
 - **[Couch TV](https://github.com/Seagey/couch-tv)** by [@Seagey](https://github.com/Seagey) — Design and inspiration for the Night Scenes depth wallpapers, giant glass clock, and glassmorphic Home Settings UI.

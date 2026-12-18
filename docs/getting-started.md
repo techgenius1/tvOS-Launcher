@@ -1,6 +1,6 @@
-# Getting started: build and run tvOS Launcher
+# Getting started: build and run TV Bela
 
-From a fresh machine to tvOS Launcher running on a TV (or the Android TV emulator) in about 20 minutes. No
+From a fresh machine to TV Bela running on a TV (or the Android TV emulator) in about 20 minutes. No
 Android Studio or Gradle needed: the project builds with the plain Android SDK command-line tools.
 
 ## 1. What you need
@@ -52,8 +52,8 @@ Put `ANDROID_HOME` (and `JAVA_HOME` if `javac` isn't on your `PATH`) in your she
 ## 3. Get the code and build
 
 ```sh
-git clone http://10.0.0.220/marketing/tvOS-Launcher.git    # or your fork
-cd tvOS-Launcher
+git clone http://10.0.0.220/marketing/TV Bela.git    # or your fork
+cd TV Bela
 ./build.sh                                                 # → build/tvos-launcher-debug.apk
 VERSION_CODE=88 VERSION_NAME=7.5 ./build.sh                 # release builds set a version
 ```
@@ -75,7 +75,7 @@ adb install -r build/tvos-launcher-debug.apk
 adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
 ```
 
-3. First launch runs the setup pages. To make tvOS Launcher the home screen, finish setup (it offers this),
+3. First launch runs the setup pages. To make TV Bela the home screen, finish setup (it offers this),
    or on Google TV devices where the stock launcher always wins:
    `adb shell pm disable-user --user 0 com.google.android.tvlauncher` (undo with `pm enable`).
 
@@ -125,7 +125,7 @@ Open any screen without clicking through the UI:
 | `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SettingsActivity --es tmdb_token <key>` | Sets a TMDB key |
 | `adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es perf weather` | Hides one layer to measure its GPU cost (`status`, `hero`, `dockglass`, `shadows`; `reset` restores) |
 
-Useful logs: `adb logcat -s TvHome` (tvOS Launcher's own messages) and
+Useful logs: `adb logcat -s TvHome` (TV Bela's own messages) and
 `adb shell dumpsys gfxinfo pt.oficinaos.tvlauncher` (frame times; see CONTRIBUTING.md).
 
 ## Troubleshooting
@@ -136,5 +136,5 @@ Useful logs: `adb logcat -s TvHome` (tvOS Launcher's own messages) and
 | `javac not found` | Install JDK 17+ or set `JAVA_HOME` |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed copy was signed with a different key (e.g. a release build): `adb uninstall pt.oficinaos.tvlauncher` first (this clears its settings) |
 | `adb: device offline` / `unauthorized` | Accept the prompt on the TV; `adb disconnect` then `adb connect` again |
-| Home button still opens the old launcher | Finish setup's *Make tvOS Launcher the Home Screen*, or see install.md |
+| Home button still opens the old launcher | Finish setup's *Make TV Bela the Home Screen*, or see install.md |
 | Install over Wi-Fi is very slow | Normal for 1 MB+ over a busy network; it finishes — don't wrap it in fixed sleeps |

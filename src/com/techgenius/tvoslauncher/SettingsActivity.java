@@ -2172,7 +2172,7 @@ public class SettingsActivity extends Activity {
 
     void pageAbout() {
         section(I18n.resourceString(SettingsActivity.this, R.string.text_application));
-        infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_home_screen), "tvOS Launcher", null);
+        infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_home_screen), "TV Bela", null);
         infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_developer), "techgenius", null);
         infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_version), version(), null);
         infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_settings_kept), I18n.resourceString(SettingsActivity.this, R.string.text_on_this_tv), null);
@@ -3168,7 +3168,7 @@ public class SettingsActivity extends Activity {
                     new Thread(() -> {
                         List<Weather.Place> found;
                         try {
-                            found = Weather.search(q);
+                            found = Weather.search(this, q);
                         } catch (Exception e) {
                             found = null;
                         }
@@ -6572,7 +6572,7 @@ public class SettingsActivity extends Activity {
                     new Thread(() -> {
                         List<Weather.Place> found;
                         try {
-                            found = Weather.search(q);
+                            found = Weather.search(this, q);
                         } catch (Exception e) {
                             found = null;
                         }

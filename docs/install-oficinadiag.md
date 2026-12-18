@@ -1,6 +1,6 @@
 # Instalação pelo OficinaDiag (e reversão)
 
-Os passos exatos que a receita do OficinaDiag segue para instalar o tvOS-Launcher numa box de
+Os passos exatos que a receita do OficinaDiag segue para instalar o TV Bela numa box de
 cliente — quase sempre por **TCP**, porque as boxes raramente têm adb por USB. Tudo é reversível;
 cada passo que muda algo no equipamento fica registado para a reversão.
 
@@ -101,29 +101,76 @@ adb shell settings put secure enabled_accessibility_services "<lista-guardada>:p
 Nota: o desligar do ecrã e o temporizador de sono funcionam pelo serviço de acessibilidade;
 **não** existe nenhum device admin nesta app (ver nota no fim sobre o `SleepReceiver$Admin`).
 
-## 6. HOME verificado
+## 6. HOME verificado — o que funciona em cada versão (provado em emulador)
+
+A ordem importa: **configurar os extras (passo 4) sempre ANTES de mexer no HOME**. Assim que o
+TV Bela fica como único ecrã inicial, o sistema reabre-o imediatamente depois de cada
+`am force-stop` — e um `am start` com extras cai nessa instância reaberta, onde os extras são
+deliberadamente ignorados (falha fechada). Provado em emulador API 24: com o TV Bela já como
+HOME, a sequência force-stop → `am start --ez skip true` não configura nada.
+
+Matriz medida em emuladores Android TV stock (dezembro 2025, evidência em `docs/verification/tv4/`):
+
+| comando | API 24 (Android 7) | API 28 (Android 9) |
+|---|---|---|
+| `cmd role add-role-holder …` | `Can't find service: role` | `Can't find service: role` |
+| `cmd package set-home-activity --user 0 …` | existe, mas **sem efeito**: a tecla Home continua a abrir o launcher de fábrica | devolve `Success`, mas **sem efeito** na prática |
+| `pm disable-user --user 0 <launcher-de-fábrica>` | **funciona**: Home passa a abrir o TV Bela | **funciona**: Home passa a abrir o TV Bela |
+
+Notas da matriz:
+
+- `cmd role` só existe a partir do Android 10 (API 29) — em Android 7–9 nem vale a pena tentar.
+- Mesmo com a preferência registada por `set-home-activity` (visível em
+  `dumpsys package preferred-activities`), a tecla Home abre o launcher de fábrica nas imagens
+  Android TV testadas. Reativar o launcher de fábrica repõe-no imediatamente como HOME, mesmo com
+  a preferência registada — ou seja, em API 24–28 não há alternativa fiável a desativar o launcher
+  de fábrica.
+- O `set-home-activity` é inócuo onde não funciona e pode ajudar em firmwares OEM/Android 10+;
+  a receita corre-o na mesma, mas **nunca** como prova suficiente.
+
+Sequência completa da receita, por esta ordem:
 
 ```
-adb shell cmd role add-role-holder --user 0 android.app.role.HOME pt.oficinaos.tvlauncher
+# 1. Configurar pelos extras confiáveis (com o launcher de fábrica ainda ativo!)
+adb shell am force-stop pt.oficinaos.tvlauncher
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity --ez skip true
+adb shell am force-stop pt.oficinaos.tvlauncher
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es lang pt
+
+# 2. Tentativa não destrutiva (inócua onde não tem efeito)
 adb shell cmd package set-home-activity --user 0 pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
+
+# 3. Em Android 10+ (API 29+), onde o serviço existe:
+adb shell cmd role add-role-holder --user 0 android.app.role.HOME pt.oficinaos.tvlauncher 2>/dev/null
+
+# 4. Verificar já: se a tecla Home abrir o TV Bela, o passo 5 é desnecessário nesta box
+adb shell input keyevent KEYCODE_HOME
+
+# 5. Mecanismo provado em API 24–28: desativar o launcher de fábrica — ver passo 7
 ```
 
-Verificação obrigatória antes de avançar: carregar na tecla Home do comando e confirmar que abre
-o tvOS-Launcher (ou `adb shell input keyevent KEYCODE_HOME` e inspeção do ecrã/foco).
+Verificação obrigatória antes de avançar: `adb shell input keyevent KEYCODE_HOME` e confirmar
+que o foco fica em `pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity`
+(`dumpsys window | grep mCurrentFocus`), ou carregar na tecla Home do comando e ver o ecrã.
 
 ## 7. Desativar o launcher de fábrica — um pacote de cada vez
 
-Só depois do passo 6 verificado. É o único passo que pode deixar a box sem ecrã inicial se o
-launcher novo falhar, por isso: um pacote de cada vez, com registo de cada um, e teste da tecla
-Home entre cada um.
+Em Android 7–9 (API 24–28) este passo **é** o mecanismo que define o HOME, não apenas limpeza —
+ver a matriz do passo 6. É o único passo que pode deixar a box sem ecrã inicial se o launcher
+novo falhar, por isso: um pacote de cada vez, com registo de cada um, e teste da tecla Home
+entre cada um. Só depois de o passo 4 (extras) estar completo.
 
 ```
 adb shell pm disable-user --user 0 <pacote-do-launcher-de-fabrica>
 ```
 
-Exemplos frequentes: `com.google.android.tvlauncher` (Android TV stock),
+Exemplos frequentes: `com.google.android.tvlauncher` (Android TV stock, Android 9),
+`com.google.android.leanbacklauncher` (Android TV stock, Android 7–8),
 `com.google.android.apps.tv.launcherx` (Google TV), launchers Xiaomi/OEM conforme o inventário
 do passo 2.
+
+Reversão provada em emulador (API 24 e 28): `pm enable <pacote>` repõe imediatamente o launcher
+de fábrica como HOME — a tecla Home volta a abri-lo sem mais nenhum passo.
 
 ## 8. Debloat opcional
 
@@ -136,7 +183,7 @@ um pacote de cada vez, tudo registado na receita.
 adb shell reboot
 ```
 
-Depois do arranque: Home abre o tvOS-Launcher, widgets carregam, apps do cliente presentes.
+Depois do arranque: Home abre o TV Bela, widgets carregam, apps do cliente presentes.
 
 ## Reversão
 
@@ -172,7 +219,7 @@ adb shell settings delete global hidden_api_policy_pre_p_apps
 adb uninstall pt.oficinaos.tvlauncher
 ```
 
-A desinstalação feita pela própria app (Definições → Desinstalar o tvOS-Launcher) já executa os
+A desinstalação feita pela própria app (Definições → Desinstalar o TV Bela) já executa os
 passos 3 e 4 sozinha quando tem adb disponível; a receita garante-os na mesma para o caso de a
 desinstalação ser feita de fora.
 

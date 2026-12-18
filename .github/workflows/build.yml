@@ -1,5 +1,8 @@
 name: Build debug APK
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -27,6 +30,9 @@ jobs:
         run: |
           yes | sdkmanager --licenses >/dev/null || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Check pt-PT uses formal você
+        run: python3 tools/check_pt_formal.py
 
       - name: Build development APK
         run: bash build.sh

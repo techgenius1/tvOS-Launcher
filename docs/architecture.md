@@ -93,7 +93,7 @@ same Android string resource rather than keeping another copy of its translation
   and Continue Watching uses published media sessions.
 
 - **Search without a list of services.** JustWatch says which services in India have a title and
-  gives each one's links; tvOS Launcher finds the app for each service itself (the package in the Android
+  gives each one's links; TV Bela finds the app for each service itself (the package in the Android
   TV link, an installed non-browser handler of the web link, a remembered match, or an installed
   app with the same name), so new services need no update. Android 11+ hides other apps unless
   declared, so the manifest's `<queries>` lists launcher apps, voice input, the speech service

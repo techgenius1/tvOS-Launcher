@@ -30,16 +30,16 @@ adb -s $TV install -r build/tvos-launcher-debug.apk
 adb -s $TV shell pm set-home-activity pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
 
 # Android TV keeps its own launcher in front unless it is disabled — only after
-# checking the Home key opens tvOS-Launcher:
+# checking the Home key opens TV Bela:
 adb -s $TV shell pm disable-user --user 0 com.google.android.tvlauncher
 ```
 
-Press Home on the remote — tvOS Launcher opens.
+Press Home on the remote — TV Bela opens.
 
 ## One-time permissions
 
-tvOS Launcher asks for these **on screen** (setup's last page and Settings → Permissions): Android's prompts,
-the system's own settings screens, or tvOS Launcher's accessibility switch. The commands below are only a
+TV Bela asks for these **on screen** (setup's last page and Settings → Permissions): Android's prompts,
+the system's own settings screens, or TV Bela's accessibility switch. The commands below are only a
 last resort for TVs that have no such screen.
 
 | Feature | Command |
@@ -63,15 +63,15 @@ adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.Settin
 
 To AirPlay from a Mac, iPhone or iPad to the TV, install the open-source
 [AirPlay Server](https://github.com/jqssun/android-airplay-server) app (GPL-3.0; a separate app, not
-part of tvOS Launcher). Download `app-release.apk` from its
+part of TV Bela). Download `app-release.apk` from its
 [latest release](https://github.com/jqssun/android-airplay-server/releases/latest) and install it:
 
 ```sh
 adb install -r app-release.apk
 ```
 
-Open it once from tvOS Launcher, set a name (e.g. "Mi Box") in its Settings and keep *Start on boot* on. The
-TV then appears in AirPlay on Apple devices on the same Wi-Fi. tvOS Launcher's AirPlay guard keeps it visible
+Open it once from TV Bela, set a name (e.g. "Mi Box") in its Settings and keep *Start on boot* on. The
+TV then appears in AirPlay on Apple devices on the same Wi-Fi. TV Bela's AirPlay guard keeps it visible
 after the TV sleeps ([features](features.md#airplay-with-the-airplay-server-app)). Tested with
 version 0.0.36 on a Mi Box (Android 12) and an Android 9 TV.
 

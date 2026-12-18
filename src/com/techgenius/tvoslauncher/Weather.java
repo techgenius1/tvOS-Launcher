@@ -541,10 +541,27 @@ final class Weather {
         double lat, lon;
     }
 
-    /** City search for Settings (Open-Meteo geocoding). Call off the main thread. */
+    /** City search for Settings (Open-Meteo geocoding, localized in the UI language). Call off the main thread. */
     static List<Place> search(String q) throws Exception {
-        JSONObject j = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name="
-                + URLEncoder.encode(q.trim(), "UTF-8")));
+        return search(null, q);
+    }
+
+    static List<Place> search(Context c, String q) throws Exception {
+        String lang = "en";
+        if (c != null) {
+            try {
+                String ui = I18n.getLang(c);
+                if (ui != null && ui.length() >= 2) lang = ui.substring(0, 2);
+            } catch (Throwable ignored) { }
+        }
+        JSONObject j;
+        try {
+            j = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=8&language=" + lang + "&name="
+                    + URLEncoder.encode(q.trim(), "UTF-8")));
+        } catch (Exception localizedFailure) {
+            j = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name="
+                    + URLEncoder.encode(q.trim(), "UTF-8")));
+        }
         List<Place> out = new ArrayList<>();
         JSONArray a = j.optJSONArray("results");
         if (a == null) return out;

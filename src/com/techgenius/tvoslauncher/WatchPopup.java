@@ -474,7 +474,7 @@ final class WatchPopup {
         exec.execute(() -> {
             WatchCloud.QrLogin l = null;
             try {
-                l = cloud.startQrLogin("tvOS Launcher");
+                l = cloud.startQrLogin("TV Bela");
             } catch (Exception ignored) {
             }
             final WatchCloud.QrLogin login = l;

@@ -446,15 +446,6 @@ public class SetupActivity extends Activity {
                 langRow.setNextFocusRightId(skipBtn.getId());
             }
         }
-        TextView by = new TextView(this);
-        by.setText("by techgenius");
-        by.setTextColor(0x80FFFFFF);
-        by.setTypeface(Ui.font(this, "regular"));
-        Ui.textSize(by, 13);
-        by.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams byLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        byLp.topMargin = u(12);
-        page.addView(by, byLp);
     }
 
     void profile() {
@@ -806,7 +797,7 @@ public class SetupActivity extends Activity {
                     new Thread(() -> {
                         List<Weather.Place> found;
                         try {
-                            found = Weather.search(q);
+                            found = Weather.search(this, q);
                         } catch (Exception e) {
                             found = null;
                         }
@@ -911,6 +902,30 @@ public class SetupActivity extends Activity {
                         LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_SECURE_CLOSE);
                         proceedToEasyAdbOrDirections();
                     });
+            option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_manual_setup_without_adb),
+                    I18n.resourceString(SetupActivity.this, R.string.text_grant_permissions_one_by_one_manually_th),
+                    false,
+                    () -> {
+                        permMode = 2;
+                        show(5, 1);
+                    });
+            option(l, I18n.resourceString(SetupActivity.this, R.string.text_advanced_981d59),
+                    I18n.resourceString(SetupActivity.this, R.string.setup_advanced_modes_desc),
+                    false,
+                    () -> {
+                        permMode = 3;
+                        show(5, 1);
+                    });
+            option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
+            dots();
+            return;
+        }
+
+        if (permMode == 3) {
+            title(I18n.resourceString(SetupActivity.this, R.string.text_advanced_e7d42a));
+            TextView s = subtitle(I18n.resourceString(SetupActivity.this, R.string.setup_advanced_modes_subtitle));
+            ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(14);
+            LinearLayout l = scrollableList();
             option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_persistent_adb_setup_keep_adb_open),
                     I18n.resourceString(SetupActivity.this, R.string.text_keeps_network_adb_enabled_for_cleanyourt),
                     false,
@@ -927,14 +942,13 @@ public class SetupActivity extends Activity {
                             AdbWifi.showPairingDialog(this, () -> show(5, 0));
                         });
             }
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_manual_setup_without_adb),
-                    I18n.resourceString(SetupActivity.this, R.string.text_grant_permissions_one_by_one_manually_th),
+            option(l, I18n.resourceString(SetupActivity.this, R.string.text_back_to_usage_mode_selection),
+                    null,
                     false,
                     () -> {
-                        permMode = 2;
-                        show(5, 1);
+                        permMode = 0;
+                        show(5, -1);
                     });
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
             dots();
             return;
         }

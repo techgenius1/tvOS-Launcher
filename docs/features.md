@@ -1,6 +1,6 @@
 # Features
 
-Everything tvOS Launcher does, by area. For how the code is organised see
+Everything TV Bela does, by area. For how the code is organised see
 [architecture.md](architecture.md); to build it yourself see [getting-started.md](getting-started.md).
 
 - [First-time setup](#first-time-setup)
@@ -12,7 +12,7 @@ Everything tvOS Launcher does, by area. For how the code is organised see
 
 ## First-time setup
 
-The first time tvOS Launcher opens it walks through Apple-style pages, one question each (OK moves on, Back
+The first time TV Bela opens it walks through Apple-style pages, one question each (OK moves on, Back
 goes back):
 
 1. **Welcome**, fading through Indian and world languages, then *Get Started*.
@@ -21,7 +21,7 @@ goes back):
 4. **Your Home Screen** (this profile): Recommendations, News and Continue Watching on/off.
 5. **Weather**: use my location (shows the detected city), choose a city, or don't show weather.
 6. **Presentation** (whole TV): use Presentation; if on, *Start with the TV* and *Keep Screen Awake*.
-7. **Finish Setting Up**: Android's location prompt appears at once; make tvOS Launcher the home screen and
+7. **Finish Setting Up**: Android's location prompt appears at once; make TV Bela the home screen and
    allow whatever else the TV supports (each ticks when done; unsupported ones are left out).
 8. **You're All Set** → Home.
 
@@ -98,7 +98,7 @@ The magnifier next to Control Center opens Search over the blurred Home Screen, 
 you typed at the top, a one-row keyboard under it, results below. Shortcuts: **hold Back** on any
 remote, the Search key on remotes that have one, or just start typing on a keyboard. (The
 Assistant/mic button on most Android TV remotes is taken by Google Assistant before any app sees
-it, so it can't open tvOS Launcher's Search.)
+it, so it can't open TV Bela's Search.)
 
 - **Keyboard**: a–z, space, delete, **123** (digits and punctuation), **अआ** (Hindi letters) and
   clear. In Hebrew the keyboard starts with Hebrew letters and **abc** switches to Latin letters. A USB/Bluetooth keyboard and the remote's number keys type too.
@@ -109,7 +109,7 @@ it, so it can't open tvOS Launcher's Search.)
   English and Hindi (Indian English, with Hindi as a second language).
 - **Before typing**: your recent searches (per profile) and what's trending in the carousel.
 - **Apps & Settings** (instant, no internet): installed apps including hidden ones, TV inputs
-  ("HDMI 2"), tvOS Launcher screens (Control Center, Weather, Switch Profile, Home Settings) and TV settings
+  ("HDMI 2"), TV Bela screens (Control Center, Weather, Switch Profile, Home Settings) and TV settings
   ("wifi", "bluetooth", "screensaver"…).
 - **Movies & TV**: every title on any streaming service in India from JustWatch — Hindi and
   regional titles included, and searches typed in Hindi (पंचायत) work — as posters with the logos
@@ -120,7 +120,7 @@ it, so it can't open tvOS Launcher's Search.)
   summary) with a button per app: **▶ Open in …** for apps you have (straight to the title where
   the app allows it) and **Get …** for the rest (the app's Play Store page), each marked
   *Subscription*, *Free*, *Free with ads*, *Rent* or *Buy*.
-- **Any service, no list**: tvOS Launcher matches each service to its app itself — the app named in the
+- **Any service, no list**: TV Bela matches each service to its app itself — the app named in the
   service's Android TV link, an installed app that opens the service's website, or an installed
   app with the same name — so new services work without an update.
 - Settings → Home → Search: turn Movies & TV results off, or clear recent searches. Searches go
@@ -221,8 +221,8 @@ loop, optionally starting with the TV (signage). See **[presentation.md](present
 
 ## Screensaver
 
-tvOS Launcher never holds the screen on, so the TV's own screensaver (e.g. Aerial Views) starts after the
-TV's timeout. Settings → Home → **Screensaver on Home**: *System screensaver* (default) or *tvOS Launcher
+TV Bela never holds the screen on, so the TV's own screensaver (e.g. Aerial Views) starts after the
+TV's timeout. Settings → Home → **Screensaver on Home**: *System screensaver* (default) or *TV Bela
 full-screen carousel*, which keeps the screen on and lets the carousel play instead. Also shows the
 TV's screensaver (opens its settings or app) and **Start screensaver now**.
 
@@ -232,11 +232,11 @@ Android TV can't receive AirPlay by itself. Install the free, open-source
 **[AirPlay Server](https://github.com/jqssun/android-airplay-server)** app
 (`io.github.jqssun.airplay`, GPL-3.0) and the TV shows up in AirPlay on Macs, iPhones and iPads for
 screen mirroring, video and audio. See [install.md](install.md#optional-airplay-receiver) to set it
-up. It appears in tvOS Launcher like any other app.
+up. It appears in TV Bela like any other app.
 
 **AirPlay guard** (automatic, only when that app is installed): after long sleeps the AirPlay app
 can keep running without announcing itself, so the TV vanishes from AirPlay lists. On wake, when
-the network returns and every 15 minutes on Home, tvOS Launcher asks the network (an mDNS query, as a Mac
+the network returns and every 15 minutes on Home, TV Bela asks the network (an mDNS query, as a Mac
 does) whether the receiver is visible; if not, it restarts the receiver's server through the app's
 settings receiver, or starts a stopped app through its start-up receiver. Nothing appears on screen.
 The receiver's name is set in the AirPlay app (e.g. "Mi Box").
@@ -263,15 +263,15 @@ not the TV's system language.
 
 ## Permissions
 
-tvOS Launcher asks on screen wherever the TV allows it; adb is only a last resort.
+TV Bela asks on screen wherever the TV allows it; adb is only a last resort.
 
 | Feature | How it is granted |
 |---|---|
 | Wi-Fi name (location) | Android's permission prompt |
-| Continue Watching & Do Not Disturb | The system notification-access screen. Not possible on low-RAM (1 GB) TVs, where Android disables it — tvOS Launcher says so |
-| Power Off & Sleep Timer | Android's "Activate device admin app?" screen; where device admin is switched off (e.g. Mi Box), tvOS Launcher's accessibility switch **tvOS Launcher – Power Off** in the TV's Accessibility settings (opened for you). The same switch lets Clean close apps |
+| Continue Watching & Do Not Disturb | The system notification-access screen. Not possible on low-RAM (1 GB) TVs, where Android disables it — TV Bela says so |
+| Power Off & Sleep Timer | Android's "Activate device admin app?" screen; where device admin is switched off (e.g. Mi Box), TV Bela's accessibility switch **TV Bela – Power Off** in the TV's Accessibility settings (opened for you). The same switch lets Clean close apps |
 | Search dictation (microphone) | Android's permission prompt the first time the mic is used; without it, the TV's voice prompt is used |
-| Home screen | Android 10+ "default home app" prompt, the TV's Home-app settings, or Android's chooser; tvOS Launcher offers this once if another launcher is home |
+| Home screen | Android 10+ "default home app" prompt, the TV's Home-app settings, or Android's chooser; TV Bela offers this once if another launcher is home |
 
 Only when a TV has none of these screens is the one-time adb command shown.
 
