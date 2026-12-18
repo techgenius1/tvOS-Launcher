@@ -744,7 +744,7 @@ public class SetupActivity extends Activity {
             show(index, 0);
             focusRow(1);
         });
-        boolean cw = Profiles.homePrefs(this).getBoolean("cw_enabled", true);
+        boolean cw = Profiles.homePrefs(this).getBoolean("cw_enabled", false);
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue_watching),
                 I18n.resourceString(SetupActivity.this, R.string.text_what_you_were_watching_mixed_into_the_ca), cw, () -> {
             Profiles.homePrefs(this).edit().putBoolean("cw_enabled", !cw).apply();

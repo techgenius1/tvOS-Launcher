@@ -1275,9 +1275,9 @@ public class SettingsActivity extends Activity {
                     showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_app_layout_reset_to_default));
                 });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_show_continue_watching_on_home),
-                () -> Profiles.homePrefs(this).getBoolean("cw_enabled", true) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                () -> Profiles.homePrefs(this).getBoolean("cw_enabled", false) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
                 () -> {
-                    boolean on = !Profiles.homePrefs(this).getBoolean("cw_enabled", true);
+                    boolean on = !Profiles.homePrefs(this).getBoolean("cw_enabled", false);
                     Profiles.homePrefs(this).edit().putBoolean("cw_enabled", on).apply();
                 });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_home_screen_weather_shortcut),
@@ -3248,6 +3248,7 @@ public class SettingsActivity extends Activity {
     }
 
     private void wallpaperQualityRow() {
+        if (CustomMedia.isWeakBoxForMaxWallpaper(this)) return;
         row(I18n.resourceString(SettingsActivity.this, R.string.text_wallpaper_quality),
                 () -> CustomMedia.getWallpaperQualityLabel(this),
                 () -> {
@@ -3301,8 +3302,10 @@ public class SettingsActivity extends Activity {
                     rebuildMainRows();
                 });
 
-        wallpaperQualityRow();
-        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_wallpaper_quality_hint));
+        if (!CustomMedia.isWeakBoxForMaxWallpaper(this)) {
+            wallpaperQualityRow();
+            infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_wallpaper_quality_hint));
+        }
 
         if (subMode == CustomMedia.CUSTOM_MODE_SINGLE_MULTI) {
             section(I18n.resourceString(SettingsActivity.this, R.string.text_custom_wallpapers_unlimited));

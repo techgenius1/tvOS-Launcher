@@ -1789,7 +1789,6 @@
     <string name="setup_profile_pin_title" formatted="false">"Profile PIN Lock"</string>
     <string name="setup_profile_pin_set" formatted="false">"4-digit PIN set · Tap to change or remove"</string>
     <string name="setup_profile_pin_optional" formatted="false">"Optional · Protect profile switching with a PIN"</string>
-    <!-- Fork-specific updater, news, CleanYourTV and uninstall strings -->
     <string name="text_update_verification_failed">"Update verification failed"</string>
     <string name="message_update_verification_failed">"The update was not installed: %1$s. Every update must match the SHA-256 published in this release's SHA256SUMS file. The downloaded file was deleted."</string>
     <string name="news_section_portugal" formatted="false">"Portugal"</string>

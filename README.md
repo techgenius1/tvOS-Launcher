@@ -5,7 +5,7 @@
 
 ![tvOS Launcher Header](screenshots_en/Header_EN.jpg)
 
-A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Google TV — built in pure Java with zero third-party runtime dependencies (**~7.0 MB APK with 20 full languages, `0.0%` background CPU, baked Liquid Glass rendering**). Designed to stay smooth from **Android 6.0 (API 23)** to **Android 14+** even on 1 GB RAM TV boxes while bringing a **resizable Multi-Row Liquid Glass Dock (`50%–150%`, `1–3 rows`) + tvOS 26 Clear Liquid Glass Classic Dock**, **App Lock & Profile PIN Lock (with Boot Lock & Liquid Glass Keypad)**, a **Home Quick Settings Notifications Panel with 1×4 Media Controls**, a **System-Wide All Apps Overlay**, a **macOS 26–inspired Applications Popup**, a **Native Liquid Glass Universal Search & Overlay Search**, rotating **Night Scenes** with **Custom Foreground Depth Cutouts** and **Big Glass Clock or Small Header Clock**, **12 Interactive Home Dashboard Widgets** (including **Memory Cleanup**, **Now in Cinemas**, **Notes & Calendar**, **Bible Verse of the Day**, **Prayer Times**, **Football**, **Cricket**, **Live News**), **Custom Wallpapers (`Single/Multi, Folder Shuffle & Reddit Wallpapers` with Max Resolution option)**, a **Built-In Lock Screen / Idle Screensaver**, an **App Icon Changer & Interactive Icon Editor**, **Automatic GitHub App Updates**, a **built-in PC-free CleanYourTV Debloater**, **Dual-Mode Local ADB (Secure Mode & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Recent Apps Switcher (synced with custom names, icons & RAM cleaner)**, **multi-tap (`1x / 2x / 3x`) ScanCode Button Mapper**, and a **1-Click Windows TV Installer**.
+A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Google TV — built in pure Java with zero third-party runtime dependencies (**~7.0 MB APK with 20 full languages, `0.0%` background CPU, baked Liquid Glass rendering**). Designed to stay smooth from **Android 6.0 (API 23)** to **Android 14+** even on 1 GB RAM TV boxes while bringing a **resizable Multi-Row Liquid Glass Dock (`50%–150%`, `1–3 rows`) + tvOS 26 Clear Liquid Glass Classic Dock**, **App Lock & Profile PIN Lock (with Boot Lock & Liquid Glass Keypad)**, a **Home Quick Settings Notifications Panel with 1×4 Media Controls**, a **System-Wide All Apps Overlay**, a **macOS 26–inspired Applications Popup**, a **Native Liquid Glass Universal Search & Overlay Search**, rotating **Night Scenes** with **Custom Foreground Depth Cutouts** and **Big Glass Clock or Small Header Clock**, **11 Interactive Home Dashboard Widgets** (including **Memory Cleanup**, **Now in Cinemas**, **Notes & Calendar**, **Prayer Times**, **Football**, **Cricket**, **Live News**), **Custom Wallpapers (`Single/Multi, Folder Shuffle & Reddit Wallpapers` with a Max Resolution option on capable devices)**, a **Built-In Lock Screen / Idle Screensaver**, an **App Icon Changer & Interactive Icon Editor**, **Automatic GitHub App Updates**, a **built-in PC-free CleanYourTV Debloater**, **Dual-Mode Local ADB (Secure Mode & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Recent Apps Switcher (synced with custom names, icons & RAM cleaner)**, **multi-tap (`1x / 2x / 3x`) ScanCode Button Mapper**.
 
 ---
 
@@ -16,12 +16,11 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
   - Filters **Movies & TV** results to your actually installed streaming apps and active region, plus **Search in Apps** quick launchers and **In-App Results** from installed TV apps' search providers.
   - Toggleable **Search shortcut** button next to the Weather & Control Panel buttons on the Home Screen (**Settings → Home Dashboard / Quick & Home**).
 
-- **Home Dashboard (12 Interactive & Customizable Widgets)**
+- **Home Dashboard (11 Interactive & Customizable Widgets)**
   - Displays a horizontally scrollable row of Liquid Glass widget tiles with native Liquid Glass detail popups (**Hold OK** on any widget to **Move** or **Disable** directly from the Home Screen, and zero-flash Home button handling):
     - 🧠 **Memory Cleanup**: Live circular usage gauge (`%` ring, used/total memory) with one-tap background app cleanup synchronized with Recent Apps.
     - 🎥 **Now in Cinemas**: Current cinema releases with posters, IMDb ratings, and built-in full-screen trailer playback.
     - 📝 **Notes & Calendar**: Quick TV notes and local / iCal / device Calendar events (with **Vietnamese Lunar Calendar** support when `vi` is active).
-    - 📖 **Bible Verse of the Day**: Daily curated verse widget inside the Home Dashboard widgets row with daily midnight/resume refresh (disabled by default alongside Prayer Times; toggleable in Settings).
     - 🕌 **Prayer Times**: Daily schedule (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha), live countdown, 10 calculation methods, and **Country/City selector** or **Sync with Weather location** (disabled by default; enable in Setup or Settings).
     - ⚽ **Interactive Football Matches**: Upcoming and live fixtures across global leagues and competitions with dual team logos and D-Pad browsing.
     - 🎬 **Most Watched (Çok İzlenenler)**: Popular and trending movies and TV series across streaming platforms synced with your UI language or custom countries.
@@ -40,12 +39,12 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
   - **macOS 26 Applications Popup (`Other Apps`), System-Wide All Apps Overlay & Hidden Apps Vault**: Centered frosted-glass Applications modal (also assignable to any remote button via **Button Mapper** as a transparent/blurry **All Apps Overlay** showing all non-hidden apps). Hold **OK** on any app to **Rename**, **Change app icon**, **Move**, **Move to Other Apps**, or **Hide**.
   - **Classic Appearance (tvOS 26 Clear Liquid Glass Dock)**: Crisp `15dp` rounded app tiles, `24dp` spacing, concentric `29dp` translucent optical Liquid Glass dock with specular rim, optional **Compact Square Dock** layout, **Big Clock** with `Left / Center / Right` alignment, and dynamic clock positioning.
 
-- **Expanded Custom Wallpaper Engine (`1–60 Min Intervals` & Max Resolution Option)**
-  - **Single & Multi-Wallpaper**: Unlimited wallpaper selection from internal storage or USB drives, custom foreground PNG cutouts, and an optional **Max Native Resolution** mode (`Settings → Appearance & Scenes`) for local and Reddit wallpapers.
+- **Expanded Custom Wallpaper Engine (`1–60 Min Intervals` & Max Resolution on Capable Devices)**
+  - **Single & Multi-Wallpaper**: Unlimited wallpaper selection from internal storage or USB drives, custom foreground PNG cutouts, and, on devices with enough memory, an optional **Max Native Resolution** mode (`Settings → Appearance & Scenes`) for local and Reddit wallpapers.
   - **Folder Shuffle & Reddit Wallpapers**: Cycle through folders or high-res subreddits with `1–60 minute` intervals and instant "Next Wallpaper" skip.
 
-- **Universal Continue Watching (Enabled by Default)**
-  - Enabled out-of-the-box for installed media apps (YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa, and TV channels) via `TvContract` EPG / Watch Next / Preview channels, `MediaSessionManager`, and notifications, with dock-linked filtering and Stremio/Nuvio popups.
+- **Optional Continue Watching (Off by Default)**
+  - Disabled by default; when enabled, it supports installed media apps (YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa, and TV channels) via `TvContract` EPG / Watch Next / Preview channels, `MediaSessionManager`, and notifications, with dock-linked filtering and Stremio/Nuvio popups.
 
 - **Standalone TV Inputs Overlay Panel & Input Manager (`Settings → Control Panel → Inputs`)**
   - Instant input switching overlay with glass UI styling, assignable via Button Mapper or accessible from the Control Panel and Home Dock.
@@ -167,9 +166,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ./build.sh
 # Output APK -> build/tvos-launcher-debug.apk
 ```
-
-### 1-Click Windows TV Installer
-Double-click [`tools/windows-installer/Install-tvOS-TV.cmd`](tools/windows-installer/Install-tvOS-TV.cmd) to auto-detect TVs on Wi-Fi (`5555` / `5070`), verify TV compatibility (Android 6.0+ / API 23+, TV form-factor, free storage), choose your TV IP/port and default setup options, install the APK, and set Home — or run [`Uninstall-tvOS-TV.cmd`](tools/windows-installer/Uninstall-tvOS-TV.cmd) to cleanly uninstall and restore your TV to its original state.
 
 ### Install via ADB
 ```sh

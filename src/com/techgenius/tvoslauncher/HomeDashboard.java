@@ -104,7 +104,7 @@ public final class HomeDashboard {
     public static final String[] DEFAULT_WIDGET_IDS = {
         WIDGET_PRAYER, WIDGET_FOOTBALL, WIDGET_RELEASES, WIDGET_WEATHER,
         WIDGET_CRICKET, WIDGET_NEWS, WIDGET_TOP_MEDIA, WIDGET_CINEMAS,
-        WIDGET_NOTES, WIDGET_CALENDAR, WIDGET_CLEANUP, WIDGET_BIBLE
+        WIDGET_NOTES, WIDGET_CALENDAR, WIDGET_CLEANUP
     };
 
     private static volatile String sMovingWidgetId = null;
@@ -272,11 +272,11 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetBibleEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_BIBLE, false);
+        return false;
     }
 
     public static void setWidgetBibleEnabled(Context c, boolean en) {
-        prefs(c).edit().putBoolean(KEY_W_BIBLE, en).apply();
+        prefs(c).edit().putBoolean(KEY_W_BIBLE, false).apply();
     }
 
     public static boolean isWidgetPrayerEnabled(Context c) {

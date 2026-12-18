@@ -86,6 +86,7 @@ public final class CustomMedia {
     private static final Map<String, String> redditLastUrlMap = new HashMap<>();
     private static final Map<String, Boolean> redditFetchingMap = new HashMap<>();
 
+    private static volatile Boolean sWeakBoxForMaxWallpaper;
     private static PendingSystemPick pendingSystemPick;
 
     public interface ImagePickedCallback {
@@ -750,13 +751,35 @@ public final class CustomMedia {
 
     // ---------------------------------------------------------------- Custom Wallpapers (Unlimited Slots + 3 Modes)
 
+    static boolean isWeakBoxForMaxWallpaper(Context c) {
+        if (sWeakBoxForMaxWallpaper != null) return sWeakBoxForMaxWallpaper;
+        boolean weak = false;
+        try {
+            if (c != null) {
+                android.app.ActivityManager am =
+                        (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+                if (am != null) {
+                    weak = am.isLowRamDevice();
+                    android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                    am.getMemoryInfo(mi);
+                    if (mi.totalMem > 0 && mi.totalMem <= 2_200_000_000L) weak = true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        sWeakBoxForMaxWallpaper = weak;
+        return weak;
+    }
+
     public static boolean isMaxResolutionWallpaperEnabled(Context c) {
-        return c != null && prefs(c).getBoolean(KEY_MAX_RES_WALLPAPER, false);
+        return c != null && !isWeakBoxForMaxWallpaper(c)
+                && prefs(c).getBoolean(KEY_MAX_RES_WALLPAPER, false);
     }
 
     public static void setMaxResolutionWallpaperEnabled(Context c, boolean enabled) {
         if (c == null) return;
-        prefs(c).edit().putBoolean(KEY_MAX_RES_WALLPAPER, enabled).apply();
+        prefs(c).edit().putBoolean(KEY_MAX_RES_WALLPAPER,
+                enabled && !isWeakBoxForMaxWallpaper(c)).apply();
         clearAllWallpaperCaches();
     }
 

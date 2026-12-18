@@ -2550,9 +2550,9 @@ public class MainActivity extends Activity {
         loadHero();
     }
 
-    /** Continue Watching can be switched off per profile (Settings -> Continue Watching); on by default. */
+    /** Continue Watching can be switched on per profile (Settings -> Continue Watching); off by default. */
     boolean cwEnabled() {
-        return Profiles.homePrefs(this).getBoolean("cw_enabled", true);
+        return Profiles.homePrefs(this).getBoolean("cw_enabled", false);
     }
 
     /** The tab bar only appears when there are two things to switch between. */

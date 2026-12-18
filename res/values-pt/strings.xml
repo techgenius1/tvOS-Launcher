@@ -1808,7 +1808,6 @@ Queres analisar?"</string>
     <string name="setup_profile_pin_title" formatted="false">"Bloqueio por PIN do perfil"</string>
     <string name="setup_profile_pin_set" formatted="false">"PIN de 4 dígitos definido · Prima para alterar/remover"</string>
     <string name="setup_profile_pin_optional" formatted="false">"Opcional · Proteja a mudança de perfil com um PIN"</string>
-    <!-- Fork-specific updater, news, CleanYourTV and uninstall strings -->
     <string name="text_update_verification_failed">"Falha na verificação da atualização"</string>
     <string name="message_update_verification_failed">"A atualização não foi instalada: %1$s. Cada atualização tem de corresponder ao SHA-256 publicado no ficheiro SHA256SUMS desta versão. O ficheiro transferido foi eliminado."</string>
     <string name="news_section_portugal" formatted="false">"Portugal"</string>

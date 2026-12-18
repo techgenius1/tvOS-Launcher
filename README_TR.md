@@ -1,11 +1,11 @@
 # tvOS Launcher (`v2.5.0`)
 
 > 🇬🇧 **For English documentation and setup guide:** **[README.md (English)](README.md)**  
-> 📦 **En Son APK İndir (`v2.5.0`):** **[GitHub Releases](https://github.com/techgenius1/tvOS-Launcher/releases/latest)**
+> 📦 **En Son APK İndir:** **[GitHub Releases](https://github.com/braindeadpt/tvOS-LauncherTuga/releases/latest)**
 
 ![tvOS Launcher Afiş](screenshots_tr/Header_TR.jpg)
 
-Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zamanı (runtime) kütüphanesi kullanılmadan **%100 saf Java** ile geliştirilmiş, hızlı ve ultra hafif **tvOS 26 & macOS** tasarımlı ana ekran başlatıcısı (**20 tam dil ile ~7.0 MB APK boyutu, arka planda `%0.0` CPU kullanımı ve önbelleğe alınmış Liquid Glass**). **Android 6.0 (API 23)** cihazlardan **Android 14+** televizyonlara ve **1 GB RAM'li** TV kutularına kadar akıcı çalışırken; **boyutlandırılabilir çok satırlı macOS Liquid Glass Dock (`%50–%150`, `1–3 satır`) ve tvOS 26 şeffaf Liquid Glass Klasik Dock**, **Uygulama Kilidi ve Profil PIN Kilidi (Açılışta Kilit + Liquid Glass Tuş Takımı)**, **Bildirim Paneli ve 1×4 Medya Kontrolleri Destekli Ana Ekran Hızlı Ayarları**, **Sistem Geneli Tüm Uygulamalar Katmanı**, **macOS 26 tarzı Uygulama Arşivi (`Diğer Uygulamalar`)**, **Yerel Liquid Glass Evrensel Arama ve Sistem Geneli Arama Katmanı**, **Özel Ön Plan Derinlik Katmanlı Gece Sahneleri (Büyük veya Küçük Saat)**, **12 Etkileşimli Ana Ekran Widget'ı** (**Bellek Temizliği**, **Vizyondakiler**, **Notlar ve Takvim**, **Günün Ayeti**, **Namaz Vakitleri**, **Futbol**, **Kriket**, **Canlı Haberler**), **Maksimum Doğal Çözünürlük Destekli Özel Duvar Kağıtları**, **Uygulama Simgesi ve İsim Özelleştirme**, **Otomatik GitHub Güncellemeleri**, **CleanYourTV Debloat Aracı**, **Çift Modlu Yerel ADB (Güvenli Mod & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Son Uygulamalar Değiştiricisi**, **ScanCode Destekli Kumanda Tuş Atayıcı** ve **Tek Tıkla Windows TV Yükleyicisi** özelliklerini sunar.
+Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zamanı (runtime) kütüphanesi kullanılmadan **%100 saf Java** ile geliştirilmiş, hızlı ve ultra hafif **tvOS 26 & macOS** tasarımlı ana ekran başlatıcısı (**20 tam dil ile ~7.0 MB APK boyutu, arka planda `%0.0` CPU kullanımı ve önbelleğe alınmış Liquid Glass**). **Android 6.0 (API 23)** cihazlardan **Android 14+** televizyonlara ve **1 GB RAM'li** TV kutularına kadar akıcı çalışırken; **boyutlandırılabilir çok satırlı macOS Liquid Glass Dock (`%50–%150`, `1–3 satır`) ve tvOS 26 şeffaf Liquid Glass Klasik Dock**, **Uygulama Kilidi ve Profil PIN Kilidi (Açılışta Kilit + Liquid Glass Tuş Takımı)**, **Bildirim Paneli ve 1×4 Medya Kontrolleri Destekli Ana Ekran Hızlı Ayarları**, **Sistem Geneli Tüm Uygulamalar Katmanı**, **macOS 26 tarzı Uygulama Arşivi (`Diğer Uygulamalar`)**, **Yerel Liquid Glass Evrensel Arama ve Sistem Geneli Arama Katmanı**, **Özel Ön Plan Derinlik Katmanlı Gece Sahneleri (Büyük veya Küçük Saat)**, **11 Etkileşimli Ana Ekran Widget'ı** (**Bellek Temizliği**, **Vizyondakiler**, **Notlar ve Takvim**, **Namaz Vakitleri**, **Futbol**, **Kriket**, **Canlı Haberler**), **Maksimum Doğal Çözünürlük Destekli Özel Duvar Kağıtları**, **Uygulama Simgesi ve İsim Özelleştirme**, **Otomatik GitHub Güncellemeleri**, **CleanYourTV Debloat Aracı**, **Çift Modlu Yerel ADB (Güvenli Mod & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Son Uygulamalar Değiştiricisi**, **ScanCode Destekli Kumanda Tuş Atayıcı** özelliklerini sunar.
 
 ---
 
@@ -16,12 +16,11 @@ Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zaman
   - **Film ve Dizi** sonuçlarını yalnızca TV'nizde yüklü yayın uygulamalarına ve etkin bölgenize göre filtreler; yüklü uygulamalarda hızlı arama (**Uygulamalarda Ara**) ve **Uygulama İçi Sonuçlar** sunar.
   - Ana ekranda Hava Durumu ve Denetim Paneli butonlarının yanında isteğe bağlı kapatılabilir **Arama kısayolu** (**Ayarlar → Ana Ekran Widget'ları / Hızlı ve Ana Ekran**).
 
-- **Ana Ekran Widget Paneli (12 Etkileşimli ve Özelleştirilebilir Widget)**
+- **Ana Ekran Widget Paneli (11 Etkileşimli ve Özelleştirilebilir Widget)**
   - Yerel Liquid Glass detay pencerelerine sahip yatay kaydırılabilir widget kartları görüntüler (herhangi bir widget üzerinde **OK tuşuna basılı tutarak** doğrudan Ana Ekrandan **Taşıyabilir** veya **Devre Dışı Bırakabilirsiniz**):
     - 🧠 **Bellek Temizliği**: Dairesel yüzde halkası ve kullanılan/toplam bellek göstergesi ile Son Uygulamalarla eşzamanlı tek tuş bellek temizliği.
     - 🎥 **Vizyondakiler**: Güncel sinema filmleri, afişler, IMDb puanları ve dahili tam ekran fragman oynatıcısı.
     - 📝 **Notlar ve Takvim**: Hızlı TV notları ve yerel / iCal / cihaz takvim etkinlikleri (`vi` dili seçiliyken Vietnam Ay Takvimi desteğiyle).
-    - 📖 **Günün Ayeti**: Widget satırında yer alan ve gece yarısı/açılışta yenilenen günlük ayet widget'ı (Namaz Vakitleri ile birlikte varsayılan olarak kapalıdır, Ayarlardan açılabilir).
     - 🕌 **Namaz Vakitleri**: Günlük namaz vakitleri, sonraki vakte canlı geri sayım, 10 hesaplama yöntemi ve **Ülke/Şehir seçici** veya **Hava Durumu konumuyla otomatik eşitleme** (varsayılan olarak kapalıdır, Kurulum veya Ayarlardan açılabilir).
     - ⚽ **Etkileşimli Futbol Maçları**: Tüm lig ve turnuvalardaki yaklaşan ve canlı maçlar, çift takım logosu ve Sol/Sağ tuşlarıyla gezinme.
     - 🎬 **Çok İzlenenler**: JustWatch altyapısıyla arayüz diliniz veya seçtiğiniz ülkelere göre popüler film ve diziler.
@@ -40,11 +39,11 @@ Android TV ve Google TV cihazlar için hiçbir üçüncü parti çalışma zaman
   - **macOS 26 Uygulama Arşivi, Sistem Geneli Tüm Uygulamalar Katmanı & Gizli Uygulamalar**: **Düğme Eşleyici** ile her ekranın üzerinde bulanık veya şeffaf cam olarak açılabilen **Tüm Uygulamalar Katmanı** (gizli uygulamalar hariç tüm uygulamaları gösterir). Herhangi bir uygulamada **OK basılı tutarak** yeniden adlandırabilir, simgesini değiştirebilir, taşıyabilir veya gizleyebilirsiniz.
   - **Klasik Görünüm (tvOS 26 Şeffaf Liquid Glass Dock)**: Orijinal tvOS 26 tarzı `15dp` yuvarlatılmış kutucuklar, `24dp` boşluk, eşmerkezli `29dp` optik kırılmalı şeffaf Liquid Glass dock, isteğe bağlı **Kompakt Kare Dock** görünümü ve `Sol / Orta / Sağ` hizalamalı **Büyük Cam Saat**.
 
-- **Gelişmiş Özel Duvar Kağıdı Motoru (`1–60 Dakika` & Maksimum Doğal Çözünürlük Seçeneği)**
-  - Yerel görseller, klasörden rastgele karıştırma ve Reddit duvar kağıtları; ek olarak **Görünüm ve Sahneler** ayarlarından seçilebilen **Maksimum Doğal Çözünürlük** desteği.
+- **Gelişmiş Özel Duvar Kağıdı Motoru (`1–60 Dakika` & Yeterli Belleği Olan Cihazlarda Maksimum Doğal Çözünürlük)**
+  - Yerel görseller, klasörden rastgele karıştırma ve Reddit duvar kağıtları; yeterli belleği olan cihazlarda **Görünüm ve Sahneler** ayarlarından seçilebilen **Maksimum Doğal Çözünürlük** desteği.
 
-- **Tüm Medya Uygulamaları İçin Evrensel İzlemeye Devam Et (Varsayılan Açık)**
-  - Kurulumdan itibaren varsayılan olarak açıktır; YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa ve TV kanallarıyla tam entegre çalışır.
+- **Tüm Medya Uygulamaları İçin İsteğe Bağlı İzlemeye Devam Et (Varsayılan Kapalı)**
+  - Varsayılan olarak kapalıdır; açıldığında YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa ve TV kanallarıyla tam entegre çalışır.
 
 - **Bağımsız TV Girişleri (Inputs) Paneli & Giriş Yöneticisi (`Ayarlar → Denetim Paneli → Girişler`)**
   - Kumanda Tuş Atayıcı veya Denetim Panelinden açılabilen cam tasarımlı giriş paneli.
@@ -161,9 +160,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ./build.sh
 # Çıktı APK -> build/tvos-launcher-debug.apk
 ```
-
-### Tek Tıkla Windows TV Yükleyicisi
-Wi-Fi üzerinden TV'leri (`5555` / `5070`) otomatik bulmak, uyumluluğu doğrulamak ve APK'yı kurup varsayılan ana ekran yapmak için [`tools/windows-installer/Install-tvOS-TV.cmd`](tools/windows-installer/Install-tvOS-TV.cmd) dosyasına çift tıklayabilirsiniz (temiz kaldırma için [`Uninstall-tvOS-TV.cmd`](tools/windows-installer/Uninstall-tvOS-TV.cmd)).
 
 ### ADB ile Kurulum
 ```sh
