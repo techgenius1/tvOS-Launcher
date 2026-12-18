@@ -360,7 +360,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetCleanupEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_CLEANUP, true);
+        return prefs(c).getBoolean(KEY_W_CLEANUP, false);
     }
 
     public static void setWidgetCleanupEnabled(Context c, boolean en) {
@@ -398,6 +398,7 @@ public final class HomeDashboard {
 
     public static List<String> getEnabledWidgetOrder(Context c) {
         List<String> out = new ArrayList<String>();
+        if (CrashGuard.isMinimalMode(c)) return out;
         for (String id : getWidgetOrder(c)) {
             if (isWidgetEnabledById(c, id)) {
                 out.add(id);
@@ -549,7 +550,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isAnyEnabled(Context c) {
-        return hasAnyWidgetEnabled(c);
+        return !CrashGuard.isMinimalMode(c) && hasAnyWidgetEnabled(c);
     }
 
     // =========================================================================

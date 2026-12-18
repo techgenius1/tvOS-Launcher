@@ -225,7 +225,9 @@ public final class AppUpdater {
                 }
             } catch (Throwable t) {
                 checking = false;
-                final String err = t.getMessage() != null ? t.getMessage() : "Network error";
+                final String err = NetErrors.isCertificateTimeError(t)
+                        ? NetErrors.CLOCK_ERROR
+                        : t.getMessage() != null ? t.getMessage() : "Network error";
                 if (cb != null) {
                     MAIN.post(() -> cb.onResult(false, getCachedLatestVersion(appCtx), getCachedDownloadUrl(appCtx), false, err));
                 }
@@ -393,7 +395,9 @@ public final class AppUpdater {
             if (activity.isFinishing()) return;
             if (!success) {
                 Toast.makeText(activity,
-                        I18n.resourceString(activity, R.string.text_could_not_check_for_updates),
+                        I18n.resourceString(activity, NetErrors.CLOCK_ERROR.equals(errorMsg)
+                                ? R.string.text_check_tv_date_time
+                                : R.string.text_could_not_check_for_updates),
                         Toast.LENGTH_SHORT).show();
                 return;
             }

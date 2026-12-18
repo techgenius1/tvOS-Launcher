@@ -1,0 +1,24 @@
+--- API 24, TV-3 final build: attacker attempt ---
+Success
+Starting: Intent { cmp=com.example.tv3attacker/.AttackActivity (has extras) }
+mResumedActivity: pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity
+setup.xml afterwards:
+<map>
+    <int name="cur_step" value="0" />
+</map>
+(no setup_done flag: the third-party launch was ignored)
+
+--- API 24, TV-3 final build: shell attempt ---
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(net),3006(net_bw_stats),3009(readproc) context=u:r:shell:s0
+am force-stop pt.oficinaos.tvlauncher
+am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity --ez skip true --es lang pt
+Success
+Starting: Intent { cmp=pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity (has extras) }
+mResumedActivity afterwards: com.google.android.leanbacklauncher/.MainActivity
+setup.xml afterwards:
+<map>
+    <int name="cur_step" value="0" />
+    <boolean name="setup_done" value="true" />
+</map>
+
+Note: the private XML was inspected with adb root only after the launch, and adbd was then returned to uid 2000.

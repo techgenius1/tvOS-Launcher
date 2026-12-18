@@ -61,6 +61,7 @@
     </queries>
 
     <application
+        android:name=".LauncherApp"
         android:supportsRtl="true"
         android:label="tvOS-Launcher"
         android:icon="@drawable/ic_launcher"

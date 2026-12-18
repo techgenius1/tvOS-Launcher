@@ -585,6 +585,8 @@ Se aparecer 'Permitir depuração USB', aceita"</string>
     <string name="text_night_scenes_clock" formatted="false">"RELÓGIO DE CENAS NOTURNAS"</string>
     <string name="text_night_scenes_custom_wallpaper" formatted="false">"Papel de parede personalizado de cenas noturnas"</string>
     <string name="text_no_apps_to_close" formatted="false">"Sem apps para fechar"</string>
+    <string name="message_some_apps_could_not_be_force_stopped" formatted="false">"Não foi possível forçar a paragem de %1$d apps. Abra o ecrã de informação da app e pare-as manualmente."</string>
+    <string name="text_check_tv_date_time" formatted="false">"Verifique a data e hora da box"</string>
     <string name="text_no_changelog_text_provided_for_this_rele" formatted="false">"Sem texto de novidades para esta versão."</string>
     <string name="text_no_disabled_packages_have_been_recorded" formatted="false">"Nenhum pacote desativado foi registado ainda pelo CleanYourTV."</string>
     <string name="text_no_enabled_slides_in_the_active_playlist" formatted="false">"Sem slides ativos na playlist atual"</string>
@@ -1143,7 +1145,7 @@ Queres eliminar os ficheiros?"</string>
 O manter ativo monitoriza e restaura o serviço de acessibilidade"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins" formatted="false">"AVISO: a limpeza manual lista TODAS as apps de sistema instaladas"</string>
     <string name="message_browse_search_all_1_s_tv_models" formatted="false">"📋 Ver / pesquisar todos os %1$s modelos de TV"</string>
-    <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"A analisar pacotes de sistema instalados via ADB e a comparar entre %1$s modelos de TV…"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"A analisar pacotes de sistema instalados via ADB e a comparar com %1$s modelos de TV…"</string>
     <string name="message_all_1_s_tv_models" formatted="false">"Todos os %1$s modelos de TV"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"WRITE_SECURE_SETTINGS e todas as permissões do launcher concedidas"</string>
     <string name="control_item_memory" formatted="false">"Memória / Apps recentes"</string>

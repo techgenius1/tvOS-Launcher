@@ -36,8 +36,9 @@ public class PowerService extends AccessibilityService {
     private static Runnable onDone;
     private static String current;
     private static boolean clickedStop, clickedOk;
+    private static int forceStopSucceeded, forceStopFailed, lastForceStopFailedCount;
     private static final Handler handler = new Handler(Looper.getMainLooper());
-    private static final Runnable timeout = PowerService::advance;
+    private static final Runnable timeout = () -> advance(true);
 
     // Volume hold repeat state (handles both LocalAdb getevent and Android 9 IR projector repeat/pulses)
     private AudioManager audioManager;
@@ -1388,6 +1389,9 @@ public class PowerService extends AccessibilityService {
         }
         queue.clear();
         queue.addAll(pkgs);
+        forceStopSucceeded = 0;
+        forceStopFailed = 0;
+        lastForceStopFailedCount = 0;
         onDone = done;
         next(c);
     }
@@ -1396,6 +1400,7 @@ public class PowerService extends AccessibilityService {
         handler.removeCallbacks(timeout);
         if (queue.isEmpty() || instance == null) {
             current = null;
+            lastForceStopFailedCount = forceStopFailed;
             Runnable r = onDone;
             onDone = null;
             if (c != null) {
@@ -1417,8 +1422,16 @@ public class PowerService extends AccessibilityService {
         }
     }
 
-    private static void advance() {
+    private static void advance(boolean timedOut) {
+        if (timedOut && current != null) {
+            if (clickedStop && clickedOk) forceStopSucceeded++;
+            else forceStopFailed++;
+        }
         if (instance != null) next(instance);
+    }
+
+    static int lastForceStopFailedCount() {
+        return lastForceStopFailedCount;
     }
 
     @Override
@@ -1525,11 +1538,13 @@ public class PowerService extends AccessibilityService {
                 AccessibilityNodeInfo stop = findButton(root,
                         "force stop", "force_stop", "forcestop",
                         "zorla durdur", "durdurmaya zorla",
+                        "forçar paragem", "forçar parada", "forçar interrupção",
                         "arr\u00eater", "forzar detenci\u00f3n", "beenden erzwingen", "\u5f3a\u884c\u505c\u6b62",
                         "\u05d0\u05d9\u05dc\u05d5\u05e5 \u05e2\u05e6\u05d9\u05e8\u05d4", "\u05e2\u05e6\u05d9\u05e8\u05d4 \u05d1\u05db\u05e4\u05d9\u05d9\u05d4", "\u05e2\u05e6\u05d9\u05e8\u05d4 \u05de\u05d0\u05d5\u05dc\u05e6\u05ea");
                 if (stop != null) {
                     if (!stop.isEnabled()) {
-                        advance();
+                        forceStopSucceeded++;
+                        advance(false);
                         return;
                     }
                     stop.performAction(AccessibilityNodeInfo.ACTION_CLICK);

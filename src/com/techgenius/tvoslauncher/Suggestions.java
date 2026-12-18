@@ -687,13 +687,17 @@ final class Suggestions {
             if (path == null || path.isEmpty()) return null;
         }
         if (path.startsWith("/")) {  // local artwork (Continue Watching)
-            BitmapFactory.Options o = new BitmapFactory.Options();
-            o.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(path, o);
-            o.inSampleSize = 1;
-            while (o.outWidth / (o.inSampleSize * 2) >= maxWidth) o.inSampleSize *= 2;
-            o.inJustDecodeBounds = false;
-            return BitmapFactory.decodeFile(path, o);
+            try {
+                BitmapFactory.Options o = new BitmapFactory.Options();
+                o.inJustDecodeBounds = true;
+                BitmapFactory.decodeFile(path, o);
+                o.inSampleSize = 1;
+                while (o.outWidth / (o.inSampleSize * 2) >= maxWidth) o.inSampleSize *= 2;
+                o.inJustDecodeBounds = false;
+                return BitmapFactory.decodeFile(path, o);
+            } catch (Throwable t) {
+                return null;
+            }
         }
         if (path.startsWith("content://") || path.startsWith("android.resource://")) {
             try (InputStream in = c.getContentResolver().openInputStream(Uri.parse(path))) {
@@ -707,7 +711,7 @@ final class Suggestions {
                 while (o.outWidth / (o.inSampleSize * 2) >= maxWidth) o.inSampleSize *= 2;
                 o.inJustDecodeBounds = false;
                 return BitmapFactory.decodeByteArray(data, 0, data.length, o);
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 return null;
             }
         }
@@ -741,7 +745,7 @@ final class Suggestions {
             while (o.outWidth / (o.inSampleSize * 2) >= maxWidth) o.inSampleSize *= 2;
             o.inJustDecodeBounds = false;
             return BitmapFactory.decodeFile(f.getPath(), o);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             return null;
         }
     }

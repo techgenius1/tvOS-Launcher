@@ -172,6 +172,7 @@ public class MainActivity extends Activity {
     /** What the grid currently shows: home apps (+ folder tile) or the folder's contents. */
     final List<AppEntry> shown = new ArrayList<>();
     final List<View> tiles = new ArrayList<>();
+    volatile boolean appsReady;
     final Handler handler = new Handler(Looper.getMainLooper());
 
     FrameLayout root;
@@ -249,6 +250,8 @@ public class MainActivity extends Activity {
         super.attachBaseContext(I18n.wrap(base));
     }
 
+    private static final long PLAUSIBLE_SYSTEM_TIME_MS = 1_735_689_600_000L;
+    private static boolean clockWarningShown;
     static volatile Boolean sLowRam1Gb;
 
     static boolean isLowRam1Gb(Context c) {
@@ -278,7 +281,9 @@ public class MainActivity extends Activity {
             prev.finish();
         }
         activeInstance = this;
-        LiquidGlass.lowRamMode = isLowRam1Gb(this);
+        boolean minimalMode = CrashGuard.isMinimalMode(this);
+        LiquidGlass.lowRamMode = minimalMode || isLowRam1Gb(this);
+        LiquidGlass.plainMode = minimalMode || CustomMedia.isWeakBox(this);
         // The wallpaper/artwork always covers the screen: skip the window's own full-screen fill
         // (this Mali-450 GPU is fill-rate bound, so every hidden full-screen layer costs frames).
         getWindow().setBackgroundDrawable(null);
@@ -308,9 +313,23 @@ public class MainActivity extends Activity {
         lastClassicCompactDock = Scenes.isClassicCompactDockEnabled(this);
 
         Clicks.init(this);
-        // Startup: the app list (package manager, banners, icon colours) and the wallpaper are
-        // prepared in the background while the window's views are built (~250 ms saved on 1 GHz TVs).
-        java.util.concurrent.Future<?> appsTask = io.submit(this::loadApps);
+        appsReady = false;
+        io.execute(() -> {
+            AppsSnapshot snapshot;
+            try {
+                snapshot = collectApps();
+            } catch (Throwable t) {
+                snapshot = new AppsSnapshot();
+            }
+            final AppsSnapshot readySnapshot = snapshot;
+            handler.post(() -> {
+                if (isFinishing()) return;
+                applyAppsSnapshot(readySnapshot);
+                appsReady = true;
+                applyLookMode();
+                if (!Scenes.isScenesLook(this)) loadHero();
+            });
+        });
         if (!Scenes.isScenesLook(this)) {
             String wall = prefs.getString("wallpaper", "photo:tessellated-pavement.jpg");
             wallPrefetch = new java.util.concurrent.FutureTask<>(() -> makeWallpaper(wall));
@@ -323,16 +342,13 @@ public class MainActivity extends Activity {
             Suggestions.prefs(this).edit().putInt("cache_format", 3).apply();
         }
         buildChrome();
-        try {
-            appsTask.get();
-        } catch (Exception e) {
-            loadApps();
-        }
-        if (!Scenes.isScenesLook(this)) {
-            buildGrid();
-        }
-        applyLookMode();
-        scenesSyncedOnCreate = Scenes.isScenesLook(this);
+        boolean startupScenes = Scenes.isScenesLook(this);
+        wallView.setVisibility(startupScenes ? View.GONE : View.VISIBLE);
+        sceneHome.overlay.setVisibility(startupScenes ? View.VISIBLE : View.GONE);
+        sceneHome.sceneView.setVisibility(startupScenes ? View.VISIBLE : View.GONE);
+        scroll.setVisibility(startupScenes ? View.GONE : View.VISIBLE);
+        clockBox.setVisibility(startupScenes ? View.GONE : View.VISIBLE);
+        scenesSyncedOnCreate = startupScenes;
         registerPackageReceiver();
         // Presentation mode: run the admin server if enabled, and honour "Start on boot".
         com.techgenius.tvoslauncher.present.Presenter.ensureRunning(this);
@@ -556,7 +572,7 @@ public class MainActivity extends Activity {
                 } else {
                     sceneHome.refreshDashboardInPlace();
                 }
-                if (wasReturningFromSettings || sceneHome.dockTiles.isEmpty()) {
+                if ((wasReturningFromSettings || sceneHome.dockTiles.isEmpty()) && appsReady) {
                     sceneHome.rebuildDock();
                 } else {
                     sceneHome.updateShelfAndDashboardTopMargin();
@@ -614,6 +630,7 @@ public class MainActivity extends Activity {
                     .setPositiveButton(I18n.resourceString(this, R.string.text_make_home_screen), (d, w) -> Perms.requestDefaultHome(this))
                     .setNegativeButton(I18n.resourceString(this, R.string.text_not_now), null).show();
         }
+        warnIfSystemClockLooksWrong();
         handler.removeCallbacks(weatherTick);
         handler.post(weatherTick);
         LocalAdb.ensureKeepAliveWatchdog(this);
@@ -716,7 +733,12 @@ public class MainActivity extends Activity {
         AllAppsOverlay.dismiss();
         PinLock.dismissActive();
         if (activeInstance == this) activeInstance = null;
-        if (pkgReceiver != null) unregisterReceiver(pkgReceiver);
+        if (pkgReceiver != null) {
+            try {
+                unregisterReceiver(pkgReceiver);
+            } catch (Throwable ignored) {
+            }
+        }
         if (netCallback != null) {
             try {
                 getSystemService(android.net.ConnectivityManager.class).unregisterNetworkCallback(netCallback);
@@ -724,7 +746,12 @@ public class MainActivity extends Activity {
                 // already unregistered
             }
         }
-        if (wakeReceiver != null) unregisterReceiver(wakeReceiver);
+        if (wakeReceiver != null) {
+            try {
+                unregisterReceiver(wakeReceiver);
+            } catch (Throwable ignored) {
+            }
+        }
         handler.removeCallbacksAndMessages(null);
         stopSway(null);
         io.shutdownNow();
@@ -1849,6 +1876,7 @@ public class MainActivity extends Activity {
      */
     static class LiquidGlass extends Drawable {
         static boolean lowRamMode;
+        static boolean plainMode;
 
         interface Backdrop {
             Bitmap get();
@@ -2030,6 +2058,14 @@ public class MainActivity extends Activity {
         }
 
         @Override public void draw(Canvas c) {
+            if (plainMode) {
+                if (bakedBmp != null) releaseBake();
+                c.drawRoundRect(box, r, r, fill);
+                float in = rim.getStrokeWidth() / 2f;
+                c.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in,
+                        Math.max(0f, r - in), Math.max(0f, r - in), rim);
+                return;
+            }
             Bitmap b = backdrop != null ? backdrop.get() : null;
             Object cb = getCallback();
             boolean animatingView = false;
@@ -2552,7 +2588,7 @@ public class MainActivity extends Activity {
 
     /** Continue Watching can be switched on per profile (Settings -> Continue Watching); off by default. */
     boolean cwEnabled() {
-        return Profiles.homePrefs(this).getBoolean("cw_enabled", false);
+        return !CrashGuard.isMinimalMode(this) && Profiles.homePrefs(this).getBoolean("cw_enabled", false);
     }
 
     /** The tab bar only appears when there are two things to switch between. */
@@ -4263,23 +4299,44 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- apps
 
+    static final class AppsSnapshot {
+        final Map<String, AppEntry> all = new LinkedHashMap<>();
+        final List<AppEntry> apps = new ArrayList<>();
+        final List<AppEntry> otherApps = new ArrayList<>();
+        final List<AppEntry> hiddenApps = new ArrayList<>();
+        List<Inputs.Input> inputs = new ArrayList<>();
+    }
+
     void loadApps() {
+        applyAppsSnapshot(collectApps());
+    }
+
+    void applyAppsSnapshot(AppsSnapshot snapshot) {
         all.clear();
+        all.putAll(snapshot.all);
         apps.clear();
+        apps.addAll(snapshot.apps);
         otherApps.clear();
+        otherApps.addAll(snapshot.otherApps);
         hiddenApps.clear();
+        hiddenApps.addAll(snapshot.hiddenApps);
+        inputs = snapshot.inputs != null ? snapshot.inputs : new ArrayList<>();
+    }
+
+    AppsSnapshot collectApps() {
+        AppsSnapshot snapshot = new AppsSnapshot();
         boolean scenesLook = Scenes.isScenesLook(this);
         PackageManager pm = getPackageManager();
         Set<String> pkgs = new HashSet<>();
-        addResolved(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, pkgs, true, scenesLook);
-        addResolved(pm, Intent.CATEGORY_LAUNCHER, pkgs, false, scenesLook);
-        if (!pkgs.contains(TV_SETTINGS)) addSettingsEntry(pm);
-        if (com.techgenius.tvoslauncher.present.Presenter.enabled(this)) addPresentEntry();
-        inputs = Inputs.list(this);
-        if (Inputs.showCard(this) && (!inputs.isEmpty() || ControlPanelOverlay.hasCustomAction(this, ControlPanelOverlay.ACTION_INPUTS))) {
-            addInputsEntry();
+        addResolved(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, pkgs, true, scenesLook, snapshot.all);
+        addResolved(pm, Intent.CATEGORY_LAUNCHER, pkgs, false, scenesLook, snapshot.all);
+        if (!pkgs.contains(TV_SETTINGS)) addSettingsEntry(pm, snapshot.all);
+        if (com.techgenius.tvoslauncher.present.Presenter.enabled(this)) addPresentEntry(snapshot.all);
+        snapshot.inputs = Inputs.list(this);
+        if (Inputs.showCard(this) && (!snapshot.inputs.isEmpty() || ControlPanelOverlay.hasCustomAction(this, ControlPanelOverlay.ACTION_INPUTS))) {
+            addInputsEntry(snapshot.all);
         }
-        for (AppEntry e : all.values()) {
+        for (AppEntry e : snapshot.all.values()) {
             if (CustomMedia.hasCustomAppIcon(this, e.key, e.pkg)) {
                 Bitmap cIcon = CustomMedia.getCustomAppIcon(this, e.key, e.pkg);
                 if (cIcon != null && !cIcon.isRecycled()) {
@@ -4298,41 +4355,41 @@ public class MainActivity extends Activity {
         Set<String> hidden = prefs.getStringSet(PREF_HIDDEN, Collections.emptySet());
         Set<String> other = prefs.getStringSet(PREF_OTHER, Collections.emptySet());
         Map<String, AppEntry> pool = new LinkedHashMap<>();
-        for (AppEntry e : all.values()) {
+        for (AppEntry e : snapshot.all.values()) {
             if (hidden.contains(e.key) || (e.pkg != null && hidden.contains(e.pkg))) {
-                hiddenApps.add(e);
+                snapshot.hiddenApps.add(e);
             } else if (other.contains(e.key) || (e.pkg != null && other.contains(e.pkg))) {
-                otherApps.add(e);
+                snapshot.otherApps.add(e);
             } else {
                 pool.put(e.key, e);
             }
         }
-        Collections.sort(hiddenApps, (x, y) -> x.label.compareToIgnoreCase(y.label));
-        Collections.sort(otherApps, (x, y) -> x.label.compareToIgnoreCase(y.label));
+        Collections.sort(snapshot.hiddenApps, (x, y) -> x.label.compareToIgnoreCase(y.label));
+        Collections.sort(snapshot.otherApps, (x, y) -> x.label.compareToIgnoreCase(y.label));
 
         for (String key : prefs.getString(PREF_ORDER, "").split(",")) {
             AppEntry e = pool.remove(key);
-            if (e != null) apps.add(e);
+            if (e != null) snapshot.apps.add(e);
         }
         List<AppEntry> rest = new ArrayList<>(pool.values());
         Collections.sort(rest, (x, y) -> {
             int px = priority(x), py = priority(y);
             return px != py ? Integer.compare(px, py) : x.label.compareToIgnoreCase(y.label);
         });
-        apps.addAll(rest);
-        // Inputs starts as the first card in the dock until it is moved.
+        snapshot.apps.addAll(rest);
         if (!Arrays.asList(prefs.getString(PREF_ORDER, "").split(",")).contains(INPUTS_KEY)) {
-            for (int i = 0; i < apps.size(); i++) {
-                if (INPUTS_KEY.equals(apps.get(i).key)) {
-                    apps.add(0, apps.remove(i));
+            for (int i = 0; i < snapshot.apps.size(); i++) {
+                if (INPUTS_KEY.equals(snapshot.apps.get(i).key)) {
+                    snapshot.apps.add(0, snapshot.apps.remove(i));
                     break;
                 }
             }
         }
+        return snapshot;
     }
 
     /** Fallback Settings tile for TVs whose settings app has no launcher entry. */
-    void addSettingsEntry(PackageManager pm) {
+    void addSettingsEntry(PackageManager pm, Map<String, AppEntry> target) {
         AppEntry s = new AppEntry();
         s.key = SETTINGS_KEY;
         s.pkg = TV_SETTINGS;
@@ -4347,7 +4404,7 @@ public class MainActivity extends Activity {
             s.icon = getDrawable(android.R.drawable.ic_menu_preferences);
         }
         s.color = 0xFF3A3A3C;
-        all.put(s.key, s);
+        target.put(s.key, s);
     }
 
     int priority(AppEntry e) {
@@ -4365,7 +4422,7 @@ public class MainActivity extends Activity {
     List<Inputs.Input> inputs = new ArrayList<>();
 
     /** Inputs card: a graphite tvOS-style card with the input glyph; OK opens the input picker. */
-    void addInputsEntry() {
+    void addInputsEntry(Map<String, AppEntry> target) {
         AppEntry e = new AppEntry();
         e.key = INPUTS_KEY;
         e.pkg = getPackageName();
@@ -4383,11 +4440,11 @@ public class MainActivity extends Activity {
         c.drawBitmap(g, (w - g.getWidth()) / 2f, (h - g.getHeight()) / 2f, null);
         e.banner = new BitmapDrawable(getResources(), b);
         e.icon = e.banner;
-        all.put(e.key, e);
+        target.put(e.key, e);
     }
 
     /** Presentation tile (shown while Presentation mode is on): tvOS-style card. */
-    void addPresentEntry() {
+    void addPresentEntry(Map<String, AppEntry> target) {
         AppEntry e = new AppEntry();
         e.key = PRESENT_KEY;
         e.pkg = getPackageName();
@@ -4400,10 +4457,10 @@ public class MainActivity extends Activity {
         Bitmap b = com.techgenius.tvoslauncher.present.PresentIcon.banner(360, 216);
         e.banner = new BitmapDrawable(getResources(), b);
         e.icon = e.banner;
-        all.put(e.key, e);
+        target.put(e.key, e);
     }
 
-    void addResolved(PackageManager pm, String category, Set<String> pkgs, boolean leanback, boolean scenesLook) {
+    void addResolved(PackageManager pm, String category, Set<String> pkgs, boolean leanback, boolean scenesLook, Map<String, AppEntry> target) {
         Intent q = new Intent(Intent.ACTION_MAIN).addCategory(category);
         for (ResolveInfo ri : pm.queryIntentActivities(q, 0)) {
             ActivityInfo ai = ri.activityInfo;
@@ -4425,7 +4482,7 @@ public class MainActivity extends Activity {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
             if (leanback) launch.addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
             e.launch = launch;
-            all.put(e.key, e);
+            target.put(e.key, e);
             pkgs.add(e.pkg);
         }
     }
@@ -5144,9 +5201,14 @@ public class MainActivity extends Activity {
             long freed = Math.max(0, availMem(am) - before) / (1024 * 1024);
             updateMemoryBar();
             HomeDashboard.notifyMemoryCleaned();
-            toast(I18n.resourceQuantityString(this, freed > 0
-                    ? R.plurals.message_closed_apps_freed : R.plurals.message_closed_apps,
-                    apps.size(), apps.size(), freed));
+            int forceStopFailures = PowerService.lastForceStopFailedCount();
+            if (forceStopFailures > 0) {
+                toast(I18n.resourceString(this, R.string.message_some_apps_could_not_be_force_stopped, forceStopFailures));
+            } else {
+                toast(I18n.resourceQuantityString(this, freed > 0
+                        ? R.plurals.message_closed_apps_freed : R.plurals.message_closed_apps,
+                        apps.size(), apps.size(), freed));
+            }
         };
         if (PowerService.instance != null) {
             closeProfilePicker();
@@ -5767,6 +5829,12 @@ public class MainActivity extends Activity {
         } else {
             getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
+    }
+
+    void warnIfSystemClockLooksWrong() {
+        if (clockWarningShown || System.currentTimeMillis() >= PLAUSIBLE_SYSTEM_TIME_MS) return;
+        clockWarningShown = true;
+        toast(I18n.resourceString(this, R.string.text_check_tv_date_time));
     }
 
     boolean weatherOpen;

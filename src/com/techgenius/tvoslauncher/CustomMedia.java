@@ -163,7 +163,7 @@ public final class CustomMedia {
         File f = iconFile(c, key, pkg);
         if (!f.exists() || f.length() == 0) return null;
         try {
-            Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath());
+            Bitmap b = decodeBitmapFromFile(f, 384, 384);
             if (b != null) {
                 synchronized (ICON_CACHE) {
                     ICON_CACHE.put(sk, b);
@@ -751,7 +751,7 @@ public final class CustomMedia {
 
     // ---------------------------------------------------------------- Custom Wallpapers (Unlimited Slots + 3 Modes)
 
-    static boolean isWeakBoxForMaxWallpaper(Context c) {
+    public static boolean isWeakBox(Context c) {
         if (sWeakBoxForMaxWallpaper != null) return sWeakBoxForMaxWallpaper;
         boolean weak = false;
         try {
@@ -763,12 +763,17 @@ public final class CustomMedia {
                     android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
                     am.getMemoryInfo(mi);
                     if (mi.totalMem > 0 && mi.totalMem <= 2_200_000_000L) weak = true;
+                    if (am.getMemoryClass() > 0 && am.getMemoryClass() <= 128) weak = true;
                 }
             }
         } catch (Throwable ignored) {
         }
         sWeakBoxForMaxWallpaper = weak;
         return weak;
+    }
+
+    static boolean isWeakBoxForMaxWallpaper(Context c) {
+        return isWeakBox(c);
     }
 
     public static boolean isMaxResolutionWallpaperEnabled(Context c) {
@@ -791,7 +796,7 @@ public final class CustomMedia {
 
     public static int[] getPreferredWallpaperBounds(Context c) {
         if (!isMaxResolutionWallpaperEnabled(c) || c == null) {
-            return new int[]{1920, 1080};
+            return isWeakBox(c) ? new int[]{1280, 720} : new int[]{1920, 1080};
         }
         android.graphics.Point p = Ui.screen(c);
         int w = Math.min(4096, Math.max(3840, p.x));
@@ -2131,7 +2136,8 @@ public final class CustomMedia {
             BitmapFactory.decodeByteArray(data, 0, data.length, bounds);
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
             boolean maxRes = isMaxResolutionWallpaperEnabled(c);
-            int[] maxDim = maxRes ? getPreferredWallpaperBounds(c) : new int[]{2560, 1440};
+            int[] maxDim = maxRes ? getPreferredWallpaperBounds(c)
+                    : isWeakBox(c) ? new int[]{1280, 720} : new int[]{2560, 1440};
             int sample = 1;
             if (maxRes) {
                 while (bounds.outWidth / (sample * 2) >= maxDim[0]

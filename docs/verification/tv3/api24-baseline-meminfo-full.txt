@@ -1,0 +1,55 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 1951357 Realtime: 1951357
+
+** MEMINFO in pid 6235 [pt.oficinaos.tvlauncher] **
+                   Pss  Private  Private  SwapPss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap     7219     7156        0        0    19456    17269     2186
+  Dalvik Heap    25890    25796        0        0    24859    20763     4096
+ Dalvik Other      838      836        0        0                           
+        Stack      356      356        0        0                           
+       Ashmem      176      172        0        0                           
+    Other dev        4        0        4        0                           
+     .so mmap     2477      156      632        0                           
+    .apk mmap      362        0      264        0                           
+    .ttf mmap      266        0      172        0                           
+    .dex mmap     1544        4     1540        0                           
+    .oat mmap     2610        0      396        0                           
+    .art mmap     1726     1276        0        0                           
+   Other mmap      187        4       96        0                           
+      Unknown      331      324        0        0                           
+        TOTAL    43986    36080     3104        0    44315    38032     6282
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:    27072
+         Native Heap:     7156
+                Code:     3164
+               Stack:      356
+            Graphics:        0
+       Private Other:     1436
+              System:     4802
+ 
+               TOTAL:    43986       TOTAL SWAP PSS:        0
+ 
+ Objects
+               Views:      176         ViewRootImpl:        1
+         AppContexts:        3           Activities:        1
+              Assets:        7        AssetManagers:        3
+       Local Binders:       18        Proxy Binders:       19
+       Parcel memory:        4         Parcel count:       18
+    Death Recipients:        0      OpenSSL Sockets:        6
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 
+ Asset Allocations
+    zip:/data/app/pt.oficinaos.tvlauncher-2/base.apk:/assets/fonts/Inter-SemiBold.ttf: 89K
+    zip:/data/app/pt.oficinaos.tvlauncher-2/base.apk:/assets/fonts/Inter-Medium.ttf: 88K
+    zip:/data/app/pt.oficinaos.tvlauncher-2/base.apk:/assets/fonts/InterDisplay-Bold.ttf: 89K
+    zip:/data/app/pt.oficinaos.tvlauncher-2/base.apk:/assets/fonts/Inter-Regular.ttf: 88K
+    zip:/data/app/pt.oficinaos.tvlauncher-2/base.apk:/assets/fonts/Bahnschrift.ttf: 9K
