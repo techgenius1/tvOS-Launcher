@@ -1684,4 +1684,91 @@
         <item quantity="one">"Vor %1$s Tag"</item>
         <item quantity="other">"Vor %1$s Tagen"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"Mondkalender"</string>
+    <string name="text_wallpaper_quality">"Hintergrundbild-Qualität"</string>
+    <string name="text_wallpaper_quality_compressed">"Standard (Komprimiert)"</string>
+    <string name="text_wallpaper_quality_max">"Maximal (Native Auflösung)"</string>
+    <string name="text_wallpaper_quality_hint">"Maximal behält lokale und Reddit-Hintergrundbilder unkomprimiert bei und rendert Nachtszenen, den Sperrbildschirm und die Uhr in ARGB_8888 in voller nativer Auflösung. Benötigt auf 1-GB-TV-Boxen mehr RAM."</string>
+    <string name="widget_bible_fallback_ref">"Bibel"</string>
+    <string name="widget_bible_load_failed">"Der Vers konnte nicht geladen werden. Überprüfe deine Internetverbindung und drücke Aktualisieren."</string>
+    <string name="widget_bible_loading">"Vers des Tages wird geladen..."</string>
+    <string name="widget_bible_offline">"Keine Verbindung. Drücke OK zum Wiederholen."</string>
+    <string name="widget_bible_refreshing">"Vers des Tages wird aktualisiert..."</string>
+    <string name="widget_bible_source">"Quelle: %1$s"</string>
+    <string name="widget_bible_title">"Vers des Tages"</string>
+
+    <string name="bm_open_all_apps">"Alle Apps öffnen"</string>
+    <string name="bm_reboot_device">"Gerät neu starten"</string>
+    <string name="bm_power_off_shutdown">"Ausschalten (Herunterfahren)"</string>
+    <string name="cp_power_mode_reboot">"Gerät neu starten"</string>
+    <string name="cp_power_mode_reboot_sub">"Startet das TV-Gerät direkt per ADB neu oder öffnet das native Power-Menü"</string>
+    <string name="cp_power_mode_shutdown">"Ausschalten (Herunterfahren)"</string>
+    <string name="cp_power_mode_shutdown_sub">"Fährt das TV-Gerät per ADB vollständig herunter oder öffnet das Power-Menü"</string>
+    <string name="cp_power_options_title">"Energieoptionen"</string>
+    <string name="text_clock_color">"Uhrfarbe"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Klares Weiß"</string>
+    <string name="clock_color_gold">"Warmes Gold"</string>
+    <string name="clock_color_blue">"Eisblau"</string>
+    <string name="clock_color_mint">"Mintgrün"</string>
+    <string name="clock_color_rose">"Sanftes Rosé"</string>
+    <string name="clock_color_violet">"Lavendel"</string>
+    <string name="text_classic_dock_style">"Dock-Stil"</string>
+    <string name="text_dock_style_banners">"Banner"</string>
+    <string name="text_dock_style_compact">"Kompakte Quadrate"</string>
+    <string name="notifications_title" formatted="false">"Mitteilungen"</string>
+    <string name="notifications_clear_all" formatted="false">"Alle löschen"</string>
+    <string name="notifications_empty_title" formatted="false">"Keine Mitteilungen"</string>
+    <string name="notifications_empty_desc" formatted="false">"Alles auf dem neuesten Stand"</string>
+    <string name="notifications_access_needed" formatted="false">"Benachrichtigungszugriff erforderlich"</string>
+    <string name="notifications_access_desc" formatted="false">"Erlauben Sie den Benachrichtigungszugriff, um TV-Mitteilungen hier anzuzeigen und zu verwalten."</string>
+    <string name="notifications_enable_btn" formatted="false">"Benachrichtigungszugriff aktivieren"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Laufende Mitteilung kann nicht verworfen werden"</string>
+    <string name="notifications_time_now" formatted="false">"Jetzt"</string>
+    <string name="control_item_media_controls" formatted="false">"Mediensteuerung"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Mitteilungsbereich"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Apps in Mitteilungen ausblenden"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Alle Apps sichtbar"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s ausgeblendet"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Wählen Sie Apps aus, die im Mitteilungsbereich der Schnelleinstellungen ausgeblendet werden."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Aktive &amp; ausgeblendete Benachrichtigungs-Apps"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Installierte Apps"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Ausgeblendet"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Sichtbar"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Alle Benachrichtigungs-Apps anzeigen"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Alle Benachrichtigungs-Apps wiederhergestellt"</string>
+    <string name="applock_title" formatted="false">"App-Sperre"</string>
+    <string name="applock_status_not_set" formatted="false">"Keine PIN festgelegt"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 Apps gesperrt"</string>
+    <string name="applock_status_count" formatted="false">"%s gesperrt"</string>
+    <string name="applock_pin_saved" formatted="false">"App-Sperre-PIN gespeichert"</string>
+    <string name="applock_info" formatted="false">"Vor dem Öffnen ausgewählter Apps eine 4-stellige PIN abfragen."</string>
+    <string name="applock_security_section" formatted="false">"App-Sperre-PIN"</string>
+    <string name="applock_change_pin" formatted="false">"App-Sperre-PIN ändern"</string>
+    <string name="applock_pin_changed" formatted="false">"App-Sperre-PIN geändert"</string>
+    <string name="applock_remove_pin" formatted="false">"App-Sperre-PIN entfernen"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"App-Sperre-PIN entfernen und alle Apps entsperren?"</string>
+    <string name="applock_pin_removed" formatted="false">"App-Sperre deaktiviert"</string>
+    <string name="applock_manage_apps" formatted="false">"Gesperrte Apps verwalten"</string>
+    <string name="applock_status_locked" formatted="false">"Gesperrt"</string>
+    <string name="applock_status_unlocked" formatted="false">"Entsperrt"</string>
+    <string name="applock_unlock_title" formatted="false">"%s entsperren"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"4-stellige App-Sperre-PIN eingeben"</string>
+    <string name="profile_unlock_title" formatted="false">"%s entsperren"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"4-stellige Profil-PIN eingeben"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Neue 4-stellige PIN eingeben"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"PIN zur Bestätigung erneut eingeben"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Aktuelle 4-stellige PIN eingeben"</string>
+    <string name="pin_mismatch_error" formatted="false">"PINs stimmen nicht überein — erneut versuchen"</string>
+    <string name="pin_wrong_error" formatted="false">"Falsche PIN — erneut versuchen"</string>
+    <string name="profile_pin_set" formatted="false">"Profil-PIN festlegen"</string>
+    <string name="profile_pin_set_title" formatted="false">"PIN für %s festlegen"</string>
+    <string name="profile_pin_change" formatted="false">"Profil-PIN ändern"</string>
+    <string name="profile_pin_remove" formatted="false">"Profil-PIN entfernen"</string>
+    <string name="profile_pin_saved" formatted="false">"Profil-PIN gespeichert"</string>
+    <string name="profile_pin_removed" formatted="false">"Profil-PIN entfernt"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Profil-PIN-Sperre"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4-stellige PIN festgelegt · Zum Ändern/Entfernen drücken"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"Optional · Profilwechsel mit einer PIN schützen"</string>
 </resources>

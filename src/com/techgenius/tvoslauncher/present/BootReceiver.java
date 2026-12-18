@@ -9,6 +9,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import com.techgenius.tvoslauncher.MainActivity;
+import com.techgenius.tvoslauncher.PowerService;
 
 /**
  * Starts the launcher (or presentation mode) as early as possible when the TV boots up.
@@ -95,7 +96,11 @@ public class BootReceiver extends BroadcastReceiver {
     }
 
     public static void triggerFastBootSequenceIfNeeded(Context context) {
-        if (context == null || !isLaunchOnBootEnabled(context)) return;
+        triggerFastBootSequenceIfNeeded(context, false);
+    }
+
+    public static void triggerFastBootSequenceIfNeeded(Context context, boolean force) {
+        if (context == null || (!force && !isLaunchOnBootEnabled(context))) return;
         if (SystemClock.elapsedRealtime() > 180_000L && bootLaunchTriggeredThisSession) return;
         bootLaunchTriggeredThisSession = true;
         final Context appCtx = context.getApplicationContext();
@@ -127,6 +132,8 @@ public class BootReceiver extends BroadcastReceiver {
         if (!isBootEvent && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) {
             return;
         }
+        boolean forceHome = PowerService.onBootOrPackageReplaced(
+                context, Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(a));
         if (isBootEvent) {
             try {
                 if (Presenter.enabled(context) && Presenter.startOnBoot(context)) {
@@ -136,8 +143,8 @@ public class BootReceiver extends BroadcastReceiver {
                 }
             } catch (Throwable ignored) {
             }
-            if (isLaunchOnBootEnabled(context)) {
-                triggerFastBootSequenceIfNeeded(context);
+            if (forceHome || isLaunchOnBootEnabled(context)) {
+                triggerFastBootSequenceIfNeeded(context, forceHome);
             }
         }
         try {

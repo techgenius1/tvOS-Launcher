@@ -1678,4 +1678,91 @@
     <string name="widget_cleanup_tap_clean">"Belleği temizlemek için OK tuşuna basın"</string>
     <string name="widget_cleanup_title">"Bellek Temizliği"</string>
     <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <string name="cal_source_lunar">"Ay Takvimi"</string>
+    <string name="text_wallpaper_quality">"Duvar kağıdı kalitesi"</string>
+    <string name="text_wallpaper_quality_compressed">"Varsayılan (Sıkıştırılmış)"</string>
+    <string name="text_wallpaper_quality_max">"Maksimum (Doğal Çözünürlük)"</string>
+    <string name="text_wallpaper_quality_hint">"Maksimum seçenek, yerel ve Reddit duvar kağıtlarını sıkıştırmadan orijinal kalitede korur; Gece Sahnelerini, Kilit Ekranını ve saati tam doğal çözünürlükte ARGB_8888 olarak işler. 1 GB TV kutularında daha fazla RAM kullanır."</string>
+    <string name="widget_bible_fallback_ref">"İncil"</string>
+    <string name="widget_bible_load_failed">"Ayet yüklenemedi. İnternet bağlantınızı kontrol edip Yenile'ye basın."</string>
+    <string name="widget_bible_loading">"Günün ayeti yükleniyor..."</string>
+    <string name="widget_bible_offline">"Bağlantı yok. Tekrar denemek için OK tuşuna basın."</string>
+    <string name="widget_bible_refreshing">"Günün ayeti yenileniyor..."</string>
+    <string name="widget_bible_source">"Kaynak: %1$s"</string>
+    <string name="widget_bible_title">"Günün Ayeti"</string>
+
+    <string name="bm_open_all_apps">"Tüm Uygulamaları Aç"</string>
+    <string name="bm_reboot_device">"Cihazı Yeniden Başlat"</string>
+    <string name="bm_power_off_shutdown">"Gücü Kapat (Kapat)"</string>
+    <string name="cp_power_mode_reboot">"Cihazı Yeniden Başlat"</string>
+    <string name="cp_power_mode_reboot_sub">"TV'yi doğrudan ADB üzerinden yeniden başlatır veya sistem güç menüsünü açar"</string>
+    <string name="cp_power_mode_shutdown">"Gücü Kapat (Kapat)"</string>
+    <string name="cp_power_mode_shutdown_sub">"TV'yi ADB üzerinden tamamen kapatır veya sistem güç menüsünü açar"</string>
+    <string name="cp_power_options_title">"Güç Seçenekleri"</string>
+    <string name="text_clock_color">"Saat rengi"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Net Beyaz"</string>
+    <string name="clock_color_gold">"Sıcak Altın"</string>
+    <string name="clock_color_blue">"Buz Mavisi"</string>
+    <string name="clock_color_mint">"Nane Yeşili"</string>
+    <string name="clock_color_rose">"Yumuşak Gül"</string>
+    <string name="clock_color_violet">"Lavanta"</string>
+    <string name="text_classic_dock_style">"Dock stili"</string>
+    <string name="text_dock_style_banners">"Afişler (Geniş)"</string>
+    <string name="text_dock_style_compact">"Kompakt Kare"</string>
+    <string name="notifications_title" formatted="false">"Bildirimler"</string>
+    <string name="notifications_clear_all" formatted="false">"Tümünü Temizle"</string>
+    <string name="notifications_empty_title" formatted="false">"Bildirim Yok"</string>
+    <string name="notifications_empty_desc" formatted="false">"Tüm bildirimler güncel"</string>
+    <string name="notifications_access_needed" formatted="false">"Bildirim Erişimi Gerekli"</string>
+    <string name="notifications_access_desc" formatted="false">"TV bildirimlerini burada görmek ve yönetmek için bildirim erişimine izin verin."</string>
+    <string name="notifications_enable_btn" formatted="false">"Bildirim Erişimini Aç"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Devam eden bildirim kapatılamaz"</string>
+    <string name="notifications_time_now" formatted="false">"Şimdi"</string>
+    <string name="control_item_media_controls" formatted="false">"Medya Kontrolleri"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Bildirim Paneli"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Bildirimlerde Gizlenecek Uygulamalar"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Tümü gösteriliyor"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s gizli"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Ana ekran Hızlı Ayarlar bildirim panelinde gizlenecek uygulamaları seçin."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Aktif ve Gizli Bildirim Uygulamaları"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Yüklü Uygulamalar"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Gizli"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Gösteriliyor"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Tüm Bildirim Uygulamalarını Göster"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Tüm bildirim uygulamaları geri yüklendi"</string>
+    <string name="applock_title" formatted="false">"Uygulama Kilidi"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN ayarlı değil"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 uygulama kilitli"</string>
+    <string name="applock_status_count" formatted="false">"%s kilitli"</string>
+    <string name="applock_pin_saved" formatted="false">"Uygulama Kilidi PIN'i kaydedildi"</string>
+    <string name="applock_info" formatted="false">"Seçili uygulamaları başlatıcının herhangi bir yerinden açmadan önce 4 haneli PIN iste."</string>
+    <string name="applock_security_section" formatted="false">"Uygulama Kilidi PIN'i"</string>
+    <string name="applock_change_pin" formatted="false">"Uygulama Kilidi PIN'ini Değiştir"</string>
+    <string name="applock_pin_changed" formatted="false">"Uygulama Kilidi PIN'i değiştirildi"</string>
+    <string name="applock_remove_pin" formatted="false">"Uygulama Kilidi PIN'ini Kaldır"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"Uygulama Kilidi PIN'i kaldırılıp tüm uygulamaların kilidi açılsın mı?"</string>
+    <string name="applock_pin_removed" formatted="false">"Uygulama Kilidi devre dışı"</string>
+    <string name="applock_manage_apps" formatted="false">"Kilitli Uygulamaları Yönet"</string>
+    <string name="applock_status_locked" formatted="false">"Kilitli"</string>
+    <string name="applock_status_unlocked" formatted="false">"Kilitsiz"</string>
+    <string name="applock_unlock_title" formatted="false">"%s Kilidini Aç"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"4 haneli Uygulama Kilidi PIN'ini girin"</string>
+    <string name="profile_unlock_title" formatted="false">"%s Kilidini Aç"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"4 haneli profil PIN'ini girin"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Yeni 4 haneli PIN girin"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Onaylamak için PIN'i tekrar girin"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Mevcut 4 haneli PIN'i girin"</string>
+    <string name="pin_mismatch_error" formatted="false">"PIN'ler eşleşmedi — tekrar deneyin"</string>
+    <string name="pin_wrong_error" formatted="false">"Hatalı PIN — tekrar deneyin"</string>
+    <string name="profile_pin_set" formatted="false">"Profil PIN'i Ayarla"</string>
+    <string name="profile_pin_set_title" formatted="false">"%s için PIN Ayarla"</string>
+    <string name="profile_pin_change" formatted="false">"Profil PIN'ini Değiştir"</string>
+    <string name="profile_pin_remove" formatted="false">"Profil PIN'ini Kaldır"</string>
+    <string name="profile_pin_saved" formatted="false">"Profil PIN'i kaydedildi"</string>
+    <string name="profile_pin_removed" formatted="false">"Profil PIN'i kaldırıldı"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Profil PIN Kilidi"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4 haneli PIN ayarlandı · Değiştirmek veya kaldırmak için basın"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"İsteğe bağlı · Profil geçişini PIN ile koru"</string>
 </resources>

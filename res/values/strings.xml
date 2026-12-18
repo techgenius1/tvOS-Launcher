@@ -1620,6 +1620,7 @@
     <string name="cal_no_upcoming_14d">"No upcoming events in the next 14 days.\nAdd a household event, sync your Google/Device Calendar, or paste a Google Calendar iCal (.ics) URL."</string>
     <string name="cal_source_device">"Google / Device Calendar"</string>
     <string name="cal_source_local">"Local Event"</string>
+    <string name="cal_source_lunar">"Lunar Calendar"</string>
     <string name="cal_sync_google">"Sync Google / Device Calendar"</string>
     <string name="cal_synced_toast">"Calendar synced."</string>
     <string name="cal_today">"Today"</string>
@@ -1700,6 +1701,94 @@
     <string name="widget_cleanup_tap_clean">"Press OK to clean memory"</string>
     <string name="widget_cleanup_title">"Memory Cleanup"</string>
     <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <!-- Wallpaper quality -->
+    <string name="text_wallpaper_quality">"Wallpaper quality"</string>
+    <string name="text_wallpaper_quality_compressed">"Default (Compressed)"</string>
+    <string name="text_wallpaper_quality_max">"Maximum (Native Resolution)"</string>
+    <string name="text_wallpaper_quality_hint">"Maximum keeps original local and Reddit wallpapers uncompressed and renders Night Scenes, Lock Screen, and the clock in ARGB_8888 at full native resolution. Uses more RAM on 1 GB TV boxes."</string>
+
+    <string name="widget_bible_fallback_ref">"Bible"</string>
+    <string name="widget_bible_load_failed">"Could not load the verse. Check your internet connection and press Refresh."</string>
+    <string name="widget_bible_loading">"Loading verse of the day..."</string>
+    <string name="widget_bible_offline">"No connection. Press OK to retry."</string>
+    <string name="widget_bible_refreshing">"Refreshing verse of the day..."</string>
+    <string name="widget_bible_source">"Source: %1$s"</string>
+    <string name="widget_bible_title">"Verse of the Day"</string>
+
+    <string name="bm_open_all_apps">"Open All Apps"</string>
+    <string name="bm_reboot_device">"Reboot Device"</string>
+    <string name="bm_power_off_shutdown">"Power Off (Shutdown)"</string>
+    <string name="cp_power_mode_reboot">"Reboot Device"</string>
+    <string name="cp_power_mode_reboot_sub">"Restart the TV directly via ADB, or open the native power menu"</string>
+    <string name="cp_power_mode_shutdown">"Power Off (Shutdown)"</string>
+    <string name="cp_power_mode_shutdown_sub">"Shut down the TV completely via ADB, or open the native power menu"</string>
+    <string name="cp_power_options_title">"Power Options"</string>
+    <string name="text_clock_color">"Clock color"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Crisp White"</string>
+    <string name="clock_color_gold">"Warm Gold"</string>
+    <string name="clock_color_blue">"Ice Blue"</string>
+    <string name="clock_color_mint">"Mint Green"</string>
+    <string name="clock_color_rose">"Soft Rose"</string>
+    <string name="clock_color_violet">"Lavender"</string>
+    <string name="text_classic_dock_style">"Dock style"</string>
+    <string name="text_dock_style_banners">"Banners"</string>
+    <string name="text_dock_style_compact">"Compact Square"</string>
+    <string name="notifications_title" formatted="false">"Notifications"</string>
+    <string name="notifications_clear_all" formatted="false">"Clear All"</string>
+    <string name="notifications_empty_title" formatted="false">"No Notifications"</string>
+    <string name="notifications_empty_desc" formatted="false">"You're all caught up"</string>
+    <string name="notifications_access_needed" formatted="false">"Notification Access Required"</string>
+    <string name="notifications_access_desc" formatted="false">"Allow notification access to view and manage TV notifications here."</string>
+    <string name="notifications_enable_btn" formatted="false">"Enable Notification Access"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Ongoing notification cannot be dismissed"</string>
+    <string name="notifications_time_now" formatted="false">"Now"</string>
+    <string name="control_item_media_controls" formatted="false">"Media Controls"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Notifications Panel"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Hide Apps from Notifications"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"All apps shown"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s hidden"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Select apps to hide from the Home Quick Settings Notifications panel."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Active &amp; Hidden Notification Apps"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Installed Apps"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Hidden"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Shown"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Show All Notification Apps"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"All notification apps restored"</string>
+    <string name="applock_title" formatted="false">"App Lock"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN not set"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 apps locked"</string>
+    <string name="applock_status_count" formatted="false">"%s locked"</string>
+    <string name="applock_pin_saved" formatted="false">"App Lock PIN saved"</string>
+    <string name="applock_info" formatted="false">"Require a 4-digit PIN before opening selected apps anywhere in the launcher."</string>
+    <string name="applock_security_section" formatted="false">"App Lock PIN"</string>
+    <string name="applock_change_pin" formatted="false">"Change App Lock PIN"</string>
+    <string name="applock_pin_changed" formatted="false">"App Lock PIN changed"</string>
+    <string name="applock_remove_pin" formatted="false">"Remove App Lock PIN"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"Remove the App Lock PIN and unlock all apps?"</string>
+    <string name="applock_pin_removed" formatted="false">"App Lock disabled"</string>
+    <string name="applock_manage_apps" formatted="false">"Manage Locked Apps"</string>
+    <string name="applock_status_locked" formatted="false">"Locked"</string>
+    <string name="applock_status_unlocked" formatted="false">"Unlocked"</string>
+    <string name="applock_unlock_title" formatted="false">"Unlock %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"Enter your 4-digit App Lock PIN"</string>
+    <string name="profile_unlock_title" formatted="false">"Unlock %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"Enter the 4-digit profile PIN"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Enter a new 4-digit PIN"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Re-enter PIN to confirm"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Enter current 4-digit PIN"</string>
+    <string name="pin_mismatch_error" formatted="false">"PINs did not match — try again"</string>
+    <string name="pin_wrong_error" formatted="false">"Incorrect PIN — try again"</string>
+    <string name="profile_pin_set" formatted="false">"Set Profile PIN"</string>
+    <string name="profile_pin_set_title" formatted="false">"Set PIN for %s"</string>
+    <string name="profile_pin_change" formatted="false">"Change Profile PIN"</string>
+    <string name="profile_pin_remove" formatted="false">"Remove Profile PIN"</string>
+    <string name="profile_pin_saved" formatted="false">"Profile PIN saved"</string>
+    <string name="profile_pin_removed" formatted="false">"Profile PIN removed"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Profile PIN Lock"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4-digit PIN set · Tap to change or remove"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"Optional · Protect profile switching with a PIN"</string>
     <string name="text_update_verification_failed">"Update verification failed"</string>
     <string name="message_update_verification_failed">"The update was not installed: %1$s. Every update must match the SHA-256 published in this release's SHA256SUMS file. The downloaded file was deleted."</string>
     <string name="news_section_portugal" formatted="false">"Portugal"</string>
@@ -1725,4 +1814,5 @@ adb shell settings delete global hidden_api_policy_pre_p_apps
 
 If a technician installed this launcher for you, their tooling normally does this reset as part of the removal.</string>
     <string name="text_continue_uninstall">Continue uninstall</string>
+
 </resources>

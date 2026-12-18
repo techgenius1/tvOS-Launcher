@@ -171,6 +171,27 @@ final class Perms {
         return set.contains(pkg);
     }
 
+    /**
+     * Returns true when Android has no active user Home (or resolves to FallbackHome / ResolverActivity),
+     * such as on Xiaomi MIUI TV after disabling com.mitv.tvhome.
+     */
+    public static boolean isFallbackHomeActive(android.content.Context c) {
+        if (c == null) return false;
+        try {
+            PackageManager pm = c.getPackageManager();
+            Intent homeIntent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+            android.content.pm.ResolveInfo ri = pm.resolveActivity(homeIntent, PackageManager.MATCH_DEFAULT_ONLY);
+            if (ri == null || ri.activityInfo == null) return true;
+            String pkg = ri.activityInfo.packageName;
+            String cls = ri.activityInfo.name != null ? ri.activityInfo.name.toLowerCase(java.util.Locale.US) : "";
+            return "android".equals(pkg)
+                    || cls.contains("fallbackhome")
+                    || cls.contains("resolveractivity");
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     static boolean hasEnabledStockLauncher(android.content.Context c) {
         if (c == null) return false;
         PackageManager pm = c.getPackageManager();

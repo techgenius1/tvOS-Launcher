@@ -1684,4 +1684,91 @@
         <item quantity="one">"%1$s दिन पहले"</item>
         <item quantity="other">"%1$s दिन पहले"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"चंद्र कैलेंडर"</string>
+    <string name="text_wallpaper_quality">"वॉलपेपर गुणवत्ता"</string>
+    <string name="text_wallpaper_quality_compressed">"डिफ़ॉल्ट (संपीड़ित)"</string>
+    <string name="text_wallpaper_quality_max">"अधिकतम (मूल रिज़ॉल्यूशन)"</string>
+    <string name="text_wallpaper_quality_hint">"अधिकतम विकल्प स्थानीय और Reddit वॉलपेपर को बिना संपीड़न के मूल गुणवत्ता में रखता है और नाइट सीन, लॉक स्क्रीन व घड़ी को पूर्ण मूल रिज़ॉल्यूशन में ARGB_8888 पर रेंडर करता है। 1 GB टीवी बॉक्स पर अधिक RAM का उपयोग करता है।"</string>
+    <string name="widget_bible_fallback_ref">"बाइबिल"</string>
+    <string name="widget_bible_load_failed">"वचन लोड नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें और रीफ़्रेश करें दबाएं।"</string>
+    <string name="widget_bible_loading">"आज का वचन लोड हो रहा है..."</string>
+    <string name="widget_bible_offline">"कोई कनेक्शन नहीं। पुनः प्रयास के लिए OK दबाएं।"</string>
+    <string name="widget_bible_refreshing">"आज का वचन रीफ़्रेश हो रहा है..."</string>
+    <string name="widget_bible_source">"स्रोत: %1$s"</string>
+    <string name="widget_bible_title">"आज का वचन"</string>
+
+    <string name="bm_open_all_apps">"सभी ऐप्स खोलें"</string>
+    <string name="bm_reboot_device">"डिवाइस रीबूट करें"</string>
+    <string name="bm_power_off_shutdown">"पावर ऑफ (बंद करें)"</string>
+    <string name="cp_power_mode_reboot">"डिवाइस रीबूट करें"</string>
+    <string name="cp_power_mode_reboot_sub">"ADB के ज़रिए टीवी को सीधे रीस्टार्ट करें या सिस्टम पावर मेनू खोलें"</string>
+    <string name="cp_power_mode_shutdown">"पावर ऑफ (बंद करें)"</string>
+    <string name="cp_power_mode_shutdown_sub">"ADB के ज़रिए टीवी को पूरी तरह बंद करें या सिस्टम पावर मेनू खोलें"</string>
+    <string name="cp_power_options_title">"पावर विकल्प"</string>
+    <string name="text_clock_color">"घड़ी का रंग"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"स्पष्ट सफेद"</string>
+    <string name="clock_color_gold">"सुनहरा"</string>
+    <string name="clock_color_blue">"बर्फ नीला"</string>
+    <string name="clock_color_mint">"मिंट हरा"</string>
+    <string name="clock_color_rose">"हल्का गुलाबी"</string>
+    <string name="clock_color_violet">"लैवेंडर"</string>
+    <string name="text_classic_dock_style">"डॉक शैली"</string>
+    <string name="text_dock_style_banners">"बैनर"</string>
+    <string name="text_dock_style_compact">"कॉम्पैक्ट वर्ग"</string>
+    <string name="notifications_title" formatted="false">"सूचनाएं"</string>
+    <string name="notifications_clear_all" formatted="false">"सभी साफ़ करें"</string>
+    <string name="notifications_empty_title" formatted="false">"कोई सूचना नहीं"</string>
+    <string name="notifications_empty_desc" formatted="false">"सभी सूचनाएं देख ली गई हैं"</string>
+    <string name="notifications_access_needed" formatted="false">"सूचना अनुमति आवश्यक है"</string>
+    <string name="notifications_access_desc" formatted="false">"यहां टीवी सूचनाएं देखने और प्रबंधित करने के लिए सूचना पहुंच की अनुमति दें।"</string>
+    <string name="notifications_enable_btn" formatted="false">"सूचना पहुंच सक्षम करें"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"चल रही सूचना को हटाया नहीं जा सकता"</string>
+    <string name="notifications_time_now" formatted="false">"अभी"</string>
+    <string name="control_item_media_controls" formatted="false">"मीडिया नियंत्रण"</string>
+    <string name="control_item_notifications_panel" formatted="false">"सूचना पैनल"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"सूचनाओं से ऐप्स छिपाएं"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"सभी ऐप्स दिख रहे हैं"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s छिपे हुए"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"होम क्विक सेटिंग्स सूचना पैनल से छिपाने के लिए ऐप्स चुनें।"</string>
+    <string name="settings_notif_active_apps" formatted="false">"सक्रिय और छिपे सूचना ऐप्स"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"इंस्टॉल किए गए ऐप्स"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"छिपा हुआ"</string>
+    <string name="settings_notif_status_shown" formatted="false">"दिख रहा है"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"सभी सूचना ऐप्स दिखाएं"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"सभी सूचना ऐप्स पुनर्स्थापित किए गए"</string>
+    <string name="applock_title" formatted="false">"ऐप लॉक"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN सेट नहीं है"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 ऐप्स लॉक हैं"</string>
+    <string name="applock_status_count" formatted="false">"%s लॉक हैं"</string>
+    <string name="applock_pin_saved" formatted="false">"ऐप लॉक PIN सहेजा गया"</string>
+    <string name="applock_info" formatted="false">"लॉन्चर में कहीं से भी चयनित ऐप्स खोलने से पहले 4 अंकों का PIN आवश्यक करें।"</string>
+    <string name="applock_security_section" formatted="false">"ऐप लॉक PIN"</string>
+    <string name="applock_change_pin" formatted="false">"ऐप लॉक PIN बदलें"</string>
+    <string name="applock_pin_changed" formatted="false">"ऐप लॉक PIN बदल दिया गया"</string>
+    <string name="applock_remove_pin" formatted="false">"ऐप लॉक PIN हटाएं"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"ऐप लॉक PIN हटाएं और सभी ऐप्स अनलॉक करें?"</string>
+    <string name="applock_pin_removed" formatted="false">"ऐप लॉक अक्षम किया गया"</string>
+    <string name="applock_manage_apps" formatted="false">"लॉक किए गए ऐप्स प्रबंधित करें"</string>
+    <string name="applock_status_locked" formatted="false">"लॉक"</string>
+    <string name="applock_status_unlocked" formatted="false">"अनलॉक"</string>
+    <string name="applock_unlock_title" formatted="false">"%s अनलॉक करें"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"अपना 4 अंकों का ऐप लॉक PIN दर्ज करें"</string>
+    <string name="profile_unlock_title" formatted="false">"%s अनलॉक करें"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"4 अंकों का प्रोफ़ाइल PIN दर्ज करें"</string>
+    <string name="pin_enter_new_sub" formatted="false">"नया 4 अंकों का PIN दर्ज करें"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"पुष्टि करने के लिए फिर से PIN दर्ज करें"</string>
+    <string name="pin_enter_current_sub" formatted="false">"वर्तमान 4 अंकों का PIN दर्ज करें"</string>
+    <string name="pin_mismatch_error" formatted="false">"PIN मेल नहीं खाए — पुनः प्रयास करें"</string>
+    <string name="pin_wrong_error" formatted="false">"गलत PIN — पुनः प्रयास करें"</string>
+    <string name="profile_pin_set" formatted="false">"प्रोफ़ाइल PIN सेट करें"</string>
+    <string name="profile_pin_set_title" formatted="false">"%s के लिए PIN सेट करें"</string>
+    <string name="profile_pin_change" formatted="false">"प्रोफ़ाइल PIN बदलें"</string>
+    <string name="profile_pin_remove" formatted="false">"प्रोफ़ाइल PIN हटाएं"</string>
+    <string name="profile_pin_saved" formatted="false">"प्रोफ़ाइल PIN सहेजा गया"</string>
+    <string name="profile_pin_removed" formatted="false">"प्रोफ़ाइल PIN हटाया गया"</string>
+    <string name="setup_profile_pin_title" formatted="false">"प्रोफ़ाइल PIN लॉक"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4 अंकों का PIN सेट है · बदलने या हटाने के लिए दबाएं"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"वैकल्पिक · प्रोफ़ाइल स्विच को PIN से सुरक्षित करें"</string>
 </resources>

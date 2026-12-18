@@ -297,16 +297,18 @@ public class SearchOverlayActivity extends Activity {
         }
 
         @Override
-        public void launchApp(View from, MainActivity.AppEntry e) {
+        public void launchApp(View from, final MainActivity.AppEntry e) {
             if (e == null || e.launch == null) return;
-            noteLaunched(e.pkg);
-            Intent i = new Intent(e.launch).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            if (Suggestions.start(SearchOverlayActivity.this, i)) {
-                finishImmediate();
-            } else {
-                toast(I18n.resourceString(SearchOverlayActivity.this, R.string.message_cannot_open_app,
-                        e.label != null ? e.label : ""));
-            }
+            PinLock.guardAppLaunch(SearchOverlayActivity.this, e.pkg, e.label, () -> {
+                noteLaunched(e.pkg);
+                Intent i = new Intent(e.launch).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (Suggestions.start(SearchOverlayActivity.this, i)) {
+                    finishImmediate();
+                } else {
+                    toast(I18n.resourceString(SearchOverlayActivity.this, R.string.message_cannot_open_app,
+                            e.label != null ? e.label : ""));
+                }
+            });
         }
 
         @Override

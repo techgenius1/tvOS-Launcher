@@ -1,15 +1,28 @@
 package com.techgenius.tvoslauncher;
 
+import android.app.ActivityOptions;
+import android.app.Notification;
+import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.Icon;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.SystemClock;
 import android.service.notification.NotificationListenerService;
+import android.service.notification.StatusBarNotification;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -20,9 +33,12 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Builds the Continue Watching list. Android's own Watch Next list is reserved for system
@@ -38,6 +54,97 @@ public class MediaWatchService extends NotificationListenerService {
 
     /** Live instance while the listener is connected (Control Center uses it for Do Not Disturb). */
     static MediaWatchService instance;
+
+    static final class NotifItem {
+        final String key, pkg, appName, title, text;
+        final long postTime;
+        final boolean clearable, ongoing, autoCancel;
+        final PendingIntent contentIntent;
+
+        NotifItem(String key, String pkg, String appName, String title, String text,
+                long postTime, boolean clearable, boolean ongoing, boolean autoCancel,
+                PendingIntent contentIntent) {
+            this.key = key;
+            this.pkg = pkg;
+            this.appName = appName;
+            this.title = title;
+            this.text = text;
+            this.postTime = postTime;
+            this.clearable = clearable;
+            this.ongoing = ongoing;
+            this.autoCancel = autoCancel;
+            this.contentIntent = contentIntent;
+        }
+    }
+
+    interface NotificationsListener {
+        void onNotificationsChanged();
+    }
+
+    interface ActiveMediaListener {
+        void onActiveMediaChanged();
+    }
+
+    static final class ActiveMedia {
+        final String pkg, appName, title, subtitle;
+        final boolean playing;
+        final Bitmap artwork;
+        final MediaController controller;
+        final MediaSession.Token token;
+
+        ActiveMedia(String pkg, String appName, String title, String subtitle,
+                boolean playing, Bitmap artwork, MediaController controller, MediaSession.Token token) {
+            this.pkg = pkg;
+            this.appName = appName;
+            this.title = title;
+            this.subtitle = subtitle;
+            this.playing = playing;
+            this.artwork = artwork;
+            this.controller = controller;
+            this.token = token;
+        }
+    }
+
+    private static NotificationsListener notifListener;
+    private static ActiveMediaListener activeMediaListener;
+    private static final Runnable NOTIF_CHANGED_DISPATCH = () -> {
+        NotificationsListener l = notifListener;
+        if (l != null) {
+            l.onNotificationsChanged();
+        }
+    };
+    private static final Runnable MEDIA_CHANGED_DISPATCH = () -> {
+        ActiveMediaListener l = activeMediaListener;
+        if (l != null) {
+            l.onActiveMediaChanged();
+        }
+    };
+
+    static void setNotificationsListener(NotificationsListener l) {
+        notifListener = l;
+        if (l == null) {
+            MAIN_HANDLER.removeCallbacks(NOTIF_CHANGED_DISPATCH);
+        }
+    }
+
+    static void setActiveMediaListener(ActiveMediaListener l) {
+        activeMediaListener = l;
+        if (l == null) {
+            MAIN_HANDLER.removeCallbacks(MEDIA_CHANGED_DISPATCH);
+        }
+    }
+
+    static void notifyNotificationsChanged() {
+        if (notifListener == null) return;
+        MAIN_HANDLER.removeCallbacks(NOTIF_CHANGED_DISPATCH);
+        MAIN_HANDLER.postDelayed(NOTIF_CHANGED_DISPATCH, 150L);
+    }
+
+    private static void notifyActiveMediaChanged() {
+        if (activeMediaListener == null) return;
+        MAIN_HANDLER.removeCallbacks(MEDIA_CHANGED_DISPATCH);
+        MAIN_HANDLER.postDelayed(MEDIA_CHANGED_DISPATCH, 120L);
+    }
 
     private static final android.os.Handler MAIN_HANDLER = new android.os.Handler(android.os.Looper.getMainLooper());
     private static MediaSessionManager fallbackMsm;
@@ -60,9 +167,11 @@ public class MediaWatchService extends NotificationListenerService {
                 return;
             }
             try {
-                android.os.PowerManager pm = trackedAppCtx.getSystemService(android.os.PowerManager.class);
-                if (pm == null || pm.isInteractive()) {
-                    pollActiveSessionsImmediate(trackedAppCtx);
+                if (!isListenerConnected()) {
+                    android.os.PowerManager pm = trackedAppCtx.getSystemService(android.os.PowerManager.class);
+                    if (pm == null || pm.isInteractive()) {
+                        pollActiveSessionsImmediate(trackedAppCtx);
+                    }
                 }
             } catch (Throwable ignored) {
             }
@@ -84,6 +193,8 @@ public class MediaWatchService extends NotificationListenerService {
         } catch (Throwable e) {
             android.util.Log.w("tvOSLauncher", "media sessions: " + e);
         }
+        notifyNotificationsChanged();
+        notifyActiveMediaChanged();
     }
 
     @Override
@@ -94,13 +205,23 @@ public class MediaWatchService extends NotificationListenerService {
         } catch (Throwable ignored) {
         }
         tracked.clear();
+        notifyNotificationsChanged();
+        notifyActiveMediaChanged();
     }
 
     @Override
-    public void onNotificationPosted(android.service.notification.StatusBarNotification sbn) {
+    public void onNotificationPosted(StatusBarNotification sbn) {
         if (sbn != null) {
             pollActiveSessionsAsync(this);
+            notifyNotificationsChanged();
+            notifyActiveMediaChanged();
         }
+    }
+
+    @Override
+    public void onNotificationRemoved(StatusBarNotification sbn) {
+        notifyNotificationsChanged();
+        notifyActiveMediaChanged();
     }
 
     void onSessions(List<MediaController> list) {
@@ -111,14 +232,17 @@ public class MediaWatchService extends NotificationListenerService {
                 MediaController.Callback cb = new MediaController.Callback() {
                     @Override public void onMetadataChanged(MediaMetadata m) {
                         Store.record(MediaWatchService.this, mc.getPackageName(), m, mc.getPlaybackState(), mc.getQueueTitle());
+                        notifyActiveMediaChanged();
                     }
 
                     @Override public void onPlaybackStateChanged(PlaybackState s) {
                         Store.record(MediaWatchService.this, mc.getPackageName(), mc.getMetadata(), s, mc.getQueueTitle());
+                        notifyActiveMediaChanged();
                     }
 
                     @Override public void onSessionDestroyed() {
                         tracked.remove(mc.getSessionToken());
+                        notifyActiveMediaChanged();
                     }
                 };
                 try {
@@ -129,6 +253,7 @@ public class MediaWatchService extends NotificationListenerService {
             }
             Store.record(this, mc.getPackageName(), mc.getMetadata(), mc.getPlaybackState(), mc.getQueueTitle());
         }
+        notifyActiveMediaChanged();
     }
 
     /**
@@ -213,14 +338,17 @@ public class MediaWatchService extends NotificationListenerService {
                 MediaController.Callback cb = new MediaController.Callback() {
                     @Override public void onMetadataChanged(MediaMetadata m) {
                         Store.record(appCtx, mc.getPackageName(), m, mc.getPlaybackState(), mc.getQueueTitle());
+                        notifyActiveMediaChanged();
                     }
 
                     @Override public void onPlaybackStateChanged(PlaybackState s) {
                         Store.record(appCtx, mc.getPackageName(), mc.getMetadata(), s, mc.getQueueTitle());
+                        notifyActiveMediaChanged();
                     }
 
                     @Override public void onSessionDestroyed() {
                         fallbackTracked.remove(mc.getSessionToken());
+                        notifyActiveMediaChanged();
                     }
                 };
                 try {
@@ -231,6 +359,7 @@ public class MediaWatchService extends NotificationListenerService {
             }
             Store.record(appCtx, mc.getPackageName(), mc.getMetadata(), mc.getPlaybackState(), mc.getQueueTitle());
         }
+        notifyActiveMediaChanged();
     }
 
     static boolean granted(Context c) {
@@ -251,6 +380,466 @@ public class MediaWatchService extends NotificationListenerService {
             try {
                 android.app.NotificationManager nm = c.getSystemService(android.app.NotificationManager.class);
                 return nm != null && nm.isNotificationListenerAccessGranted(new ComponentName(c, MediaWatchService.class));
+            } catch (Throwable ignored) {
+            }
+        }
+        return false;
+    }
+
+    static boolean isListenerConnected() {
+        return instance != null;
+    }
+
+    private static String extractCharSeq(Bundle extras, String... keys) {
+        if (extras == null) return "";
+        for (String k : keys) {
+            try {
+                CharSequence cs = extras.getCharSequence(k);
+                if (cs != null) {
+                    String trimmed = cs.toString().trim();
+                    if (!trimmed.isEmpty()) return trimmed;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return "";
+    }
+
+    static List<NotifItem> getActiveNotificationsList(Context c) {
+        if (c == null) return Collections.emptyList();
+        MediaWatchService svc = instance;
+        if (svc == null) {
+            if (granted(c) && Build.VERSION.SDK_INT >= 24) {
+                try {
+                    requestRebind(new ComponentName(c.getApplicationContext(), MediaWatchService.class));
+                } catch (Throwable ignored) {
+                }
+            }
+            return Collections.emptyList();
+        }
+        StatusBarNotification[] raw;
+        try {
+            raw = svc.getActiveNotifications();
+        } catch (Throwable t) {
+            return Collections.emptyList();
+        }
+        if (raw == null || raw.length == 0) return Collections.emptyList();
+
+        String selfPkg = c.getPackageName();
+        Set<String> hiddenPkgs = ControlPanelOverlay.getHiddenNotificationPackages(c);
+        Set<String> childGroupKeys = new HashSet<>();
+        for (StatusBarNotification sbn : raw) {
+            if (sbn == null || sbn.getNotification() == null) continue;
+            if (selfPkg.equals(sbn.getPackageName()) || hiddenPkgs.contains(sbn.getPackageName())) continue;
+            Notification n = sbn.getNotification();
+            if ((n.flags & Notification.FLAG_GROUP_SUMMARY) == 0 && sbn.getGroupKey() != null) {
+                childGroupKeys.add(sbn.getGroupKey());
+            }
+        }
+
+        PackageManager pm = c.getPackageManager();
+        Map<String, String> appNameCache = new HashMap<>();
+        List<NotifItem> out = new ArrayList<>();
+        for (StatusBarNotification sbn : raw) {
+            if (sbn == null || sbn.getNotification() == null) continue;
+            String pkg = sbn.getPackageName();
+            if (pkg == null || selfPkg.equals(pkg) || hiddenPkgs.contains(pkg)) continue;
+            Notification n = sbn.getNotification();
+            if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0
+                    && sbn.getGroupKey() != null
+                    && childGroupKeys.contains(sbn.getGroupKey())) {
+                continue;
+            }
+            Bundle extras = n.extras;
+            String title = extractCharSeq(extras, Notification.EXTRA_TITLE_BIG, Notification.EXTRA_TITLE);
+            String text = extractCharSeq(extras, Notification.EXTRA_BIG_TEXT, Notification.EXTRA_TEXT, Notification.EXTRA_SUB_TEXT);
+            if (title.isEmpty() && text.isEmpty()) continue;
+
+            String appName = appNameCache.get(pkg);
+            if (appName == null) {
+                appName = pkg;
+                try {
+                    ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                    CharSequence lbl = pm.getApplicationLabel(ai);
+                    if (lbl != null && lbl.length() > 0) appName = lbl.toString();
+                } catch (Throwable ignored) {
+                }
+                appNameCache.put(pkg, appName);
+            }
+            boolean clearable = sbn.isClearable();
+            boolean ongoing = sbn.isOngoing() || (n.flags & Notification.FLAG_NO_CLEAR) != 0;
+            boolean autoCancel = (n.flags & Notification.FLAG_AUTO_CANCEL) != 0;
+            out.add(new NotifItem(
+                    sbn.getKey(), pkg, appName, title, text,
+                    sbn.getPostTime(), clearable, ongoing, autoCancel, n.contentIntent));
+        }
+
+        Collections.sort(out, (a, b) -> Long.compare(b.postTime, a.postTime));
+        if (out.size() > 30) {
+            return new ArrayList<>(out.subList(0, 30));
+        }
+        return out;
+    }
+
+    static Map<String, String> getActiveNotificationSourceApps(Context c) {
+        Map<String, String> sources = new java.util.LinkedHashMap<>();
+        if (c == null || instance == null) return sources;
+        StatusBarNotification[] raw;
+        try {
+            raw = instance.getActiveNotifications();
+        } catch (Throwable t) {
+            return sources;
+        }
+        if (raw == null) return sources;
+        String selfPkg = c.getPackageName();
+        PackageManager pm = c.getPackageManager();
+        for (StatusBarNotification sbn : raw) {
+            if (sbn == null || sbn.getNotification() == null) continue;
+            String pkg = sbn.getPackageName();
+            if (pkg == null || pkg.isEmpty() || selfPkg.equals(pkg) || sources.containsKey(pkg)) continue;
+            String label = pkg;
+            try {
+                ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                CharSequence cs = pm.getApplicationLabel(ai);
+                if (cs != null && cs.length() > 0) label = cs.toString();
+            } catch (Throwable ignored) {
+            }
+            sources.put(pkg, label);
+        }
+        return sources;
+    }
+
+    static boolean dismissNotification(String key) {
+        MediaWatchService svc = instance;
+        if (svc == null || key == null || key.isEmpty()) return false;
+        try {
+            svc.cancelNotification(key);
+            notifyNotificationsChanged();
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    static void clearAllNotifications() {
+        MediaWatchService svc = instance;
+        if (svc == null) return;
+        try {
+            svc.cancelAllNotifications();
+            notifyNotificationsChanged();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    static boolean openNotification(final Context c, final NotifItem item) {
+        if (c == null || item == null) return false;
+        if (PinLock.isAppLocked(c, item.pkg)) {
+            PinLock.guardAppLaunch(c, item.pkg, item.appName, () -> openNotificationInternal(c, item));
+            return true;
+        }
+        return openNotificationInternal(c, item);
+    }
+
+    private static boolean openNotificationInternal(Context c, NotifItem item) {
+        if (item.contentIntent != null) {
+            try {
+                if (Build.VERSION.SDK_INT >= 34) {
+                    Bundle opts = ActivityOptions.makeBasic()
+                            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+                            .toBundle();
+                    item.contentIntent.send(c, 0, null, null, null, null, opts);
+                } else {
+                    item.contentIntent.send();
+                }
+                if (item.autoCancel && item.clearable) {
+                    dismissNotification(item.key);
+                }
+                return true;
+            } catch (Throwable ignored) {
+            }
+        }
+        if (item.pkg != null && !item.pkg.isEmpty()) {
+            try {
+                PackageManager pm = c.getPackageManager();
+                Intent launch = pm.getLeanbackLaunchIntentForPackage(item.pkg);
+                if (launch == null) launch = pm.getLaunchIntentForPackage(item.pkg);
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                    c.startActivity(launch);
+                    if (item.autoCancel && item.clearable) {
+                        dismissNotification(item.key);
+                    }
+                    return true;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return false;
+    }
+
+    private static Bitmap scaleArtworkBitmap(Bitmap src) {
+        if (src == null || src.isRecycled()) return null;
+        int w = src.getWidth(), h = src.getHeight();
+        if (w <= 0 || h <= 0) return null;
+        if (w <= 128 && h <= 128) return src;
+        float ratio = Math.min(128f / w, 128f / h);
+        int dw = Math.max(1, Math.round(w * ratio));
+        int dh = Math.max(1, Math.round(h * ratio));
+        try {
+            return Bitmap.createScaledBitmap(src, dw, dh, true);
+        } catch (Throwable ignored) {
+            return src;
+        }
+    }
+
+    private static Bitmap extractNotifArtwork(Context c, Notification n) {
+        if (c == null || n == null || Build.VERSION.SDK_INT < 23) return null;
+        try {
+            Icon large = n.getLargeIcon();
+            if (large == null) return null;
+            Drawable d = large.loadDrawable(c);
+            if (d == null) return null;
+            if (d instanceof BitmapDrawable) {
+                Bitmap b = ((BitmapDrawable) d).getBitmap();
+                if (b != null && !b.isRecycled()) return scaleArtworkBitmap(b);
+            }
+            int w = Math.min(128, Math.max(64, d.getIntrinsicWidth()));
+            int h = Math.min(128, Math.max(64, d.getIntrinsicHeight()));
+            Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Canvas cv = new Canvas(out);
+            d.setBounds(0, 0, w, h);
+            d.draw(cv);
+            return out;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    static ActiveMedia getActiveMedia(Context c) {
+        if (c == null) return null;
+        String selfPkg = c.getPackageName();
+        List<MediaController> controllers = new ArrayList<>();
+        Set<MediaSession.Token> seenTokens = new HashSet<>();
+
+        try {
+            MediaSessionManager mgr = (instance != null && instance.msm != null)
+                    ? instance.msm
+                    : (fallbackMsm != null ? fallbackMsm : c.getSystemService(MediaSessionManager.class));
+            if (mgr != null) {
+                ComponentName me = new ComponentName(c, MediaWatchService.class);
+                List<MediaController> active = mgr.getActiveSessions(me);
+                if (active != null) {
+                    for (MediaController mc : active) {
+                        if (mc == null || mc.getSessionToken() == null) continue;
+                        if (seenTokens.add(mc.getSessionToken())) {
+                            controllers.add(mc);
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+
+        Map<String, Notification> pkgNotifs = new HashMap<>();
+        MediaWatchService svc = instance;
+        if (svc != null) {
+            try {
+                StatusBarNotification[] raw = svc.getActiveNotifications();
+                if (raw != null) {
+                    for (StatusBarNotification sbn : raw) {
+                        if (sbn == null || sbn.getNotification() == null) continue;
+                        String pkg = sbn.getPackageName();
+                        if (pkg == null || selfPkg.equals(pkg)) continue;
+                        Notification n = sbn.getNotification();
+                        if (!pkgNotifs.containsKey(pkg) || n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) {
+                            pkgNotifs.put(pkg, n);
+                        }
+                        try {
+                            MediaSession.Token tok = n.extras.getParcelable(Notification.EXTRA_MEDIA_SESSION);
+                            if (tok != null && seenTokens.add(tok)) {
+                                controllers.add(new MediaController(c, tok));
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        if (controllers.isEmpty()) return null;
+
+        MediaController chosen = null;
+        boolean chosenPlaying = false;
+        for (MediaController mc : controllers) {
+            String pkg = mc.getPackageName();
+            if (pkg == null || selfPkg.equals(pkg)) continue;
+            PlaybackState ps;
+            try {
+                ps = mc.getPlaybackState();
+            } catch (Throwable ignored) {
+                continue;
+            }
+            if (ps == null) continue;
+            int st = ps.getState();
+            if (st == PlaybackState.STATE_STOPPED || st == PlaybackState.STATE_NONE || st == PlaybackState.STATE_ERROR) {
+                continue;
+            }
+            boolean isPlaying = (st == PlaybackState.STATE_PLAYING
+                    || st == PlaybackState.STATE_BUFFERING
+                    || st == PlaybackState.STATE_FAST_FORWARDING
+                    || st == PlaybackState.STATE_REWINDING
+                    || st == PlaybackState.STATE_SKIPPING_TO_NEXT
+                    || st == PlaybackState.STATE_SKIPPING_TO_PREVIOUS);
+            if (!isPlaying && st != PlaybackState.STATE_PAUSED) continue;
+
+            if (chosen == null || (isPlaying && !chosenPlaying)) {
+                chosen = mc;
+                chosenPlaying = isPlaying;
+                if (chosenPlaying) break;
+            }
+        }
+
+        if (chosen == null) return null;
+
+        String pkg = chosen.getPackageName();
+        String appName = pkg;
+        try {
+            PackageManager pm = c.getPackageManager();
+            ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+            CharSequence lbl = pm.getApplicationLabel(ai);
+            if (lbl != null && lbl.length() > 0) appName = lbl.toString();
+        } catch (Throwable ignored) {
+        }
+
+        MediaMetadata meta = null;
+        try {
+            meta = chosen.getMetadata();
+        } catch (Throwable ignored) {
+        }
+
+        String title = "";
+        String subtitle = "";
+        Bitmap art = null;
+        if (meta != null) {
+            title = Store.text(meta,
+                    MediaMetadata.METADATA_KEY_DISPLAY_TITLE,
+                    MediaMetadata.METADATA_KEY_TITLE,
+                    MediaMetadata.METADATA_KEY_ALBUM,
+                    MediaMetadata.METADATA_KEY_ARTIST);
+            subtitle = Store.text(meta,
+                    MediaMetadata.METADATA_KEY_ARTIST,
+                    MediaMetadata.METADATA_KEY_ALBUM_ARTIST,
+                    MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE,
+                    MediaMetadata.METADATA_KEY_WRITER);
+            for (String k : new String[]{
+                    MediaMetadata.METADATA_KEY_ALBUM_ART,
+                    MediaMetadata.METADATA_KEY_ART,
+                    MediaMetadata.METADATA_KEY_DISPLAY_ICON}) {
+                try {
+                    Bitmap b = meta.getBitmap(k);
+                    if (b != null && !b.isRecycled()) {
+                        art = scaleArtworkBitmap(b);
+                        if (art != null) break;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+
+        if (title.isEmpty()) {
+            Notification n = pkgNotifs.get(pkg);
+            if (n != null && n.extras != null) {
+                title = extractCharSeq(n.extras, Notification.EXTRA_TITLE_BIG, Notification.EXTRA_TITLE);
+                if (subtitle.isEmpty()) {
+                    subtitle = extractCharSeq(n.extras, Notification.EXTRA_TEXT, Notification.EXTRA_SUB_TEXT);
+                }
+            }
+        }
+        if (art == null) {
+            art = extractNotifArtwork(c, pkgNotifs.get(pkg));
+        }
+
+        if (title.isEmpty()) title = appName;
+        if (subtitle.isEmpty()) subtitle = appName;
+
+        return new ActiveMedia(pkg, appName, title, subtitle, chosenPlaying, art, chosen, chosen.getSessionToken());
+    }
+
+    static void mediaPlayPause(Context c, ActiveMedia am) {
+        if (am == null || am.controller == null) return;
+        try {
+            MediaController.TransportControls tc = am.controller.getTransportControls();
+            if (tc != null) {
+                if (am.playing) tc.pause();
+                else tc.play();
+                MAIN_HANDLER.postDelayed(MEDIA_CHANGED_DISPATCH, 180L);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    static void mediaPrevious(Context c, ActiveMedia am) {
+        if (am == null || am.controller == null) return;
+        try {
+            MediaController.TransportControls tc = am.controller.getTransportControls();
+            if (tc != null) {
+                tc.skipToPrevious();
+                MAIN_HANDLER.postDelayed(MEDIA_CHANGED_DISPATCH, 220L);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    static void mediaNext(Context c, ActiveMedia am) {
+        if (am == null || am.controller == null) return;
+        try {
+            MediaController.TransportControls tc = am.controller.getTransportControls();
+            if (tc != null) {
+                tc.skipToNext();
+                MAIN_HANDLER.postDelayed(MEDIA_CHANGED_DISPATCH, 220L);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    static boolean openActiveMediaApp(final Context c, final ActiveMedia am) {
+        if (c == null || am == null) return false;
+        if (PinLock.isAppLocked(c, am.pkg)) {
+            PinLock.guardAppLaunch(c, am.pkg, am.appName, () -> openActiveMediaAppInternal(c, am));
+            return true;
+        }
+        return openActiveMediaAppInternal(c, am);
+    }
+
+    private static boolean openActiveMediaAppInternal(Context c, ActiveMedia am) {
+        if (am.controller != null) {
+            try {
+                PendingIntent pi = am.controller.getSessionActivity();
+                if (pi != null) {
+                    if (Build.VERSION.SDK_INT >= 34) {
+                        Bundle opts = ActivityOptions.makeBasic()
+                                .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+                                .toBundle();
+                        pi.send(c, 0, null, null, null, null, opts);
+                    } else {
+                        pi.send();
+                    }
+                    return true;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (am.pkg != null && !am.pkg.isEmpty()) {
+            try {
+                PackageManager pm = c.getPackageManager();
+                Intent launch = pm.getLeanbackLaunchIntentForPackage(am.pkg);
+                if (launch == null) launch = pm.getLaunchIntentForPackage(am.pkg);
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                    c.startActivity(launch);
+                    return true;
+                }
             } catch (Throwable ignored) {
             }
         }

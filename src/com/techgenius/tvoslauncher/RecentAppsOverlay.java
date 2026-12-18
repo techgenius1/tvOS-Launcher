@@ -76,6 +76,7 @@ public final class RecentAppsOverlay {
     private static int currentScrollX;
     private static Bitmap cachedShadowBmp;
     private static Bitmap cachedSceneBlur;
+    private static Bitmap activeOwnedBackdrop;
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final PathInterpolator SCROLL_EASE = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
@@ -116,6 +117,7 @@ public final class RecentAppsOverlay {
     }
 
     private static final class RecentAppItem {
+        String key;
         String pkg;
         String label;
         ComponentName component;
@@ -135,6 +137,7 @@ public final class RecentAppsOverlay {
             return;
         }
         ControlPanelOverlay.dismiss();
+        AllAppsOverlay.dismiss();
         SearchOverlayActivity.dismissActive();
         show(c);
     }
@@ -144,6 +147,7 @@ public final class RecentAppsOverlay {
             dismiss();
         }
         ControlPanelOverlay.dismiss();
+        AllAppsOverlay.dismiss();
         SearchOverlayActivity.dismissActive();
         PowerService svc = PowerService.instance;
         if (svc != null) {
@@ -193,15 +197,28 @@ public final class RecentAppsOverlay {
                     ((ViewGroup) root.getParent()).removeView(root);
                 } catch (Exception ignored) { }
             }
+            MainActivity.releaseOverlayTreeResources(root);
+            if (activeOwnedBackdrop != null) {
+                if (!activeOwnedBackdrop.isRecycled()) activeOwnedBackdrop.recycle();
+                activeOwnedBackdrop = null;
+            }
             if (cachedSceneBlur != null) {
                 if (!cachedSceneBlur.isRecycled()) cachedSceneBlur.recycle();
                 cachedSceneBlur = null;
+            }
+            if (cachedShadowBmp != null) {
+                if (!cachedShadowBmp.isRecycled()) cachedShadowBmp.recycle();
+                cachedShadowBmp = null;
             }
         }
     }
 
     public static void clearCaches() {
         if (activeRoot != null) return;
+        if (activeOwnedBackdrop != null) {
+            if (!activeOwnedBackdrop.isRecycled()) activeOwnedBackdrop.recycle();
+            activeOwnedBackdrop = null;
+        }
         if (cachedSceneBlur != null) {
             if (!cachedSceneBlur.isRecycled()) cachedSceneBlur.recycle();
             cachedSceneBlur = null;
@@ -397,13 +414,13 @@ public final class RecentAppsOverlay {
         List<RecentAppItem> items = new ArrayList<>();
         PackageManager pm = c.getPackageManager();
         for (String pkg : getRecentPackages(c, maxCount)) {
-            RecentAppItem item = resolvePackage(pm, pkg);
+            RecentAppItem item = resolvePackage(c, pm, pkg);
             if (item != null) items.add(item);
         }
         return items;
     }
 
-    private static RecentAppItem resolvePackage(PackageManager pm, String pkg) {
+    private static RecentAppItem resolvePackage(Context c, PackageManager pm, String pkg) {
         try {
             String[] cats = {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER};
             for (String cat : cats) {
@@ -415,8 +432,15 @@ public final class RecentAppsOverlay {
                     if (ai == null) continue;
                     RecentAppItem item = new RecentAppItem();
                     item.pkg = pkg;
-                    item.label = String.valueOf(ri.loadLabel(pm));
                     item.component = new ComponentName(pkg, ai.name);
+                    item.key = item.component.flattenToShortString();
+                    String defaultLabel = MainActivity.TV_SETTINGS.equals(pkg)
+                            ? I18n.resourceString(c, R.string.text_settings)
+                            : String.valueOf(ri.loadLabel(pm));
+                    item.label = MainActivity.getCustomAppName(c, item.key, pkg, defaultLabel);
+                    if (MainActivity.TV_SETTINGS.equals(pkg) && !MainActivity.hasCustomAppName(c, item.key, pkg)) {
+                        item.label = MainActivity.getCustomAppName(c, MainActivity.SETTINGS_KEY, pkg, item.label);
+                    }
                     Drawable banner = ai.loadBanner(pm);
                     if (banner == null && ai.applicationInfo != null) {
                         banner = ai.applicationInfo.loadBanner(pm);
@@ -442,7 +466,13 @@ public final class RecentAppsOverlay {
                 MainActivity.activeInstance.root.draw(cv);
                 Bitmap blurred = Ui.blur(snap, w / 2, h / 2, 4, 3);
                 snap.recycle();
-                if (blurred != null) return blurred;
+                if (blurred != null) {
+                    if (activeOwnedBackdrop != null && !activeOwnedBackdrop.isRecycled()) {
+                        activeOwnedBackdrop.recycle();
+                    }
+                    activeOwnedBackdrop = blurred;
+                    return blurred;
+                }
             }
         } catch (Throwable ignored) { }
 
@@ -864,7 +894,7 @@ public final class RecentAppsOverlay {
             }
         });
         cardIv.setClipToOutline(true);
-        cardIv.setImageBitmap(renderCardBitmap(c, item, 640, 360));
+        cardIv.setImageBitmap(renderCardBitmap(c, item, 480, 270));
         cardFrame.addView(cardIv, new FrameLayout.LayoutParams(cardW, cardH));
 
         container.addView(cardFrame, new LinearLayout.LayoutParams(cardW, cardH));
@@ -1250,23 +1280,25 @@ public final class RecentAppsOverlay {
         }
     }
 
-    private static void launchRecentApp(Context c, RecentAppItem item) {
+    private static void launchRecentApp(final Context c, final RecentAppItem item) {
         if (item == null || item.pkg == null) return;
-        recordAppUsed(c, item.pkg, true);
-        PackageManager pm = c.getPackageManager();
-        Intent launch = pm.getLeanbackLaunchIntentForPackage(item.pkg);
-        if (launch == null) launch = pm.getLaunchIntentForPackage(item.pkg);
-        if (launch == null && item.component != null) {
-            launch = new Intent(Intent.ACTION_MAIN)
-                    .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-                    .setComponent(item.component);
-        }
-        if (launch != null) {
-            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-            try {
-                c.startActivity(launch);
-            } catch (Exception ignored) { }
-        }
+        PinLock.guardAppLaunch(c, item.pkg, item.label, () -> {
+            recordAppUsed(c, item.pkg, true);
+            PackageManager pm = c.getPackageManager();
+            Intent launch = pm.getLeanbackLaunchIntentForPackage(item.pkg);
+            if (launch == null) launch = pm.getLaunchIntentForPackage(item.pkg);
+            if (launch == null && item.component != null) {
+                launch = new Intent(Intent.ACTION_MAIN)
+                        .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+                        .setComponent(item.component);
+            }
+            if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                try {
+                    c.startActivity(launch);
+                } catch (Exception ignored) { }
+            }
+        });
     }
 
     private static void updateRamUsage(Context c) {
@@ -1352,6 +1384,29 @@ public final class RecentAppsOverlay {
         Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(out);
 
+        // 0. User-configured custom app icon (synchronized with Home / Dock / All Apps)
+        if (CustomMedia.hasCustomAppIcon(c, item.key, item.pkg)) {
+            Bitmap custom = CustomMedia.getCustomAppIcon(c, item.key, item.pkg);
+            if (custom != null && !custom.isRecycled()) {
+                int edgeCol = sampleCustomIconEdgeColor(custom);
+                cv.drawColor(edgeCol);
+                Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+                float aspect = (float) custom.getWidth() / Math.max(1, custom.getHeight());
+                if (aspect > 1.25f) {
+                    float scale = Math.max((float) w / custom.getWidth(), (float) h / custom.getHeight());
+                    float sw = custom.getWidth() * scale;
+                    float sh = custom.getHeight() * scale;
+                    cv.drawBitmap(custom, null, new RectF(
+                            (w - sw) * 0.5f, (h - sh) * 0.5f, (w + sw) * 0.5f, (h + sh) * 0.5f), p);
+                } else {
+                    int s = Math.min(w, h);
+                    Rect dst = new Rect((w - s) / 2, (h - s) / 2, (w + s) / 2, (h + s) / 2);
+                    cv.drawBitmap(custom, null, dst, p);
+                }
+                return out;
+            }
+        }
+
         // 1. Check if we have a crisp HD app-logo asset or 16:9 banner
         String logoAsset = LOGO_ASSETS.get(item.pkg);
         if (logoAsset != null) {
@@ -1405,6 +1460,24 @@ public final class RecentAppsOverlay {
         d.setBounds(left, top, left + sw, top + sh);
         d.draw(cv);
         d.setBounds(old);
+    }
+
+    private static int sampleCustomIconEdgeColor(Bitmap b) {
+        if (b == null || b.getWidth() < 4 || b.getHeight() < 4) return 0xFF1C1C1E;
+        int w = b.getWidth(), h = b.getHeight();
+        int[][] pts = {{2, 2}, {w - 3, 2}, {2, h - 3}, {w - 3, h - 3}};
+        long r = 0, g = 0, bl = 0, n = 0;
+        for (int[] pt : pts) {
+            int p = b.getPixel(pt[0], pt[1]);
+            if (Color.alpha(p) > 200) {
+                r += Color.red(p);
+                g += Color.green(p);
+                bl += Color.blue(p);
+                n++;
+            }
+        }
+        if (n > 0) return Color.rgb((int) (r / n), (int) (g / n), (int) (bl / n));
+        return sampleEdgeColor(b);
     }
 
     private static int sampleEdgeColor(Bitmap b) {

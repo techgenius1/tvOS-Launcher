@@ -7,25 +7,6 @@
     <string name="cinema_failed_detail">Não foi possível carregar a programação. Tente novamente.</string>
     <string name="cinema_trailer">Trailer</string>
     <string name="cinema_trailer_error">Não foi possível reproduzir o trailer.</string>
-    <string-array name="welcome_greetings" translatable="false">
-        <item>"Welcome"</item>
-        <item>"Hoş Geldiniz"</item>
-        <item>"Ласкаво просимо"</item>
-        <item>"Добро пожаловать"</item>
-        <item>"Välkommen"</item>
-        <item>"स्वागत है"</item>
-        <item>"স্বাগতম"</item>
-        <item>"வரவேற்கிறோம்"</item>
-        <item>"స్వాగతం"</item>
-        <item>"Bienvenue"</item>
-        <item>"Bienvenido"</item>
-        <item>"Willkommen"</item>
-        <item>"ようこそ"</item>
-        <item>"Benvenuto"</item>
-        <item>"Bem-vindo"</item>
-        <item>"欢迎"</item>
-        <item>"ברוכים הבאים"</item>
-    </string-array>
     <string name="text_12_hour" formatted="false">"12 horas"</string>
     <string name="text_1_set_tvos_launcher_as_default_via_local" formatted="false">"1. Definir tvOS Launcher como predefinido via ADB local"</string>
     <string name="text_24_hour" formatted="false">"24 horas"</string>
@@ -1162,7 +1143,7 @@ Queres eliminar os ficheiros?"</string>
 O manter ativo monitoriza e restaura o serviço de acessibilidade"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins" formatted="false">"AVISO: a limpeza manual lista TODAS as apps de sistema instaladas"</string>
     <string name="message_browse_search_all_1_s_tv_models" formatted="false">"📋 Ver / pesquisar todos os %1$s modelos de TV"</string>
-    <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"A analisar pacotes de sistema instalados via ADB e a comparar em %1$s modelos de TV…"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"A analisar pacotes de sistema instalados via ADB e a comparar entre %1$s modelos de TV…"</string>
     <string name="message_all_1_s_tv_models" formatted="false">"Todos os %1$s modelos de TV"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"WRITE_SECURE_SETTINGS e todas as permissões do launcher concedidas"</string>
     <string name="control_item_memory" formatted="false">"Memória / Apps recentes"</string>
@@ -1329,8 +1310,8 @@ Permite o acesso ao armazenamento e tenta de novo"</string>
     <string name="cyt_disabled_for_model_empty" formatted="false">"%1$s pacotes desativados com sucesso.
 
 • Lista de apps desativadas guardada (%3$s)"</string>
-    <string name="cyt_restore_model_confirmation" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.\n\nO restauro usará o modelo de TV selecionado (%1$s) e reativará os seus %2$s pacotes através de ADB."</string>
-    <string name="cyt_restore_model_confirmation_empty" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.\n\nO restauro usará o modelo de TV selecionado e reativará os seus %2$s pacotes através de ADB."</string>
+    <string name="cyt_restore_model_confirmation" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.\n\nO restauro usará o modelo de TV selecionado (%1$s) e reativará os seus %2$s pacotes via ADB."</string>
+    <string name="cyt_restore_model_confirmation_empty" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.\n\nO restauro usará o modelo de TV selecionado () e reativará os seus %2$s pacotes via ADB."</string>
     <string name="cyt_critical_service_warning" formatted="false">"%1$s (%2$s) is a critical system service required for your TV remote and Bluetooth connectivity.\n\nIt cannot be disabled under any circumstances."</string>
     <string name="cyt_core_package_warning" formatted="false">"%1$s (%2$s) is a core system package.\n\nDisabling it may break system settings, TV inputs, or cause instability. Disable anyway?"</string>
     <string name="cyt_no_model_packages_scan" formatted="false">"Nenhum dos pacotes listados em %1$s (%2$s) está instalado nesta TV.
@@ -1740,6 +1721,93 @@ Queres analisar?"</string>
         <item quantity="one">"Há %1$s dia"</item>
         <item quantity="other">"Há %1$s dias"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"Calendário lunar"</string>
+    <string name="text_wallpaper_quality">"Qualidade do papel de parede"</string>
+    <string name="text_wallpaper_quality_compressed">"Predefinida (Comprimida)"</string>
+    <string name="text_wallpaper_quality_max">"Máxima (Resolução nativa)"</string>
+    <string name="text_wallpaper_quality_hint">"Máxima mantém os papéis de parede locais e do Reddit sem compressão e renderiza as Cenas noturnas, Bloquear ecrã e o relógio em ARGB_8888 na resolução nativa completa. Consome mais RAM em TV Boxes de 1 GB."</string>
+    <string name="widget_bible_fallback_ref">"Bíblia"</string>
+    <string name="widget_bible_load_failed">"Não foi possível carregar o versículo. Verifique a ligação à Internet e prima Atualizar."</string>
+    <string name="widget_bible_loading">"A carregar o versículo do dia..."</string>
+    <string name="widget_bible_offline">"Sem ligação. Prima OK para tentar novamente."</string>
+    <string name="widget_bible_refreshing">"A atualizar o versículo do dia..."</string>
+    <string name="widget_bible_source">"Fonte: %1$s"</string>
+    <string name="widget_bible_title">"Versículo do Dia"</string>
+
+    <string name="bm_open_all_apps">"Abrir Todas as Aplicações"</string>
+    <string name="bm_reboot_device">"Reiniciar dispositivo"</string>
+    <string name="bm_power_off_shutdown">"Desligar (Encerrar)"</string>
+    <string name="cp_power_mode_reboot">"Reiniciar dispositivo"</string>
+    <string name="cp_power_mode_reboot_sub">"Reinicia a TV diretamente por ADB ou abre o menu de energia do sistema"</string>
+    <string name="cp_power_mode_shutdown">"Desligar (Encerrar)"</string>
+    <string name="cp_power_mode_shutdown_sub">"Desliga a TV por completo via ADB ou abre o menu de energia do sistema"</string>
+    <string name="cp_power_options_title">"Opções de energia"</string>
+    <string name="text_clock_color">"Cor do relógio"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Branco nítido"</string>
+    <string name="clock_color_gold">"Dourado quente"</string>
+    <string name="clock_color_blue">"Azul gelo"</string>
+    <string name="clock_color_mint">"Verde menta"</string>
+    <string name="clock_color_rose">"Rosa suave"</string>
+    <string name="clock_color_violet">"Lavanda"</string>
+    <string name="text_classic_dock_style">"Estilo da dock"</string>
+    <string name="text_dock_style_banners">"Banners"</string>
+    <string name="text_dock_style_compact">"Quadrado compacto"</string>
+    <string name="notifications_title" formatted="false">"Notificações"</string>
+    <string name="notifications_clear_all" formatted="false">"Limpar tudo"</string>
+    <string name="notifications_empty_title" formatted="false">"Sem notificações"</string>
+    <string name="notifications_empty_desc" formatted="false">"Está tudo em dia"</string>
+    <string name="notifications_access_needed" formatted="false">"Acesso às notificações necessário"</string>
+    <string name="notifications_access_desc" formatted="false">"Permita o acesso às notificações para ver e gerir as notificações da TV aqui."</string>
+    <string name="notifications_enable_btn" formatted="false">"Ativar acesso às notificações"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Não é possível dispensar uma notificação em curso"</string>
+    <string name="notifications_time_now" formatted="false">"Agora"</string>
+    <string name="control_item_media_controls" formatted="false">"Controlos multimédia"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Painel de notificações"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Ocultar apps das notificações"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Todas visíveis"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s oculta(s)"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Selecione as aplicações a ocultar do painel de notificações nas Definições rápidas."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Aplicações ativas e ocultas"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Aplicações instaladas"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Oculta"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Visível"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Mostrar todas as aplicações"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Todas as notificações de aplicações restauradas"</string>
+    <string name="applock_title" formatted="false">"Bloqueio de aplicações"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN não definido"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 apps bloqueadas"</string>
+    <string name="applock_status_count" formatted="false">"%s bloqueada(s)"</string>
+    <string name="applock_pin_saved" formatted="false">"PIN do bloqueio de apps guardado"</string>
+    <string name="applock_info" formatted="false">"Pedir um PIN de 4 dígitos antes de abrir aplicações selecionadas."</string>
+    <string name="applock_security_section" formatted="false">"PIN do bloqueio de apps"</string>
+    <string name="applock_change_pin" formatted="false">"Alterar PIN do bloqueio"</string>
+    <string name="applock_pin_changed" formatted="false">"PIN do bloqueio alterado"</string>
+    <string name="applock_remove_pin" formatted="false">"Remover PIN do bloqueio"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"Remover o PIN de bloqueio e desbloquear todas as aplicações?"</string>
+    <string name="applock_pin_removed" formatted="false">"Bloqueio de apps desativado"</string>
+    <string name="applock_manage_apps" formatted="false">"Gerir aplicações bloqueadas"</string>
+    <string name="applock_status_locked" formatted="false">"Bloqueada"</string>
+    <string name="applock_status_unlocked" formatted="false">"Desbloqueada"</string>
+    <string name="applock_unlock_title" formatted="false">"Desbloquear %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"Introduza o PIN de 4 dígitos do bloqueio"</string>
+    <string name="profile_unlock_title" formatted="false">"Desbloquear %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"Introduza o PIN de 4 dígitos do perfil"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Introduza um novo PIN de 4 dígitos"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Introduza novamente o PIN para confirmar"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Introduza o PIN atual de 4 dígitos"</string>
+    <string name="pin_mismatch_error" formatted="false">"Os códigos PIN não coincidem — tente novamente"</string>
+    <string name="pin_wrong_error" formatted="false">"PIN incorreto — tente novamente"</string>
+    <string name="profile_pin_set" formatted="false">"Definir PIN do perfil"</string>
+    <string name="profile_pin_set_title" formatted="false">"Definir PIN para %s"</string>
+    <string name="profile_pin_change" formatted="false">"Alterar PIN do perfil"</string>
+    <string name="profile_pin_remove" formatted="false">"Remover PIN do perfil"</string>
+    <string name="profile_pin_saved" formatted="false">"PIN do perfil guardado"</string>
+    <string name="profile_pin_removed" formatted="false">"PIN do perfil removido"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Bloqueio por PIN do perfil"</string>
+    <string name="setup_profile_pin_set" formatted="false">"PIN de 4 dígitos definido · Prima para alterar/remover"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"Opcional · Proteja a mudança de perfil com um PIN"</string>
     <string name="text_update_verification_failed">"Falha na verificação da atualização"</string>
     <string name="message_update_verification_failed">"A atualização não foi instalada: %1$s. Cada atualização tem de corresponder ao SHA-256 publicado no ficheiro SHA256SUMS desta versão. O ficheiro transferido foi eliminado."</string>
     <string name="news_section_portugal" formatted="false">"Portugal"</string>
@@ -1765,4 +1833,5 @@ adb shell settings delete global hidden_api_policy_pre_p_apps
 
 Se um técnico te instalou este launcher, as ferramentas dele normalmente fazem este reset como parte da remoção.</string>
     <string name="text_continue_uninstall">Continuar desinstalação</string>
+
 </resources>

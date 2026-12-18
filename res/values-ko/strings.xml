@@ -1681,4 +1681,91 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s일 전"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"음력"</string>
+    <string name="text_wallpaper_quality">"배경화면 화질"</string>
+    <string name="text_wallpaper_quality_compressed">"기본값 (압축)"</string>
+    <string name="text_wallpaper_quality_max">"최대 (네이티브 해상도)"</string>
+    <string name="text_wallpaper_quality_hint">"최대 설정은 로컬 및 Reddit 배경화면을 압축 없이 원본으로 유지하고, 야간 장면, 잠금 화면 및 시계를 전체 네이티브 해상도의 ARGB_8888로 렌더링합니다. 1 GB TV 박스에서는 RAM 사용량이 늘어납니다."</string>
+    <string name="widget_bible_fallback_ref">"성경"</string>
+    <string name="widget_bible_load_failed">"말씀을 불러올 수 없습니다. 인터넷 연결을 확인한 후 새로고침을 누르세요."</string>
+    <string name="widget_bible_loading">"오늘의 말씀 불러오는 중..."</string>
+    <string name="widget_bible_offline">"연결 없음. 다시 시도하려면 OK를 누르세요."</string>
+    <string name="widget_bible_refreshing">"오늘의 말씀 새로고침 중..."</string>
+    <string name="widget_bible_source">"출처: %1$s"</string>
+    <string name="widget_bible_title">"오늘의 말씀"</string>
+
+    <string name="bm_open_all_apps">"모든 앱 열기"</string>
+    <string name="bm_reboot_device">"기기 재부팅"</string>
+    <string name="bm_power_off_shutdown">"전원 끄기 (시스템 종료)"</string>
+    <string name="cp_power_mode_reboot">"기기 재부팅"</string>
+    <string name="cp_power_mode_reboot_sub">"ADB로 TV를 직접 재부팅하거나 기본 전원 메뉴를 엽니다"</string>
+    <string name="cp_power_mode_shutdown">"전원 끄기 (시스템 종료)"</string>
+    <string name="cp_power_mode_shutdown_sub">"ADB로 TV 전원을 완전히 끄거나 기본 전원 메뉴를 엽니다"</string>
+    <string name="cp_power_options_title">"전원 옵션"</string>
+    <string name="text_clock_color">"시계 색상"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"선명한 화이트"</string>
+    <string name="clock_color_gold">"따뜻한 골드"</string>
+    <string name="clock_color_blue">"아이스 블루"</string>
+    <string name="clock_color_mint">"민트 그린"</string>
+    <string name="clock_color_rose">"소프트 로즈"</string>
+    <string name="clock_color_violet">"라벤더"</string>
+    <string name="text_classic_dock_style">"독 스타일"</string>
+    <string name="text_dock_style_banners">"배너"</string>
+    <string name="text_dock_style_compact">"컴팩트 정사각형"</string>
+    <string name="notifications_title" formatted="false">"알림"</string>
+    <string name="notifications_clear_all" formatted="false">"모두 지우기"</string>
+    <string name="notifications_empty_title" formatted="false">"알림 없음"</string>
+    <string name="notifications_empty_desc" formatted="false">"모든 알림을 확인했습니다"</string>
+    <string name="notifications_access_needed" formatted="false">"알림 접근 권한 필요"</string>
+    <string name="notifications_access_desc" formatted="false">"여기에서 TV 알림을 보고 관리하려면 알림 접근 권한을 허용하세요."</string>
+    <string name="notifications_enable_btn" formatted="false">"알림 접근 권한 켜기"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"진행 중인 알림은 지울 수 없습니다"</string>
+    <string name="notifications_time_now" formatted="false">"방금"</string>
+    <string name="control_item_media_controls" formatted="false">"미디어 제어"</string>
+    <string name="control_item_notifications_panel" formatted="false">"알림 패널"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"알림에서 앱 숨기기"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"모두 표시됨"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s개 숨겨짐"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"홈 빠른 설정 알림 패널에서 숨길 앱을 선택하세요."</string>
+    <string name="settings_notif_active_apps" formatted="false">"활성 및 숨겨진 알림 앱"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"설치된 앱"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"숨겨짐"</string>
+    <string name="settings_notif_status_shown" formatted="false">"표시됨"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"모든 알림 앱 표시"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"모든 알림 앱이 복원되었습니다"</string>
+    <string name="applock_title" formatted="false">"앱 잠금"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN 미설정"</string>
+    <string name="applock_status_no_apps" formatted="false">"0개 앱 잠금됨"</string>
+    <string name="applock_status_count" formatted="false">"%s개 잠금됨"</string>
+    <string name="applock_pin_saved" formatted="false">"앱 잠금 PIN이 저장되었습니다"</string>
+    <string name="applock_info" formatted="false">"런처 어디에서든 선택한 앱을 열기 전에 4자리 PIN을 입력하도록 요구합니다."</string>
+    <string name="applock_security_section" formatted="false">"앱 잠금 PIN"</string>
+    <string name="applock_change_pin" formatted="false">"앱 잠금 PIN 변경"</string>
+    <string name="applock_pin_changed" formatted="false">"앱 잠금 PIN이 변경되었습니다"</string>
+    <string name="applock_remove_pin" formatted="false">"앱 잠금 PIN 삭제"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"앱 잠금 PIN을 삭제하고 모든 앱의 잠금을 해제할까요?"</string>
+    <string name="applock_pin_removed" formatted="false">"앱 잠금이 비활성화되었습니다"</string>
+    <string name="applock_manage_apps" formatted="false">"잠긴 앱 관리"</string>
+    <string name="applock_status_locked" formatted="false">"잠김"</string>
+    <string name="applock_status_unlocked" formatted="false">"해제됨"</string>
+    <string name="applock_unlock_title" formatted="false">"%s 잠금 해제"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"4자리 앱 잠금 PIN을 입력하세요"</string>
+    <string name="profile_unlock_title" formatted="false">"%s 잠금 해제"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"4자리 프로필 PIN을 입력하세요"</string>
+    <string name="pin_enter_new_sub" formatted="false">"새 4자리 PIN 입력"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"확인을 위해 PIN을 다시 입력"</string>
+    <string name="pin_enter_current_sub" formatted="false">"현재 4자리 PIN 입력"</string>
+    <string name="pin_mismatch_error" formatted="false">"PIN이 일치하지 않습니다 — 다시 시도하세요"</string>
+    <string name="pin_wrong_error" formatted="false">"잘못된 PIN — 다시 시도하세요"</string>
+    <string name="profile_pin_set" formatted="false">"프로필 PIN 설정"</string>
+    <string name="profile_pin_set_title" formatted="false">"%s PIN 설정"</string>
+    <string name="profile_pin_change" formatted="false">"프로필 PIN 변경"</string>
+    <string name="profile_pin_remove" formatted="false">"프로필 PIN 삭제"</string>
+    <string name="profile_pin_saved" formatted="false">"프로필 PIN이 저장되었습니다"</string>
+    <string name="profile_pin_removed" formatted="false">"프로필 PIN이 삭제되었습니다"</string>
+    <string name="setup_profile_pin_title" formatted="false">"프로필 PIN 잠금"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4자리 PIN 설정됨 · 변경하거나 삭제하려면 선택"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"선택 사항 · PIN으로 프로필 전환 보호"</string>
 </resources>

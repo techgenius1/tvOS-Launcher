@@ -1681,4 +1681,91 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s 天前"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"农历"</string>
+    <string name="text_wallpaper_quality">"壁纸画质"</string>
+    <string name="text_wallpaper_quality_compressed">"默认（压缩）"</string>
+    <string name="text_wallpaper_quality_max">"最高（原生分辨率）"</string>
+    <string name="text_wallpaper_quality_hint">"最高画质会无压缩保留本地和 Reddit 原图壁纸，并以完整原生分辨率的 ARGB_8888 渲染夜景、锁屏和时钟。在 1 GB 电视盒子上会占用更多内存。"</string>
+    <string name="widget_bible_fallback_ref">"圣经"</string>
+    <string name="widget_bible_load_failed">"无法加载经文。请检查网络连接并按刷新。"</string>
+    <string name="widget_bible_loading">"正在加载每日经文..."</string>
+    <string name="widget_bible_offline">"无网络连接。按 OK 重试。"</string>
+    <string name="widget_bible_refreshing">"正在刷新每日经文..."</string>
+    <string name="widget_bible_source">"来源：%1$s"</string>
+    <string name="widget_bible_title">"每日经文"</string>
+
+    <string name="bm_open_all_apps">"打开全部应用"</string>
+    <string name="bm_reboot_device">"重启设备"</string>
+    <string name="bm_power_off_shutdown">"关机（完全关闭）"</string>
+    <string name="cp_power_mode_reboot">"重启设备"</string>
+    <string name="cp_power_mode_reboot_sub">"通过 ADB 直接重启电视，或打开系统电源菜单"</string>
+    <string name="cp_power_mode_shutdown">"关机（完全关闭）"</string>
+    <string name="cp_power_mode_shutdown_sub">"通过 ADB 完全关闭电视电源，或打开系统电源菜单"</string>
+    <string name="cp_power_options_title">"电源选项"</string>
+    <string name="text_clock_color">"时钟颜色"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"纯净白"</string>
+    <string name="clock_color_gold">"暖金色"</string>
+    <string name="clock_color_blue">"冰川蓝"</string>
+    <string name="clock_color_mint">"薄荷绿"</string>
+    <string name="clock_color_rose">"柔粉色"</string>
+    <string name="clock_color_violet">"薰衣草紫"</string>
+    <string name="text_classic_dock_style">"Dock 样式"</string>
+    <string name="text_dock_style_banners">"横幅图标"</string>
+    <string name="text_dock_style_compact">"紧凑方形"</string>
+    <string name="notifications_title" formatted="false">"通知"</string>
+    <string name="notifications_clear_all" formatted="false">"全部清除"</string>
+    <string name="notifications_empty_title" formatted="false">"暂无通知"</string>
+    <string name="notifications_empty_desc" formatted="false">"所有通知均已查看"</string>
+    <string name="notifications_access_needed" formatted="false">"需要通知访问权限"</string>
+    <string name="notifications_access_desc" formatted="false">"允许通知访问权限以在此处查看和管理电视通知。"</string>
+    <string name="notifications_enable_btn" formatted="false">"开启通知访问权限"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"无法清除正在进行的通知"</string>
+    <string name="notifications_time_now" formatted="false">"刚刚"</string>
+    <string name="control_item_media_controls" formatted="false">"媒体控制"</string>
+    <string name="control_item_notifications_panel" formatted="false">"通知面板"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"从通知中隐藏应用"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"全部显示"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"已隐藏 %s 个"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"选择要在主屏幕快捷设置通知面板中隐藏的应用。"</string>
+    <string name="settings_notif_active_apps" formatted="false">"活动及已隐藏的通知应用"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"已安装的应用"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"已隐藏"</string>
+    <string name="settings_notif_status_shown" formatted="false">"显示"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"显示所有通知应用"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"已恢复所有通知应用显示"</string>
+    <string name="applock_title" formatted="false">"应用锁"</string>
+    <string name="applock_status_not_set" formatted="false">"未设置 PIN 码"</string>
+    <string name="applock_status_no_apps" formatted="false">"已锁定 0 个应用"</string>
+    <string name="applock_status_count" formatted="false">"已锁定 %s 个"</string>
+    <string name="applock_pin_saved" formatted="false">"应用锁 PIN 码已保存"</string>
+    <string name="applock_info" formatted="false">"在启动器任何位置打开所选应用前需要输入 4 位 PIN 码。"</string>
+    <string name="applock_security_section" formatted="false">"应用锁 PIN 码"</string>
+    <string name="applock_change_pin" formatted="false">"更改应用锁 PIN 码"</string>
+    <string name="applock_pin_changed" formatted="false">"应用锁 PIN 码已更改"</string>
+    <string name="applock_remove_pin" formatted="false">"移除应用锁 PIN 码"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"移除应用锁 PIN 码并解锁所有应用？"</string>
+    <string name="applock_pin_removed" formatted="false">"应用锁已停用"</string>
+    <string name="applock_manage_apps" formatted="false">"管理已锁定应用"</string>
+    <string name="applock_status_locked" formatted="false">"已锁定"</string>
+    <string name="applock_status_unlocked" formatted="false">"未锁定"</string>
+    <string name="applock_unlock_title" formatted="false">"解锁 %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"输入 4 位应用锁 PIN 码"</string>
+    <string name="profile_unlock_title" formatted="false">"解锁 %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"输入 4 位配置文件 PIN 码"</string>
+    <string name="pin_enter_new_sub" formatted="false">"输入新的 4 位 PIN 码"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"再次输入 PIN 码以确认"</string>
+    <string name="pin_enter_current_sub" formatted="false">"输入当前 4 位 PIN 码"</string>
+    <string name="pin_mismatch_error" formatted="false">"PIN 码不匹配 — 请重试"</string>
+    <string name="pin_wrong_error" formatted="false">"PIN 码错误 — 请重试"</string>
+    <string name="profile_pin_set" formatted="false">"设置配置文件 PIN 码"</string>
+    <string name="profile_pin_set_title" formatted="false">"为 %s 设置 PIN 码"</string>
+    <string name="profile_pin_change" formatted="false">"更改配置文件 PIN 码"</string>
+    <string name="profile_pin_remove" formatted="false">"移除配置文件 PIN 码"</string>
+    <string name="profile_pin_saved" formatted="false">"配置文件 PIN 码已保存"</string>
+    <string name="profile_pin_removed" formatted="false">"配置文件 PIN 码已移除"</string>
+    <string name="setup_profile_pin_title" formatted="false">"配置文件 PIN 锁"</string>
+    <string name="setup_profile_pin_set" formatted="false">"已设置 4 位 PIN 码 · 点击更改或移除"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"可选 · 使用 PIN 码保护切换配置文件"</string>
 </resources>

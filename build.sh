@@ -26,8 +26,8 @@ for f in "$BT/aapt2$EXE" "$BT/d8$EXT" "$JAR"; do
 done
 command -v javac >/dev/null || { echo "javac not found — install JDK 17+ or set JAVA_HOME." >&2; exit 1; }
 
-VERSION_CODE="${VERSION_CODE:-18}"
-VERSION_NAME="${VERSION_NAME:-2.3.0}"
+VERSION_CODE="${VERSION_CODE:-19}"
+VERSION_NAME="${VERSION_NAME:-2.5.0}"
 
 # The applicationId the APK is distributed under. The Java packages stay com.techgenius.tvoslauncher
 # (upstream layout); only the package id is renamed at link time.

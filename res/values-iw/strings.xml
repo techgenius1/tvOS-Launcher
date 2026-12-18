@@ -1680,4 +1680,91 @@
     <string name="widget_cleanup_tap_clean">"לחץ OK לניקוי הזיכרון"</string>
     <string name="widget_cleanup_title">"ניקוי זיכרון"</string>
     <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <string name="cal_source_lunar">"לוח שנה ירחי"</string>
+    <string name="text_wallpaper_quality">"איכות טפט"</string>
+    <string name="text_wallpaper_quality_compressed">"ברירת מחדל (דחוס)"</string>
+    <string name="text_wallpaper_quality_max">"מקסימלית (רזולוציה מקורית)"</string>
+    <string name="text_wallpaper_quality_hint">"איכות מקסימלית שומרת על טפטים מקומיים וטפטים מ-Reddit ללא דחיסה ומציגה סצנות לילה, מסך נעילה ואת השעון ב-ARGB_8888 ברזולוציה מקורית מלאה. צורכת יותר זיכרון RAM בסטרימרים עם 1 GB."</string>
+    <string name="widget_bible_fallback_ref">"כתבי הקודש"</string>
+    <string name="widget_bible_load_failed">"לא ניתן היה לטעון את הפסוק. בדוק את חיבור האינטרנט ולחץ על רענון."</string>
+    <string name="widget_bible_loading">"טוען את פסוק היום..."</string>
+    <string name="widget_bible_offline">"אין חיבור. לחץ על OK כדי לנסות שוב."</string>
+    <string name="widget_bible_refreshing">"מרענן את פסוק היום..."</string>
+    <string name="widget_bible_source">"מקור: %1$s"</string>
+    <string name="widget_bible_title">"פסוק היום"</string>
+
+    <string name="bm_open_all_apps">"פתח את כל האפליקציות"</string>
+    <string name="bm_reboot_device">"הפעל מחדש את המכשיר"</string>
+    <string name="bm_power_off_shutdown">"כיבוי מלא"</string>
+    <string name="cp_power_mode_reboot">"הפעל מחדש את המכשיר"</string>
+    <string name="cp_power_mode_reboot_sub">"מפעיל מחדש את הטלוויזיה ישירות דרך ADB או פותח את תפריט הכיבוי"</string>
+    <string name="cp_power_mode_shutdown">"כיבוי מלא"</string>
+    <string name="cp_power_mode_shutdown_sub">"מכבה את הטלוויזיה לחלוטין דרך ADB או פותח את תפריט הכיבוי"</string>
+    <string name="cp_power_options_title">"אפשרויות כיבוי"</string>
+    <string name="text_clock_color">"צבע שעון"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"לבן חד"</string>
+    <string name="clock_color_gold">"זהב חם"</string>
+    <string name="clock_color_blue">"כחול קרח"</string>
+    <string name="clock_color_mint">"ירוק מנטה"</string>
+    <string name="clock_color_rose">"ורוד עדין"</string>
+    <string name="clock_color_violet">"לבנדר"</string>
+    <string name="text_classic_dock_style">"סגנון דוק"</string>
+    <string name="text_dock_style_banners">"באנרים"</string>
+    <string name="text_dock_style_compact">"ריבועים קומפקטיים"</string>
+    <string name="notifications_title" formatted="false">"התראות"</string>
+    <string name="notifications_clear_all" formatted="false">"נקה הכול"</string>
+    <string name="notifications_empty_title" formatted="false">"אין התראות"</string>
+    <string name="notifications_empty_desc" formatted="false">"הכול מעודכן"</string>
+    <string name="notifications_access_needed" formatted="false">"נדרשת גישה להתראות"</string>
+    <string name="notifications_access_desc" formatted="false">"אפשר גישה להתראות כדי להציג ולנהל כאן את התראות הטלוויזיה."</string>
+    <string name="notifications_enable_btn" formatted="false">"הפעל גישה להתראות"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"לא ניתן לסגור התראה פעילה"</string>
+    <string name="notifications_time_now" formatted="false">"עכשיו"</string>
+    <string name="control_item_media_controls" formatted="false">"פקדי מדיה"</string>
+    <string name="control_item_notifications_panel" formatted="false">"לוח התראות"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"הסתר אפליקציות מההתראות"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"הכול מוצג"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s מוסתרות"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"בחר אפליקציות להסתרה מלוח ההתראות בהגדרות המהירות."</string>
+    <string name="settings_notif_active_apps" formatted="false">"אפליקציות התראות פעילות ומוסתרות"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"אפליקציות מותקנות"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"מוסתר"</string>
+    <string name="settings_notif_status_shown" formatted="false">"מוצג"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"הצג את כל אפליקציות ההתראות"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"כל אפליקציות ההתראות שוחזרו"</string>
+    <string name="applock_title" formatted="false">"נעילת אפליקציות"</string>
+    <string name="applock_status_not_set" formatted="false">"לא הוגדר קוד PIN"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 אפליקציות נעולות"</string>
+    <string name="applock_status_count" formatted="false">"%s נעולות"</string>
+    <string name="applock_pin_saved" formatted="false">"קוד נעילת אפליקציות נשמר"</string>
+    <string name="applock_info" formatted="false">"דרוש קוד PIN בן 4 ספרות לפני פתיחת אפליקציות נבחרות מכל מקום בממשק."</string>
+    <string name="applock_security_section" formatted="false">"קוד PIN לנעילת אפליקציות"</string>
+    <string name="applock_change_pin" formatted="false">"שנה קוד PIN לנעילת אפליקציות"</string>
+    <string name="applock_pin_changed" formatted="false">"קוד נעילת האפליקציות שונה"</string>
+    <string name="applock_remove_pin" formatted="false">"הסר קוד PIN לנעילת אפליקציות"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"להסיר את קוד הנעילה ולפתוח את כל האפליקציות?"</string>
+    <string name="applock_pin_removed" formatted="false">"נעילת האפליקציות הושבתה"</string>
+    <string name="applock_manage_apps" formatted="false">"ניהול אפליקציות נעולות"</string>
+    <string name="applock_status_locked" formatted="false">"נעול"</string>
+    <string name="applock_status_unlocked" formatted="false">"פתוח"</string>
+    <string name="applock_unlock_title" formatted="false">"שחרר נעילה: %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"הזן קוד PIN בן 4 ספרות לנעילת אפליקציות"</string>
+    <string name="profile_unlock_title" formatted="false">"שחרר פרופיל: %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"הזן קוד PIN בן 4 ספרות לפרופיל"</string>
+    <string name="pin_enter_new_sub" formatted="false">"הזן קוד PIN חדש בן 4 ספרות"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"הזן שוב את הקוד לאישור"</string>
+    <string name="pin_enter_current_sub" formatted="false">"הזן קוד PIN נוכחי בן 4 ספרות"</string>
+    <string name="pin_mismatch_error" formatted="false">"הקודים אינם תואמים — נסה שוב"</string>
+    <string name="pin_wrong_error" formatted="false">"קוד שגוי — נסה שוב"</string>
+    <string name="profile_pin_set" formatted="false">"הגדר PIN לפרופיל"</string>
+    <string name="profile_pin_set_title" formatted="false">"הגדר PIN עבור %s"</string>
+    <string name="profile_pin_change" formatted="false">"שנה PIN לפרופיל"</string>
+    <string name="profile_pin_remove" formatted="false">"הסר PIN לפרופיל"</string>
+    <string name="profile_pin_saved" formatted="false">"קוד הפרופיל נשמר"</string>
+    <string name="profile_pin_removed" formatted="false">"קוד הפרופיל הוסר"</string>
+    <string name="setup_profile_pin_title" formatted="false">"נעילת פרופיל בקוד PIN"</string>
+    <string name="setup_profile_pin_set" formatted="false">"קוד בן 4 ספרות הוגדר · לחץ לשינוי או הסרה"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"אופציונלי · הגן על החלפת פרופיל באמצעות PIN"</string>
 </resources>

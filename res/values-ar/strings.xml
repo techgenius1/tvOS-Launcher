@@ -1696,4 +1696,91 @@
         <item quantity="many">"منذ %1$s يومًا"</item>
         <item quantity="other">"منذ %1$s يوم"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"التقويم القمري"</string>
+    <string name="text_wallpaper_quality">"جودة الخلفية"</string>
+    <string name="text_wallpaper_quality_compressed">"افتراضي (مضغوط)"</string>
+    <string name="text_wallpaper_quality_max">"القصوى (الدقة الأصلية)"</string>
+    <string name="text_wallpaper_quality_hint">"تحافظ الجودة القصوى على الخلفيات المحلية وخلفيات Reddit الأصلية دون ضغط، وتعرض المشاهد الليلية وشاشة القفل والساعة بتنسيق ARGB_8888 بالدقة الأصلية الكاملة. تستهلك ذاكرة RAM أكبر على أجهزة التلفاز بذاكرة 1 جيجابايت."</string>
+    <string name="widget_bible_fallback_ref">"الكتاب المقدس"</string>
+    <string name="widget_bible_load_failed">"تعذر تحميل الآية. تحقق من اتصالك بالإنترنت واضغط على تحديث."</string>
+    <string name="widget_bible_loading">"جارٍ تحميل آية اليوم..."</string>
+    <string name="widget_bible_offline">"لا يوجد اتصال. اضغط على OK للمحاولة مجددًا."</string>
+    <string name="widget_bible_refreshing">"جارٍ تحديث آية اليوم..."</string>
+    <string name="widget_bible_source">"المصدر: %1$s"</string>
+    <string name="widget_bible_title">"آية اليوم"</string>
+
+    <string name="bm_open_all_apps">"فتح جميع التطبيقات"</string>
+    <string name="bm_reboot_device">"إعادة تشغيل الجهاز"</string>
+    <string name="bm_power_off_shutdown">"إيقاف التشغيل الكامل"</string>
+    <string name="cp_power_mode_reboot">"إعادة تشغيل الجهاز"</string>
+    <string name="cp_power_mode_reboot_sub">"إعادة تشغيل التلفاز مباشرة عبر ADB أو فتح قائمة الطاقة الأصلية"</string>
+    <string name="cp_power_mode_shutdown">"إيقاف التشغيل الكامل"</string>
+    <string name="cp_power_mode_shutdown_sub">"إيقاف تشغيل التلفاز بالكامل عبر ADB أو فتح قائمة الطاقة الأصلية"</string>
+    <string name="cp_power_options_title">"خيارات الطاقة"</string>
+    <string name="text_clock_color">"لون الساعة"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"أبيض ناصع"</string>
+    <string name="clock_color_gold">"ذهبي دافئ"</string>
+    <string name="clock_color_blue">"أزرق جليدي"</string>
+    <string name="clock_color_mint">"أخضر نعناعي"</string>
+    <string name="clock_color_rose">"وردي ناعم"</string>
+    <string name="clock_color_violet">"لافندر"</string>
+    <string name="text_classic_dock_style">"نمط الشريط السفلي"</string>
+    <string name="text_dock_style_banners">"لافتات عريضة"</string>
+    <string name="text_dock_style_compact">"مربعات مدمجة"</string>
+    <string name="notifications_title" formatted="false">"الإشعارات"</string>
+    <string name="notifications_clear_all" formatted="false">"مسح الكل"</string>
+    <string name="notifications_empty_title" formatted="false">"لا توجد إشعارات"</string>
+    <string name="notifications_empty_desc" formatted="false">"لقد اطلعت على جميع الإشعارات"</string>
+    <string name="notifications_access_needed" formatted="false">"مطلوب إذن الوصول إلى الإشعارات"</string>
+    <string name="notifications_access_desc" formatted="false">"اسمح بالوصول إلى الإشعارات لعرض إشعارات التلفاز وإدارتها هنا."</string>
+    <string name="notifications_enable_btn" formatted="false">"تفعيل الوصول إلى الإشعارات"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"لا يمكن تجاهل الإشعار الجاري"</string>
+    <string name="notifications_time_now" formatted="false">"الآن"</string>
+    <string name="control_item_media_controls" formatted="false">"عناصر تحكم الوسائط"</string>
+    <string name="control_item_notifications_panel" formatted="false">"لوحة الإشعارات"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"إخفاء التطبيقات من الإشعارات"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"جميع التطبيقات ظاهرة"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s مخفي"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"حدد التطبيقات لإخفائها من لوحة الإشعارات في الإعدادات السريعة."</string>
+    <string name="settings_notif_active_apps" formatted="false">"تطبيقات الإشعارات النشطة والمخفية"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"التطبيقات المثبتة"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"مخفي"</string>
+    <string name="settings_notif_status_shown" formatted="false">"ظاهر"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"إظهار جميع تطبيقات الإشعارات"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"تمت استعادة جميع تطبيقات الإشعارات"</string>
+    <string name="applock_title" formatted="false">"قفل التطبيقات"</string>
+    <string name="applock_status_not_set" formatted="false">"لم يتم تعيين رمز PIN"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 تطبيقات مقفلة"</string>
+    <string name="applock_status_count" formatted="false">"%s مقفل"</string>
+    <string name="applock_pin_saved" formatted="false">"تم حفظ رمز قفل التطبيقات"</string>
+    <string name="applock_info" formatted="false">"اطلب رمز PIN من 4 أرقام قبل فتح التطبيقات المحددة من أي مكان في المشغّل."</string>
+    <string name="applock_security_section" formatted="false">"رمز قفل التطبيقات"</string>
+    <string name="applock_change_pin" formatted="false">"تغيير رمز قفل التطبيقات"</string>
+    <string name="applock_pin_changed" formatted="false">"تم تغيير رمز قفل التطبيقات"</string>
+    <string name="applock_remove_pin" formatted="false">"إزالة رمز قفل التطبيقات"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"هل تريد إزالة رمز قفل التطبيقات وإلغاء قفل جميع التطبيقات؟"</string>
+    <string name="applock_pin_removed" formatted="false">"تم تعطيل قفل التطبيقات"</string>
+    <string name="applock_manage_apps" formatted="false">"إدارة التطبيقات المقفلة"</string>
+    <string name="applock_status_locked" formatted="false">"مقفل"</string>
+    <string name="applock_status_unlocked" formatted="false">"غير مقفل"</string>
+    <string name="applock_unlock_title" formatted="false">"فتح %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"أدخل رمز قفل التطبيقات المكون من 4 أرقام"</string>
+    <string name="profile_unlock_title" formatted="false">"فتح %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"أدخل رمز الملف الشخصي المكون من 4 أرقام"</string>
+    <string name="pin_enter_new_sub" formatted="false">"أدخل رمز PIN جديداً من 4 أرقام"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"أعد إدخال الرمز للتأكيد"</string>
+    <string name="pin_enter_current_sub" formatted="false">"أدخل رمز PIN الحالي المكون من 4 أرقام"</string>
+    <string name="pin_mismatch_error" formatted="false">"الرمزان غير متطابقين — حاول مجدداً"</string>
+    <string name="pin_wrong_error" formatted="false">"رمز PIN غير صحيح — حاول مجدداً"</string>
+    <string name="profile_pin_set" formatted="false">"تعيين رمز الملف الشخصي"</string>
+    <string name="profile_pin_set_title" formatted="false">"تعيين رمز PIN لـ %s"</string>
+    <string name="profile_pin_change" formatted="false">"تغيير رمز الملف الشخصي"</string>
+    <string name="profile_pin_remove" formatted="false">"إزالة رمز الملف الشخصي"</string>
+    <string name="profile_pin_saved" formatted="false">"تم حفظ رمز الملف الشخصي"</string>
+    <string name="profile_pin_removed" formatted="false">"تمت إزالة رمز الملف الشخصي"</string>
+    <string name="setup_profile_pin_title" formatted="false">"قفل الملف الشخصي برمز PIN"</string>
+    <string name="setup_profile_pin_set" formatted="false">"تم تعيين رمز من 4 أرقام · اضغط للتغيير أو الإزالة"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"اختياري · حماية التبديل بين الملفات الشخصية برمز PIN"</string>
 </resources>

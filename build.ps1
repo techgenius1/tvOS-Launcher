@@ -33,8 +33,8 @@ $SDK = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROO
 $BT = "$SDK\build-tools\34.0.0"
 $JAR = "$SDK\platforms\android-34\android.jar"
 
-$VERSION_CODE = if ($env:VERSION_CODE) { $env:VERSION_CODE } else { "18" }
-$VERSION_NAME = if ($env:VERSION_NAME) { $env:VERSION_NAME } else { "2.3.0" }
+$VERSION_CODE = if ($env:VERSION_CODE) { $env:VERSION_CODE } else { "19" }
+$VERSION_NAME = if ($env:VERSION_NAME) { $env:VERSION_NAME } else { "2.5.0" }
 
 # The applicationId the APK is distributed under. The Java packages stay com.techgenius.tvoslauncher
 # (upstream layout); only the package id is renamed at link time.
