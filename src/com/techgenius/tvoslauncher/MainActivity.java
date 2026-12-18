@@ -5529,7 +5529,7 @@ public class MainActivity extends Activity {
             Intent i = new Intent(c, MainActivity.class)
                     .putExtra("panel", "all_apps")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            c.startActivity(i);
+            c.startActivity(LaunchTrust.markInternal(i));
         } catch (Exception ignored) {
         }
     }

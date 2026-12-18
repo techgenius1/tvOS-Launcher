@@ -92,7 +92,7 @@ public final class AllAppsOverlay {
                 .putExtra("panel", "all_apps")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         try {
-            c.startActivity(i);
+            c.startActivity(LaunchTrust.markInternal(i));
         } catch (Exception ignored) { }
     }
 
