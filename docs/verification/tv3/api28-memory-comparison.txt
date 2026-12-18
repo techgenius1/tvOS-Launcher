@@ -1,0 +1,37 @@
+API28 Android TV x86, 1920x1080, 1024 MB RAM; same AVD and settings
+=== TV-3 candidate after long idle (already resident) ===
+** MEMINFO in pid 4136 [pt.oficinaos.tvlauncher] **
+  Native Heap    35083    35036        0        0    43648    37932     5715
+  Dalvik Heap     2943     2892        0        0     4161     2081     2080
+        TOTAL    50746    41468     4764        0    47809    40013     7795
+           Java Heap:     4848
+         Native Heap:    35036
+               TOTAL:    50746       TOTAL SWAP PSS:        0
+=== TV-3 candidate cold start, meminfo after 30s ===
+ThisTime: 2986
+TotalTime: 5448
+WaitTime: 3104
+** MEMINFO in pid 4518 [pt.oficinaos.tvlauncher] **
+  Native Heap    32603    32548        0        0    40064    35389     4674
+  Dalvik Heap     2663     2612        0        0     3928     1964     1964
+        TOTAL    75766    38556    23532        0    43992    37353     6638
+           Java Heap:     4820
+         Native Heap:    32548
+               TOTAL:    75766       TOTAL SWAP PSS:        0
+=== install baseline 2.5.0 ===
+Performing Streamed Install
+Success
+=== baseline cold start, meminfo after 30s ===
+ThisTime: 3079
+TotalTime: 7691
+WaitTime: 3290
+** MEMINFO in pid 4688 [pt.oficinaos.tvlauncher] **
+  Native Heap    35734    35684        0        0    42112    37799     4312
+  Dalvik Heap     1499     1448        0        0     3922     1961     1961
+        TOTAL    74151    40520    22116        0    46034    39760     6273
+           Java Heap:     3428
+         Native Heap:    35684
+               TOTAL:    74151       TOTAL SWAP PSS:        0
+=== reinstall TV-3 candidate ===
+Performing Streamed Install
+Success

@@ -48,7 +48,7 @@ final class Weather {
     }
 
     static boolean enabled(Context c) {
-        return prefs(c).getBoolean(K_ENABLED, true);
+        return !CrashGuard.isMinimalMode(c) && prefs(c).getBoolean(K_ENABLED, true);
     }
 
     /** "c" or "f"; default to "c" (Celsius) unless explicitly set to "f". */

@@ -1,0 +1,76 @@
+AVD tv3api24 API24 Android TV x86, 1920x1080, 1024 MB RAM; TV-3 candidate
+=== run 1 ===
+-- system memory before --
+MemTotal:        1030472 kB
+MemFree:          289992 kB
+Buffers:            9576 kB
+Cached:           445972 kB
+SwapCached:            0 kB
+-- cold start --
+Starting: Intent { cmp=pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity }
+Status: ok
+Activity: pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
+ThisTime: 4088
+TotalTime: 4088
+WaitTime: 4104
+Complete
+-- app meminfo after 8s --
+** MEMINFO in pid 4950 [pt.oficinaos.tvlauncher] **
+        TOTAL    38083    30544     3144        0    42667    36853     5813
+               TOTAL:    38083       TOTAL SWAP PSS:        0
+-- system memory after --
+MemTotal:        1030472 kB
+MemFree:          259256 kB
+Buffers:            9672 kB
+Cached:           446436 kB
+SwapCached:            0 kB
+=== run 2 ===
+-- system memory before --
+MemTotal:        1030472 kB
+MemFree:          287832 kB
+Buffers:            9676 kB
+Cached:           446256 kB
+SwapCached:            0 kB
+-- cold start --
+Starting: Intent { cmp=pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity }
+Status: ok
+Activity: pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
+ThisTime: 8920
+TotalTime: 8920
+WaitTime: 8929
+Complete
+-- app meminfo after 8s --
+** MEMINFO in pid 5043 [pt.oficinaos.tvlauncher] **
+        TOTAL    42153    34688     3068        0    41540    35465     6074
+               TOTAL:    42153       TOTAL SWAP PSS:        0
+-- system memory after --
+MemTotal:        1030472 kB
+MemFree:          257104 kB
+Buffers:            9704 kB
+Cached:           446552 kB
+SwapCached:            0 kB
+=== run 3 ===
+-- system memory before --
+MemTotal:        1030472 kB
+MemFree:          287124 kB
+Buffers:            9704 kB
+Cached:           446372 kB
+SwapCached:            0 kB
+-- cold start --
+Starting: Intent { cmp=pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity }
+Status: ok
+Activity: pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity
+ThisTime: 2840
+TotalTime: 2840
+WaitTime: 2858
+Complete
+-- app meminfo after 8s --
+** MEMINFO in pid 5147 [pt.oficinaos.tvlauncher] **
+        TOTAL    41668    34296     3016        0    41539    35802     5736
+               TOTAL:    41668       TOTAL SWAP PSS:        0
+-- system memory after --
+MemTotal:        1030472 kB
+MemFree:          256016 kB
+Buffers:            9716 kB
+Cached:           446552 kB
+SwapCached:            0 kB

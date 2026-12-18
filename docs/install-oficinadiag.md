@@ -52,6 +52,29 @@ Num equipamento com locale pt o assistente arranca em pt-PT; nos restantes em in
 muda-se depois em Definições). A localização por IP para meteorologia/notícias e as permissões
 largas (ver secção final) são explicadas ao cliente antes de continuar.
 
+### Extras adb confiáveis — sempre com `force-stop` antes
+
+Os extras de automação (`--ez skip true`, `--es lang pt`, `--ei step N`) só são honrados quando o
+launcher consegue provar que o arranque veio do shell adb/root ou da própria app. Isto inclui
+Android 7 (API 24–25): a versão atual usa a interface interna correta dessas versões para reconhecer
+o uid 2000. Uma app de terceiros que envie os mesmos extras continua a ser ignorada.
+
+Em Android mais antigo não há identidade fiável do chamador num `onNewIntent`; por isso cada comando
+com extras tem de ser um arranque inicial novo. A receita faz **sempre** `am force-stop` antes de
+cada `am start` com extras:
+
+```
+adb shell am force-stop pt.oficinaos.tvlauncher
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity --ez skip true
+
+adb shell am force-stop pt.oficinaos.tvlauncher
+adb shell am start -n pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.MainActivity --es lang pt
+```
+
+Não juntar `--es lang` ao arranque com `--ez skip true`: o skip marca a configuração como concluída e
+termina imediatamente o assistente. Também não repetir `am start` com extras sem o `force-stop`
+intermédio; nesse caso a activity já existe e os extras são deliberadamente ignorados (falha fechada).
+
 ## 5. Permissões
 
 A app pede o essencial no próprio assistente. O caminho adb (equivalente ao que a receita aplica):

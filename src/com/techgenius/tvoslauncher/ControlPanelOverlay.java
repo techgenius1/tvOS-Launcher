@@ -2148,7 +2148,7 @@ public final class ControlPanelOverlay {
 
     public static boolean isItemEnabled(Context c, String itemKey) {
         if (c == null || itemKey == null) return true;
-        return cpPrefs(c).getBoolean("item_enabled_" + itemKey, true);
+        return cpPrefs(c).getBoolean("item_enabled_" + itemKey, !ITEM_MEMORY.equals(itemKey));
     }
 
     public static void setItemEnabled(Context c, String itemKey, boolean enabled) {

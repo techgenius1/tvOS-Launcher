@@ -1,0 +1,6 @@
+1 candidate this=1458 pss=43133 pd=35068 native=7532
+1 baseline this=2552 pss=44277 pd=36400 native=7256
+2 candidate this=1968 pss=38535 pd=30756 native=7596
+2 baseline this=2895 pss=43986 pd=36080 native=7156
+3 candidate this=2125 pss=42729 pd=34908 native=7424
+3 baseline this=2690 pss=45289 pd=37384 native=7200

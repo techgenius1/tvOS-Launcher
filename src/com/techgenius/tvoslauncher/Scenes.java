@@ -357,11 +357,17 @@ public final class Scenes {
     }
 
     public static boolean isScenesLook(Context c) {
-        return LOOK_SCENES.equals(getLook(c));
+        return !CrashGuard.isMinimalMode(c) && LOOK_SCENES.equals(getLook(c));
     }
 
     public static void setLook(Context c, String look) {
-        prefs(c).edit().putString("look_mode", LOOK_CLASSIC.equals(look) ? LOOK_CLASSIC : LOOK_SCENES).apply();
+        boolean scenes = !LOOK_CLASSIC.equals(look);
+        prefs(c).edit().putString("look_mode", scenes ? LOOK_SCENES : LOOK_CLASSIC).apply();
+        if (scenes) {
+            CrashGuard.clearMinimalMode(c);
+            MainActivity.LiquidGlass.lowRamMode = MainActivity.isLowRam1Gb(c);
+            MainActivity.LiquidGlass.plainMode = CustomMedia.isWeakBox(c);
+        }
     }
 
     public static int getDockScalePercent(Context c) {
@@ -1075,6 +1081,19 @@ public final class Scenes {
         }
     }
 
+    private static boolean lowMemorySceneMode(Context c) {
+        return CrashGuard.isMinimalMode(c) || CustomMedia.isWeakBox(c);
+    }
+
+    private static int[] sceneBitmapBounds(Context c) {
+        int[] bounds = CustomMedia.getPreferredWallpaperBounds(c);
+        if (lowMemorySceneMode(c)) {
+            bounds[0] = Math.min(bounds[0], 1280);
+            bounds[1] = Math.min(bounds[1], 720);
+        }
+        return bounds;
+    }
+
     public static Bitmap loadAssetBitmap(Context c, String assetPath, int reqW, int reqH) {
         if (assetPath == null) return null;
         try (InputStream isBounds = openAssetStream(c, assetPath)) {
@@ -1095,7 +1114,7 @@ public final class Scenes {
             try (InputStream is = openAssetStream(c, assetPath)) {
                 return BitmapFactory.decodeStream(is, null, opts);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             return null;
         }
     }
@@ -1474,18 +1493,52 @@ public final class Scenes {
             final int w = getWidth(), h = getHeight();
             final Context ctx = getContext().getApplicationContext();
             final boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(ctx);
-            final int maxDimW = maxRes ? 4096 : 1920;
-            final int maxDimH = maxRes ? 4096 : 1080;
+            final boolean lowMemory = lowMemorySceneMode(ctx);
+            final int maxDimW = maxRes ? (lowMemory ? 1280 : 4096) : (lowMemory ? 1280 : 1920);
+            final int maxDimH = maxRes ? (lowMemory ? 720 : 4096) : (lowMemory ? 720 : 1080);
             final int fw = Math.max(1, Math.min(w > 0 ? w : 1920, maxDimW));
             final int fh = Math.max(1, Math.min(h > 0 ? h : 1080, maxDimH));
             SCENE_IO.execute(() -> {
                 if (gen != advanceGen) return;
                 final LoadedScene nextLs = loadSceneForId(ctx, targetId);
                 if (gen != advanceGen || nextLs == null || nextLs.bg == null) return;
+                if (lowMemory) {
+                    handler.post(() -> {
+                        if (gen != advanceGen || !isAttachedToWindow()) {
+                            if (!cache.containsValue(nextLs)) nextLs.recycle();
+                            return;
+                        }
+                        if (fadeAnim != null) fadeAnim.cancel();
+                        cache.put(targetId, nextLs);
+                        prevId = null;
+                        currentId = targetId;
+                        crossfade = 1f;
+                        if (cachedFrameBmp != null && !cachedFrameBmp.isRecycled()) cachedFrameBmp.recycle();
+                        cachedFrameBmp = null;
+                        cachedFrameKey = null;
+                        if (nextFrameBmp != null && !nextFrameBmp.isRecycled()) nextFrameBmp.recycle();
+                        nextFrameBmp = null;
+                        nextFrameKey = null;
+                        evictUnusedScenes();
+                        notifySceneBackdrop();
+                        invalidate();
+                    });
+                    return;
+                }
                 final String targetKey = buildFrameKey(ctx, targetId, fw, fh);
                 final Bitmap.Config cfg = frameBitmapConfig();
-                final Bitmap rendered = Bitmap.createBitmap(fw, fh, cfg);
-                drawScene(new Canvas(rendered), nextLs, fw, fh, 1f);
+                final Bitmap rendered = createFrameBitmap(fw, fh, cfg);
+                if (rendered == null) {
+                    if (!cache.containsValue(nextLs)) nextLs.recycle();
+                    return;
+                }
+                try {
+                    drawScene(new Canvas(rendered), nextLs, fw, fh, 1f);
+                } catch (Throwable t) {
+                    if (!rendered.isRecycled()) rendered.recycle();
+                    if (!cache.containsValue(nextLs)) nextLs.recycle();
+                    return;
+                }
                 handler.post(() -> {
                     if (gen != advanceGen || !isAttachedToWindow()) {
                         if (!rendered.isRecycled()) rendered.recycle();
@@ -1540,7 +1593,7 @@ public final class Scenes {
 
         private LoadedScene loadSceneForId(Context c, String id) {
             String base = baseSceneId(id);
-            int[] wb = CustomMedia.getPreferredWallpaperBounds(c);
+            int[] wb = sceneBitmapBounds(c);
             int reqW = wb[0], reqH = wb[1];
             int cSlot = customSlotFromId(base);
             if (cSlot > 0) {
@@ -1665,7 +1718,8 @@ public final class Scenes {
                 return ls;
             }
             if (REDDIT_WALLPAPER_ID.equals(base)) {
-                Bitmap rBmp = CustomMedia.getRedditWallpaperBitmap(c, CustomMedia.SCOPE_SCENE, 1920, 1080);
+                int[] rb = sceneBitmapBounds(c);
+                Bitmap rBmp = CustomMedia.getRedditWallpaperBitmap(c, CustomMedia.SCOPE_SCENE, rb[0], rb[1]);
                 long rTs = CustomMedia.getRedditWallpaperTimestamp(c, CustomMedia.SCOPE_SCENE);
                 if (ls != null && ls.bg != null && !ls.bg.isRecycled()
                         && ((rBmp != null && ls.bg == rBmp && ls.customTs == rTs)
@@ -1681,7 +1735,7 @@ public final class Scenes {
                 } else {
                     ls.customTs = -1L;
                     ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, rb[0], rb[1]);
                     CustomMedia.fetchNextRedditWallpaperAsync(c, CustomMedia.SCOPE_SCENE, () -> {
                         cache.remove(id);
                         cachedFrameKey = null;
@@ -1873,8 +1927,17 @@ public final class Scenes {
         }
 
         private Bitmap.Config frameBitmapConfig() {
-            return (classicClockOnlyMode || CustomMedia.isMaxResolutionWallpaperEnabled(getContext()))
-                    ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
+            if (classicClockOnlyMode) return Bitmap.Config.ARGB_8888;
+            return (lowMemorySceneMode(getContext()) || !CustomMedia.isMaxResolutionWallpaperEnabled(getContext()))
+                    ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
+        }
+
+        private static Bitmap createFrameBitmap(int w, int h, Bitmap.Config cfg) {
+            try {
+                return Bitmap.createBitmap(w, h, cfg);
+            } catch (Throwable t) {
+                return null;
+            }
         }
 
         private String buildFrameKey(Context ctx, String sceneId, int fw, int fh) {
@@ -1922,8 +1985,9 @@ public final class Scenes {
                     return;
                 }
                 boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(getContext());
-                int fw = maxRes ? Math.min(w, 4096) : Math.min(w, 1920);
-                int fh = maxRes ? Math.min(h, 4096) : Math.min(h, 1080);
+                boolean lowMemory = lowMemorySceneMode(getContext());
+                int fw = maxRes ? Math.min(w, lowMemory ? 1280 : 4096) : Math.min(w, lowMemory ? 1280 : 1920);
+                int fh = maxRes ? Math.min(h, lowMemory ? 720 : 4096) : Math.min(h, lowMemory ? 720 : 1080);
                 Bitmap.Config cfg = frameBitmapConfig();
                 String frameKey = buildFrameKey(getContext(), currentId, fw, fh);
                 if (!frameKey.equals(cachedFrameKey) || cachedFrameBmp == null
@@ -1934,7 +1998,12 @@ public final class Scenes {
                             || cachedFrameBmp.getWidth() != fw || cachedFrameBmp.getHeight() != fh
                             || cachedFrameBmp.getConfig() != cfg) {
                         if (cachedFrameBmp != null && !cachedFrameBmp.isRecycled()) cachedFrameBmp.recycle();
-                        cachedFrameBmp = Bitmap.createBitmap(fw, fh, cfg);
+                        cachedFrameBmp = createFrameBitmap(fw, fh, cfg);
+                        if (cachedFrameBmp == null) {
+                            cachedFrameKey = null;
+                            drawScene(canvas, cur, w, h, 1f);
+                            return;
+                        }
                     } else if (cfg == Bitmap.Config.ARGB_8888) {
                         cachedFrameBmp.eraseColor(Color.TRANSPARENT);
                     }

@@ -1,0 +1,10 @@
+API28: pm clear -> force-stop -> am start SetupActivity without extras, repeated
+=== repetition 1 ===
+Starting: Intent { cmp=pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity }
+    mResumedActivity: ActivityRecord{7c7a9cd u0 pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity t12}
+=== repetition 2 ===
+Starting: Intent { cmp=pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity }
+    mResumedActivity: ActivityRecord{7b936d5 u0 pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity t13}
+=== repetition 3 ===
+Starting: Intent { cmp=pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity }
+    mResumedActivity: ActivityRecord{10cbd9e u0 pt.oficinaos.tvlauncher/com.techgenius.tvoslauncher.SetupActivity t14}

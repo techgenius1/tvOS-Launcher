@@ -906,14 +906,18 @@ public class PresentationActivity extends Activity implements AdminServer.Gatewa
 
     /** Decodes an image no larger than the screen (keeps memory low on the TV box). */
     Bitmap decodeForScreen(String path) {
-        BitmapFactory.Options o = new BitmapFactory.Options();
-        o.inJustDecodeBounds = true;
-        BitmapFactory.decodeFile(path, o);
-        int sw = Math.max(1, getResources().getDisplayMetrics().widthPixels);
-        o.inSampleSize = 1;
-        while (o.outWidth / (o.inSampleSize * 2) >= sw) o.inSampleSize *= 2;
-        o.inJustDecodeBounds = false;
-        return BitmapFactory.decodeFile(path, o);
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(path, o);
+            int sw = Math.max(1, getResources().getDisplayMetrics().widthPixels);
+            o.inSampleSize = 1;
+            while (o.outWidth / (o.inSampleSize * 2) >= sw) o.inSampleSize *= 2;
+            o.inJustDecodeBounds = false;
+            return BitmapFactory.decodeFile(path, o);
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     Model.Slide current() {

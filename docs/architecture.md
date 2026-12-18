@@ -110,14 +110,24 @@ same Android string resource rather than keeping another copy of its translation
 
 ## Performance (Mi Box, Mali-450 MP, GLES 2.0)
 
-- Startup: the app list (package manager, banners, icon colours) and the wallpaper are prepared on
-  background threads while the window's views are built: cold start ~1.0 s → ~0.86 s on a 1 GHz
-  Android 9 TV.
+- Startup: the app list (package manager, banners, icon colours) is collected into a snapshot on a
+  background thread and applied to the UI only when complete; the main thread never waits for it.
+  The wallpaper is prepared in the background as well.
 
 - No perpetual animations (no wallpaper drift, no idle sway): idle draws 0 frames.
 - Nothing is rendered in software on the UI thread during transitions (the original glass cache
   caused ~1 s freezes moving to/from the dock).
 - Legibility gradients are baked into the wallpaper and artwork; the window background is removed
   to avoid hidden full-screen fills.
+- Weak boxes (`lowRamDevice`, about 2 GB RAM or less, or a small per-app heap) replace backdrop
+  shaders/glass with flat translucent surfaces and cap scene frames/bitmaps at 1280×720 in RGB_565.
+  Scene rotation swaps the decoded scene directly instead of holding a second pre-rendered frame for
+  a crossfade. Bitmap decode entry points fail closed instead of killing the launcher process.
+- Three uncaught crashes inside 10 minutes activate a crash-only minimal mode for that app version:
+  Classic look, plain glass, no scenes, carousel, Home Dashboard or weather. Choosing Scenes again in
+  Settings is the manual reset. An app update automatically resets the mode.
+- Memory/Recent Apps in Control Center and the cleanup dashboard widget are off by default and can be
+  re-enabled by the user; short-pressing Memory cleans background apps without removing the foreground
+  app. If the accessibility Force-stop automation cannot complete a package, the user is warned.
 - Measure with `adb shell dumpsys gfxinfo pt.oficinaos.tvlauncher` — dock navigation runs at a 16 ms
   median; full-screen transitions are limited by the GPU's fill rate (~30 fps on this box).

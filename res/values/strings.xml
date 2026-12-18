@@ -641,6 +641,8 @@
     <string name="text_night_scenes_clock" formatted="false">"NIGHT SCENES CLOCK"</string>
     <string name="text_night_scenes_custom_wallpaper" formatted="false">"Night Scenes Custom Wallpaper"</string>
     <string name="text_no_apps_to_close" formatted="false">"No apps to close"</string>
+    <string name="message_some_apps_could_not_be_force_stopped" formatted="false">"Couldn’t force-stop %1$d apps. Open the app info screen and stop them manually."</string>
+    <string name="text_check_tv_date_time" formatted="false">"Check the TV’s date and time"</string>
     <string name="text_no_changelog_text_provided_for_this_rele" formatted="false">"No changelog text provided for this release."</string>
     <string name="text_no_disabled_packages_have_been_recorded" formatted="false">"No disabled packages have been recorded by CleanYourTV yet."</string>
     <string name="text_no_enabled_slides_in_the_active_playlist" formatted="false">"No enabled slides in the active playlist"</string>

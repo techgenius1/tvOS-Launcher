@@ -145,9 +145,7 @@ final class LaunchTrust {
                 return -1;
             }
 
-            Method getService = android.app.ActivityManager.class.getDeclaredMethod("getService");
-            getService.setAccessible(true);
-            Object service = getService.invoke(null);
+            Object service = activityManagerService();
             if (service == null) {
                 android.util.Log.w("LaunchTrust", "no activity service");
                 return -1;
@@ -164,6 +162,23 @@ final class LaunchTrust {
         } catch (Throwable t) {
             android.util.Log.w("LaunchTrust", "reflection chain failed: " + t);
             return -1;
+        }
+    }
+
+    private static Object activityManagerService() {
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                Method getService = android.app.ActivityManager.class.getDeclaredMethod("getService");
+                getService.setAccessible(true);
+                return getService.invoke(null);
+            }
+            Class<?> nativeAm = Class.forName("android.app.ActivityManagerNative");
+            Method getDefault = nativeAm.getDeclaredMethod("getDefault");
+            getDefault.setAccessible(true);
+            return getDefault.invoke(null);
+        } catch (Throwable t) {
+            android.util.Log.w("LaunchTrust", "activity service lookup failed: " + t);
+            return null;
         }
     }
 
