@@ -218,6 +218,7 @@ final class Profiles {
         List<Profile> keep = new ArrayList<>();
         for (Profile p : ps) if (!p.id.equals(id)) keep.add(p);
         save(c, keep);
+        PinLock.clearProfilePin(c, id);
         c.getSharedPreferences(prefsName(id), Context.MODE_PRIVATE).edit().clear().apply();
         new java.io.File(c.getFilesDir(), continueFile(id)).delete();
         if (current(c).id.equals(id) || store(c).getString("current", "p1").equals(id)) setCurrent(c, keep.get(0).id);

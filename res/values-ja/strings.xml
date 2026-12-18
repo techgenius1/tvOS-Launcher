@@ -1681,4 +1681,91 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s日前"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"旧暦"</string>
+    <string name="text_wallpaper_quality">"壁紙の画質"</string>
+    <string name="text_wallpaper_quality_compressed">"デフォルト（圧縮）"</string>
+    <string name="text_wallpaper_quality_max">"最高（ネイティブ解像度）"</string>
+    <string name="text_wallpaper_quality_hint">"最高では、ローカルおよびRedditの壁紙を非圧縮のまま保持し、ナイトシーン、ロック画面、時計をフルネイティブ解像度のARGB_8888で描画します。1 GBのTVボックスではRAM消費量が増えます。"</string>
+    <string name="widget_bible_fallback_ref">"聖書"</string>
+    <string name="widget_bible_load_failed">"聖句を読み込めませんでした。インターネット接続を確認して「更新」を押してください。"</string>
+    <string name="widget_bible_loading">"今日の聖句を読み込み中..."</string>
+    <string name="widget_bible_offline">"接続がありません。OKを押して再試行してください。"</string>
+    <string name="widget_bible_refreshing">"今日の聖句を更新中..."</string>
+    <string name="widget_bible_source">"出典: %1$s"</string>
+    <string name="widget_bible_title">"今日の聖句"</string>
+
+    <string name="bm_open_all_apps">"すべてのアプリを開く"</string>
+    <string name="bm_reboot_device">"デバイスを再起動"</string>
+    <string name="bm_power_off_shutdown">"電源オフ（シャットダウン）"</string>
+    <string name="cp_power_mode_reboot">"デバイスを再起動"</string>
+    <string name="cp_power_mode_reboot_sub">"ADB経由でTVを直接再起動するか、システムの電源メニューを開きます"</string>
+    <string name="cp_power_mode_shutdown">"電源オフ（シャットダウン）"</string>
+    <string name="cp_power_mode_shutdown_sub">"ADB経由でTVを完全にシャットダウンするか、システムの電源メニューを開きます"</string>
+    <string name="cp_power_options_title">"電源オプション"</string>
+    <string name="text_clock_color">"時計の色"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"クリアホワイト"</string>
+    <string name="clock_color_gold">"ウォームゴールド"</string>
+    <string name="clock_color_blue">"アイスブルー"</string>
+    <string name="clock_color_mint">"ミントグリーン"</string>
+    <string name="clock_color_rose">"ソフトローズ"</string>
+    <string name="clock_color_violet">"ラベンダー"</string>
+    <string name="text_classic_dock_style">"ドックのスタイル"</string>
+    <string name="text_dock_style_banners">"バナー"</string>
+    <string name="text_dock_style_compact">"コンパクトスクエア"</string>
+    <string name="notifications_title" formatted="false">"通知"</string>
+    <string name="notifications_clear_all" formatted="false">"すべて消去"</string>
+    <string name="notifications_empty_title" formatted="false">"通知はありません"</string>
+    <string name="notifications_empty_desc" formatted="false">"新しい通知はありません"</string>
+    <string name="notifications_access_needed" formatted="false">"通知へのアクセス権限が必要です"</string>
+    <string name="notifications_access_desc" formatted="false">"ここでTVの通知を表示・管理するには、通知へのアクセスを許可してください。"</string>
+    <string name="notifications_enable_btn" formatted="false">"通知へのアクセスを有効にする"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"進行中の通知は消去できません"</string>
+    <string name="notifications_time_now" formatted="false">"たった今"</string>
+    <string name="control_item_media_controls" formatted="false">"メディアコントロール"</string>
+    <string name="control_item_notifications_panel" formatted="false">"通知パネル"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"通知からアプリを非表示"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"すべて表示"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s件非表示"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"クイック設定の通知パネルに表示しないアプリを選択します。"</string>
+    <string name="settings_notif_active_apps" formatted="false">"通知中・非表示のアプリ"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"インストール済みアプリ"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"非表示"</string>
+    <string name="settings_notif_status_shown" formatted="false">"表示"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"すべての通知アプリを表示"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"すべての通知アプリを再表示しました"</string>
+    <string name="applock_title" formatted="false">"アプリロック"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN未設定"</string>
+    <string name="applock_status_no_apps" formatted="false">"0件ロック中"</string>
+    <string name="applock_status_count" formatted="false">"%s件ロック中"</string>
+    <string name="applock_pin_saved" formatted="false">"アプリロックのPINを保存しました"</string>
+    <string name="applock_info" formatted="false">"選択したアプリを開く前に4桁のPIN入力を求めます。"</string>
+    <string name="applock_security_section" formatted="false">"アプリロックPIN"</string>
+    <string name="applock_change_pin" formatted="false">"アプリロックPINを変更"</string>
+    <string name="applock_pin_changed" formatted="false">"アプリロックPINを変更しました"</string>
+    <string name="applock_remove_pin" formatted="false">"アプリロックPINを削除"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"アプリロックPINを削除してすべてのアプリのロックを解除しますか？"</string>
+    <string name="applock_pin_removed" formatted="false">"アプリロックを無効にしました"</string>
+    <string name="applock_manage_apps" formatted="false">"ロックするアプリを管理"</string>
+    <string name="applock_status_locked" formatted="false">"ロック中"</string>
+    <string name="applock_status_unlocked" formatted="false">"解除"</string>
+    <string name="applock_unlock_title" formatted="false">"%s のロック解除"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"4桁のアプリロックPINを入力してください"</string>
+    <string name="profile_unlock_title" formatted="false">"%s のロック解除"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"4桁のプロフィールPINを入力してください"</string>
+    <string name="pin_enter_new_sub" formatted="false">"新しい4桁のPINを入力"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"確認のためもう一度入力"</string>
+    <string name="pin_enter_current_sub" formatted="false">"現在の4桁のPINを入力"</string>
+    <string name="pin_mismatch_error" formatted="false">"PINが一致しません — もう一度お試しください"</string>
+    <string name="pin_wrong_error" formatted="false">"PINが違います — もう一度お試しください"</string>
+    <string name="profile_pin_set" formatted="false">"プロフィールPINを設定"</string>
+    <string name="profile_pin_set_title" formatted="false">"%s のPINを設定"</string>
+    <string name="profile_pin_change" formatted="false">"プロフィールPINを変更"</string>
+    <string name="profile_pin_remove" formatted="false">"プロフィールPINを削除"</string>
+    <string name="profile_pin_saved" formatted="false">"プロフィールPINを保存しました"</string>
+    <string name="profile_pin_removed" formatted="false">"プロフィールPINを削除しました"</string>
+    <string name="setup_profile_pin_title" formatted="false">"プロフィールPINロック"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4桁のPIN設定済み · 決定キーで変更または削除"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"任意 · プロフィール切り替えをPINで保護"</string>
 </resources>

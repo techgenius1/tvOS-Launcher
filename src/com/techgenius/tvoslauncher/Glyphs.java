@@ -562,6 +562,100 @@ final class Glyphs {
                 c.drawRoundRect(r, 1.2f * u, 1.2f * u, p);
                 break;
             }
+            case "bell": {  // Notification bell silhouette
+                float u = s / 24f;
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(Math.max(1.5f, 1.75f * u));
+                p.setStrokeCap(Paint.Cap.ROUND);
+                p.setStrokeJoin(Paint.Join.ROUND);
+                android.graphics.Path bellPath = new android.graphics.Path();
+                bellPath.moveTo(18f * u, 8.5f * u);
+                bellPath.cubicTo(18f * u, 5.1f * u, 15.3f * u, 2.8f * u, 12f * u, 2.8f * u);
+                bellPath.cubicTo(8.7f * u, 2.8f * u, 6f * u, 5.1f * u, 6f * u, 8.5f * u);
+                bellPath.cubicTo(6f * u, 13.8f * u, 4f * u, 16.2f * u, 3.3f * u, 17.1f * u);
+                bellPath.lineTo(20.7f * u, 17.1f * u);
+                bellPath.cubicTo(20f * u, 16.2f * u, 18f * u, 13.8f * u, 18f * u, 8.5f * u);
+                bellPath.close();
+                c.drawPath(bellPath, p);
+                r.set(9.7f * u, 17.5f * u, 14.3f * u, 21.5f * u);
+                c.drawArc(r, 0f, 180f, false, p);
+                break;
+            }
+            case "music": {  // Beamed double musical note
+                float u = s / 24f;
+                p.setStyle(Paint.Style.FILL);
+                c.drawCircle(7.5f * u, 17.2f * u, 2.8f * u, p);
+                c.drawCircle(16.5f * u, 15.2f * u, 2.8f * u, p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(Math.max(1.6f, 2.1f * u));
+                p.setStrokeCap(Paint.Cap.ROUND);
+                c.drawLine(9.5f * u, 17.0f * u, 9.5f * u, 5.5f * u, p);
+                c.drawLine(18.5f * u, 15.0f * u, 18.5f * u, 3.8f * u, p);
+                p.setStrokeWidth(Math.max(2.0f, 3.0f * u));
+                c.drawLine(9.5f * u, 5.5f * u, 18.5f * u, 3.8f * u, p);
+                break;
+            }
+            case "media_play": {  // Filled play triangle
+                float u = s / 24f;
+                p.setStyle(Paint.Style.FILL);
+                p.setStrokeJoin(Paint.Join.ROUND);
+                android.graphics.Path playPath = new android.graphics.Path();
+                playPath.moveTo(7.2f * u, 4.8f * u);
+                playPath.lineTo(19.2f * u, 12.0f * u);
+                playPath.lineTo(7.2f * u, 19.2f * u);
+                playPath.close();
+                c.drawPath(playPath, p);
+                break;
+            }
+            case "media_pause": {  // Two rounded vertical bars
+                float u = s / 24f;
+                p.setStyle(Paint.Style.FILL);
+                r.set(6.5f * u, 5.0f * u, 10.2f * u, 19.0f * u);
+                c.drawRoundRect(r, 1.4f * u, 1.4f * u, p);
+                r.set(13.8f * u, 5.0f * u, 17.5f * u, 19.0f * u);
+                c.drawRoundRect(r, 1.4f * u, 1.4f * u, p);
+                break;
+            }
+            case "media_prev": {  // Skip-previous bar + left triangle
+                float u = s / 24f;
+                p.setStyle(Paint.Style.FILL);
+                r.set(5.0f * u, 5.8f * u, 7.5f * u, 18.2f * u);
+                c.drawRoundRect(r, 1.1f * u, 1.1f * u, p);
+                android.graphics.Path prevPath = new android.graphics.Path();
+                prevPath.moveTo(18.5f * u, 5.8f * u);
+                prevPath.lineTo(9.0f * u, 12.0f * u);
+                prevPath.lineTo(18.5f * u, 18.2f * u);
+                prevPath.close();
+                c.drawPath(prevPath, p);
+                break;
+            }
+            case "media_next": {  // Skip-next right triangle + bar
+                float u = s / 24f;
+                p.setStyle(Paint.Style.FILL);
+                android.graphics.Path nextPath = new android.graphics.Path();
+                nextPath.moveTo(5.5f * u, 5.8f * u);
+                nextPath.lineTo(15.0f * u, 12.0f * u);
+                nextPath.lineTo(5.5f * u, 18.2f * u);
+                nextPath.close();
+                c.drawPath(nextPath, p);
+                r.set(16.5f * u, 5.8f * u, 19.0f * u, 18.2f * u);
+                c.drawRoundRect(r, 1.1f * u, 1.1f * u, p);
+                break;
+            }
+            case "lock": {  // Apple-style padlock
+                float u = s / 24f;
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(Math.max(1.6f, 2.0f * u));
+                p.setStrokeCap(Paint.Cap.ROUND);
+                r.set(7.5f * u, 3.2f * u, 16.5f * u, 12.2f * u);
+                c.drawArc(r, 180f, 180f, false, p);
+                c.drawLine(7.5f * u, 7.7f * u, 7.5f * u, 10.6f * u, p);
+                c.drawLine(16.5f * u, 7.7f * u, 16.5f * u, 10.6f * u, p);
+                p.setStyle(Paint.Style.FILL);
+                r.set(5.2f * u, 10.2f * u, 18.8f * u, 20.8f * u);
+                c.drawRoundRect(r, 2.6f * u, 2.6f * u, p);
+                break;
+            }
             default:
                 break;
         }

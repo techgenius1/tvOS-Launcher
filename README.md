@@ -1,11 +1,11 @@
-# tvOS Launcher (`v2.3.0`)
+# tvOS Launcher (`v2.5.0`)
 
 > 🇹🇷 **Türkçe dokümantasyon ve kurulum rehberi için:** **[README_TR.md (Türkçe)](README_TR.md)**  
-> 📦 **Download Latest APK (`v2.3.0`):** **[GitHub Releases](https://github.com/braindeadpt/tvOS-LauncherTuga/releases/latest)**
+> 📦 **Download Latest APK:** **[GitHub Releases](https://github.com/braindeadpt/tvOS-LauncherTuga/releases/latest)**
 
 ![tvOS Launcher Header](screenshots_en/Header_EN.jpg)
 
-A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Google TV — built in pure Java with zero third-party runtime dependencies (**~5.7 MB APK, `0.0%` background CPU, baked Liquid Glass rendering with 60 FPS navigation**). Designed to stay buttery-smooth from **Android 6.0 (API 23)** to **Android 14+** even on 1 GB RAM TV boxes while bringing a **resizable Multi-Row Liquid Glass Dock (`50%–150%`, `1–3 rows`)**, a **macOS 26–inspired Applications Popup**, a **Native Liquid Glass Universal Search Modal with a Home Screen Search Shortcut**, rotating **Night Scenes** with **Custom Foreground Depth Cutouts** and **Big Glass Clock or Small Header Clock**, **7 Interactive Home Dashboard Widgets** (with **Prayer Times Country/City Selector + Weather Sync** and **Live News Country Selector**), **Custom Wallpapers (`Single/Multi, Folder Shuffle & Reddit Wallpapers`)**, a **Built-In Lock Screen / Idle Screensaver**, an **App Icon Changer & Interactive Icon Editor**, **Automatic GitHub App Updates**, a **built-in PC-free CleanYourTV Debloater (On-Demand GitHub Profile Downloader + Manual System App Debloater + Stock Launcher Disabler)**, a **Customizable Glass Control Panel (`Quick Settings`) overlay with Extended Weather & Native Power Menu**, an **Input Manager (Hide & Rename TV Inputs)**, a **Recent Apps Switcher**, **multi-tap (`1x / 2x / 3x`) Remote Button Remapping with ScanCode Support + Direct-Boot Home Button Fix**, a **Universal 3-Mode Volume Button Hold Fix (Standard, HY320 Projector, Onn TV Box)**, **Apple TV UI Sound Effects**, **Caffeine Mode**, and **Dual-Mode Secure Local ADB Setup (with Dynamic Port Discovery)** to any Android TV.
+A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Google TV — built in pure Java with zero third-party runtime dependencies (**~7.0 MB APK with 20 full languages, `0.0%` background CPU, baked Liquid Glass rendering**). Designed to stay smooth from **Android 6.0 (API 23)** to **Android 14+** even on 1 GB RAM TV boxes while bringing a **resizable Multi-Row Liquid Glass Dock (`50%–150%`, `1–3 rows`) + tvOS 26 Clear Liquid Glass Classic Dock**, **App Lock & Profile PIN Lock (with Boot Lock & Liquid Glass Keypad)**, a **Home Quick Settings Notifications Panel with 1×4 Media Controls**, a **System-Wide All Apps Overlay**, a **macOS 26–inspired Applications Popup**, a **Native Liquid Glass Universal Search & Overlay Search**, rotating **Night Scenes** with **Custom Foreground Depth Cutouts** and **Big Glass Clock or Small Header Clock**, **12 Interactive Home Dashboard Widgets** (including **Memory Cleanup**, **Now in Cinemas**, **Notes & Calendar**, **Bible Verse of the Day**, **Prayer Times**, **Football**, **Cricket**, **Live News**), **Custom Wallpapers (`Single/Multi, Folder Shuffle & Reddit Wallpapers` with Max Resolution option)**, a **Built-In Lock Screen / Idle Screensaver**, an **App Icon Changer & Interactive Icon Editor**, **Automatic GitHub App Updates**, a **built-in PC-free CleanYourTV Debloater**, **Dual-Mode Local ADB (Secure Mode & Android 11+ ADB Wi-Fi TLS/SPAKE2)**, **Recent Apps Switcher (synced with custom names, icons & RAM cleaner)**, **multi-tap (`1x / 2x / 3x`) ScanCode Button Mapper**, and a **1-Click Windows TV Installer**.
 
 ---
 
@@ -16,34 +16,36 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
   - Filters **Movies & TV** results to your actually installed streaming apps and active region, plus **Search in Apps** quick launchers and **In-App Results** from installed TV apps' search providers.
   - Toggleable **Search shortcut** button next to the Weather & Control Panel buttons on the Home Screen (**Settings → Home Dashboard / Quick & Home**).
 
-- **Default Home Dashboard (7 Interactive & Customizable Widgets)**
-  - Displays a horizontally scrollable row of 7 Liquid Glass widget tiles with native Liquid Glass detail popups (all enabled by default, with **Hold OK** on any widget to **Move** or **Disable** directly from the Home Screen, and zero-flash Home button handling):
-    - 🕌 **Prayer Times**: Daily schedule (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha), live countdown to the next prayer, 10 calculation methods, and a **Country/City selector** (worldwide search, 20 popular cities, or automatic **Sync with Weather location** configured during Initial Setup or Settings).
-    - ⚽ **Interactive Football Matches**: Upcoming and live fixtures across all leagues and competitions (Champions League, Europa League, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Süper Lig, etc.) involving your favorite teams, dual team logos, live in-play scores, and D-Pad Left/Right fixture browsing.
-    - 🎬 **Most Watched (Çok İzlenenler)**: Popular and trending movies and TV series across top streaming platforms powered by JustWatch, synced with your UI language by default with custom multi-country selection.
+- **Home Dashboard (12 Interactive & Customizable Widgets)**
+  - Displays a horizontally scrollable row of Liquid Glass widget tiles with native Liquid Glass detail popups (**Hold OK** on any widget to **Move** or **Disable** directly from the Home Screen, and zero-flash Home button handling):
+    - 🧠 **Memory Cleanup**: Live circular usage gauge (`%` ring, used/total memory) with one-tap background app cleanup synchronized with Recent Apps.
+    - 🎥 **Now in Cinemas**: Current cinema releases with posters, IMDb ratings, and built-in full-screen trailer playback.
+    - 📝 **Notes & Calendar**: Quick TV notes and local / iCal / device Calendar events (with **Vietnamese Lunar Calendar** support when `vi` is active).
+    - 📖 **Bible Verse of the Day**: Daily curated verse widget inside the Home Dashboard widgets row with daily midnight/resume refresh (disabled by default alongside Prayer Times; toggleable in Settings).
+    - 🕌 **Prayer Times**: Daily schedule (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha), live countdown, 10 calculation methods, and **Country/City selector** or **Sync with Weather location** (disabled by default; enable in Setup or Settings).
+    - ⚽ **Interactive Football Matches**: Upcoming and live fixtures across global leagues and competitions with dual team logos and D-Pad browsing.
+    - 🎬 **Most Watched (Çok İzlenenler)**: Popular and trending movies and TV series across streaming platforms synced with your UI language or custom countries.
     - ⛅ **Weather**: Current temperature, condition, location name, and today's & tomorrow's forecast.
-    - 🏏 **Live Cricket Scores**: Real-time international and league cricket match scores and status updates.
-    - 📰 **Live News**: Curated breaking headlines and top news stories with a **Country selector** (auto-synced with your UI language by default).
+    - 🏏 **Live Cricket Scores**: Real-time international and league cricket match scores and updates.
+    - 📰 **Live News**: Curated breaking headlines and top news stories with a **Country selector** (including Vietnam `VN:vi` edition, auto-synced with UI language by default).
     - 🍿 **Top Movies & Series**: Highest-rated trending movies and series recommendations.
   - Fully available and configurable on both **Night Scenes** and **Classic Appearance**.
 
+- **App Lock, Profile PIN & Post-Boot Lock (Liquid Glass Keypad)**
+  - **App Lock (`Settings → Apps → App Lock`)**: Set a 4-digit PIN and protect individual apps across Home, Classic Grid, Dock, Recent Apps, All Apps Overlay, Search, and Notifications.
+  - **Profile PIN & Boot Lock**: Optional 4-digit PIN per user profile during Initial Setup or in **Settings → People**. Profiles with a PIN require unlocking after boot/reboot and when switching profiles across both Classic and Night Scenes (without re-prompting during normal use or after sleep), rendered on a blurred **Liquid Glass** TV number keypad.
+
 - **Dual Appearance Modes (`Night Scenes` & `Classic`) + Multi-Row Dock**
-  - **Night Scenes**: Layered foreground/background depth scenes (*Night*, *Golden Hour*, *Waterline*, *Fog*, *Rainforest Dawn*) or custom wallpapers (including **Custom Foreground PNG Depth Cutouts** so the giant glass clock sits behind your custom foreground subject) with a giant glass clock (*iPhone Duo*, *iPhone Rounded*, *Tall Glass*) or an optional **Small Clock** in the top-left header, personalized greeting, date, live weather, background-threaded scene crossfades, and a macOS-inspired dynamically resizing **Liquid Glass Dock (`50%` to `150%`, configurable `1 to 3 rows`)** with supersampled anti-aliased squircle icons, adaptive white/black focus rings, and always-on-top floating app name callouts.
-  - **macOS 26 Applications Popup (`Other Apps`) & Hidden Apps Vault**: Dedicated frosted-glass Applications modal with a 5-column scrollable grid. Hold **OK** on any app to **Rename**, **Change app icon**, **Move**, **Move to Other Apps** (shrinking the main dock cleanly), **Hide** (accessible via **Settings → Apps → Hidden apps**), view **App Info**, **Uninstall**, or **Reset Layout**.
-  - **Classic Appearance**: Clean 6-column app grid with an Apple tvOS–styled centered glass dock, squircle app cards, symmetrical edge spacing, and built-in photography or ambient backdrops.
-  - **Big Clock for Classic Appearance**: Brings the authentic iOS/tvOS-style big glass clock, greeting, date, and top-right weather shortcut to Classic mode by default (disabling the top mini-clock), with configurable **Clock Alignment (`Left / Center / Right`)**.
-  - **Dynamic & Custom Wallpaper Clock Alignment**: Dynamic alignment for default night scenes that adapts per wallpaper, plus independent Left / Center / Right alignment for custom wallpapers.
+  - **Night Scenes**: Layered foreground/background depth scenes (*Night*, *Golden Hour*, *Waterline*, *Fog*, *Rainforest Dawn*) or custom wallpapers (including **Custom Foreground PNG Depth Cutouts**) with a giant glass clock (*iPhone Duo*, *iPhone Rounded*, *Tall Glass*) or optional **Small Clock**, personalized greeting, date, live weather, and a dynamically resizing **Liquid Glass Dock (`50%` to `150%`, `1 to 3 rows`)** with smooth squircle icons.
+  - **macOS 26 Applications Popup (`Other Apps`), System-Wide All Apps Overlay & Hidden Apps Vault**: Centered frosted-glass Applications modal (also assignable to any remote button via **Button Mapper** as a transparent/blurry **All Apps Overlay** showing all non-hidden apps). Hold **OK** on any app to **Rename**, **Change app icon**, **Move**, **Move to Other Apps**, or **Hide**.
+  - **Classic Appearance (tvOS 26 Clear Liquid Glass Dock)**: Crisp `15dp` rounded app tiles, `24dp` spacing, concentric `29dp` translucent optical Liquid Glass dock with specular rim, optional **Compact Square Dock** layout, **Big Clock** with `Left / Center / Right` alignment, and dynamic clock positioning.
 
-- **Expanded Custom Wallpaper Engine (`1–60 Min Intervals`)**
-  - **Single & Multi-Wallpaper**: Unlimited wallpaper selection from internal storage or USB drives, plus optional custom foreground PNG depth layers for Night Scenes.
-  - **Folder Shuffle**: Automatically cycles through all wallpapers in any chosen folder.
-  - **Reddit Wallpapers**: Pull high-resolution wallpapers directly from selected subreddits (e.g. `wallpapers`, `EarthPorn`) with customizable auto-change intervals (`1, 2, 3, 5, 10, 15, 20, 25, 30, or 60 minutes`) and an instant "Next Wallpaper" skip action.
+- **Expanded Custom Wallpaper Engine (`1–60 Min Intervals` & Max Resolution Option)**
+  - **Single & Multi-Wallpaper**: Unlimited wallpaper selection from internal storage or USB drives, custom foreground PNG cutouts, and an optional **Max Native Resolution** mode (`Settings → Appearance & Scenes`) for local and Reddit wallpapers.
+  - **Folder Shuffle & Reddit Wallpapers**: Cycle through folders or high-res subreddits with `1–60 minute` intervals and instant "Next Wallpaper" skip.
 
-- **Universal Continue Watching for All Media Apps**
-  - Supports installed media apps (YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa, and other third-party TV channel apps) using Android TV `TvContract` EPG / Watch Next / Preview channels, `MediaSessionManager` active session tracking, and notification listeners.
-  - **Dock-Linked Focused App Filtering**: The shelf only displays content for the media app currently focused on the dock.
-  - **Integrated Stremio & Nuvio Dock Popups**: Popups directly above dock tiles with local caching, QR code sign-in, and multi-profile switching (including Nuvio fork linking).
-  - **Direct Deep Links**: Clicking any Continue Watching card launches directly into the exact video/episode.
+- **Universal Continue Watching (Enabled by Default)**
+  - Enabled out-of-the-box for installed media apps (YouTube, SmartTube, Netflix, Prime Video, Disney+, Apple TV+, HBO Max, Stremio, Nuvio, Lampa, and TV channels) via `TvContract` EPG / Watch Next / Preview channels, `MediaSessionManager`, and notifications, with dock-linked filtering and Stremio/Nuvio popups.
 
 - **Standalone TV Inputs Overlay Panel & Input Manager (`Settings → Control Panel → Inputs`)**
   - Instant input switching overlay with glass UI styling, assignable via Button Mapper or accessible from the Control Panel and Home Dock.
@@ -52,21 +54,20 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
 - **Caffeine Mode (`Settings → Advanced`)**
   - Denies Android's idle mode and prevents Android TV's automatic Ambient Mode / screensaver from turning on, keeping your TV awake during long sessions or presentations.
 
-- **Universal Glass Control Panel (`Quick Settings`) Overlay, Native Power Menu & Apple TV UI Sounds**
-  - Accessible from the home screen or over **any running app** via Button Mapper with selectable **Blurry** or **Transparent** background modes.
-  - Authentic **Apple TV UI Sound Effects** (*Navigate*, *Click*, *Back*) toggleable directly from the Control Panel.
-  - **Configurable Power Tile**: Choose between **Screen Off**, Android's **Native Power Menu** (via Accessibility or ADB long-press), or a custom action.
-  - **Extended Weather Panel**: Bottom weather tile spanning 4 columns showing current and tomorrow's forecast (clicking opens the full 5-day weather view).
-  - Includes tiles for **Wi-Fi**, **Bluetooth**, **RAM / Recent Apps**, **Do Not Disturb**, **Audio / Sound**, **Sleep Timer**, **Ambient Mode**, **Power / Screen Off**, **Inputs**, **Button Mapper**, **Settings**, and **Search**.
+- **Universal Glass Control Panel (`Quick Settings`), Notifications Panel & 1×4 Media Controls**
+  - Accessible from the home screen or over **any running app** via Button Mapper with selectable **Blurry** or **Transparent** background modes, vertically centered layout, and top-row `UP` wrap-around to the bottom row.
+  - **Notifications Panel (Home Quick Settings)**: View and manage active TV notifications on the left side of Quick Settings, press **Left** again on a focused notification to swipe-delete it, or click the header settings icon to **Hide Apps from Notifications**.
+  - **1×4 Media Controls Widget**: Automatically appears below Weather in both Home and Overlay Control Panels during active playback with album art, track info, and Play/Pause-first focus navigation (`|<`, `||`, `>|`). Both Notifications and Media Controls can be toggled in **Settings → Control Panel**.
+  - Authentic **Apple TV UI Sound Effects**, **Circular Memory Tile** (tap to clean RAM, hold for Recent Apps), **Configurable Power Tile**, **Extended Weather Panel**, **Inputs**, **Button Mapper**, **Settings**, and **Search**.
 
 - **Recent Apps Switcher Overlay & RAM Cleaner**
-  - Open from any app via a mapped remote button or by tapping the **RAM** tile in the Control Panel.
-  - Displays live memory usage (`RAM used / total`), smooth horizontal app cards, **DPAD UP** to force-stop/dismiss individual apps, a **Close All** button, and clear status guidance if Secure ADB Mode restricts background task listing.
+  - Open from any app via a mapped remote button or by holding the **RAM** tile in the Control Panel.
+  - Displays live memory usage (`RAM used / total`), synchronized custom app names and custom app icons, smooth stacked-deck cards, **DPAD UP** to close individual apps, **Close All**, and foreground app protection when cleaning memory over another app.
 
 - **Multi-Tap Remote Button Mapper, ScanCode Discrimination & 3-Mode Volume Button Hold Fix**
-  - Direct-boot–aware, crash-safe Accessibility Service that intercepts remote buttons with independent actions for **Single Tap (1x)**, **Double Tap (2x)**, and **Triple Tap (3x)**, plus **Send Key Code**.
+  - Accessibility Service available after user unlock that intercepts remote buttons with independent actions for **Single Tap (1x)**, **Double Tap (2x)**, and **Triple Tap (3x)**, plus **Send Key Code**. Keep Alive can reconnect an enabled service that has failed to bind.
   - **Hardware ScanCode Support & Bluetooth Remote Safety**: Distinguishes buttons that share the same Android keyCode (such as Philips TV *Sources* `scanCode 757` and *Settings* `scanCode 641` on keyCode `#602`) while passing standard gamepad controller buttons and keyboard D-Pad hold inputs through untouched without blocking Bluetooth TV remotes.
-  - **Fix Home Button & Instant Boot Priority**: Intercepts Home key presses and launches tvOS Launcher immediately after boot/unlock (`directBootAware` + `USER_UNLOCKED`) without OEM launcher delay.
+  - **Fix Home Button & Instant Boot Priority**: Intercepts Home key presses and launches tvOS Launcher after boot/unlock, without waiting for the OEM launcher.
   - **Universal Volume Button Hold Fix**:
     - **Mode 1 (Standard — Default)**: Smooth volume repeat (`320ms` delay, `85ms` repeat) and instant stopping (`<= 45ms`) on Android 9–14 TVs.
     - **Mode 2 (HY320 / Projector)**: Binder dump watcher with IR pulse-burst handling tailored for Magcubic HY320 and Android 9–12 projectors.
@@ -87,8 +88,8 @@ A fast, lightweight, tvOS 26 & macOS–inspired home screen for Android TV & Goo
 - **Automatic & Manual GitHub Updates (`Settings → Updates`)**
   - Downloads updates into `Download/tvOSLauncherUpdates` without re-downloading existing files, installs silently via Local ADB (`pm install -r`) in Persistent ADB Mode or via the system PackageInstaller in Secure Mode, and automatically cleans up the update folder on first launch after updating.
 
-- **Dual-Mode Secure Local ADB Setup with Dynamic Port Detection**
-  - Automatically scans and connects to your TV's active local ADB port (`5555`, `5070`, `adb.tcp.port`, or active listening sockets) using a single persistent RSA keypair.
+- **Dual-Mode Secure Local ADB Setup (with Dynamic Port Discovery & ADB Wi-Fi TLS/SPAKE2)**
+  - Automatically scans and connects to your TV's local ADB port (`5555`, `5070`, `adb.tcp.port`) OR pairs natively over **Android 11–14+ Wireless Debugging (ADB Wi-Fi)** using BoringSSL TLS 1.3 + SPAKE2 with guided on-screen pairing.
   - **Secure Mode (Default & Recommended)**: Grants permissions once and immediately closes network ADB (`adb_enabled = 0`).
   - **Persistent ADB Mode**: Keeps network ADB open for runtime debloating, Recent Apps management, and silent background auto-updates.
 
@@ -166,6 +167,9 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ./build.sh
 # Output APK -> build/tvos-launcher-debug.apk
 ```
+
+### 1-Click Windows TV Installer
+Double-click [`tools/windows-installer/Install-tvOS-TV.cmd`](tools/windows-installer/Install-tvOS-TV.cmd) to auto-detect TVs on Wi-Fi (`5555` / `5070`), verify TV compatibility (Android 6.0+ / API 23+, TV form-factor, free storage), choose your TV IP/port and default setup options, install the APK, and set Home — or run [`Uninstall-tvOS-TV.cmd`](tools/windows-installer/Uninstall-tvOS-TV.cmd) to cleanly uninstall and restore your TV to its original state.
 
 ### Install via ADB
 ```sh

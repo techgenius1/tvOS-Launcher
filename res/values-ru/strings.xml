@@ -117,9 +117,9 @@
     <string name="text_advanced_e7d42a" formatted="false">"Дополнительно"</string>
     <string name="text_align_center" formatted="false">"По центру"</string>
     <string name="text_align_dynamic" formatted="false">"Динамическое"</string>
-    <string name="text_align_left" formatted="false">"Слеवा"</string>
+    <string name="text_align_left" formatted="false">"Слева"</string>
     <string name="text_align_right" formatted="false">"Справа"</string>
-    <string name="text_all_341_models" formatted="false">"Все 341 модели"</string>
+    <string name="text_all_341_models" formatted="false">"Все модели (341)"</string>
     <string name="text_all_button_mappings_cleared" formatted="false">"Все назначения кнопок сброшены."</string>
     <string name="text_all_disabled_s" formatted="false">"Все отключены (%s)"</string>
     <string name="text_all_permissions_granted_automatically" formatted="false">"Все разрешения предоставлены автоматически!"</string>
@@ -130,7 +130,7 @@
     <string name="text_always_on" formatted="false">"Всегда включено"</string>
     <string name="text_ambient_colour_themes_028289" formatted="false">"Цветовые темы…"</string>
     <string name="text_ambient_colour_themes_930057" formatted="false">"Цветовые фоновые темы"</string>
-    <string name="text_ambient_mode" formatted="false">"Спящий режим"</string>
+    <string name="text_ambient_mode" formatted="false">"Режим заставки"</string>
     <string name="text_ambient_mode_standby" formatted="false">"Фоновый режим / Ожидание"</string>
     <string name="text_ambient_themes" formatted="false">"ФОНОВЫЕ ТЕМЫ"</string>
     <string name="text_and_enter" formatted="false">" и введите:"</string>
@@ -346,7 +346,7 @@
     <string name="text_dashboard_widgets" formatted="false">"ВИДЖЕТЫ ГЛАВНОЙ ПАНЕЛИ"</string>
     <string name="text_date_time" formatted="false">"Дата и время"</string>
     <string name="text_debloat_complete" formatted="false">"Очистка завершена"</string>
-    <string name="text_debloat_status" formatted="false">"Статус очистки (Debloat)"</string>
+    <string name="text_debloat_status" formatted="false">"Статус очистки системы"</string>
     <string name="text_debloat_tv_3ec289" formatted="false">"Очистить ТВ от лишнего ПО…"</string>
     <string name="text_debloat_tv_af7d50" formatted="false">"Очистка TV — "</string>
     <string name="text_debloating_tv" formatted="false">"Выполняется очистка TV…"</string>
@@ -536,7 +536,7 @@
     <string name="text_installed_system_launchers_on_this_tv_s" formatted="false">"УСТАНОВЛЕННЫЕ СИСТЕМНЫЕ ЛАУНЧЕРЫ НА ЭТОМ TV (%s)"</string>
     <string name="text_internal_storage" formatted="false">"Внутренняя память"</string>
     <string name="text_iphone_duo" formatted="false">"iPhone Duo"</string>
-    <string name="text_iphone_rounded" formatted="false">"iPhone Скруглённый"</string>
+    <string name="text_iphone_rounded" formatted="false">"Скруглённый стиль iPhone"</string>
     <string name="text_its_layout_and_continue_watching_list_wi" formatted="false">"Его расположение приложений и список «Продолжить просмотр» будут удалены."</string>
     <string name="text_just_your_background_for_now" formatted="false">"Пока только ваш фон"</string>
     <string name="text_keep_alive_auto_repair_accessibility" formatted="false">"Поддержание работы (автовосстановление спец. возможностей)"</string>
@@ -550,7 +550,7 @@
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Язык, погода, сцены, приложения и профили"</string>
     <string name="text_last_channel" formatted="false">"Предыдущий канал"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Автозапуск при включении системы"</string>
-    <string name="text_left" formatted="false">"Слеवा"</string>
+    <string name="text_left" formatted="false">"Слева"</string>
     <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Давайте настроим tvOS Launcher."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Привяжите форки Nuvio (например, Nuvio Native Legacy), вошедшие в тот же аккаунт Nuvio. Их плитка в доке покажет «Продолжить просмотр» Nuvio, а Поиск будет открывать в них фильмы и сериалы."</string>
     <string name="text_listening" formatted="false">"Слушаю…"</string>
@@ -605,7 +605,7 @@
     <string name="text_mode_secure_auto_setup_close_adb_recomme" formatted="false">"Режим: Безопасная автонастройка и закрытие ADB (рекомендуется)"</string>
     <string name="text_models_by_system_app_similarity" formatted="false">"Модели по сходству системных приложений"</string>
     <string name="text_move" formatted="false">"Переместить"</string>
-    <string name="text_move_icon" formatted="false">"Переместить icon"</string>
+    <string name="text_move_icon" formatted="false">"Переместить значок"</string>
     <string name="text_move_to_other_apps" formatted="false">"Переместить в Другие приложения"</string>
     <string name="text_movie" formatted="false">"Фильм"</string>
     <string name="text_movies_tv" formatted="false">"Фильмы и ТВ"</string>
@@ -1306,7 +1306,7 @@
     <string name="cyt_restore_package_count">"Восстановить (%1$s пак.)"</string>
     <string name="cyt_starting_disable">"Запуск очистки через ADB для %1$s пакетов…"</string>
     <string name="cyt_starting_restore">"Повторное включение %1$s пакетов через ADB…"</string>
-    <string name="cyt_restore_success">"Включено пакетов: %1$s, состояние сохранено на диск (sync)."</string>
+    <string name="cyt_restore_success">"Восстановлено пакетов: %1$s. Изменения сохранены."</string>
     <string name="folder_select_shuffle_count">"Выбрать эту папку и перемешать (изображений: %1$s)"</string>
     <string name="folder_no_image_files">"В этой папке нет изображений (%1$s)"</string>
     <string name="settings_restore_from_download">"Восстановить из Download/%1$s"</string>
@@ -1685,4 +1685,91 @@
     <string name="widget_cleanup_tap_clean">"Нажмите OK для очистки памяти"</string>
     <string name="widget_cleanup_title">"Очистка памяти"</string>
     <string name="widget_cleanup_used_of">"%1$s / %2$s"</string>
+
+    <string name="cal_source_lunar">"Лунный календарь"</string>
+    <string name="text_wallpaper_quality">"Качество обоев"</string>
+    <string name="text_wallpaper_quality_compressed">"По умолчанию (Сжатое)"</string>
+    <string name="text_wallpaper_quality_max">"Максимальное (Нативное разрешение)"</string>
+    <string name="text_wallpaper_quality_hint">"Максимальное сохраняет локальные обои и обои из Reddit без сжатия, а также отрисовывает Ночные сцены, Экран блокировки и часы в ARGB_8888 в полном нативном разрешении. Требует больше ОЗУ на ТВ-приставках с 1 ГБ памяти."</string>
+    <string name="widget_bible_fallback_ref">"Библия"</string>
+    <string name="widget_bible_load_failed">"Не удалось загрузить стих. Проверьте подключение к интернету и нажмите Обновить."</string>
+    <string name="widget_bible_loading">"Загрузка стиха дня..."</string>
+    <string name="widget_bible_offline">"Нет подключения. Нажмите OK для повтора."</string>
+    <string name="widget_bible_refreshing">"Обновление стиха дня..."</string>
+    <string name="widget_bible_source">"Источник: %1$s"</string>
+    <string name="widget_bible_title">"Стих дня"</string>
+
+    <string name="bm_open_all_apps">"Открыть все приложения"</string>
+    <string name="bm_reboot_device">"Перезагрузить устройство"</string>
+    <string name="bm_power_off_shutdown">"Выключить питание"</string>
+    <string name="cp_power_mode_reboot">"Перезагрузить устройство"</string>
+    <string name="cp_power_mode_reboot_sub">"Перезагружает ТВ напрямую через ADB или открывает системное меню питания"</string>
+    <string name="cp_power_mode_shutdown">"Выключить питание"</string>
+    <string name="cp_power_mode_shutdown_sub">"Полностью выключает ТВ через ADB или открывает системное меню питания"</string>
+    <string name="cp_power_options_title">"Параметры питания"</string>
+    <string name="text_clock_color">"Цвет часов"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Чёткий белый"</string>
+    <string name="clock_color_gold">"Тёплое золото"</string>
+    <string name="clock_color_blue">"Ледяной синий"</string>
+    <string name="clock_color_mint">"Мятный зелёный"</string>
+    <string name="clock_color_rose">"Нежный розовый"</string>
+    <string name="clock_color_violet">"Лавандовый"</string>
+    <string name="text_classic_dock_style">"Стиль дока"</string>
+    <string name="text_dock_style_banners">"Баннеры"</string>
+    <string name="text_dock_style_compact">"Компактные квадраты"</string>
+    <string name="notifications_title" formatted="false">"Уведомления"</string>
+    <string name="notifications_clear_all" formatted="false">"Очистить все"</string>
+    <string name="notifications_empty_title" formatted="false">"Нет уведомлений"</string>
+    <string name="notifications_empty_desc" formatted="false">"Новых уведомлений нет"</string>
+    <string name="notifications_access_needed" formatted="false">"Требуется доступ к уведомлениям"</string>
+    <string name="notifications_access_desc" formatted="false">"Разрешите доступ к уведомлениям, чтобы просматривать и управлять уведомлениями ТВ здесь."</string>
+    <string name="notifications_enable_btn" formatted="false">"Включить доступ к уведомлениям"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Постоянное уведомление нельзя закрыть"</string>
+    <string name="notifications_time_now" formatted="false">"Сейчас"</string>
+    <string name="control_item_media_controls" formatted="false">"Управление медиа"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Панель уведомлений"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Скрыть приложения из уведомлений"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Показаны все"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"Скрыто: %s"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Выберите приложения, уведомления которых скрывать в панели быстрых настроек."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Активные и скрытые приложения"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Установленные приложения"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Скрыто"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Показано"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Показать все уведомления"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Уведомления всех приложений восстановлены"</string>
+    <string name="applock_title" formatted="false">"Блокировка приложений"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN-код не задан"</string>
+    <string name="applock_status_no_apps" formatted="false">"Заблокировано: 0"</string>
+    <string name="applock_status_count" formatted="false">"Заблокировано: %s"</string>
+    <string name="applock_pin_saved" formatted="false">"PIN-код блокировки сохранён"</string>
+    <string name="applock_info" formatted="false">"Запрашивать 4-значный PIN-код перед открытием выбранных приложений."</string>
+    <string name="applock_security_section" formatted="false">"PIN-код блокировки"</string>
+    <string name="applock_change_pin" formatted="false">"Изменить PIN-код блокировки"</string>
+    <string name="applock_pin_changed" formatted="false">"PIN-код блокировки изменён"</string>
+    <string name="applock_remove_pin" formatted="false">"Удалить PIN-код блокировки"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"Удалить PIN-код блокировки и разблокировать все приложения?"</string>
+    <string name="applock_pin_removed" formatted="false">"Блокировка приложений отключена"</string>
+    <string name="applock_manage_apps" formatted="false">"Управление заблокированными"</string>
+    <string name="applock_status_locked" formatted="false">"Заблокировано"</string>
+    <string name="applock_status_unlocked" formatted="false">"Разблокировано"</string>
+    <string name="applock_unlock_title" formatted="false">"Разблокировать %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"Введите 4-значный PIN-код блокировки"</string>
+    <string name="profile_unlock_title" formatted="false">"Разблокировать %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"Введите 4-значный PIN-код профиля"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Введите новый 4-значный PIN-код"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Повторите PIN-код для подтверждения"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Введите текущий 4-значный PIN-код"</string>
+    <string name="pin_mismatch_error" formatted="false">"PIN-коды не совпадают — попробуйте снова"</string>
+    <string name="pin_wrong_error" formatted="false">"Неверный PIN-код — попробуйте снова"</string>
+    <string name="profile_pin_set" formatted="false">"Задать PIN профиля"</string>
+    <string name="profile_pin_set_title" formatted="false">"Задать PIN для %s"</string>
+    <string name="profile_pin_change" formatted="false">"Изменить PIN профиля"</string>
+    <string name="profile_pin_remove" formatted="false">"Удалить PIN профиля"</string>
+    <string name="profile_pin_saved" formatted="false">"PIN-код профиля сохранён"</string>
+    <string name="profile_pin_removed" formatted="false">"PIN-код профиля удалён"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Защита профиля PIN-кодом"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4-значный PIN задан · Нажмите, чтобы изменить или удалить"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"Необязательно · Защитить переключение профиля PIN-кодом"</string>
 </resources>

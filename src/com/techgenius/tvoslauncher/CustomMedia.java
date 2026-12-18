@@ -54,6 +54,10 @@ public final class CustomMedia {
     private static final String KEY_SCENE_WALL_TS = "scene_wall_ts";
     private static final String KEY_SCENE_FG_TS = "scene_fg_ts";
     private static final String KEY_CLASSIC_WALL_TS = "classic_wall_ts";
+    private static final String KEY_MAX_RES_WALLPAPER = "max_res_wallpaper";
+
+    private static volatile File pendingPickedFile;
+    private static volatile Uri pendingPickedUri;
 
     private static final Map<String, Bitmap> ICON_CACHE = new HashMap<>();
     private static final Map<Integer, Bitmap> cachedSceneWalls = new HashMap<>();
@@ -79,6 +83,7 @@ public final class CustomMedia {
     private static final Map<String, Long> redditLastFetchMap = new HashMap<>();
     private static final Map<String, List<String>> redditUrlDeckMap = new HashMap<>();
     private static final Map<String, Integer> redditDeckIdxMap = new HashMap<>();
+    private static final Map<String, String> redditLastUrlMap = new HashMap<>();
     private static final Map<String, Boolean> redditFetchingMap = new HashMap<>();
 
     private static PendingSystemPick pendingSystemPick;
@@ -745,6 +750,98 @@ public final class CustomMedia {
 
     // ---------------------------------------------------------------- Custom Wallpapers (Unlimited Slots + 3 Modes)
 
+    public static boolean isMaxResolutionWallpaperEnabled(Context c) {
+        return c != null && prefs(c).getBoolean(KEY_MAX_RES_WALLPAPER, false);
+    }
+
+    public static void setMaxResolutionWallpaperEnabled(Context c, boolean enabled) {
+        if (c == null) return;
+        prefs(c).edit().putBoolean(KEY_MAX_RES_WALLPAPER, enabled).apply();
+        clearAllWallpaperCaches();
+    }
+
+    public static String getWallpaperQualityLabel(Context c) {
+        return I18n.resourceString(c, isMaxResolutionWallpaperEnabled(c)
+                ? R.string.text_wallpaper_quality_max
+                : R.string.text_wallpaper_quality_compressed);
+    }
+
+    public static int[] getPreferredWallpaperBounds(Context c) {
+        if (!isMaxResolutionWallpaperEnabled(c) || c == null) {
+            return new int[]{1920, 1080};
+        }
+        android.graphics.Point p = Ui.screen(c);
+        int w = Math.min(4096, Math.max(3840, p.x));
+        int h = Math.min(4096, Math.max(2160, p.y));
+        return new int[]{w, h};
+    }
+
+    public static void clearAllWallpaperCaches() {
+        synchronized (cachedSceneWalls) {
+            cachedSceneWalls.clear();
+            cachedSceneWallTs.clear();
+        }
+        synchronized (cachedSceneFgs) {
+            cachedSceneFgs.clear();
+            cachedSceneFgTs.clear();
+        }
+        synchronized (cachedClassicWalls) {
+            cachedClassicWalls.clear();
+            cachedClassicWallTsMap.clear();
+        }
+        cachedClassicWall = null;
+        cachedClassicWallTs = -1L;
+        cachedLockWall = null;
+        cachedLockWallTs = -1L;
+        synchronized (folderDeckMap) {
+            folderCurrentBmpMap.clear();
+        }
+        synchronized (redditBmpMap) {
+            redditBmpMap.clear();
+            redditLastFetchMap.clear();
+        }
+    }
+
+    private static void savePickedOriginalIfPresent(Context c, File dest) {
+        if (c == null || dest == null) return;
+        File srcFile = pendingPickedFile;
+        Uri srcUri = pendingPickedUri;
+        if (srcFile != null && srcFile.exists() && srcFile.isFile()) {
+            try (FileInputStream fis = new FileInputStream(srcFile);
+                 FileOutputStream fos = new FileOutputStream(dest)) {
+                copyStream(fis, fos, 32 * 1024 * 1024);
+                fos.flush();
+            } catch (Throwable ignored) {
+                if (dest.exists()) dest.delete();
+            }
+        } else if (srcUri != null) {
+            try (InputStream is = c.getContentResolver().openInputStream(srcUri);
+                 FileOutputStream fos = new FileOutputStream(dest)) {
+                if (is != null) {
+                    copyStream(is, fos, 32 * 1024 * 1024);
+                    fos.flush();
+                } else if (dest.exists()) {
+                    dest.delete();
+                }
+            } catch (Throwable ignored) {
+                if (dest.exists()) dest.delete();
+            }
+        } else if (dest.exists()) {
+            dest.delete();
+        }
+    }
+
+    private static void copyStream(InputStream is, FileOutputStream fos, int maxBytes) throws Exception {
+        byte[] buf = new byte[16384];
+        int total = 0;
+        int r;
+        while ((r = is.read(buf)) > 0) {
+            total += r;
+            if (total > maxBytes) throw new IllegalStateException("File exceeds limit");
+            fos.write(buf, 0, r);
+        }
+    }
+
     public static boolean isCustomWallpaperEnabled(Context c, String scope) {
         if (c == null || scope == null) return false;
         SharedPreferences sp = prefs(c);
@@ -874,6 +971,12 @@ public final class CustomMedia {
         return new File(c.getFilesDir(), name);
     }
 
+    private static File sceneWallOrigFile(Context c, int slot) {
+        int s = Math.max(1, slot);
+        String name = (s == 1) ? "custom_scene_wallpaper_orig.img" : ("custom_scene_wallpaper_orig_" + s + ".img");
+        return new File(c.getFilesDir(), name);
+    }
+
     private static String sceneWallTsKey(int slot) {
         int s = Math.max(1, slot);
         return (s == 1) ? KEY_SCENE_WALL_TS : (KEY_SCENE_WALL_TS + "_" + s);
@@ -897,6 +1000,12 @@ public final class CustomMedia {
     private static File classicWallFile(Context c, int slot) {
         int s = Math.max(1, slot);
         String name = (s == 1) ? "custom_classic_wallpaper.jpg" : ("custom_classic_wallpaper_" + s + ".jpg");
+        return new File(c.getFilesDir(), name);
+    }
+
+    private static File classicWallOrigFile(Context c, int slot) {
+        int s = Math.max(1, slot);
+        String name = (s == 1) ? "custom_classic_wallpaper_orig.img" : ("custom_classic_wallpaper_orig_" + s + ".img");
         return new File(c.getFilesDir(), name);
     }
 
@@ -930,18 +1039,31 @@ public final class CustomMedia {
     public static boolean setCustomSceneWallpaper(Context c, int slot, Bitmap raw) {
         if (c == null || raw == null) return false;
         int s = Math.max(1, slot);
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        File origFile = sceneWallOrigFile(c, s);
+        savePickedOriginalIfPresent(c, origFile);
         Bitmap cropped = scaleCenterCropOrFit(raw, 1920, 1080, true);
         File f = sceneWallFile(c, s);
         try (FileOutputStream fos = new FileOutputStream(f)) {
             cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
             fos.flush();
+            Bitmap activeBmp = cropped;
+            if (maxRes) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                if (origFile.exists() && origFile.length() > 0) {
+                    Bitmap decodedOrig = decodeBitmapFromFile(origFile, bounds[0], bounds[1]);
+                    if (decodedOrig != null) activeBmp = decodedOrig;
+                } else if (raw.getWidth() > cropped.getWidth() || raw.getHeight() > cropped.getHeight()) {
+                    activeBmp = raw;
+                }
+            }
             long ts = System.currentTimeMillis();
             int curCount = getCustomSlotCount(c, SCOPE_SCENE);
             SharedPreferences.Editor ed = prefs(c).edit().putLong(sceneWallTsKey(s), ts);
             if (s > curCount) ed.putInt("custom_slot_count_" + SCOPE_SCENE, s);
             ed.apply();
             synchronized (cachedSceneWalls) {
-                cachedSceneWalls.put(s, cropped);
+                cachedSceneWalls.put(s, activeBmp);
                 cachedSceneWallTs.put(s, ts);
             }
             return true;
@@ -976,6 +1098,8 @@ public final class CustomMedia {
         if (c == null || slot < 1) return;
         File f = SCOPE_SCENE.equals(scope) ? sceneWallFile(c, slot) : classicWallFile(c, slot);
         if (f.exists()) f.delete();
+        File origF = SCOPE_SCENE.equals(scope) ? sceneWallOrigFile(c, slot) : classicWallOrigFile(c, slot);
+        if (origF.exists()) origF.delete();
         if (SCOPE_SCENE.equals(scope)) {
             synchronized (cachedSceneWalls) {
                 cachedSceneWalls.remove(slot);
@@ -1030,10 +1154,16 @@ public final class CustomMedia {
                 return cached;
             }
         }
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
         File f = sceneWallFile(c, s);
-        if (!f.exists() || f.length() == 0) return null;
+        File orig = sceneWallOrigFile(c, s);
+        File source = (maxRes && orig.exists() && orig.length() > 0) ? orig : f;
+        if (!source.exists() || source.length() == 0) return null;
         try {
-            Bitmap b = decodeBitmapFromFile(f, Math.max(1280, reqW), Math.max(720, reqH));
+            int[] bounds = getPreferredWallpaperBounds(c);
+            int targetW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+            int targetH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+            Bitmap b = decodeBitmapFromFile(source, targetW, targetH);
             if (b != null) {
                 synchronized (cachedSceneWalls) {
                     cachedSceneWalls.put(s, b);
@@ -1102,7 +1232,11 @@ public final class CustomMedia {
             }
         }
         try {
-            Bitmap b = decodeBitmapFromFile(f, Math.max(1280, reqW), Math.max(720, reqH));
+            boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+            int[] bounds = getPreferredWallpaperBounds(c);
+            int targetW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+            int targetH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+            Bitmap b = decodeBitmapFromFile(f, targetW, targetH);
             if (b != null) {
                 synchronized (cachedSceneFgs) {
                     cachedSceneFgs.put(s, b);
@@ -1132,22 +1266,35 @@ public final class CustomMedia {
     public static boolean setCustomClassicWallpaper(Context c, int slot, Bitmap raw) {
         if (c == null || raw == null) return false;
         int s = Math.max(1, slot);
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        File origFile = classicWallOrigFile(c, s);
+        savePickedOriginalIfPresent(c, origFile);
         Bitmap cropped = scaleCenterCropOrFit(raw, 1920, 1080, true);
         File f = classicWallFile(c, s);
         try (FileOutputStream fos = new FileOutputStream(f)) {
             cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
             fos.flush();
+            Bitmap activeBmp = cropped;
+            if (maxRes) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                if (origFile.exists() && origFile.length() > 0) {
+                    Bitmap decodedOrig = decodeBitmapFromFile(origFile, bounds[0], bounds[1]);
+                    if (decodedOrig != null) activeBmp = decodedOrig;
+                } else if (raw.getWidth() > cropped.getWidth() || raw.getHeight() > cropped.getHeight()) {
+                    activeBmp = raw;
+                }
+            }
             long ts = System.currentTimeMillis();
             int curCount = getCustomSlotCount(c, SCOPE_CLASSIC);
             SharedPreferences.Editor ed = prefs(c).edit().putLong(classicWallTsKey(s), ts);
             if (s > curCount) ed.putInt("custom_slot_count_" + SCOPE_CLASSIC, s);
             ed.apply();
             synchronized (cachedClassicWalls) {
-                cachedClassicWalls.put(s, cropped);
+                cachedClassicWalls.put(s, activeBmp);
                 cachedClassicWallTsMap.put(s, ts);
             }
             if (s == 1) {
-                cachedClassicWall = cropped;
+                cachedClassicWall = activeBmp;
                 cachedClassicWallTs = ts;
             }
             return true;
@@ -1171,13 +1318,22 @@ public final class CustomMedia {
                 return cached;
             }
         }
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
         File f = classicWallFile(c, s);
+        File orig = classicWallOrigFile(c, s);
         if (!f.exists() || f.length() == 0) {
-            if (s != 1) f = classicWallFile(c, 1);
+            if (s != 1) {
+                f = classicWallFile(c, 1);
+                orig = classicWallOrigFile(c, 1);
+            }
             if (!f.exists() || f.length() == 0) return null;
         }
+        File source = (maxRes && orig.exists() && orig.length() > 0) ? orig : f;
         try {
-            Bitmap b = decodeBitmapFromFile(f, 1280, 720);
+            int[] bounds = getPreferredWallpaperBounds(c);
+            Bitmap b = maxRes
+                    ? decodeBitmapFromFile(source, bounds[0], bounds[1])
+                    : decodeBitmapFromFile(source, 1280, 720);
             if (b != null) {
                 synchronized (cachedClassicWalls) {
                     cachedClassicWalls.put(s, b);
@@ -1198,6 +1354,12 @@ public final class CustomMedia {
         return new File(dir, "lock_wallpaper.jpg");
     }
 
+    private static File lockWallOrigFile(Context c) {
+        File dir = new File(c.getFilesDir(), "custom_wallpapers");
+        if (!dir.exists()) dir.mkdirs();
+        return new File(dir, "lock_wallpaper_orig.img");
+    }
+
     public static boolean hasCustomLockWallpaper(Context c) {
         if (c == null) return false;
         File f = lockWallFile(c);
@@ -1206,14 +1368,27 @@ public final class CustomMedia {
 
     public static boolean setCustomLockWallpaper(Context c, Bitmap raw) {
         if (c == null || raw == null) return false;
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        File origFile = lockWallOrigFile(c);
+        savePickedOriginalIfPresent(c, origFile);
         Bitmap cropped = scaleCenterCropOrFit(raw, 1920, 1080, true);
         File f = lockWallFile(c);
         try (FileOutputStream fos = new FileOutputStream(f)) {
             cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
             fos.flush();
+            Bitmap activeBmp = cropped;
+            if (maxRes) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                if (origFile.exists() && origFile.length() > 0) {
+                    Bitmap decodedOrig = decodeBitmapFromFile(origFile, bounds[0], bounds[1]);
+                    if (decodedOrig != null) activeBmp = decodedOrig;
+                } else if (raw.getWidth() > cropped.getWidth() || raw.getHeight() > cropped.getHeight()) {
+                    activeBmp = raw;
+                }
+            }
             long ts = System.currentTimeMillis();
             prefs(c).edit().putLong("lock_wall_ts", ts).apply();
-            cachedLockWall = cropped;
+            cachedLockWall = activeBmp;
             cachedLockWallTs = ts;
             return true;
         } catch (Throwable t) {
@@ -1227,11 +1402,37 @@ public final class CustomMedia {
     }
 
     public static Bitmap getCustomLockWallpaper(Context c, int reqW, int reqH) {
-        return getCustomLockWallpaper(c);
+        if (c == null) return null;
+        if (!isMaxResolutionWallpaperEnabled(c)) {
+            return getCustomLockWallpaper(c);
+        }
+        long ts = prefs(c).getLong("lock_wall_ts", 0L);
+        if (cachedLockWall != null && !cachedLockWall.isRecycled() && cachedLockWallTs == ts) {
+            return cachedLockWall;
+        }
+        File orig = lockWallOrigFile(c);
+        File f = lockWallFile(c);
+        File source = (orig.exists() && orig.length() > 0) ? orig : f;
+        if (!source.exists() || source.length() == 0) return null;
+        try {
+            int[] bounds = getPreferredWallpaperBounds(c);
+            Bitmap b = decodeBitmapFromFile(source, Math.max(bounds[0], reqW), Math.max(bounds[1], reqH));
+            if (b != null) {
+                cachedLockWall = b;
+                cachedLockWallTs = ts;
+            }
+            return b;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     public static Bitmap getCustomLockWallpaper(Context c) {
         if (c == null) return null;
+        if (isMaxResolutionWallpaperEnabled(c)) {
+            int[] bounds = getPreferredWallpaperBounds(c);
+            return getCustomLockWallpaper(c, bounds[0], bounds[1]);
+        }
         long ts = prefs(c).getLong("lock_wall_ts", 0L);
         if (cachedLockWall != null && !cachedLockWall.isRecycled() && cachedLockWallTs == ts) {
             return cachedLockWall;
@@ -1406,15 +1607,24 @@ public final class CustomMedia {
             }
         }
         if (targetFile == null || !targetFile.exists()) return null;
-        Bitmap raw = decodeBitmapFromFile(targetFile, Math.max(1280, reqW), Math.max(720, reqH));
+        boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+        int[] bounds = getPreferredWallpaperBounds(c);
+        int decW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+        int decH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+        Bitmap raw = decodeBitmapFromFile(targetFile, decW, decH);
         if (raw == null) return null;
-        Bitmap cropped = scaleCenterCropOrFit(raw, Math.max(1280, reqW), Math.max(720, reqH), true);
-        if (cropped != raw) raw.recycle();
+        Bitmap result;
+        if (maxRes) {
+            result = raw;
+        } else {
+            result = scaleCenterCropOrFit(raw, decW, decH, true);
+            if (result != raw) raw.recycle();
+        }
         synchronized (folderDeckMap) {
-            folderCurrentBmpMap.put(scope, cropped);
+            folderCurrentBmpMap.put(scope, result);
             folderCurrentFileMap.put(scope, targetFile.getAbsolutePath());
         }
-        return cropped;
+        return result;
     }
 
     // ---------------------------------------------------------------- Reddit Wallpapers Engine
@@ -1444,9 +1654,24 @@ public final class CustomMedia {
         return out;
     }
 
+    private static void invalidateRedditDeckAndCache(Context c, String scope) {
+        if (c != null && scope != null) {
+            prefs(c).edit().putLong("reddit_wall_ts_" + scope, 0L).apply();
+        }
+        synchronized (redditUrlDeckMap) {
+            redditUrlDeckMap.remove(scope);
+            redditDeckIdxMap.remove(scope);
+            redditLastUrlMap.remove(scope);
+        }
+        synchronized (redditBmpMap) {
+            redditBmpMap.remove(scope);
+            redditLastFetchMap.remove(scope);
+        }
+    }
+
     public static void toggleRedditSubreddit(Context c, String scope, String sub) {
         if (c == null || scope == null || sub == null) return;
-        String clean = sub.trim().replaceFirst("^r/", "");
+        String clean = sub.trim().replaceFirst("^/?r/", "");
         if (clean.isEmpty()) return;
         java.util.Set<String> cur = getRedditSubreddits(c, scope);
         String match = null;
@@ -1459,10 +1684,7 @@ public final class CustomMedia {
             cur.add(clean);
         }
         prefs(c).edit().putStringSet("reddit_subs_" + scope, cur).apply();
-        synchronized (redditUrlDeckMap) {
-            redditUrlDeckMap.remove(scope);
-            redditDeckIdxMap.remove(scope);
-        }
+        invalidateRedditDeckAndCache(c, scope);
     }
 
     public static void addCustomRedditSubreddit(Context c, String scope, String sub) {
@@ -1472,10 +1694,7 @@ public final class CustomMedia {
         java.util.Set<String> cur = getRedditSubreddits(c, scope);
         cur.add(clean);
         prefs(c).edit().putStringSet("reddit_subs_" + scope, cur).apply();
-        synchronized (redditUrlDeckMap) {
-            redditUrlDeckMap.remove(scope);
-            redditDeckIdxMap.remove(scope);
-        }
+        invalidateRedditDeckAndCache(c, scope);
     }
 
     public static String getRedditSubredditsSummary(Context c, String scope) {
@@ -1543,6 +1762,12 @@ public final class CustomMedia {
         return new File(dir, "reddit_wall_" + scope + ".jpg");
     }
 
+    private static File redditOrigCacheFile(Context c, String scope) {
+        File dir = new File(c.getFilesDir(), "reddit_wallpapers");
+        if (!dir.exists()) dir.mkdirs();
+        return new File(dir, "reddit_wall_" + scope + "_orig.img");
+    }
+
     private static final java.util.Map<String, List<Runnable>> redditCallbacksMap = new java.util.HashMap<>();
 
     public static Bitmap getRedditWallpaperBitmap(Context c, String scope, int reqW, int reqH) {
@@ -1557,11 +1782,17 @@ public final class CustomMedia {
             lastFetch = redditLastFetchMap.get(scope);
         }
         if (mem == null || mem.isRecycled()) {
+            boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+            File orig = redditOrigCacheFile(c, scope);
             File f = redditCacheFile(c, scope);
-            if (f.exists() && f.length() > 0) {
-                Bitmap disk = decodeBitmapFromFile(f, Math.max(1280, reqW), Math.max(720, reqH));
+            File source = (maxRes && orig.exists() && orig.length() > 0) ? orig : f;
+            if (source.exists() && source.length() > 0) {
+                int[] bounds = getPreferredWallpaperBounds(c);
+                int targetW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
+                int targetH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
+                Bitmap disk = decodeBitmapFromFile(source, targetW, targetH);
                 if (disk != null) {
-                    long diskTs = prefs(c).getLong("reddit_wall_ts_" + scope, f.lastModified());
+                    long diskTs = prefs(c).getLong("reddit_wall_ts_" + scope, source.lastModified());
                     synchronized (redditBmpMap) {
                         redditBmpMap.put(scope, disk);
                         if (lastFetch == null) redditLastFetchMap.put(scope, diskTs);
@@ -1609,39 +1840,75 @@ public final class CustomMedia {
                         redditDeckIdxMap.put(scope, 0);
                     }
                 }
+                byte[] rawBytes = null;
                 Bitmap downloaded = null;
+                String winningUrl = null;
                 int attempts = 0;
-                while (deck != null && idx < deck.size() && attempts < 8) {
+                while (deck != null && idx < deck.size() && attempts < 10) {
                     String imgUrl = deck.get(idx);
                     idx++;
                     attempts++;
                     synchronized (redditUrlDeckMap) {
                         redditDeckIdxMap.put(scope, idx);
                     }
-                    downloaded = downloadWallpaperUrl(imgUrl);
-                    if (downloaded != null) break;
+                    rawBytes = downloadWallpaperBytes(imgUrl);
+                    Bitmap candidateBmp = decodeDownloadedWallpaperBytes(appCtx, rawBytes);
+                    if (candidateBmp != null) {
+                        if (candidateBmp.getWidth() < candidateBmp.getHeight()) {
+                            candidateBmp.recycle();
+                            continue;
+                        }
+                        downloaded = candidateBmp;
+                        winningUrl = imgUrl;
+                        break;
+                    }
+                }
+                if (winningUrl != null) {
+                    synchronized (redditUrlDeckMap) {
+                        redditLastUrlMap.put(scope, winningUrl);
+                    }
                 }
                 if (downloaded == null) {
-                    // Fallback to curated 1080p landscape wallpapers if deck URLs failed
-                    List<String> fallbackUrls = getFallbackRedditWallpaperUrls();
+                    // Fallback to curated landscape wallpapers if deck URLs failed
+                    List<String> fallbackUrls = getFallbackRedditWallpaperUrls(isMaxResolutionWallpaperEnabled(appCtx));
                     Collections.shuffle(fallbackUrls);
                     for (int i = 0; i < Math.min(4, fallbackUrls.size()); i++) {
-                        downloaded = downloadWallpaperUrl(fallbackUrls.get(i));
+                        rawBytes = downloadWallpaperBytes(fallbackUrls.get(i));
+                        downloaded = decodeDownloadedWallpaperBytes(appCtx, rawBytes);
                         if (downloaded != null) break;
                     }
                 }
                 if (downloaded != null) {
+                    boolean maxRes = isMaxResolutionWallpaperEnabled(appCtx);
+                    File origOut = redditOrigCacheFile(appCtx, scope);
+                    if (rawBytes != null && rawBytes.length > 0) {
+                        try (FileOutputStream fos = new FileOutputStream(origOut)) {
+                            fos.write(rawBytes);
+                            fos.flush();
+                        } catch (Throwable ignored) {
+                            if (origOut.exists()) origOut.delete();
+                        }
+                    } else if (origOut.exists()) {
+                        origOut.delete();
+                    }
                     Bitmap cropped = scaleCenterCropOrFit(downloaded, 1920, 1080, true);
-                    if (cropped != downloaded) downloaded.recycle();
                     File out = redditCacheFile(appCtx, scope);
                     try (FileOutputStream fos = new FileOutputStream(out)) {
                         cropped.compress(Bitmap.CompressFormat.JPEG, 92, fos);
                         fos.flush();
                     }
+                    Bitmap activeBmp;
+                    if (maxRes) {
+                        activeBmp = downloaded;
+                        if (cropped != downloaded) cropped.recycle();
+                    } else {
+                        activeBmp = cropped;
+                        if (cropped != downloaded) downloaded.recycle();
+                    }
                     long ts = System.currentTimeMillis();
                     prefs(appCtx).edit().putLong("reddit_wall_ts_" + scope, ts).apply();
                     synchronized (redditBmpMap) {
-                        redditBmpMap.put(scope, cropped);
+                        redditBmpMap.put(scope, activeBmp);
                         redditLastFetchMap.put(scope, ts);
                     }
                     final List<Runnable> toRun;
@@ -1672,120 +1939,189 @@ public final class CustomMedia {
         }, "reddit-wallpaper-fetch").start();
     }
 
-    private static List<String> fetchRedditImageUrls(Context c, String scope) {
-        List<String> urls = new ArrayList<>();
-        java.util.Set<String> subs = getRedditSubreddits(c, scope);
-        StringBuilder joined = new StringBuilder();
-        for (String s : subs) {
-            if (joined.length() > 0) joined.append("+");
-            joined.append(s.trim());
+    private static String extractRedditPostImageUrl(Context c, org.json.JSONObject post) {
+        if (post == null || post.optBoolean("over_18", false) || post.optBoolean("nsfw", false)) {
+            return null;
         }
-        if (joined.length() == 0) joined.append("wallpapers+EarthPorn");
-        String[] endpoints = {
-            "https://www.reddit.com/r/" + joined + "/hot.json?raw_json=1&limit=75",
-            "https://old.reddit.com/r/" + joined + "/top.json?t=month&raw_json=1&limit=75",
-            "https://api.reddit.com/r/" + joined + "/hot?raw_json=1&limit=75"
-        };
-        for (String apiUrl : endpoints) {
-            if (!urls.isEmpty()) break;
-            java.net.HttpURLConnection conn = null;
-            try {
-                conn = (java.net.HttpURLConnection) new java.net.URL(apiUrl).openConnection();
-                conn.setInstanceFollowRedirects(true);
-                conn.setConnectTimeout(8000);
-                conn.setReadTimeout(8000);
-                conn.setRequestProperty("User-Agent",
-                        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");
-                conn.setRequestProperty("Accept", "application/json,text/plain,*/*");
-                byte[] bytes;
-                try (InputStream in = conn.getInputStream()) {
-                    bytes = Suggestions.readAll(in);
-                }
-                String raw = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
-                org.json.JSONObject root = new org.json.JSONObject(raw);
-                org.json.JSONObject data = root.optJSONObject("data");
-                if (data == null) continue;
-                org.json.JSONArray children = data.optJSONArray("children");
-                if (children == null) continue;
-                for (int i = 0; i < children.length(); i++) {
-                    org.json.JSONObject postWrap = children.optJSONObject(i);
-                    if (postWrap == null) continue;
-                    org.json.JSONObject post = postWrap.optJSONObject("data");
-                    if (post == null || post.optBoolean("over_18", false)) continue;
-                    String candidate = null;
-                    org.json.JSONObject preview = post.optJSONObject("preview");
-                    if (preview != null) {
-                        org.json.JSONArray imgs = preview.optJSONArray("images");
-                        if (imgs != null && imgs.length() > 0) {
-                            org.json.JSONObject firstImg = imgs.optJSONObject(0);
-                            if (firstImg != null) {
-                                org.json.JSONObject source = firstImg.optJSONObject("source");
-                                if (source != null) {
-                                    int w = source.optInt("width", 0);
-                                    int h = source.optInt("height", 0);
-                                    if (w >= 1000 && w >= h) {
-                                        candidate = source.optString("url", "");
-                                    }
-                                }
-                            }
+        String candidate = null;
+        boolean landscapeOk = true;
+        org.json.JSONObject preview = post.optJSONObject("preview");
+        if (preview != null) {
+            org.json.JSONArray imgs = preview.optJSONArray("images");
+            if (imgs != null && imgs.length() > 0) {
+                org.json.JSONObject firstImg = imgs.optJSONObject(0);
+                if (firstImg != null) {
+                    org.json.JSONObject source = firstImg.optJSONObject("source");
+                    if (source != null) {
+                        int w = source.optInt("width", 0);
+                        int h = source.optInt("height", 0);
+                        if (w >= 1000 && w >= h) {
+                            candidate = source.optString("url", "");
+                        } else if (w > 0 && h > 0) {
+                            landscapeOk = false;
                         }
                     }
-                    if (candidate == null || candidate.isEmpty()) {
-                        String directUrl = post.optString("url_overridden_by_dest", post.optString("url", ""));
-                        String lower = directUrl.toLowerCase(java.util.Locale.US);
-                        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".webp")
-                                || lower.contains("i.redd.it/") || lower.contains("i.imgur.com/")) {
-                            candidate = directUrl;
-                        }
-                    }
-                    if (candidate != null && !candidate.isEmpty()) {
-                        urls.add(candidate.replace("&amp;", "&"));
-                    }
                 }
-            } catch (Throwable ignored) {
-            } finally {
-                if (conn != null) conn.disconnect();
             }
         }
+        if (!landscapeOk) return null;
+        String directUrl = post.optString("url_overridden_by_dest", post.optString("url", ""));
+        String lower = directUrl.toLowerCase(java.util.Locale.US);
+        boolean isDirectImage = lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+                || lower.endsWith(".png") || lower.endsWith(".webp")
+                || lower.contains("i.redd.it/") || lower.contains("i.imgur.com/");
+        if (isDirectImage && !directUrl.isEmpty()) {
+            candidate = directUrl;
+        }
+        return (candidate != null && !candidate.isEmpty()) ? candidate.replace("&amp;", "&") : null;
+    }
+
+    private static List<String> fetchRedditImageUrls(Context c, String scope) {
+        java.util.LinkedHashSet<String> dedup = new java.util.LinkedHashSet<>();
+        List<String> cleanSubs = new ArrayList<>();
+        for (String rawSub : getRedditSubreddits(c, scope)) {
+            if (rawSub == null) continue;
+            String s = rawSub.trim().replaceFirst("^/?r/", "").replaceAll("[^a-zA-Z0-9_]", "");
+            if (!s.isEmpty() && !cleanSubs.contains(s)) cleanSubs.add(s);
+        }
+        if (cleanSubs.isEmpty()) {
+            cleanSubs.add("wallpapers");
+            cleanSubs.add("EarthPorn");
+        }
+        Collections.shuffle(cleanSubs);
+        int subLimit = Math.min(4, cleanSubs.size());
+        for (int sIdx = 0; sIdx < subLimit; sIdx++) {
+            String sub = cleanSubs.get(sIdx);
+            String encSub;
+            try {
+                encSub = java.net.URLEncoder.encode(sub, "UTF-8");
+            } catch (Exception e) {
+                encSub = sub;
+            }
+            String[] endpoints = {
+                "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=" + sub.toLowerCase(java.util.Locale.US) + "&limit=40",
+                "https://api.pullpush.io/reddit/search/submission/?subreddit=" + encSub + "&size=40&sort=desc",
+                "https://meme-api.com/gimme/" + encSub + "/25",
+                "https://www.reddit.com/r/" + encSub + "/hot.json?raw_json=1&limit=40"
+            };
+            for (String apiUrl : endpoints) {
+                int beforeCount = dedup.size();
+                java.net.HttpURLConnection conn = null;
+                try {
+                    conn = (java.net.HttpURLConnection) new java.net.URL(apiUrl).openConnection();
+                    conn.setInstanceFollowRedirects(true);
+                    conn.setConnectTimeout(8000);
+                    conn.setReadTimeout(8000);
+                    conn.setRequestProperty("User-Agent",
+                            "android:com.techgenius.tvoslauncher:v2.3.0 (by /u/tvoslauncher)");
+                    conn.setRequestProperty("Accept", "application/json,text/plain,*/*");
+                    if (conn.getResponseCode() != 200) continue;
+                    byte[] bytes;
+                    try (InputStream in = conn.getInputStream()) {
+                        bytes = Suggestions.readAll(in);
+                    }
+                    String raw = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
+                    if (raw.trim().startsWith("<")) continue;
+                    org.json.JSONObject root = new org.json.JSONObject(raw);
+                    org.json.JSONArray dataArr = root.optJSONArray("data");
+                    org.json.JSONArray memesArr = root.optJSONArray("memes");
+                    org.json.JSONObject dataObj = root.optJSONObject("data");
+                    org.json.JSONArray childrenArr = dataObj != null ? dataObj.optJSONArray("children") : null;
+                    if (dataArr != null) {
+                        for (int i = 0; i < dataArr.length(); i++) {
+                            String u = extractRedditPostImageUrl(c, dataArr.optJSONObject(i));
+                            if (u != null) dedup.add(u);
+                        }
+                    } else if (memesArr != null) {
+                        for (int i = 0; i < memesArr.length(); i++) {
+                            String u = extractRedditPostImageUrl(c, memesArr.optJSONObject(i));
+                            if (u != null) dedup.add(u);
+                        }
+                    } else if (childrenArr != null) {
+                        for (int i = 0; i < childrenArr.length(); i++) {
+                            org.json.JSONObject wrap = childrenArr.optJSONObject(i);
+                            String u = extractRedditPostImageUrl(c, wrap != null ? wrap.optJSONObject("data") : null);
+                            if (u != null) dedup.add(u);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+                if (dedup.size() > beforeCount) break;
+            }
+        }
+        String lastUrl;
+        synchronized (redditUrlDeckMap) {
+            lastUrl = redditLastUrlMap.get(scope);
+        }
+        if (lastUrl != null && dedup.size() > 1) {
+            dedup.remove(lastUrl);
+        }
+        List<String> urls = new ArrayList<>(dedup);
         if (urls.isEmpty()) {
-            urls.addAll(getFallbackRedditWallpaperUrls());
+            urls.addAll(getFallbackRedditWallpaperUrls(isMaxResolutionWallpaperEnabled(c)));
         }
         return urls;
     }
 
-    private static List<String> getFallbackRedditWallpaperUrls() {
+    private static List<String> getFallbackRedditWallpaperUrls(boolean maxRes) {
+        String q = maxRes ? "?w=3840&q=95&fit=crop" : "?w=1920&q=85&fit=crop";
         return new ArrayList<>(Arrays.asList(
-            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1920&q=85&fit=crop",
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=85&fit=crop"
+            "https://images.unsplash.com/photo-1506744038136-46273834b3fb" + q,
+            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05" + q,
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b" + q,
+            "https://images.unsplash.com/photo-1519681393784-d120267933ba" + q,
+            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df" + q,
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa" + q,
+            "https://images.unsplash.com/photo-1493246507139-91e8fad9978e" + q,
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e" + q
         ));
     }
 
-    private static Bitmap downloadWallpaperUrl(String urlStr) {
+    private static byte[] downloadWallpaperBytes(String urlStr) {
         java.net.HttpURLConnection conn = null;
         try {
             conn = (java.net.HttpURLConnection) new java.net.URL(urlStr).openConnection();
             conn.setInstanceFollowRedirects(true);
             conn.setConnectTimeout(8000);
-            conn.setReadTimeout(10000);
+            conn.setReadTimeout(12000);
             conn.setRequestProperty("User-Agent",
                     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");
             byte[] data;
             try (InputStream in = conn.getInputStream()) {
                 data = Suggestions.readAll(in);
             }
-            if (data == null || data.length < 1024) return null;
+            return (data != null && data.length >= 1024) ? data : null;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static Bitmap decodeDownloadedWallpaperBytes(Context c, byte[] data) {
+        if (data == null || data.length < 1024) return null;
+        try {
             BitmapFactory.Options bounds = new BitmapFactory.Options();
             bounds.inJustDecodeBounds = true;
             BitmapFactory.decodeByteArray(data, 0, data.length, bounds);
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+            boolean maxRes = isMaxResolutionWallpaperEnabled(c);
+            int[] maxDim = maxRes ? getPreferredWallpaperBounds(c) : new int[]{2560, 1440};
             int sample = 1;
-            while (bounds.outWidth / sample > 2560 || bounds.outHeight / sample > 1440) {
-                sample *= 2;
+            if (maxRes) {
+                while (bounds.outWidth / (sample * 2) >= maxDim[0]
+                        && bounds.outHeight / (sample * 2) >= maxDim[1]) {
+                    sample *= 2;
+                }
+                while (bounds.outWidth / sample > 4096 || bounds.outHeight / sample > 4096) {
+                    sample *= 2;
+                }
+            } else {
+                while (bounds.outWidth / sample > maxDim[0] || bounds.outHeight / sample > maxDim[1]) {
+                    sample *= 2;
+                }
             }
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
@@ -1793,8 +2129,6 @@ public final class CustomMedia {
             return BitmapFactory.decodeByteArray(data, 0, data.length, opts);
         } catch (Throwable t) {
             return null;
-        } finally {
-            if (conn != null) conn.disconnect();
         }
     }
 
@@ -1876,6 +2210,9 @@ public final class CustomMedia {
             while (bounds.outWidth / (sample * 2) >= maxW && bounds.outHeight / (sample * 2) >= maxH) {
                 sample *= 2;
             }
+            while (bounds.outWidth / sample > 4096 || bounds.outHeight / sample > 4096) {
+                sample *= 2;
+            }
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
             opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
@@ -1893,6 +2230,9 @@ public final class CustomMedia {
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
             int sample = 1;
             while (bounds.outWidth / (sample * 2) >= maxW && bounds.outHeight / (sample * 2) >= maxH) {
+                sample *= 2;
+            }
+            while (bounds.outWidth / sample > 4096 || bounds.outHeight / sample > 4096) {
                 sample *= 2;
             }
             BitmapFactory.Options opts = new BitmapFactory.Options();
@@ -2117,7 +2457,14 @@ public final class CustomMedia {
             Bitmap b = decodeImageOrIcoFromUri(pick.activity, uri, pick.maxW, pick.maxH);
             pick.activity.runOnUiThread(() -> {
                 if (b != null) {
-                    pick.callback.onImagePicked(b);
+                    pendingPickedFile = null;
+                    pendingPickedUri = uri;
+                    try {
+                        pick.callback.onImagePicked(b);
+                    } finally {
+                        pendingPickedFile = null;
+                        pendingPickedUri = null;
+                    }
                 } else {
                     android.widget.Toast.makeText(pick.activity,
                             I18n.resourceString(pick.activity, R.string.text_could_not_load_selected_image),
@@ -2280,7 +2627,14 @@ public final class CustomMedia {
                             Bitmap decoded = decodeImageOrIco(img, maxW, maxH);
                             activity.runOnUiThread(() -> {
                                 if (decoded != null) {
-                                    callback.onImagePicked(decoded);
+                                    pendingPickedUri = null;
+                                    pendingPickedFile = img;
+                                    try {
+                                        callback.onImagePicked(decoded);
+                                    } finally {
+                                        pendingPickedFile = null;
+                                        pendingPickedUri = null;
+                                    }
                                 } else {
                                     android.widget.Toast.makeText(activity,
                                             I18n.resourceString(activity, R.string.text_could_not_decode_image_file),

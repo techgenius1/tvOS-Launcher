@@ -166,6 +166,7 @@ public class MainActivity extends Activity {
     /** Other apps including any dock overflow when the dock is enlarged (> 100%). */
     final List<AppEntry> effectiveOtherApps = new ArrayList<>();
     int currentDockCols = COLS;
+    boolean lastClassicCompactDock = false;
     /** Apps the user hid; reachable through Launcher Settings > Apps > Hidden apps. */
     final List<AppEntry> hiddenApps = new ArrayList<>();
     /** What the grid currently shows: home apps (+ folder tile) or the folder's contents. */
@@ -216,6 +217,7 @@ public class MainActivity extends Activity {
     int focusedIndex = 0;
     int moveIndex = -1;
     boolean folderMode;
+    boolean bootLockActive;
     public boolean resumed;
     private boolean currentIntentTrusted;
     /** Package of the last app the launcher opened; read and cleared on the next resume. */
@@ -301,13 +303,9 @@ public class MainActivity extends Activity {
         dockOuter = dp(18);
         dockInset = dp(24);
         side = dockOuter + dockInset;
-        gap = dp(18);
-        tileW = (screenW - 2 * side - (COLS - 1) * gap) / COLS;
-        tileH = tileW * 3 / 5;
-        labelH = dp(30);
-        radius = Math.round(tileW * 0.16f);
-        shelfH = (int) (screenH * 0.72f);
+        recomputeClassicTileGeometry();
         dockPadV = dp(19);
+        lastClassicCompactDock = Scenes.isClassicCompactDockEnabled(this);
 
         Clicks.init(this);
         // Startup: the app list (package manager, banners, icon colours) and the wallpaper are
@@ -338,13 +336,14 @@ public class MainActivity extends Activity {
         registerPackageReceiver();
         // Presentation mode: run the admin server if enabled, and honour "Start on boot".
         com.techgenius.tvoslauncher.present.Presenter.ensureRunning(this);
-        if (com.techgenius.tvoslauncher.present.Presenter.justBooted()) {
+        if (com.techgenius.tvoslauncher.present.Presenter.justBooted() && !PinLock.needsBootUnlock(this)) {
             handler.postDelayed(() -> com.techgenius.tvoslauncher.present.Presenter.openOnBootOnce(this), 1500);
         }
         wakeReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
                 AirPlayGuard.check(c, true);
                 LocalAdb.scheduleKeepAliveRepair(c, 1500L);
+                if (PinLock.needsBootUnlock(c)) return;
                 if (!Profiles.askOnWake(c) || Profiles.list(c).size() < 2) return;
                 if (resumed) {
                     showProfilePicker(true);
@@ -371,6 +370,12 @@ public class MainActivity extends Activity {
             I18n.setLang(this, lang);
             activeLang = I18n.getLang(this);
             recreate();
+            return;
+        }
+        if (PinLock.needsBootUnlock(this)) {
+            if (!PinLock.isShowing() && !bootLockActive) {
+                handler.post(this::enforceBootProfilePinIfNeeded);
+            }
             return;
         }
         if (trustedIntent && intent.getBooleanExtra("pick_profile", false)) {
@@ -416,16 +421,21 @@ public class MainActivity extends Activity {
         HomeDashboard.dismissActiveDialog();
         RecentAppsOverlay.dismiss();
         ControlPanelOverlay.dismiss();
+        AllAppsOverlay.dismiss();
+        PinLock.dismissActive();
         AdbWifi.dismissPairingOverlay();
         // Home always lands on the first app in the dock: close any overlay first
         // (Control Center, profiles, Inputs, weather forecast, menus, move mode, folder).
         if (pickerLayer != null) {
+            detachNotificationsPanel();
             popoverReturn = null;
             FrameLayout l = pickerLayer;
             releaseSearch();
             pickerLayer = null;
             weatherOpen = false;
+            controlCenterOpen = false;
             root.removeView(l);
+            releaseOverlayTreeResources(l);
             weatherCard.setAlpha(weatherAlpha());
         }
         closeMenu();
@@ -457,11 +467,15 @@ public class MainActivity extends Activity {
         HomeDashboard.dismissActiveDialog();
         RecentAppsOverlay.dismiss();
         ControlPanelOverlay.dismiss();
+        AllAppsOverlay.dismiss();
+        PinLock.dismissActive();
+        AdbWifi.dismissPairingOverlay();
         if (panel.equals("cc")) showControlCenter();
         else if (panel.equals("recents")) RecentAppsOverlay.showInActivity(this);
         else if (panel.equals("inputs")) ControlPanelOverlay.showInputsOverlay(this);
         else if (panel.equals("weather")) showWeather();
         else if (panel.equals("present")) com.techgenius.tvoslauncher.present.Presenter.open(this);
+        else if (panel.equals("all_apps")) openAllAppsFromShortcut();
         else if (panel.equals("search")) showSearch(query);
     }
 
@@ -554,8 +568,18 @@ public class MainActivity extends Activity {
         } else {
             scenesSyncedOnCreate = false;
             loadHero();
+            boolean compactNow = Scenes.isClassicCompactDockEnabled(this);
+            if (wasReturningFromSettings && compactNow != lastClassicCompactDock) {
+                lastClassicCompactDock = compactNow;
+                buildGrid();
+            }
             if (wasReturningFromSettings) refreshClassicDashboard();
-            else HomeDashboard.notifyMemoryCleaned();
+            else {
+                HomeDashboard.notifyMemoryCleaned();
+                if (!classicDashboardCards.isEmpty()) {
+                    HomeDashboard.refreshCardsInPlace(classicDashboardCards);
+                }
+            }
             if (pickerLayer == null && menuLayer == null && (sceneHome == null || !sceneHome.isSheetOpen())
                     && !statusFocused() && !shelfView.hasFocus()
                     && !classicDashboardCards.contains(getCurrentFocus())
@@ -569,6 +593,7 @@ public class MainActivity extends Activity {
             startActivity(new Intent(this, SetupActivity.class));
             return;
         }
+        handler.post(this::enforceBootProfilePinIfNeeded);
         // Screensaver & Caffeine Mode: keep screen on when Caffeine Mode is enabled or screensaver is disallowed.
         PowerService.syncCaffeine(this);
         if (PowerService.isCaffeineEnabled(this) || !getSharedPreferences("screensaver", MODE_PRIVATE).getBoolean("allow", true)) {
@@ -581,7 +606,7 @@ public class MainActivity extends Activity {
         applyTabs();
         resetIdle();
         // Opened from the app list while another launcher is the home screen: offer once to take over.
-        if (SetupActivity.done(this) && !Perms.isDefaultHome(this) && !prefs.getBoolean("asked_default_home", false)) {
+        if (SetupActivity.done(this) && !PinLock.needsBootUnlock(this) && !Perms.isDefaultHome(this) && !prefs.getBoolean("asked_default_home", false)) {
             prefs.edit().putBoolean("asked_default_home", true).apply();
             new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setTitle(I18n.resourceString(this, R.string.text_make_tvos_launcher_your_home_screen))
@@ -687,6 +712,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        detachNotificationsPanel();
+        AllAppsOverlay.dismiss();
+        PinLock.dismissActive();
         if (activeInstance == this) activeInstance = null;
         if (pkgReceiver != null) unregisterReceiver(pkgReceiver);
         if (netCallback != null) {
@@ -1106,12 +1134,32 @@ public class MainActivity extends Activity {
                 wallBlur.recycle();
                 wallBlur = null;
             }
+            if (content != null) {
+                while (content.getChildCount() > 1) {
+                    View child = content.getChildAt(1);
+                    content.removeViewAt(1);
+                    releaseOverlayTreeResources(child);
+                }
+            }
+            tiles.clear();
+            dockRow = null;
+            if (classicDashboardBox != null) {
+                ViewGroup p = (ViewGroup) classicDashboardBox.getParent();
+                if (p != null) p.removeView(classicDashboardBox);
+                releaseOverlayTreeResources(classicDashboardBox);
+                classicDashboardBox = null;
+            }
+            classicDashboardCards.clear();
         } else {
+            if (sceneHome != null) sceneHome.clearTransientMemory();
             if (wallView.getDrawable() == null) {
                 setWallpaper(wallStyle);
             }
             if (tiles.isEmpty()) {
                 buildGrid();
+            }
+            if (classicDashboardBox == null) {
+                refreshClassicDashboard();
             }
         }
         wallView.setVisibility(scenes ? View.GONE : View.VISIBLE);
@@ -1130,21 +1178,44 @@ public class MainActivity extends Activity {
         }
     }
 
+    void recomputeClassicTileGeometry() {
+        boolean compact = Scenes.isClassicCompactDockEnabled(this);
+        if (compact) {
+            gap = dp(14);
+            tileW = dp(64);
+            tileH = dp(64);
+            radius = dp(15);
+            labelH = dp(26);
+            currentDockCols = Math.min(10, Math.max(6, (screenW - 2 * side + gap) / (tileW + gap)));
+            shelfH = (int) (screenH * 0.77f);
+        } else {
+            gap = dp(24);
+            tileW = (screenW - 2 * side - (COLS - 1) * gap) / COLS;
+            tileH = tileW * 3 / 5;
+            labelH = dp(30);
+            radius = Math.round(tileW * 0.118f);
+            currentDockCols = COLS;
+            shelfH = (int) (screenH * 0.72f);
+        }
+        View shelfChild = (content != null && content.getChildCount() > 0) ? content.getChildAt(0) : null;
+        if (shelfChild != null && shelfChild.getLayoutParams() != null && shelfChild.getLayoutParams().height != shelfH) {
+            shelfChild.getLayoutParams().height = shelfH;
+            shelfChild.requestLayout();
+        }
+    }
+
     void buildGrid() {
         stopWiggle();
+        recomputeClassicTileGeometry();
         shown.clear();
         effectiveOtherApps.clear();
 
-        // Classic appearance uses fixed 100% scale (dock resizing is only for Night Scenes dock).
-        // When a tile in the dock is focused, it scales by FOCUS_SCALE (1.20x), expanding outward
-        // by (FOCUS_SCALE - 1)/2 on each side. Account for that growth so the focused first and
-        // last dock cards have symmetrical left/right and top/bottom margins inside the dock rim.
+        int cols = Math.max(1, currentDockCols);
         int focusGrowX = Math.round(tileW * (FOCUS_SCALE - 1f) / 2f);
         int focusGrowY = Math.round(tileH * (FOCUS_SCALE - 1f) / 2f);
-        int focusedRimMargin = dp(11);
+        int focusedRimMargin = dp(12);
         int dockPadH = focusGrowX + focusedRimMargin;
         int dockPadVScaled = focusGrowY + focusedRimMargin;
-        currentDockCols = COLS;
 
         effectiveOtherApps.addAll(otherApps);
         if (folderMode && effectiveOtherApps.isEmpty()) {
@@ -1168,10 +1239,10 @@ public class MainActivity extends Activity {
         while (content.getChildCount() > 1) content.removeViewAt(1);
         tiles.clear();
         LinearLayout row = null;
-        int rowInnerW = COLS * tileW + (COLS - 1) * gap;
+        int rowInnerW = cols * tileW + (cols - 1) * gap;
         for (int i = 0; i < shown.size(); i++) {
-            boolean inDockRow = hasDock() && i < COLS;
-            boolean startNewRow = (i % COLS == 0);
+            boolean inDockRow = hasDock() && i < cols;
+            boolean startNewRow = (i % cols == 0);
             if (startNewRow) {
                 row = new LinearLayout(this);
                 row.setOrientation(LinearLayout.HORIZONTAL);
@@ -1212,31 +1283,103 @@ public class MainActivity extends Activity {
         tile.setFocusable(true);
         tile.setClickable(true);
         tile.setLongClickable(true);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(cardRadius);
-        bg.setColor(a.banner != null ? 0xFF1C1C1E : a.color);
-        tile.setBackground(bg);
-        tile.setOutlineProvider(roundedOutline(new float[]{cardRadius}));
-        tile.setClipToOutline(true);
 
-        ImageView iv = new ImageView(this);
-        if (a.banner != null) {
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            iv.setImageDrawable(a.banner);
-            tile.addView(iv, match());
+        final boolean squareMode = cardW == cardH;
+        final Drawable focusRing;
+        final View topSheen;
+
+        if (squareMode) {
+            boolean hasCustom = CustomMedia.hasCustomAppIcon(this, a.key, a.pkg);
+            boolean isSettingsTile = !hasCustom && (SETTINGS_KEY.equals(a.key) || TV_SETTINGS.equals(a.pkg));
+            boolean isFolderTile = FOLDER_KEY.equals(a.key);
+            boolean whiteCorners = isFolderTile;
+
+            if (isSettingsTile || isFolderTile) {
+                String assetPath = isSettingsTile ? "icons/System Settings.png" : "icons/Apps.png";
+                Bitmap assetIcon = sceneHome != null
+                        ? sceneHome.getSpecialDockIconBitmap(assetPath)
+                        : Scenes.loadAssetBitmap(this, assetPath, 192, 192);
+                if (assetIcon != null) {
+                    whiteCorners = SceneHome.hasWhiteCorners(assetIcon);
+                    tile.setBackground(SceneHome.createSmoothSquircleDrawable(
+                            assetIcon, cardRadius, 1.0f, isSettingsTile ? 0xFF707075 : 0xFFF2F2F4));
+                    tile.setClipToOutline(false);
+                } else {
+                    GradientDrawable bg = new GradientDrawable();
+                    bg.setCornerRadius(cardRadius);
+                    bg.setColor(0x1EFFFFFF);
+                    bg.setStroke(Math.max(1, dp(0.8f)), 0x24FFFFFF);
+                    tile.setBackground(bg);
+                    tile.setOutlineProvider(roundedOutline(new float[]{cardRadius}));
+                    tile.setClipToOutline(true);
+                    ImageView iv = new ImageView(this);
+                    iv.setScaleType(ImageView.ScaleType.CENTER);
+                    iv.setImageBitmap(Glyphs.get(isSettingsTile ? "gear" : "more", dp(26), 0xEBF4F4F6));
+                    tile.addView(iv, match());
+                }
+            } else {
+                Bitmap sq = sceneHome != null
+                        ? sceneHome.getSquareAppIcon(a)
+                        : SceneHome.resolveSquareAppIcon(this, a);
+                boolean hasAssetLogo = (sceneHome != null
+                        ? sceneHome.getSquareAppLogo(a.pkg)
+                        : SceneHome.loadSquareAppLogoAsset(this, a.pkg)) != null;
+                int baseBg = (hasCustom || hasAssetLogo)
+                        ? 0xFF141519
+                        : (a.color != 0 ? a.color : 0xFF1A1C22);
+                if (sq != null) {
+                    whiteCorners = SceneHome.hasWhiteCorners(sq);
+                    float zoom = hasCustom ? 1.0f : 1.05f;
+                    tile.setBackground(SceneHome.createSmoothSquircleDrawable(sq, cardRadius, zoom, baseBg));
+                    tile.setClipToOutline(false);
+                } else {
+                    GradientDrawable bg = new GradientDrawable();
+                    bg.setCornerRadius(cardRadius);
+                    bg.setColor(baseBg);
+                    tile.setBackground(bg);
+                    tile.setOutlineProvider(roundedOutline(new float[]{cardRadius}));
+                    tile.setClipToOutline(true);
+                    if (a.icon != null) {
+                        ImageView iv = new ImageView(this);
+                        iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                        iv.setImageDrawable(a.icon);
+                        iv.setScaleX(1.05f);
+                        iv.setScaleY(1.05f);
+                        tile.addView(iv, match());
+                    }
+                }
+            }
+            tile.setElevation(0f);
+            focusRing = SceneHome.createIconFocusRingDrawable(cardRadius, dp(2.2f), whiteCorners);
+            topSheen = null;
         } else {
-            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            iv.setImageDrawable(a.icon);
-            int s = cardH * 55 / 100;
-            tile.addView(iv, new FrameLayout.LayoutParams(s, s, Gravity.CENTER));
-        }
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(cardRadius);
+            bg.setColor(a.banner != null ? 0xFF1C1C1E : a.color);
+            tile.setBackground(bg);
+            tile.setOutlineProvider(roundedOutline(new float[]{cardRadius}));
+            tile.setClipToOutline(true);
 
-        // tvOS focus has no outline ring: a soft top sheen on the hardware-cached tile.
-        View topSheen = new View(this);
-        topSheen.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0x1AFFFFFF, 0x00FFFFFF}));
-        topSheen.setAlpha(0f);
-        tile.addView(topSheen, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cardH / 2, Gravity.TOP));
+            ImageView iv = new ImageView(this);
+            if (a.banner != null) {
+                iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                iv.setImageDrawable(a.banner);
+                tile.addView(iv, match());
+            } else {
+                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                iv.setImageDrawable(a.icon);
+                int s = cardH * 55 / 100;
+                tile.addView(iv, new FrameLayout.LayoutParams(s, s, Gravity.CENTER));
+            }
+
+            // tvOS focus has no outline ring: a soft top sheen on the hardware-cached tile.
+            topSheen = new View(this);
+            topSheen.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{0x1AFFFFFF, 0x00FFFFFF}));
+            topSheen.setAlpha(0f);
+            tile.addView(topSheen, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cardH / 2, Gravity.TOP));
+            focusRing = null;
+        }
 
         TextView label = text(15, Ui.font(this, "medium"), 0f);
         label.setText(a.label);
@@ -1248,6 +1391,9 @@ public class MainActivity extends Activity {
         if (!inDock) cell.addView(label, new LinearLayout.LayoutParams(cardW, cellLabelH));
 
         tile.setOnFocusChangeListener((v, has) -> {
+            if (focusRing != null) {
+                v.setForeground(has ? focusRing : null);
+            }
             if (has) {
                 cell.setTranslationZ(dp(10));
                 if (moveIndex >= 0) {
@@ -1261,14 +1407,14 @@ public class MainActivity extends Activity {
                             .setInterpolator(LIFT).start();
                     label.animate().alpha(1f).translationY(cardH * (FOCUS_SCALE - 1f) / 2f).setDuration(160).start();
                 }
-                topSheen.setAlpha(1f);
+                if (topSheen != null) topSheen.setAlpha(1f);
                 onTileFocused(index);
             } else {
                 cell.setTranslationZ(0);
                 stopSway(v);
                 v.animate().scaleX(1f).scaleY(1f).setDuration(140).setInterpolator(EASE).start();
                 label.animate().alpha(0f).translationY(0).setDuration(120).start();
-                topSheen.setAlpha(0f);
+                if (topSheen != null) topSheen.setAlpha(0f);
             }
         });
         tile.setCameraDistance(9000 * unit);
@@ -1316,7 +1462,7 @@ public class MainActivity extends Activity {
         if (oldWp != null && oldWp != wp && !oldWp.isRecycled()) oldWp.recycle();
         Bitmap oldBlur = wallBlur;
         wallBlur = Ui.glassBackdrop(wp, 192, 108);
-        if (!heroShown || heroBlur == null) glassBg = wallBlur;
+        if (!Scenes.isScenesLook(this) && (!heroShown || heroBlur == null)) glassBg = wallBlur;
         if (oldBlur != null && oldBlur != wallBlur && !oldBlur.isRecycled()) oldBlur.recycle();
         invalidateGlass();
     }
@@ -1361,10 +1507,12 @@ public class MainActivity extends Activity {
     static final String FOLDER_SHUFFLE_WALL_KEY = "folder_shuffle";
 
     Bitmap makeWallpaper(String style) {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
+        int reqW = wb[0], reqH = wb[1];
         if (CustomMedia.isCustomWallpaperEnabled(this, CustomMedia.SCOPE_CLASSIC)) {
             int subMode = CustomMedia.getCustomWallpaperSubMode(this, CustomMedia.SCOPE_CLASSIC);
             if (subMode == CustomMedia.CUSTOM_MODE_REDDIT || Scenes.REDDIT_WALLPAPER_ID.equals(style)) {
-                Bitmap rb = CustomMedia.getRedditWallpaperBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080);
+                Bitmap rb = CustomMedia.getRedditWallpaperBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH);
                 if (rb != null && !rb.isRecycled()) {
                     Bitmap copy = rb.copy(Bitmap.Config.ARGB_8888, true);
                     if (copy != rb) rb.recycle();
@@ -1375,7 +1523,7 @@ public class MainActivity extends Activity {
                     });
                 }
             } else if (subMode == CustomMedia.CUSTOM_MODE_FOLDER_SHUFFLE || FOLDER_SHUFFLE_WALL_KEY.equals(style)) {
-                Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080, true);
+                Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH, true);
                 if (folderBmp != null && !folderBmp.isRecycled()) {
                     Bitmap copy = folderBmp.copy(Bitmap.Config.ARGB_8888, true);
                     if (copy != folderBmp) folderBmp.recycle();
@@ -1390,7 +1538,7 @@ public class MainActivity extends Activity {
             }
         }
         if (FOLDER_SHUFFLE_WALL_KEY.equals(style)) {
-            Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, 1920, 1080, true);
+            Bitmap folderBmp = CustomMedia.getNextShuffledFolderBitmap(this, CustomMedia.SCOPE_CLASSIC, reqW, reqH, true);
             if (folderBmp != null && !folderBmp.isRecycled()) {
                 Bitmap copy = folderBmp.copy(Bitmap.Config.ARGB_8888, true);
                 if (copy != folderBmp) folderBmp.recycle();
@@ -1405,7 +1553,9 @@ public class MainActivity extends Activity {
             }
         }
         if (style != null && style.startsWith("photo:")) {
-            Bitmap ph = Scenes.loadAssetBitmap(this, "backgrounds/" + style.substring(6), 1280, 720);
+            int pW = CustomMedia.isMaxResolutionWallpaperEnabled(this) ? reqW : 1280;
+            int pH = CustomMedia.isMaxResolutionWallpaperEnabled(this) ? reqH : 720;
+            Bitmap ph = Scenes.loadAssetBitmap(this, "backgrounds/" + style.substring(6), pW, pH);
             if (ph != null) {
                 Bitmap copy = ph.copy(Bitmap.Config.ARGB_8888, true);
                 if (copy != ph) ph.recycle();
@@ -1666,10 +1816,12 @@ public class MainActivity extends Activity {
 
     /** Frosted glass dock (tvOS): lush rounded corner radius, translucent fill, sheen and rim. */
     Drawable dockBackground() {
-        float dockRad = Math.max(dp(24), radius * 1.65f);
-        LiquidGlass g = new LiquidGlass(dockRad, 0x14FFFFFF, glassSource, screenW, screenH, unit);
-        g.lens = dp(12);
-        g.rimStrength = 0.28f;
+        boolean compact = Scenes.isClassicCompactDockEnabled(this);
+        float dockRad = compact ? (radius + dp(12)) : Math.min(dp(30), radius + dp(14));
+        LiquidGlass g = new LiquidGlass(dockRad, 0x16FFFFFF, glassSource, screenW, screenH, unit);
+        g.clearDockGlass = true;
+        g.lens = dp(15);
+        g.rimStrength = 0.82f;
         return g;
     }
 
@@ -1716,6 +1868,9 @@ public class MainActivity extends Activity {
         final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
         final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final Paint dockRimV = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final Paint dockOuterShadow = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final Paint dockDepth = new Paint(Paint.ANTI_ALIAS_FLAG);
         final android.graphics.RectF box = new android.graphics.RectF(), tmp = new android.graphics.RectF();
         final android.graphics.Matrix m = new android.graphics.Matrix();
         final int[] loc = new int[2];
@@ -1736,9 +1891,14 @@ public class MainActivity extends Activity {
             lens2.setAlpha(150);
             rim.setStyle(Paint.Style.STROKE);
             rim.setStrokeWidth(1.1f * density);
+            dockRimV.setStyle(Paint.Style.STROKE);
+            dockRimV.setStrokeWidth(1.15f * density);
+            dockOuterShadow.setStyle(Paint.Style.STROKE);
+            dockOuterShadow.setStrokeWidth(0.85f * density);
+            dockOuterShadow.setColor(0x34000000);
         }
 
-        boolean lit, adaptive;
+        boolean lit, adaptive, clearDockGlass;
         int adaptiveTint, minBlack;
         Bitmap lumFor, matFor;
         int lumX = Integer.MIN_VALUE, lumY;
@@ -1834,13 +1994,30 @@ public class MainActivity extends Activity {
             matBoxW = -1f;
             releaseBake();
             float h = box.height();
-            glow.setShader(new LinearGradient(0, box.top, 0, box.top + h * 0.5f,
-                    0x1FFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
-            rim.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
-                    new int[]{rimA(0xD9), rimA(0x40), rimA(0x14), rimA(0x26), rimA(0x8C)},
-                    new float[]{0f, 0.22f, 0.5f, 0.78f, 1f}, Shader.TileMode.CLAMP));
-            float l = Math.min(lens, Math.min(box.width(), box.height()) / 3f);
-            lens1.setStrokeWidth(l);
+            if (clearDockGlass) {
+                glow.setShader(new LinearGradient(0, box.top, 0, box.top + h * 0.45f,
+                        new int[]{0x26FFFFFF, 0x08FFFFFF, 0x00FFFFFF},
+                        new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+                dockDepth.setShader(new LinearGradient(0, box.top + h * 0.50f, 0, box.bottom,
+                        0x00000000, 0x1C000000, Shader.TileMode.CLAMP));
+                rim.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                        new int[]{rimA(0xE8), rimA(0x52), rimA(0x1C), rimA(0x36), rimA(0xB8)},
+                        new float[]{0f, 0.20f, 0.50f, 0.80f, 1f}, Shader.TileMode.CLAMP));
+                dockRimV.setShader(new LinearGradient(0, box.top, 0, box.bottom,
+                        new int[]{rimA(0x96), rimA(0x18), rimA(0x10), rimA(0x52)},
+                        new float[]{0f, 0.22f, 0.78f, 1f}, Shader.TileMode.CLAMP));
+                float l = Math.min(lens, Math.min(box.width(), box.height()) / 2.6f);
+                lens1.setStrokeWidth(l);
+                lens1.setAlpha(190);
+            } else {
+                glow.setShader(new LinearGradient(0, box.top, 0, box.top + h * 0.5f,
+                        0x1FFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+                rim.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                        new int[]{rimA(0xD9), rimA(0x40), rimA(0x14), rimA(0x26), rimA(0x8C)},
+                        new float[]{0f, 0.22f, 0.5f, 0.78f, 1f}, Shader.TileMode.CLAMP));
+                float l = Math.min(lens, Math.min(box.width(), box.height()) / 3f);
+                lens1.setStrokeWidth(l);
+            }
         }
 
         /** Maps the full-screen backdrop onto this surface's on-screen spot, optionally magnified. */
@@ -1904,7 +2081,7 @@ public class MainActivity extends Activity {
                     matBoxH = box.height();
                     place(shader1, b, 1f);
                     if (!adaptive && !lowRamMode && lens > 0 && shader2 != null) {
-                        place(shader2, b, 1.04f);
+                        place(shader2, b, clearDockGlass ? 1.07f : 1.04f);
                     }
                 }
             } else if (!lit && minBlack > 0) {
@@ -1962,17 +2139,32 @@ public class MainActivity extends Activity {
 
         private void drawLayers(Canvas c, Bitmap b) {
             if (b != null && !b.isRecycled()) {
+                body.setAlpha(clearDockGlass ? 155 : 255);
                 c.drawRoundRect(box, r, r, body);
                 if (!adaptive && !lowRamMode && lens > 0 && shader2 != null) {
                     float w1 = lens1.getStrokeWidth();
                     tmp.set(box.left + w1 / 2, box.top + w1 / 2, box.right - w1 / 2, box.bottom - w1 / 2);
-                    c.drawRoundRect(tmp, r - w1 / 2, r - w1 / 2, lens1);
+                    c.drawRoundRect(tmp, Math.max(0f, r - w1 / 2), Math.max(0f, r - w1 / 2), lens1);
                 }
             }
             c.drawRoundRect(box, r, r, fill);
+            if (clearDockGlass) {
+                c.drawRoundRect(box, r, r, dockDepth);
+            }
             c.drawRoundRect(box, r, r, glow);
-            float in = rim.getStrokeWidth() / 2f;
-            c.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in, r - in, r - in, rim);
+            if (clearDockGlass) {
+                float oin = dockOuterShadow.getStrokeWidth() / 2f;
+                c.drawRoundRect(box.left + oin, box.top + oin, box.right - oin, box.bottom - oin,
+                        Math.max(0f, r - oin), Math.max(0f, r - oin), dockOuterShadow);
+                float in = rim.getStrokeWidth() / 2f;
+                c.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in,
+                        Math.max(0f, r - in), Math.max(0f, r - in), dockRimV);
+                c.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in,
+                        Math.max(0f, r - in), Math.max(0f, r - in), rim);
+            } else {
+                float in = rim.getStrokeWidth() / 2f;
+                c.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in, r - in, r - in, rim);
+            }
         }
 
         @Override public void setAlpha(int a) { }
@@ -2358,9 +2550,9 @@ public class MainActivity extends Activity {
         loadHero();
     }
 
-    /** Continue Watching can be switched off per profile (Settings -> Continue Watching); off by default. */
+    /** Continue Watching can be switched off per profile (Settings -> Continue Watching); on by default. */
     boolean cwEnabled() {
-        return Profiles.homePrefs(this).getBoolean("cw_enabled", false);
+        return Profiles.homePrefs(this).getBoolean("cw_enabled", true);
     }
 
     /** The tab bar only appears when there are two things to switch between. */
@@ -2391,7 +2583,7 @@ public class MainActivity extends Activity {
             heroRequested = true;
             shelfView.requestFocus();
         } else {
-            focusIndex(Math.min(focusedIndex, COLS - 1));
+            focusIndex(Math.min(focusedIndex, Math.max(1, currentDockCols) - 1));
         }
     }
 
@@ -2477,7 +2669,7 @@ public class MainActivity extends Activity {
         }
         View f = getCurrentFocus();
         int i = tiles.indexOf(f);
-        boolean dock = f == shelfView || (hasDock() && i >= 0 && i < COLS);
+        boolean dock = f == shelfView || (hasDock() && i >= 0 && i < Math.max(1, currentDockCols));
         setHeroShown(dock);
         if (!(same && items.get(keep).title.equals(curTitle))) showHero(keep, 0);
         else for (int j = 0; j < heroDots.getChildCount(); j++) heroDots.getChildAt(j).setAlpha(j == keep ? 1f : 0.35f);
@@ -2495,8 +2687,10 @@ public class MainActivity extends Activity {
         show = show && !heroItems.isEmpty() && !folderMode;
         if (show == heroShown) return;
         heroShown = show;
-        glassBg = show && heroBlur != null ? heroBlur : wallBlur;
-        invalidateGlass();
+        if (!Scenes.isScenesLook(this)) {
+            glassBg = show && heroBlur != null ? heroBlur : wallBlur;
+            invalidateGlass();
+        }
         float a = show ? 1f : 0f;
         if (show) {
             heroFront.setVisibility(View.VISIBLE);
@@ -2998,6 +3192,14 @@ public class MainActivity extends Activity {
     LiquidGlass weatherGlass;
     int avatarSize;
     FrameLayout pickerLayer;
+    NotificationsPanel activeNotificationsPanel;
+
+    void detachNotificationsPanel() {
+        if (activeNotificationsPanel != null) {
+            activeNotificationsPanel.detach();
+            activeNotificationsPanel = null;
+        }
+    }
     BroadcastReceiver wakeReceiver;
 
     /** Top shelf content: "suggest" (carousel) or "continue" (Continue Watching). */
@@ -3450,6 +3652,11 @@ public class MainActivity extends Activity {
             return;
         }
         if (a == null || a.launch == null) return;
+        PinLock.guardAppLaunch(this, a.pkg, a.label, () -> performLaunchAnimated(tile, a));
+    }
+
+    private void performLaunchAnimated(View tile, AppEntry a) {
+        if (a == null || a.launch == null) return;
         try {
             showLaunchDim();
             startActivity(a.launch);
@@ -3739,7 +3946,7 @@ public class MainActivity extends Activity {
      */
     void scrollToRow(int row) {
         int focusGrowY = Math.round(tileH * (FOCUS_SCALE - 1f) / 2f);
-        int dockPadVScaled = focusGrowY + dp(11);
+        int dockPadVScaled = focusGrowY + dp(12);
         int rowH = tileH + labelH + gap / 2;
         int rowTop = !hasDock() ? shelfH + row * rowH
                 : row == 0 ? shelfH
@@ -3943,6 +4150,13 @@ public class MainActivity extends Activity {
         if (search != null && pickerLayer == search.layer && menuLayer == null) {
             return search.dispatch(ev) || super.dispatchKeyEvent(ev);
         }
+        if (AllAppsOverlay.isShowing()) {
+            return AllAppsOverlay.handleActivityKeyEvent(ev) || super.dispatchKeyEvent(ev);
+        }
+        if (pickerLayer == null && menuLayer == null && PinLock.needsBootUnlock(this)) {
+            enforceBootProfilePinIfNeeded();
+            return true;
+        }
         if (pickerLayer == null && menuLayer == null && moveIndex < 0 && keyboardSearch(ev)) return true;
         if (pickerLayer == null && menuLayer == null && moveIndex < 0 && holdBackSearch(ev)) return true;
         if (ev.getKeyCode() == KeyEvent.KEYCODE_SEARCH && pickerLayer == null && menuLayer == null && moveIndex < 0) {
@@ -3958,17 +4172,41 @@ public class MainActivity extends Activity {
             int pk = ev.getKeyCode();
             boolean pd = ev.getAction() == KeyEvent.ACTION_DOWN;
             if (pk == KeyEvent.KEYCODE_BACK) {
-                if (!pd) closeProfilePicker();
+                if (!pd && !bootLockActive) closeProfilePicker();
                 return true;
             }
-            if (pk == KeyEvent.KEYCODE_MENU) {
-                if (!pd) profileMenu(getCurrentFocus());
+            if (pk == KeyEvent.KEYCODE_MENU || pk == KeyEvent.KEYCODE_DEL || pk == KeyEvent.KEYCODE_FORWARD_DEL) {
+                if (!pd) {
+                    if (activeNotificationsPanel != null
+                            && activeNotificationsPanel.handleMenuOrDeleteKey(getCurrentFocus(), pk)) {
+                        return true;
+                    }
+                    if (pk == KeyEvent.KEYCODE_MENU && !bootLockActive) profileMenu(getCurrentFocus());
+                }
                 return true;
             }
             if (pk == KeyEvent.KEYCODE_DPAD_UP || pk == KeyEvent.KEYCODE_DPAD_DOWN
                     || pk == KeyEvent.KEYCODE_DPAD_LEFT || pk == KeyEvent.KEYCODE_DPAD_RIGHT) {
-                if (pd) pickerMove(pk);
+                if (pk == KeyEvent.KEYCODE_DPAD_LEFT
+                        && ev.getRepeatCount() > 0
+                        && activeNotificationsPanel != null
+                        && activeNotificationsPanel.isNotificationCardFocused(getCurrentFocus())) {
+                    return true;
+                }
+                if (pd) {
+                    if (activeNotificationsPanel != null && activeNotificationsPanel.handleDpadKey(getCurrentFocus(), pk)) {
+                        return true;
+                    }
+                    pickerMove(pk);
+                }
                 return true;
+            }
+            if (pk == KeyEvent.KEYCODE_DPAD_CENTER || pk == KeyEvent.KEYCODE_ENTER || pk == KeyEvent.KEYCODE_NUMPAD_ENTER) {
+                View curF = getCurrentFocus();
+                if (curF == null || !isDescendantOf(curF, pickerLayer)) {
+                    if (pd && !pickerCells.isEmpty()) pickerCells.get(0).requestFocus();
+                    return true;
+                }
             }
             return super.dispatchKeyEvent(ev);
         }
@@ -4193,7 +4431,7 @@ public class MainActivity extends Activity {
     }
 
     /** Average colour of the icon, darkened so white logos stay readable on top of it. */
-    int tintFrom(Drawable d) {
+    static int tintFrom(Drawable d) {
         if (d == null) return 0xFF2C2C2E;
         Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
         Rect old = d.copyBounds();
@@ -4218,6 +4456,112 @@ public class MainActivity extends Activity {
         hsv[1] = Math.min(hsv[1], 0.8f);
         hsv[2] = Math.min(hsv[2], 0.5f);
         return Color.HSVToColor(hsv);
+    }
+
+    static List<AppEntry> loadVisibleAppsForOverlay(Context c) {
+        if (c == null) return Collections.emptyList();
+        final String selfPkg = c.getPackageName();
+        SharedPreferences homePrefs = Profiles.homePrefs(c);
+        Set<String> hidden = homePrefs.getStringSet(PREF_HIDDEN, Collections.emptySet());
+        String orderStr = homePrefs.getString(PREF_ORDER, "");
+
+        Map<String, AppEntry> pool = new LinkedHashMap<>();
+        MainActivity inst = activeInstance;
+        if (inst != null && !inst.all.isEmpty()) {
+            for (AppEntry e : inst.all.values()) {
+                if (e != null && e.key != null) pool.put(e.key, e);
+            }
+        } else {
+            PackageManager pm = c.getPackageManager();
+            Set<String> pkgs = new HashSet<>();
+            String[] cats = {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER};
+            for (int ci = 0; ci < cats.length; ci++) {
+                boolean lb = (ci == 0);
+                Intent q = new Intent(Intent.ACTION_MAIN).addCategory(cats[ci]);
+                for (ResolveInfo ri : pm.queryIntentActivities(q, 0)) {
+                    ActivityInfo ai = ri.activityInfo;
+                    if (ai == null || selfPkg.equals(ai.packageName) || pkgs.contains(ai.packageName)) continue;
+                    AppEntry e = new AppEntry();
+                    ComponentName cn = new ComponentName(ai.packageName, ai.name);
+                    e.pkg = ai.packageName;
+                    e.key = cn.flattenToShortString();
+                    e.defaultLabel = TV_SETTINGS.equals(e.pkg)
+                            ? I18n.resourceString(c, R.string.text_settings)
+                            : ri.loadLabel(pm).toString();
+                    e.label = getCustomAppName(c, e.key, e.pkg, e.defaultLabel);
+                    e.icon = ri.loadIcon(pm);
+                    e.color = tintFrom(e.icon);
+                    e.system = (ai.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+                    Intent launch = new Intent(Intent.ACTION_MAIN)
+                            .setComponent(cn)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                    if (lb) launch.addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+                    e.launch = launch;
+                    pool.put(e.key, e);
+                    pkgs.add(e.pkg);
+                }
+            }
+            if (!pkgs.contains(TV_SETTINGS)) {
+                Intent si = pm.getLaunchIntentForPackage(TV_SETTINGS);
+                if (si != null) {
+                    si.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                    AppEntry s = new AppEntry();
+                    s.pkg = TV_SETTINGS;
+                    s.key = SETTINGS_KEY;
+                    s.defaultLabel = I18n.resourceString(c, R.string.text_settings);
+                    s.label = getCustomAppName(c, s.key, s.pkg, s.defaultLabel);
+                    s.system = true;
+                    s.color = 0xFF3A3A3C;
+                    s.launch = si;
+                    try {
+                        ApplicationInfo ai = pm.getApplicationInfo(TV_SETTINGS, 0);
+                        s.icon = ai.loadIcon(pm);
+                        s.color = tintFrom(s.icon);
+                    } catch (Throwable ignored) { }
+                    pool.put(s.key, s);
+                }
+            }
+        }
+
+        List<AppEntry> result = new ArrayList<>();
+        Set<String> seenKeys = new HashSet<>();
+        Set<String> seenPkgs = new HashSet<>();
+        if (orderStr != null && !orderStr.isEmpty()) {
+            for (String key : orderStr.split(",")) {
+                if (key == null || key.isEmpty()) continue;
+                AppEntry e = pool.get(key);
+                if (e == null || seenKeys.contains(key)) continue;
+                if (INPUTS_KEY.equals(e.key) || selfPkg.equals(e.pkg)) continue;
+                if (hidden.contains(e.key) || (e.pkg != null && hidden.contains(e.pkg))) continue;
+                if (e.pkg != null && seenPkgs.contains(e.pkg)) continue;
+                seenKeys.add(key);
+                if (e.pkg != null) seenPkgs.add(e.pkg);
+                result.add(e);
+            }
+        }
+
+        List<AppEntry> rest = new ArrayList<>();
+        for (AppEntry e : pool.values()) {
+            if (e == null || e.key == null || seenKeys.contains(e.key)) continue;
+            if (INPUTS_KEY.equals(e.key) || selfPkg.equals(e.pkg)) continue;
+            if (hidden.contains(e.key) || (e.pkg != null && hidden.contains(e.pkg))) continue;
+            if (e.pkg != null && seenPkgs.contains(e.pkg)) continue;
+            seenKeys.add(e.key);
+            if (e.pkg != null) seenPkgs.add(e.pkg);
+            rest.add(e);
+        }
+        Collections.sort(rest, (a, b) -> {
+            boolean aSettings = SETTINGS_KEY.equals(a.key) || TV_SETTINGS.equals(a.pkg);
+            boolean bSettings = SETTINGS_KEY.equals(b.key) || TV_SETTINGS.equals(b.pkg);
+            int pa = aSettings ? 2000 : (DEFAULT_ORDER.contains(a.pkg) ? DEFAULT_ORDER.indexOf(a.pkg) : 1000);
+            int pb = bSettings ? 2000 : (DEFAULT_ORDER.contains(b.pkg) ? DEFAULT_ORDER.indexOf(b.pkg) : 1000);
+            if (pa != pb) return pa - pb;
+            String la = a.label != null ? a.label : "";
+            String lbStr = b.label != null ? b.label : "";
+            return la.compareToIgnoreCase(lbStr);
+        });
+        result.addAll(rest);
+        return result;
     }
 
     void reload(String focusKey) {
@@ -4517,6 +4861,7 @@ public class MainActivity extends Activity {
         popoverReturn = Scenes.isScenesLook(this) && sceneHome != null ? sceneHome.moonBtn : ccButton;
         FrameLayout layer = new FrameLayout(this);
         layer.setClickable(true);
+        layer.setFocusable(false);
         layer.setClipChildren(false);
         boolean blurryBg = ControlPanelOverlay.isBlurryBgMode(this);
         if (blurryBg) {
@@ -4544,6 +4889,7 @@ public class MainActivity extends Activity {
                     pickerLayer = null;
                     popoverReturn = null;
                     weatherOpen = false;
+                    controlCenterOpen = false;
                     returningFromSettings = true;
                     startActivity(LaunchTrust.markInternal(new Intent(this, SettingsActivity.class)
                             .putExtra("page", SettingsActivity.BUTTON_MAPPER)));
@@ -4554,6 +4900,7 @@ public class MainActivity extends Activity {
                     pickerLayer = null;
                     popoverReturn = null;
                     weatherOpen = false;
+                    controlCenterOpen = false;
                     if (sceneHome != null) {
                         sceneHome.showGearSheet(ret);
                     } else {
@@ -4567,20 +4914,53 @@ public class MainActivity extends Activity {
                 });
 
         FrameLayout.LayoutParams plp = (FrameLayout.LayoutParams) panel.getLayoutParams();
-        plp.gravity = Gravity.TOP | Gravity.END;
-        plp.topMargin = dp(58);
+        int centeredTop = Math.max(dp(16), (screenH - Math.max(plp.height, dp(360))) / 2);
+        plp.gravity = Gravity.CENTER_VERTICAL | Gravity.END;
+        plp.topMargin = 0;
+        plp.bottomMargin = 0;
         plp.rightMargin = dockOuter;
         layer.addView(panel, plp);
+
+        int panelW = plp.width > 0 ? plp.width : dp(293);
+        boolean showNotifs = ControlPanelOverlay.isItemEnabled(
+                this, ControlPanelOverlay.ITEM_NOTIFICATIONS_PANEL);
+        final NotificationsPanel notifPanel;
+        if (showNotifs) {
+            int notifW = Math.min(dp(390), Math.max(dp(260), screenW - panelW - dockOuter * 2 - dp(36)));
+            int notifMaxH = Math.max(dp(280), screenH - centeredTop * 2);
+            final List<View> rightCells = new ArrayList<>(cells);
+            notifPanel = new NotificationsPanel(
+                    this, notifW, notifMaxH, blurryBg, rightCells, cells);
+            FrameLayout.LayoutParams nlp = new FrameLayout.LayoutParams(
+                    notifW, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+            nlp.topMargin = centeredTop;
+            nlp.leftMargin = dockOuter;
+            layer.addView(notifPanel.getRootView(), nlp);
+            activeNotificationsPanel = notifPanel;
+            MediaWatchService.setNotificationsListener(() -> {
+                if (pickerLayer == layer && activeNotificationsPanel == notifPanel) {
+                    notifPanel.refresh(true);
+                }
+            });
+        } else {
+            notifPanel = null;
+            activeNotificationsPanel = null;
+        }
 
         root.addView(layer, match());
         pickerLayer = layer;
         pickerCells = cells;
+        controlCenterOpen = true;
         layer.setAlpha(0f);
         panel.setTranslationY(-dp(10));
+        if (notifPanel != null) notifPanel.getRootView().setTranslationY(-dp(10));
         layer.animate().alpha(1f).setDuration(200).withEndAction(() -> {
             if (blurryBg) hideUnderOverlay(layer);
         }).start();
         panel.animate().translationY(0).setDuration(260).setInterpolator(EASE).start();
+        if (notifPanel != null) {
+            notifPanel.getRootView().animate().translationY(0).setDuration(260).setInterpolator(EASE).start();
+        }
         if (!cells.isEmpty()) cells.get(0).requestFocus();
     }
 
@@ -4862,6 +5242,7 @@ public class MainActivity extends Activity {
         popoverReturn = from;
         FrameLayout layer = new FrameLayout(this);
         layer.setClickable(true);
+        layer.setFocusable(false);
         layer.setClipChildren(false);
         View shade = new View(this);
         shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT,
@@ -5137,6 +5518,26 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Opens the All Apps / App Library overlay in Night Scenes, or Other Apps / app grid in Classic Mode. */
+    public static void triggerAllApps(Context c) {
+        if (c == null) return;
+        if (activeInstance != null && activeInstance.resumed) {
+            activeInstance.runOnUiThread(() -> activeInstance.openAllAppsFromShortcut());
+            return;
+        }
+        try {
+            Intent i = new Intent(c, MainActivity.class)
+                    .putExtra("panel", "all_apps")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            c.startActivity(i);
+        } catch (Exception ignored) {
+        }
+    }
+
+    void openAllAppsFromShortcut() {
+        AllAppsOverlay.showInActivity(this);
+    }
+
     public static void triggerLockScreen(Context c) {
         if (activeInstance != null && activeInstance.resumed) {
             activeInstance.runOnUiThread(() -> activeInstance.enterLockScreen(false));
@@ -5369,6 +5770,7 @@ public class MainActivity extends Activity {
     }
 
     boolean weatherOpen;
+    boolean controlCenterOpen;
 
     float weatherAlpha() {
         return folderMode || weatherOpen ? 0f : clockAlpha();
@@ -5429,6 +5831,7 @@ public class MainActivity extends Activity {
         }
         FrameLayout layer = new FrameLayout(this);
         layer.setClickable(true);
+        layer.setFocusable(false);
         layer.setClipChildren(false);
         View shade = new View(this);
         shade.setBackground(new GradientDrawable(
@@ -5512,6 +5915,36 @@ public class MainActivity extends Activity {
         }
     }
 
+    void enforceBootProfilePinIfNeeded() {
+        if (!resumed || isFinishing() || isDestroyed()) return;
+        if (!SetupActivity.done(this)) return;
+        if (!PinLock.needsBootUnlock(this)) {
+            bootLockActive = false;
+            return;
+        }
+        if (PinLock.isShowing() || bootLockActive) return;
+        final Profiles.Profile cur = Profiles.current(this);
+        if (cur == null || !PinLock.hasProfilePin(this, cur.id)) return;
+        final boolean multi = Profiles.list(this).size() > 1;
+        String name = I18n.profileName(this, cur.name);
+        String title = I18n.resourceString(this, R.string.profile_unlock_title, name);
+        String sub = I18n.resourceString(this, R.string.pin_enter_to_switch_profile);
+        PinLock.promptVerifyPin(
+                this,
+                title,
+                sub,
+                multi,
+                pin -> PinLock.verifyProfilePin(this, cur.id, pin),
+                () -> {
+                    bootLockActive = false;
+                    PinLock.markBootUnlocked(this);
+                },
+                multi ? () -> {
+                    bootLockActive = true;
+                    showProfilePicker(true);
+                } : null);
+    }
+
     /**
      * Full-screen profile switcher (Apple TV "Who's Watching?"): the Home Screen blurred and dimmed
      * behind, a centred title and a centred row of large avatars with a green check on the current
@@ -5523,6 +5956,7 @@ public class MainActivity extends Activity {
         stopSway(null);
         FrameLayout layer = new FrameLayout(this);
         layer.setClickable(true);
+        layer.setFocusable(false);
         layer.setClipChildren(false);
         addBlurredBackdrop(layer, 0xB3000000);
 
@@ -5550,21 +5984,26 @@ public class MainActivity extends Activity {
         String cur = Profiles.current(this).id;
         List<View> cells = new ArrayList<>();
         for (Profiles.Profile p : ps) {
-            View cell = profileCell(Profiles.avatar(this, p, profileAvatarSize), I18n.profileName(this, p.name), false, p.id.equals(cur));
+            boolean locked = PinLock.hasProfilePin(this, p.id);
+            String label = (locked ? "\uD83D\uDD12 " : "") + I18n.profileName(this, p.name);
+            View cell = profileCell(Profiles.avatar(this, p, profileAvatarSize), label, false, p.id.equals(cur));
             cell.setTag(p.id);
-            cell.setOnClickListener(v -> {
+            final boolean requirePin = bootLockActive;
+            cell.setOnClickListener(v -> PinLock.guardProfileSwitch(this, p, requirePin, () -> {
+                bootLockActive = false;
+                PinLock.markBootUnlocked(this);
                 switchProfile(p.id);
                 popoverReturn = null;
                 closeProfilePicker();
-            });
+            }));
             // Long-press OK (like the Menu key): Change Emoji, Rename, Change Colour, Delete.
             cell.setOnLongClickListener(v -> {
-                profileMenu(v);
+                if (!bootLockActive) profileMenu(v);
                 return true;
             });
             cells.add(cell);
         }
-        if (Profiles.canAdd(this)) {
+        if (Profiles.canAdd(this) && !bootLockActive) {
             View add = profileCell(null, I18n.resourceString(this, R.string.text_add_user), true, false);
             add.setOnClickListener(v -> askName(I18n.resourceString(this, R.string.text_new_profile), "", name -> {
                 if (Profiles.add(this, name) != null) {
@@ -5588,6 +6027,9 @@ public class MainActivity extends Activity {
 
         root.addView(layer, match());
         pickerLayer = layer;
+        blockUnderPicker(layer);
+        View oldFocus = getCurrentFocus();
+        if (oldFocus != null && !isDescendantOf(oldFocus, layer)) oldFocus.clearFocus();
         layer.setAlpha(0f);
         col.setScaleX(0.96f);
         col.setScaleY(0.96f);
@@ -5728,10 +6170,45 @@ public class MainActivity extends Activity {
     }
 
     void restoreUnderOverlay() {
+        unblockUnderPicker();
         for (View c : hiddenUnderSearch) {
             if (c != null) c.setVisibility(View.VISIBLE);
         }
         hiddenUnderSearch.clear();
+    }
+
+    final List<ViewGroup> blockedUnderPicker = new ArrayList<>();
+
+    void blockUnderPicker(FrameLayout activeLayer) {
+        unblockUnderPicker();
+        if (activeLayer == null || root == null) return;
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View c = root.getChildAt(i);
+            if (c != activeLayer && c != launchOverlay && c instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) c;
+                if (vg.getDescendantFocusability() != ViewGroup.FOCUS_BLOCK_DESCENDANTS) {
+                    vg.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+                    blockedUnderPicker.add(vg);
+                }
+            }
+        }
+    }
+
+    void unblockUnderPicker() {
+        for (ViewGroup vg : blockedUnderPicker) {
+            if (vg != null) vg.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        }
+        blockedUnderPicker.clear();
+    }
+
+    static boolean isDescendantOf(View v, ViewGroup ancestor) {
+        if (v == null || ancestor == null) return false;
+        android.view.ViewParent p = v.getParent();
+        while (p != null) {
+            if (p == ancestor) return true;
+            p = p.getParent();
+        }
+        return false;
     }
 
     void releaseSearch() {
@@ -5762,6 +6239,8 @@ public class MainActivity extends Activity {
 
     /** Removes whichever overlay is open (stopping search's work if it was search). */
     void dropPicker() {
+        detachNotificationsPanel();
+        controlCenterOpen = false;
         restoreUnderOverlay();
         pickerCells.clear();
         if (pickerLayer == null) return;
@@ -5812,14 +6291,18 @@ public class MainActivity extends Activity {
         }
         int[] a = new int[2];
         cur.getLocationOnScreen(a);
-        float ax = a[0] + cur.getWidth() / 2f, ay = a[1] + cur.getHeight() / 2f;
+        float ax = a[0] + cur.getWidth() * cur.getScaleX() / 2f;
+        float ay = a[1] + cur.getHeight() * cur.getScaleY() / 2f;
         View best = null;
         float bestScore = Float.MAX_VALUE;
         for (View v : pickerCells) {
-            if (v == cur) continue;
+            if (v == cur || !v.isAttachedToWindow() || !v.isShown()) continue;
+            if ((keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT)
+                    && !NotificationsPanel.isVisibleInScrollViewport(v)) continue;
             int[] b = new int[2];
             v.getLocationOnScreen(b);
-            float dx = b[0] + v.getWidth() / 2f - ax, dy = b[1] + v.getHeight() / 2f - ay;
+            float dx = b[0] + v.getWidth() * v.getScaleX() / 2f - ax;
+            float dy = b[1] + v.getHeight() * v.getScaleY() / 2f - ay;
             float main, cross;
             switch (keyCode) {
                 case KeyEvent.KEYCODE_DPAD_LEFT: main = -dx; cross = dy; break;
@@ -5834,6 +6317,12 @@ public class MainActivity extends Activity {
                 best = v;
             }
         }
+        if (best == null && controlCenterOpen && keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+            best = ControlPanelOverlay.findBottomRowClosest(pickerCells, cur, ax, dp(24));
+        }
+        if (controlCenterOpen) {
+            best = ControlPanelOverlay.redirectMediaEntry(cur, best);
+        }
         if (best != null) best.requestFocus();
         return true;
     }
@@ -5845,6 +6334,7 @@ public class MainActivity extends Activity {
         cell.setOrientation(LinearLayout.VERTICAL);
         cell.setGravity(Gravity.CENTER_HORIZONTAL);
         cell.setFocusable(true);
+        cell.setFocusableInTouchMode(true);
         cell.setClickable(true);
         cell.setClipChildren(false);
         int size = big > 0 ? big : dp(80);
@@ -5926,6 +6416,7 @@ public class MainActivity extends Activity {
     View popoverReturn;
 
     void closeProfilePicker() {
+        detachNotificationsPanel();
         restoreUnderOverlay();
         pickerCells.clear();
         if (pickerLayer == null) return;
@@ -5936,6 +6427,7 @@ public class MainActivity extends Activity {
             releaseOverlayTreeResources(l);
         }).start();
         weatherOpen = false;
+        controlCenterOpen = false;
         weatherCard.animate().alpha(weatherAlpha()).setDuration(220).start();
         if (popoverReturn != null && popoverReturn.isAttachedToWindow()) popoverReturn.requestFocus();
         else goTop();
@@ -5988,21 +6480,70 @@ public class MainActivity extends Activity {
                     d.dismiss();
                     showProfilePicker(false);
                 }).show());
+        if (!PinLock.hasProfilePin(this, prof.id)) {
+            l.add(I18n.resourceString(this, R.string.profile_pin_set));
+            act.add(() -> PinLock.promptSetPin(
+                    this,
+                    I18n.resourceString(this, R.string.profile_pin_set_title, I18n.profileName(this, prof.name)),
+                    pin -> {
+                        PinLock.setProfilePin(this, prof.id, pin);
+                        toast(I18n.resourceString(this, R.string.profile_pin_saved));
+                        showProfilePicker(false);
+                    }));
+        } else {
+            l.add(I18n.resourceString(this, R.string.profile_pin_change));
+            act.add(() -> PinLock.promptVerifyPin(
+                    this,
+                    I18n.profileName(this, prof.name),
+                    I18n.resourceString(this, R.string.pin_enter_current_sub),
+                    pin -> PinLock.verifyProfilePin(this, prof.id, pin),
+                    () -> PinLock.promptSetPin(
+                            this,
+                            I18n.resourceString(this, R.string.profile_pin_change),
+                            newPin -> {
+                                PinLock.setProfilePin(this, prof.id, newPin);
+                                toast(I18n.resourceString(this, R.string.profile_pin_saved));
+                                showProfilePicker(false);
+                            })));
+            l.add(I18n.resourceString(this, R.string.profile_pin_remove));
+            act.add(() -> PinLock.promptVerifyPin(
+                    this,
+                    I18n.profileName(this, prof.name),
+                    I18n.resourceString(this, R.string.pin_enter_current_sub),
+                    pin -> PinLock.verifyProfilePin(this, prof.id, pin),
+                    () -> {
+                        PinLock.clearProfilePin(this, prof.id);
+                        toast(I18n.resourceString(this, R.string.profile_pin_removed));
+                        showProfilePicker(false);
+                    }));
+        }
         int del = -1;
         if (Profiles.list(this).size() > 1) {
             del = l.size();
             l.add(I18n.resourceString(this, R.string.text_delete));
-            act.add(() -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(I18n.resourceString(this, R.string.message_delete_profile, prof.name))
-                    .setMessage(I18n.resourceString(this, R.string.text_its_layout_and_continue_watching_list_wi))
-                    .setPositiveButton(I18n.resourceString(this, R.string.text_delete), (d, w) -> {
-                        boolean wasCurrent = Profiles.current(this).id.equals(prof.id);
-                        Profiles.delete(this, prof.id);
-                        if (wasCurrent) switchProfile(Profiles.current(this).id);
-                        else refreshAvatar();
-                        showProfilePicker(false);
-                    })
-                    .setNegativeButton(I18n.resourceString(this, R.string.text_cancel), null).show());
+            act.add(() -> {
+                Runnable showDeleteConfirm = () -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setTitle(I18n.resourceString(this, R.string.message_delete_profile, prof.name))
+                        .setMessage(I18n.resourceString(this, R.string.text_its_layout_and_continue_watching_list_wi))
+                        .setPositiveButton(I18n.resourceString(this, R.string.text_delete), (d, w) -> {
+                            boolean wasCurrent = Profiles.current(this).id.equals(prof.id);
+                            Profiles.delete(this, prof.id);
+                            if (wasCurrent) switchProfile(Profiles.current(this).id);
+                            else refreshAvatar();
+                            showProfilePicker(false);
+                        })
+                        .setNegativeButton(I18n.resourceString(this, R.string.text_cancel), null).show();
+                if (PinLock.hasProfilePin(this, prof.id)) {
+                    PinLock.promptVerifyPin(
+                            this,
+                            I18n.profileName(this, prof.name),
+                            I18n.resourceString(this, R.string.pin_enter_current_sub),
+                            pin -> PinLock.verifyProfilePin(this, prof.id, pin),
+                            showDeleteConfirm);
+                } else {
+                    showDeleteConfirm.run();
+                }
+            });
         }
         showMenu(cell, I18n.profileName(this, prof.name), l, act, del);
     }
@@ -6051,8 +6592,6 @@ public class MainActivity extends Activity {
         Profiles.setCurrent(this, id);
         prefs = Profiles.homePrefs(this);
         refreshAvatar();
-        wallStyle = prefs.getString("wallpaper", "aurora");
-        setWallpaper(wallStyle);
         folderMode = false;
         moveIndex = -1;
         String mode = prefs.getString("shelf_mode", "suggest");
@@ -6063,16 +6602,30 @@ public class MainActivity extends Activity {
         heroVersion = -1;
         heroFront.setImageDrawable(null);
         heroBack.setImageDrawable(null);
-        setHeroShown(false);
-        loadApps();
-        buildGrid();
-        shelfEntry = null;
-        if (Scenes.isScenesLook(this) && sceneHome != null) {
+
+        boolean scenesMode = Scenes.isScenesLook(this) && sceneHome != null;
+        if (scenesMode) {
+            loadApps();
+            shelfEntry = null;
+            if (glassBg == null || glassBg.isRecycled()) {
+                Bitmap curSceneBg = sceneHome.sceneView.getCurrentBgBitmap();
+                if (curSceneBg != null && !curSceneBg.isRecycled()) {
+                    glassBg = Ui.glassBackdrop(curSceneBg, 192, 108);
+                }
+            }
             sceneHome.refreshWhoBar();
             sceneHome.refreshKeepWatching();
             sceneHome.rebuildDock();
+            LiquidGlass.clearBakedCaches();
+            invalidateGlass();
             sceneHome.focusDock(0);
         } else {
+            wallStyle = prefs.getString("wallpaper", "aurora");
+            setWallpaper(wallStyle);
+            setHeroShown(false);
+            loadApps();
+            buildGrid();
+            shelfEntry = null;
             focusIndex(0);
             loadHero();
         }

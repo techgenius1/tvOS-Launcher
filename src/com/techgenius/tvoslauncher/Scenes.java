@@ -720,6 +720,86 @@ public final class Scenes {
         prefs(c).edit().putBoolean("classic_big_clock", enabled).apply();
     }
 
+    public static boolean isClassicCompactDockEnabled(Context c) {
+        return c != null && prefs(c).getBoolean("classic_compact_dock", false);
+    }
+
+    public static void setClassicCompactDockEnabled(Context c, boolean enabled) {
+        if (c == null) return;
+        prefs(c).edit().putBoolean("classic_compact_dock", enabled).apply();
+    }
+
+    // ─── Clock Color Presets ───────────────────────────────────────────────
+
+    public static final String CLOCK_COLOR_GLASS = "glass";
+    public static final String CLOCK_COLOR_WHITE = "white";
+    public static final String CLOCK_COLOR_GOLD = "gold";
+    public static final String CLOCK_COLOR_BLUE = "blue";
+    public static final String CLOCK_COLOR_MINT = "mint";
+    public static final String CLOCK_COLOR_ROSE = "rose";
+    public static final String CLOCK_COLOR_VIOLET = "violet";
+
+    private static final String[] CLOCK_COLORS = {
+        CLOCK_COLOR_GLASS, CLOCK_COLOR_WHITE, CLOCK_COLOR_GOLD,
+        CLOCK_COLOR_BLUE, CLOCK_COLOR_MINT, CLOCK_COLOR_ROSE, CLOCK_COLOR_VIOLET
+    };
+
+    public static String getClockColor(Context c) {
+        if (c == null) return CLOCK_COLOR_GLASS;
+        String v = prefs(c).getString("clock_color", CLOCK_COLOR_GLASS);
+        for (String col : CLOCK_COLORS) {
+            if (col.equals(v)) return col;
+        }
+        return CLOCK_COLOR_GLASS;
+    }
+
+    public static void setClockColor(Context c, String col) {
+        if (c == null) return;
+        prefs(c).edit().putString("clock_color", col != null ? col : CLOCK_COLOR_GLASS).apply();
+    }
+
+    public static String cycleClockColor(Context c) {
+        String cur = getClockColor(c);
+        String next = CLOCK_COLORS[0];
+        for (int i = 0; i < CLOCK_COLORS.length; i++) {
+            if (CLOCK_COLORS[i].equals(cur)) {
+                next = CLOCK_COLORS[(i + 1) % CLOCK_COLORS.length];
+                break;
+            }
+        }
+        setClockColor(c, next);
+        return next;
+    }
+
+    public static String clockColorLabel(Context c) {
+        String col = getClockColor(c);
+        if (CLOCK_COLOR_WHITE.equals(col)) return I18n.resourceString(c, R.string.clock_color_white);
+        if (CLOCK_COLOR_GOLD.equals(col)) return I18n.resourceString(c, R.string.clock_color_gold);
+        if (CLOCK_COLOR_BLUE.equals(col)) return I18n.resourceString(c, R.string.clock_color_blue);
+        if (CLOCK_COLOR_MINT.equals(col)) return I18n.resourceString(c, R.string.clock_color_mint);
+        if (CLOCK_COLOR_ROSE.equals(col)) return I18n.resourceString(c, R.string.clock_color_rose);
+        if (CLOCK_COLOR_VIOLET.equals(col)) return I18n.resourceString(c, R.string.clock_color_violet);
+        return I18n.resourceString(c, R.string.clock_color_glass);
+    }
+
+    private static int clockColorTopArgb(String col) {
+        if (CLOCK_COLOR_GOLD.equals(col)) return 0xFFFFF8DC;
+        if (CLOCK_COLOR_BLUE.equals(col)) return 0xFFEAF7FF;
+        if (CLOCK_COLOR_MINT.equals(col)) return 0xFFE8FFF6;
+        if (CLOCK_COLOR_ROSE.equals(col)) return 0xFFFFEEF4;
+        if (CLOCK_COLOR_VIOLET.equals(col)) return 0xFFF5ECFF;
+        return 0xFFFFFFFF;
+    }
+
+    private static int clockColorBotArgb(String col) {
+        if (CLOCK_COLOR_GOLD.equals(col)) return 0xFFFFCA58;
+        if (CLOCK_COLOR_BLUE.equals(col)) return 0xFF74C0FC;
+        if (CLOCK_COLOR_MINT.equals(col)) return 0xFF63E6BE;
+        if (CLOCK_COLOR_ROSE.equals(col)) return 0xFFFF96B7;
+        if (CLOCK_COLOR_VIOLET.equals(col)) return 0xFFB197FC;
+        return 0xFFE8EEF7;
+    }
+
     public static String getClassicClockPos(Context c) {
         String pos = prefs(c).getString("classic_clock_pos", CLOCK_POS_CENTER);
         if (CLOCK_POS_LEFT.equals(pos) || CLOCK_POS_RIGHT.equals(pos)) return pos;
@@ -1010,7 +1090,8 @@ public final class Scenes {
             String lower = assetPath.toLowerCase(Locale.US);
             boolean isOpaqueBg = lower.endsWith(".jpg") || lower.endsWith(".jpeg")
                     || (lower.endsWith(".webp") && !lower.contains("-fg."));
-            opts.inPreferredConfig = isOpaqueBg ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
+            boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(c);
+            opts.inPreferredConfig = (isOpaqueBg && !maxRes) ? Bitmap.Config.RGB_565 : Bitmap.Config.ARGB_8888;
             try (InputStream is = openAssetStream(c, assetPath)) {
                 return BitmapFactory.decodeStream(is, null, opts);
             }
@@ -1047,6 +1128,7 @@ public final class Scenes {
         private int weatherCode = -1;
         private boolean lockScreenMode = false;
         private boolean classicClockOnlyMode = false;
+        private boolean lastMaxResSetting = false;
         private int folderFlipCounter = 0;
 
         private final Paint bmpPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -1132,6 +1214,8 @@ public final class Scenes {
         public SceneView(Context c) {
             super(c);
             bmpPaint.setDither(true);
+            shadePaint.setDither(true);
+            lastMaxResSetting = CustomMedia.isMaxResolutionWallpaperEnabled(c);
             clockFillPaint.setStyle(Paint.Style.FILL);
             clockWetPaint.setStyle(Paint.Style.FILL);
             clockFrostPaint.setStyle(Paint.Style.FILL);
@@ -1141,6 +1225,13 @@ public final class Scenes {
             clockStrokePaint.setStrokeJoin(Paint.Join.ROUND);
 
             clockShadowPaint.setStyle(Paint.Style.FILL);
+
+            int textExtraFlags = Paint.SUBPIXEL_TEXT_FLAG | Paint.DITHER_FLAG;
+            for (TextPaint tp : new TextPaint[]{
+                    clockFillPaint, clockWetPaint, clockFrostPaint,
+                    clockStrokePaint, clockShadowPaint, datePaint, greetPaint}) {
+                tp.setFlags(tp.getFlags() | textExtraFlags);
+            }
 
             datePaint.setTypeface(Ui.font(c, "semibold"));
             greetPaint.setTypeface(Ui.font(c, "semibold"));
@@ -1215,6 +1306,15 @@ public final class Scenes {
         public void syncSettings() {
             advanceGen++;
             Context c = getContext();
+            boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(c);
+            if (this.lastMaxResSetting != maxRes) {
+                this.lastMaxResSetting = maxRes;
+                for (LoadedScene ls : cache.values()) {
+                    if (ls != null) ls.recycle();
+                }
+                cache.clear();
+                this.cachedFrameKey = null;
+            }
             List<String> enabled = lockScreenMode ? getEnabledLockSceneIds(c) : getEnabledSceneIds(c);
             activeIds = enabled;
             String preferKey = lockScreenMode ? "prefer_lock_scene_id" : "prefer_scene_id";
@@ -1372,9 +1472,12 @@ public final class Scenes {
 
         private void prepareAndCrossfade(final String targetId, final int gen) {
             final int w = getWidth(), h = getHeight();
-            final int fw = Math.max(1, Math.min(w > 0 ? w : 1920, 1920));
-            final int fh = Math.max(1, Math.min(h > 0 ? h : 1080, 1080));
             final Context ctx = getContext().getApplicationContext();
+            final boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(ctx);
+            final int maxDimW = maxRes ? 4096 : 1920;
+            final int maxDimH = maxRes ? 4096 : 1080;
+            final int fw = Math.max(1, Math.min(w > 0 ? w : 1920, maxDimW));
+            final int fh = Math.max(1, Math.min(h > 0 ? h : 1080, maxDimH));
             SCENE_IO.execute(() -> {
                 if (gen != advanceGen) return;
                 final LoadedScene nextLs = loadSceneForId(ctx, targetId);
@@ -1437,6 +1540,8 @@ public final class Scenes {
 
         private LoadedScene loadSceneForId(Context c, String id) {
             String base = baseSceneId(id);
+            int[] wb = CustomMedia.getPreferredWallpaperBounds(c);
+            int reqW = wb[0], reqH = wb[1];
             int cSlot = customSlotFromId(base);
             if (cSlot > 0) {
                 long ts = CustomMedia.getCustomSceneTimestamp(c, cSlot);
@@ -1446,17 +1551,17 @@ public final class Scenes {
                 ls.customFgTs = fgTs;
                 ls.ownsBg = false;
                 ls.ownsFg = false;
-                ls.bg = CustomMedia.getCustomSceneWallpaper(c, cSlot, 1920, 1080);
+                ls.bg = CustomMedia.getCustomSceneWallpaper(c, cSlot, reqW, reqH);
                 if (ls.bg == null) {
                     ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
-                ls.fg = CustomMedia.getCustomSceneForeground(c, cSlot, 1920, 1080);
+                ls.fg = CustomMedia.getCustomSceneForeground(c, cSlot, reqW, reqH);
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
             }
             if (REDDIT_WALLPAPER_ID.equals(base)) {
-                Bitmap rBmp = CustomMedia.getRedditWallpaperBitmap(c, CustomMedia.SCOPE_SCENE, 1920, 1080);
+                Bitmap rBmp = CustomMedia.getRedditWallpaperBitmap(c, CustomMedia.SCOPE_SCENE, reqW, reqH);
                 long rTs = CustomMedia.getRedditWallpaperTimestamp(c, CustomMedia.SCOPE_SCENE);
                 LoadedScene ls = new LoadedScene(REDDIT_WALLPAPER_SPEC);
                 if (rBmp != null && !rBmp.isRecycled()) {
@@ -1466,7 +1571,7 @@ public final class Scenes {
                 } else {
                     ls.customTs = -1L;
                     ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
@@ -1476,10 +1581,10 @@ public final class Scenes {
                 LoadedScene ls = new LoadedScene(LOCK_CUSTOM_SPEC);
                 ls.customTs = ts;
                 ls.ownsBg = false;
-                ls.bg = CustomMedia.getCustomLockWallpaper(c, 1920, 1080);
+                ls.bg = CustomMedia.getCustomLockWallpaper(c, reqW, reqH);
                 if (ls.bg == null) {
                     ls.ownsBg = true;
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
@@ -1492,9 +1597,9 @@ public final class Scenes {
                 LoadedScene ls = new LoadedScene(spec);
                 ls.customTs = System.currentTimeMillis();
                 ls.ownsBg = true;
-                ls.bg = CustomMedia.getNextShuffledFolderBitmap(c, scope, 1920, 1080, true);
+                ls.bg = CustomMedia.getNextShuffledFolderBitmap(c, scope, reqW, reqH, true);
                 if (ls.bg == null) {
-                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, 1920, 1080);
+                    ls.bg = loadAssetBitmap(c, ALL[0].bgAsset, reqW, reqH);
                 }
                 bakeLoadedGlassFromBg(ls, false);
                 return ls;
@@ -1502,12 +1607,12 @@ public final class Scenes {
             Spec spec = byId(base);
             LoadedScene ls = new LoadedScene(spec);
             if (base.startsWith("grad:")) {
-                ls.bg = createGradientBitmap(base, 1920, 1080);
+                ls.bg = createGradientBitmap(base, reqW, reqH);
             } else {
-                ls.bg = loadAssetBitmap(c, spec.bgAsset, 1920, 1080);
+                ls.bg = loadAssetBitmap(c, spec.bgAsset, reqW, reqH);
             }
             if (spec.fgAsset != null) {
-                ls.fg = loadAssetBitmap(c, spec.fgAsset, 1920, 1080);
+                ls.fg = loadAssetBitmap(c, spec.fgAsset, reqW, reqH);
             }
             if (spec.glassAsset != null) {
                 Bitmap rawGlass = loadAssetBitmap(c, spec.glassAsset, 480, 270);
@@ -1768,18 +1873,21 @@ public final class Scenes {
         }
 
         private Bitmap.Config frameBitmapConfig() {
-            return classicClockOnlyMode ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
+            return (classicClockOnlyMode || CustomMedia.isMaxResolutionWallpaperEnabled(getContext()))
+                    ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
         }
 
         private String buildFrameKey(Context ctx, String sceneId, int fw, int fh) {
             int cSlot = Math.max(1, customSlotFromId(baseSceneId(sceneId)));
             return sceneId + "|" + lockScreenMode + "|" + classicClockOnlyMode + "|"
+                    + CustomMedia.isMaxResolutionWallpaperEnabled(ctx) + "|"
                     + isSmallClockEnabled(ctx) + "|"
                     + formatTime(ctx) + "|"
                     + I18n.formatSceneDate(ctx, new Date()) + "|"
                     + (lockScreenMode ? "" : (weatherTemp != null ? weatherTemp : "")) + "|"
                     + (lockScreenMode ? "" : (weatherDesc != null ? weatherDesc : "")) + "|"
                     + (lockScreenMode ? -1 : weatherCode) + "|" + getClockStyle(ctx) + "|"
+                    + getClockColor(ctx) + "|"
                     + getDefaultClockPos(ctx) + "|" + getCustomClockPos(ctx) + "|"
                     + getClassicClockPos(ctx) + "|" + getLockClockPos(ctx) + "|"
                     + CustomMedia.getCustomSceneTimestamp(ctx, cSlot) + "|"
@@ -1800,7 +1908,8 @@ public final class Scenes {
             if (prevId != null && crossfade < 1f && !classicClockOnlyMode
                     && cachedFrameBmp != null && !cachedFrameBmp.isRecycled()
                     && nextFrameBmp != null && !nextFrameBmp.isRecycled()) {
-                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, null);
+                bmpPaint.setAlpha(255);
+                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, bmpPaint);
                 crossfadePaint.setAlpha(Math.round(255 * crossfade));
                 canvas.drawBitmap(nextFrameBmp, null, fullDstRect, crossfadePaint);
                 return;
@@ -1808,7 +1917,13 @@ public final class Scenes {
 
             LoadedScene cur = ensureLoaded(currentId);
             if (cur != null) {
-                int fw = Math.min(w, 1920), fh = Math.min(h, 1080);
+                if (classicClockOnlyMode) {
+                    drawScene(canvas, cur, w, h, 1f);
+                    return;
+                }
+                boolean maxRes = CustomMedia.isMaxResolutionWallpaperEnabled(getContext());
+                int fw = maxRes ? Math.min(w, 4096) : Math.min(w, 1920);
+                int fh = maxRes ? Math.min(h, 4096) : Math.min(h, 1080);
                 Bitmap.Config cfg = frameBitmapConfig();
                 String frameKey = buildFrameKey(getContext(), currentId, fw, fh);
                 if (!frameKey.equals(cachedFrameKey) || cachedFrameBmp == null
@@ -1827,7 +1942,8 @@ public final class Scenes {
                     drawScene(off, cur, fw, fh, 1f);
                     cachedFrameKey = frameKey;
                 }
-                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, null);
+                bmpPaint.setAlpha(255);
+                canvas.drawBitmap(cachedFrameBmp, null, fullDstRect, bmpPaint);
             }
         }
 
@@ -1965,54 +2081,81 @@ public final class Scenes {
                 clockX = sp.leftAlign ? (sp.clockLeftU * u) : ((w - textW) * 0.5f);
             }
 
-            if (ls.glassShader != null && ls.glassBaked != null) {
-                shaderMatrix.reset();
-                shaderMatrix.setScale((float) w / ls.glassBaked.getWidth(), (float) h / ls.glassBaked.getHeight());
-                ls.glassShader.setLocalMatrix(shaderMatrix);
-                clockFillPaint.setShader(ls.glassShader);
-            }
-
-            boolean darkClk = !classicClockOnlyMode && sp.darkClock;
+            String clockColor = getClockColor(ctx);
+            boolean customColor = !CLOCK_COLOR_GLASS.equals(clockColor);
             float topGradY = baselineY - visualCapH;
-            clockFrostPaint.setShader(new LinearGradient(
-                    0, topGradY, 0, baselineY,
-                    darkClk
-                            ? new int[]{Color.argb(38, 255, 255, 255), Color.argb(68, 255, 255, 255), Color.argb(118, 255, 255, 255)}
-                            : new int[]{Color.argb(52, 218, 224, 255), Color.argb(86, 236, 232, 255), Color.argb(138, 255, 242, 252)},
-                    new float[]{0f, 0.52f, 1f},
-                    Shader.TileMode.CLAMP));
+            boolean darkClk = !classicClockOnlyMode && sp.darkClock;
 
-            clockStrokePaint.setStrokeWidth(Math.max(1.7f, (isDuo ? 2.1f : 1.2f) * u));
-            clockStrokePaint.setShader(new LinearGradient(
-                    0, topGradY, 0, baselineY,
-                    darkClk
-                            ? new int[]{Color.argb(210, 255, 255, 255), Color.argb(160, 255, 255, 255), Color.argb(230, 255, 255, 255)}
-                            : new int[]{Color.argb(228, 244, 248, 255), Color.argb(185, 232, 236, 255), Color.argb(250, 255, 255, 255)},
-                    new float[]{0f, 0.5f, 1f},
-                    Shader.TileMode.CLAMP));
-            clockShadowPaint.setColor(Color.argb(42, 0, 0, 0));
-
-            if (ls.dockGlass && (classicClockOnlyMode || ls.fg == null)) {
-                // Dock / card Liquid Glass: soft top glow + diagonal specular rim that catches light on
-                // the top-left edge and fades down the sides (same as MainActivity.LiquidGlass).
+            if (customColor) {
+                LinearGradient colorGrad = new LinearGradient(
+                        0, topGradY, 0, baselineY,
+                        clockColorTopArgb(clockColor),
+                        clockColorBotArgb(clockColor),
+                        Shader.TileMode.CLAMP);
+                clockFillPaint.setShader(colorGrad);
+                clockWetPaint.setShader(colorGrad);
                 clockFrostPaint.setShader(new LinearGradient(
-                        0, topGradY, 0, topGradY + visualCapH * 0.55f,
-                        Color.argb(0x1F, 255, 255, 255), Color.argb(0, 255, 255, 255),
+                        0, topGradY, 0, topGradY + visualCapH * 0.45f,
+                        Color.argb(0x2E, 255, 255, 255), Color.argb(0, 255, 255, 255),
                         Shader.TileMode.CLAMP));
-                boolean brightBehind = ls.clockLum >= 0.45f;
-                int k = brightBehind ? 255 : 235;
-                clockStrokePaint.setStrokeWidth(Math.max(1.6f, (isDuo ? 2.0f : 1.6f) * u));
+                clockStrokePaint.setStrokeWidth(Math.max(1.8f, (isDuo ? 2.2f : 1.5f) * u));
                 clockStrokePaint.setShader(new LinearGradient(
-                        clockX, topGradY, clockX + textW, baselineY,
-                        new int[]{
-                                Color.argb(k, 255, 255, 255),
-                                Color.argb(Math.round(k * 0.55f), 255, 255, 255),
-                                Color.argb(Math.round(k * 0.32f), 255, 255, 255),
-                                Color.argb(Math.round(k * 0.42f), 255, 255, 255),
-                                Color.argb(Math.round(k * 0.85f), 255, 255, 255)},
-                        new float[]{0f, 0.22f, 0.5f, 0.78f, 1f},
+                        0, topGradY, 0, baselineY,
+                        new int[]{Color.argb(245, 255, 255, 255), Color.argb(190, 255, 255, 255)},
+                        new float[]{0f, 1f},
                         Shader.TileMode.CLAMP));
-                clockShadowPaint.setColor(Color.argb(brightBehind ? 34 : 46, 0, 0, 0));
+                clockShadowPaint.setColor(Color.argb(88, 0, 0, 0));
+            } else {
+                if (ls.glassShader != null && ls.glassBaked != null) {
+                    shaderMatrix.reset();
+                    shaderMatrix.setScale((float) w / ls.glassBaked.getWidth(), (float) h / ls.glassBaked.getHeight());
+                    ls.glassShader.setLocalMatrix(shaderMatrix);
+                    clockFillPaint.setShader(ls.glassShader);
+                } else {
+                    clockFillPaint.setShader(null);
+                }
+                clockWetPaint.setShader(null);
+
+                clockFrostPaint.setShader(new LinearGradient(
+                        0, topGradY, 0, baselineY,
+                        darkClk
+                                ? new int[]{Color.argb(38, 255, 255, 255), Color.argb(68, 255, 255, 255), Color.argb(118, 255, 255, 255)}
+                                : new int[]{Color.argb(52, 218, 224, 255), Color.argb(86, 236, 232, 255), Color.argb(138, 255, 242, 252)},
+                        new float[]{0f, 0.52f, 1f},
+                        Shader.TileMode.CLAMP));
+
+                clockStrokePaint.setStrokeWidth(Math.max(1.7f, (isDuo ? 2.1f : 1.2f) * u));
+                clockStrokePaint.setShader(new LinearGradient(
+                        0, topGradY, 0, baselineY,
+                        darkClk
+                                ? new int[]{Color.argb(210, 255, 255, 255), Color.argb(160, 255, 255, 255), Color.argb(230, 255, 255, 255)}
+                                : new int[]{Color.argb(228, 244, 248, 255), Color.argb(185, 232, 236, 255), Color.argb(250, 255, 255, 255)},
+                        new float[]{0f, 0.5f, 1f},
+                        Shader.TileMode.CLAMP));
+                clockShadowPaint.setColor(Color.argb(42, 0, 0, 0));
+
+                if (ls.dockGlass && (classicClockOnlyMode || ls.fg == null)) {
+                    // Dock / card Liquid Glass: soft top glow + diagonal specular rim that catches light on
+                    // the top-left edge and fades down the sides (same as MainActivity.LiquidGlass).
+                    clockFrostPaint.setShader(new LinearGradient(
+                            0, topGradY, 0, topGradY + visualCapH * 0.55f,
+                            Color.argb(0x1F, 255, 255, 255), Color.argb(0, 255, 255, 255),
+                            Shader.TileMode.CLAMP));
+                    boolean brightBehind = ls.clockLum >= 0.45f;
+                    int k = brightBehind ? 255 : 235;
+                    clockStrokePaint.setStrokeWidth(Math.max(1.6f, (isDuo ? 2.0f : 1.6f) * u));
+                    clockStrokePaint.setShader(new LinearGradient(
+                            clockX, topGradY, clockX + textW, baselineY,
+                            new int[]{
+                                    Color.argb(k, 255, 255, 255),
+                                    Color.argb(Math.round(k * 0.55f), 255, 255, 255),
+                                    Color.argb(Math.round(k * 0.32f), 255, 255, 255),
+                                    Color.argb(Math.round(k * 0.42f), 255, 255, 255),
+                                    Color.argb(Math.round(k * 0.85f), 255, 255, 255)},
+                            new float[]{0f, 0.22f, 0.5f, 0.78f, 1f},
+                            Shader.TileMode.CLAMP));
+                    clockShadowPaint.setColor(Color.argb(brightBehind ? 34 : 46, 0, 0, 0));
+                }
             }
 
             if (!smallClockMode) {
@@ -2021,23 +2164,23 @@ public final class Scenes {
                     canvas.save();
                     canvas.clipRect(0, 0, w, waterY);
                     drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
-                            isDuo, isRounded, false, ls, darkClk);
+                            isDuo, isRounded, false, ls, darkClk, customColor);
                     canvas.restore();
 
                     canvas.save();
                     canvas.clipRect(0, waterY, w, h);
-                    if (ls.glassWetShader != null && ls.glassWetBaked != null) {
+                    if (!customColor && ls.glassWetShader != null && ls.glassWetBaked != null) {
                         shaderMatrix.reset();
                         shaderMatrix.setScale((float) w / ls.glassWetBaked.getWidth(), (float) h / ls.glassWetBaked.getHeight());
                         ls.glassWetShader.setLocalMatrix(shaderMatrix);
                         clockWetPaint.setShader(ls.glassWetShader);
                     }
                     drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
-                            isDuo, isRounded, true, ls, darkClk);
+                            isDuo, isRounded, true, ls, darkClk, customColor);
                     canvas.restore();
                 } else {
                     drawStylizedClock(canvas, timeStr, clockX, baselineY, scaleY, rawCapH, clockPx, u,
-                            isDuo, isRounded, false, ls, darkClk);
+                            isDuo, isRounded, false, ls, darkClk, customColor);
                 }
             }
 
@@ -2241,12 +2384,12 @@ public final class Scenes {
         private void drawStylizedClock(Canvas canvas, String timeStr, float startX, float baselineY,
                                        float scaleY, float rawCapH, float clockPx, float u,
                                        boolean isDuo, boolean isRounded, boolean wet,
-                                       LoadedScene ls, boolean darkClock) {
+                                       LoadedScene ls, boolean darkClock, boolean customColor) {
             TextPaint fillP = wet ? clockWetPaint : clockFillPaint;
             int colonIdx = (isDuo || isRounded) ? timeStr.indexOf(':') : -1;
             boolean isUncoveredBg = classicClockOnlyMode || ls == null || ls.fg == null;
 
-            if (!wet && isUncoveredBg && ls != null && ls.dockGlass) {
+            if (!customColor && !wet && isUncoveredBg && ls != null && ls.dockGlass) {
                 drawDockGlassClock(canvas, timeStr, startX, baselineY, scaleY, rawCapH, clockPx, u,
                         isDuo, colonIdx, fillP);
                 return;

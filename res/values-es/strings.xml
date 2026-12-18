@@ -1684,4 +1684,91 @@
         <item quantity="one">"Hace %1$s día"</item>
         <item quantity="other">"Hace %1$s días"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"Calendario lunar"</string>
+    <string name="text_wallpaper_quality">"Calidad del fondo de pantalla"</string>
+    <string name="text_wallpaper_quality_compressed">"Predeterminada (Comprimida)"</string>
+    <string name="text_wallpaper_quality_max">"Máxima (Resolución nativa)"</string>
+    <string name="text_wallpaper_quality_hint">"Máxima mantiene sin compresión los fondos locales y de Reddit y renderiza Escenas nocturnas, Pantalla de bloqueo y el reloj en ARGB_8888 a resolución nativa completa. Usa más RAM en TV Box de 1 GB."</string>
+    <string name="widget_bible_fallback_ref">"Biblia"</string>
+    <string name="widget_bible_load_failed">"No se pudo cargar el versículo. Verifica tu conexión a internet y pulsa Actualizar."</string>
+    <string name="widget_bible_loading">"Cargando versículo del día..."</string>
+    <string name="widget_bible_offline">"Sin conexión. Pulsa OK para reintentar."</string>
+    <string name="widget_bible_refreshing">"Actualizando versículo del día..."</string>
+    <string name="widget_bible_source">"Fuente: %1$s"</string>
+    <string name="widget_bible_title">"Versículo del Día"</string>
+
+    <string name="bm_open_all_apps">"Abrir Todas las Apps"</string>
+    <string name="bm_reboot_device">"Reiniciar dispositivo"</string>
+    <string name="bm_power_off_shutdown">"Apagar dispositivo"</string>
+    <string name="cp_power_mode_reboot">"Reiniciar dispositivo"</string>
+    <string name="cp_power_mode_reboot_sub">"Reinicia el TV directamente por ADB o abre el menú de energía nativo"</string>
+    <string name="cp_power_mode_shutdown">"Apagar dispositivo"</string>
+    <string name="cp_power_mode_shutdown_sub">"Apaga el TV por completo vía ADB o abre el menú de energía nativo"</string>
+    <string name="cp_power_options_title">"Opciones de energía"</string>
+    <string name="text_clock_color">"Color del reloj"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Blanco nítido"</string>
+    <string name="clock_color_gold">"Dorado cálido"</string>
+    <string name="clock_color_blue">"Azul hielo"</string>
+    <string name="clock_color_mint">"Verde menta"</string>
+    <string name="clock_color_rose">"Rosa suave"</string>
+    <string name="clock_color_violet">"Lavanda"</string>
+    <string name="text_classic_dock_style">"Estilo del dock"</string>
+    <string name="text_dock_style_banners">"Banners"</string>
+    <string name="text_dock_style_compact">"Cuadrado compacto"</string>
+    <string name="notifications_title" formatted="false">"Notificaciones"</string>
+    <string name="notifications_clear_all" formatted="false">"Borrar todo"</string>
+    <string name="notifications_empty_title" formatted="false">"Sin notificaciones"</string>
+    <string name="notifications_empty_desc" formatted="false">"Estás al día"</string>
+    <string name="notifications_access_needed" formatted="false">"Acceso a notificaciones necesario"</string>
+    <string name="notifications_access_desc" formatted="false">"Permite el acceso a las notificaciones para ver y gestionar los avisos del TV aquí."</string>
+    <string name="notifications_enable_btn" formatted="false">"Activar acceso a notificaciones"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"La notificación en curso no se puede descartar"</string>
+    <string name="notifications_time_now" formatted="false">"Ahora"</string>
+    <string name="control_item_media_controls" formatted="false">"Controles multimedia"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Panel de notificaciones"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Ocultar apps de notificaciones"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Todas visibles"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s ocultas"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Selecciona qué apps ocultar del panel de notificaciones en Ajustes rápidos."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Apps activas y ocultas con notificaciones"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Apps instaladas"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Oculta"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Visible"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Mostrar todas las apps de notificaciones"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Se restauraron todas las apps de notificaciones"</string>
+    <string name="applock_title" formatted="false">"Bloqueo de apps"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN no establecido"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 apps bloqueadas"</string>
+    <string name="applock_status_count" formatted="false">"%s bloqueada(s)"</string>
+    <string name="applock_pin_saved" formatted="false">"PIN de bloqueo guardado"</string>
+    <string name="applock_info" formatted="false">"Solicitar un PIN de 4 dígitos antes de abrir las apps seleccionadas en el lanzador."</string>
+    <string name="applock_security_section" formatted="false">"PIN de bloqueo de apps"</string>
+    <string name="applock_change_pin" formatted="false">"Cambiar PIN de bloqueo"</string>
+    <string name="applock_pin_changed" formatted="false">"PIN de bloqueo cambiado"</string>
+    <string name="applock_remove_pin" formatted="false">"Eliminar PIN de bloqueo"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"¿Eliminar el PIN de bloqueo y desbloquear todas las apps?"</string>
+    <string name="applock_pin_removed" formatted="false">"Bloqueo de apps desactivado"</string>
+    <string name="applock_manage_apps" formatted="false">"Gestionar apps bloqueadas"</string>
+    <string name="applock_status_locked" formatted="false">"Bloqueada"</string>
+    <string name="applock_status_unlocked" formatted="false">"Desbloqueada"</string>
+    <string name="applock_unlock_title" formatted="false">"Desbloquear %s"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"Introduce el PIN de 4 dígitos de bloqueo"</string>
+    <string name="profile_unlock_title" formatted="false">"Desbloquear %s"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"Introduce el PIN de 4 dígitos del perfil"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Introduce un nuevo PIN de 4 dígitos"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Vuelve a introducir el PIN para confirmar"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Introduce el PIN actual de 4 dígitos"</string>
+    <string name="pin_mismatch_error" formatted="false">"Los PIN no coinciden — inténtalo de nuevo"</string>
+    <string name="pin_wrong_error" formatted="false">"PIN incorrecto — inténtalo de nuevo"</string>
+    <string name="profile_pin_set" formatted="false">"Establecer PIN de perfil"</string>
+    <string name="profile_pin_set_title" formatted="false">"Establecer PIN para %s"</string>
+    <string name="profile_pin_change" formatted="false">"Cambiar PIN de perfil"</string>
+    <string name="profile_pin_remove" formatted="false">"Eliminar PIN de perfil"</string>
+    <string name="profile_pin_saved" formatted="false">"PIN de perfil guardado"</string>
+    <string name="profile_pin_removed" formatted="false">"PIN de perfil eliminado"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Bloqueo con PIN de perfil"</string>
+    <string name="setup_profile_pin_set" formatted="false">"PIN de 4 dígitos configurado · Pulsa para cambiar o quitar"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"Opcional · Protege el cambio de perfil con un PIN"</string>
 </resources>

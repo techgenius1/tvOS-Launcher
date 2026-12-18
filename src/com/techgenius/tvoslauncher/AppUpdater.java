@@ -1544,6 +1544,7 @@ public final class AppUpdater {
             if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
                 try {
                     cleanupUpdatesFolderOnStartup(context);
+                    PowerService.onBootOrPackageReplaced(context, false);
                     Intent launch = new Intent(context, MainActivity.class);
                     launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                     context.startActivity(launch);

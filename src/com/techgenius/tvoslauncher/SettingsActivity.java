@@ -1056,6 +1056,7 @@ public class SettingsActivity extends Activity {
                         Scenes.cycleClockStyle(this);
                         refreshAll();
                     });
+            clockColorRow();
             row(I18n.resourceString(SettingsActivity.this, R.string.text_default_wallpaper_clock_alignment),
                     () -> Scenes.defaultClockPosLabel(this),
                     () -> {
@@ -1091,7 +1092,9 @@ public class SettingsActivity extends Activity {
                 row(I18n.resourceString(SettingsActivity.this, R.string.text_custom_wallpaper_settings),
                         () -> CustomMedia.getCustomWallpaperModeLabel(this, CustomMedia.SCOPE_SCENE),
                         () -> openSubMenu("custom_wall:" + CustomMedia.SCOPE_SCENE));
-            } else {
+            }
+            wallpaperQualityRow();
+            if (!customSceneOn) {
                 section(I18n.resourceString(SettingsActivity.this, R.string.text_scenes));
                 List<String> order = Scenes.getSceneOrder(this);
                 for (int i = 0; i < order.size(); i++) {
@@ -1104,6 +1107,15 @@ public class SettingsActivity extends Activity {
             }
         } else {
             section(I18n.resourceString(SettingsActivity.this, R.string.text_classic_clock_weather));
+            row(I18n.resourceString(SettingsActivity.this, R.string.text_classic_dock_style),
+                    () -> I18n.resourceString(SettingsActivity.this,
+                            Scenes.isClassicCompactDockEnabled(this)
+                                    ? R.string.text_dock_style_compact
+                                    : R.string.text_dock_style_banners),
+                    () -> {
+                        Scenes.setClassicCompactDockEnabled(this, !Scenes.isClassicCompactDockEnabled(this));
+                        refreshAll();
+                    });
             boolean bigClock = Scenes.isClassicBigClockEnabled(this);
             row(I18n.resourceString(SettingsActivity.this, R.string.text_big_clock_night_scene_style),
                     () -> bigClock ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
@@ -1136,6 +1148,7 @@ public class SettingsActivity extends Activity {
                             Scenes.cycleClockStyle(this);
                             refreshAll();
                         });
+                clockColorRow();
                 row(I18n.resourceString(SettingsActivity.this, R.string.text_top_right_weather_shortcut),
                         () -> SceneHome.isWeatherShortcutEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
                         () -> {
@@ -1183,7 +1196,9 @@ public class SettingsActivity extends Activity {
                 row(I18n.resourceString(SettingsActivity.this, R.string.text_custom_wallpaper_settings),
                         () -> CustomMedia.getCustomWallpaperModeLabel(this, CustomMedia.SCOPE_CLASSIC),
                         () -> openSubMenu("custom_wall:" + CustomMedia.SCOPE_CLASSIC));
-            } else {
+            }
+            wallpaperQualityRow();
+            if (!customClassicOn) {
                 section(I18n.resourceString(SettingsActivity.this, R.string.text_classic_background));
                 String curWall = Profiles.homePrefs(this).getString("wallpaper", "photo:tessellated-pavement.jpg");
                 for (int i = 0; i < Scenes.CLASSIC_PHOTOS.length; i++) {
@@ -1220,6 +1235,35 @@ public class SettingsActivity extends Activity {
                     rebuildMainRows();
                     focusFirstRow();
                 });
+        row(I18n.resourceString(SettingsActivity.this, R.string.applock_title),
+                () -> {
+                    if (!PinLock.isAppLockPinSet(this)) {
+                        return I18n.resourceString(SettingsActivity.this, R.string.applock_status_not_set) + "  " + chev();
+                    }
+                    int count = PinLock.getLockedApps(this).size();
+                    return (count > 0
+                            ? I18n.resourceString(SettingsActivity.this, R.string.applock_status_count, String.valueOf(count))
+                            : I18n.resourceString(SettingsActivity.this, R.string.applock_status_no_apps)) + "  " + chev();
+                },
+                () -> {
+                    if (!PinLock.isAppLockPinSet(this)) {
+                        PinLock.promptSetPin(
+                                this,
+                                I18n.resourceString(SettingsActivity.this, R.string.applock_title),
+                                pin -> {
+                                    PinLock.setAppLockPin(this, pin);
+                                    showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.applock_pin_saved));
+                                    openSubMenu("applock_mgr");
+                                });
+                    } else {
+                        PinLock.promptVerifyPin(
+                                this,
+                                I18n.resourceString(SettingsActivity.this, R.string.applock_title),
+                                I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
+                                pin -> PinLock.verifyAppLockPin(this, pin),
+                                () -> openSubMenu("applock_mgr"));
+                    }
+                });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_reset_app_order_unhide_all),
                 () -> "",
                 () -> {
@@ -1231,9 +1275,9 @@ public class SettingsActivity extends Activity {
                     showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_app_layout_reset_to_default));
                 });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_show_continue_watching_on_home),
-                () -> Profiles.homePrefs(this).getBoolean("cw_enabled", false) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                () -> Profiles.homePrefs(this).getBoolean("cw_enabled", true) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
                 () -> {
-                    boolean on = !Profiles.homePrefs(this).getBoolean("cw_enabled", false);
+                    boolean on = !Profiles.homePrefs(this).getBoolean("cw_enabled", true);
                     Profiles.homePrefs(this).edit().putBoolean("cw_enabled", on).apply();
                 });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_home_screen_weather_shortcut),
@@ -1571,8 +1615,9 @@ public class SettingsActivity extends Activity {
         for (int i = 0; i < ps.size(); i++) {
             final Profiles.Profile p = ps.get(i);
             boolean isActive = p.id.equals(curId);
+            boolean hasPin = PinLock.hasProfilePin(this, p.id);
             choiceRow(
-                    I18n.profileName(this, p.name),
+                    (hasPin ? "\uD83D\uDD12 " : "") + I18n.profileName(this, p.name),
                     isActive ? I18n.resourceString(SettingsActivity.this, R.string.text_watching_now_ok_to_switch_or_rename)
                              : I18n.resourceString(SettingsActivity.this, R.string.text_ok_to_switch_or_edit),
                     isActive,
@@ -1683,6 +1728,15 @@ public class SettingsActivity extends Activity {
                     });
         }
 
+        row(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_hidden_apps),
+                () -> {
+                    int n = ControlPanelOverlay.getHiddenNotificationPackages(this).size();
+                    return n == 0
+                            ? I18n.resourceString(SettingsActivity.this, R.string.settings_notif_hidden_apps_all_shown)
+                            : I18n.resourceString(SettingsActivity.this, R.string.settings_notif_hidden_apps_count, String.valueOf(n));
+                },
+                () -> openSubMenu("cp_notif_hidden_apps"));
+
         section(I18n.resourceString(SettingsActivity.this, R.string.text_inputs_app_on_dock));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_show_inputs_app_on_dock),
                 () -> Inputs.showCard(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
@@ -1700,6 +1754,7 @@ public class SettingsActivity extends Activity {
                 () -> "",
                 () -> {
                     ControlPanelOverlay.clearAllCustomActions(this);
+                    ControlPanelOverlay.clearHiddenNotificationPackages(this);
                     for (ControlPanelOverlay.ControlPanelItem item : ControlPanelOverlay.ALL_CP_ITEMS) {
                         ControlPanelOverlay.setItemEnabled(this, item.key, true);
                     }
@@ -2187,7 +2242,7 @@ public class SettingsActivity extends Activity {
             "app_custom_names", "button_mapper", "control_panel",
             "weather", "suggestions", "inputs", "clicks",
             "media_watch", "cleanyourtv_prefs", "local_adb", "present",
-            "custom_media", "app_updater"
+            "custom_media", "app_updater", "pin_lock"
         };
         for (String p : knownPrefs) {
             try {
@@ -2581,6 +2636,10 @@ public class SettingsActivity extends Activity {
             subMenuPrayerLocation();
         } else if ("cp_inputs_mgr".equals(subId)) {
             subMenuControlPanelInputs();
+        } else if ("cp_notif_hidden_apps".equals(subId)) {
+            subMenuNotificationHiddenApps();
+        } else if ("applock_mgr".equals(subId)) {
+            subMenuAppLock();
         } else if ("search_apps".equals(subId)) {
             subMenuSearchApps();
         } else if (subId.startsWith("custom_wall:")) {
@@ -2732,6 +2791,153 @@ public class SettingsActivity extends Activity {
                 showStatusMsg(I18n.resourceString(this, R.string.settings_dock_size_set_max, pct, maxApps));
             });
         }
+    }
+
+    private void subMenuAppLock() {
+        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.applock_title));
+        backSubMenuRow();
+        infoNote(I18n.resourceString(SettingsActivity.this, R.string.applock_info));
+
+        section(I18n.resourceString(SettingsActivity.this, R.string.applock_security_section));
+        row(I18n.resourceString(SettingsActivity.this, R.string.applock_change_pin),
+                () -> chev(),
+                () -> PinLock.promptSetPin(
+                        this,
+                        I18n.resourceString(SettingsActivity.this, R.string.applock_change_pin),
+                        pin -> {
+                            PinLock.setAppLockPin(this, pin);
+                            showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.applock_pin_changed));
+                        }));
+        row(I18n.resourceString(SettingsActivity.this, R.string.applock_remove_pin),
+                () -> "",
+                () -> dialog(I18n.resourceString(SettingsActivity.this, R.string.applock_remove_pin))
+                        .setMessage(I18n.resourceString(SettingsActivity.this, R.string.applock_remove_pin_confirm))
+                        .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_delete), (d, w) -> {
+                            PinLock.clearAppLockPin(this);
+                            closeSubMenu();
+                            showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.applock_pin_removed));
+                        })
+                        .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
+                        .show());
+
+        section(I18n.resourceString(SettingsActivity.this, R.string.applock_manage_apps));
+        PackageManager pm = getPackageManager();
+        Map<String, String> appsMap = new java.util.LinkedHashMap<>();
+        String selfPkg = getPackageName();
+        String[] cats = {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER};
+        for (String cat : cats) {
+            Intent q = new Intent(Intent.ACTION_MAIN).addCategory(cat);
+            for (ResolveInfo ri : pm.queryIntentActivities(q, 0)) {
+                if (ri == null || ri.activityInfo == null) continue;
+                String pkg = ri.activityInfo.packageName;
+                if (pkg == null || selfPkg.equals(pkg) || appsMap.containsKey(pkg)) continue;
+                android.content.ComponentName cn = new android.content.ComponentName(pkg, ri.activityInfo.name);
+                String defLbl = ri.loadLabel(pm).toString();
+                String lbl = MainActivity.getCustomAppName(this, cn.flattenToShortString(), pkg, defLbl);
+                appsMap.put(pkg, (lbl != null && !lbl.isEmpty()) ? lbl : pkg);
+            }
+        }
+        List<Map.Entry<String, String>> appList = new ArrayList<>(appsMap.entrySet());
+        Collections.sort(appList, (a, b) -> a.getValue().compareToIgnoreCase(b.getValue()));
+        for (final Map.Entry<String, String> ent : appList) {
+            final String pkg = ent.getKey();
+            row(ent.getValue(),
+                    () -> PinLock.isAppLocked(this, pkg)
+                            ? I18n.resourceString(SettingsActivity.this, R.string.applock_status_locked)
+                            : I18n.resourceString(SettingsActivity.this, R.string.applock_status_unlocked),
+                    () -> {
+                        boolean next = !PinLock.isAppLocked(this, pkg);
+                        PinLock.setAppLocked(this, pkg, next);
+                        refreshAll();
+                    });
+        }
+    }
+
+    private void subMenuNotificationHiddenApps() {
+        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_hidden_apps));
+        backSubMenuRow();
+        infoNote(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_hidden_apps_info));
+
+        PackageManager pm = getPackageManager();
+        Map<String, String> activeOrHidden = new java.util.LinkedHashMap<>();
+        activeOrHidden.putAll(MediaWatchService.getActiveNotificationSourceApps(this));
+        Set<String> hiddenSet = ControlPanelOverlay.getHiddenNotificationPackages(this);
+        for (String hPkg : hiddenSet) {
+            if (hPkg == null || hPkg.isEmpty() || activeOrHidden.containsKey(hPkg)) continue;
+            String lbl = hPkg;
+            try {
+                ApplicationInfo ai = pm.getApplicationInfo(hPkg, 0);
+                CharSequence cs = pm.getApplicationLabel(ai);
+                if (cs != null && cs.length() > 0) lbl = cs.toString();
+            } catch (Throwable ignored) {
+            }
+            activeOrHidden.put(hPkg, lbl);
+        }
+
+        if (!activeOrHidden.isEmpty()) {
+            List<Map.Entry<String, String>> topList = new ArrayList<>(activeOrHidden.entrySet());
+            Collections.sort(topList, (a, b) -> a.getValue().compareToIgnoreCase(b.getValue()));
+            section(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_active_apps));
+            for (final Map.Entry<String, String> ent : topList) {
+                final String pkg = ent.getKey();
+                row(ent.getValue(),
+                        () -> ControlPanelOverlay.isNotificationAppHidden(this, pkg)
+                                ? I18n.resourceString(SettingsActivity.this, R.string.settings_notif_status_hidden)
+                                : I18n.resourceString(SettingsActivity.this, R.string.settings_notif_status_shown),
+                        () -> {
+                            boolean nextHidden = !ControlPanelOverlay.isNotificationAppHidden(this, pkg);
+                            ControlPanelOverlay.setNotificationAppHidden(this, pkg, nextHidden);
+                            refreshAll();
+                        });
+            }
+        }
+
+        Map<String, String> installed = new java.util.LinkedHashMap<>();
+        String selfPkg = getPackageName();
+        String[] cats = {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER};
+        for (String cat : cats) {
+            Intent q = new Intent(Intent.ACTION_MAIN).addCategory(cat);
+            for (ResolveInfo ri : pm.queryIntentActivities(q, 0)) {
+                if (ri == null || ri.activityInfo == null) continue;
+                String pkg = ri.activityInfo.packageName;
+                if (pkg == null || selfPkg.equals(pkg)
+                        || activeOrHidden.containsKey(pkg)
+                        || installed.containsKey(pkg)) {
+                    continue;
+                }
+                android.content.ComponentName cn = new android.content.ComponentName(pkg, ri.activityInfo.name);
+                String defLbl = ri.loadLabel(pm).toString();
+                String lbl = MainActivity.getCustomAppName(this, cn.flattenToShortString(), pkg, defLbl);
+                installed.put(pkg, (lbl != null && !lbl.isEmpty()) ? lbl : pkg);
+            }
+        }
+
+        if (!installed.isEmpty()) {
+            List<Map.Entry<String, String>> appList = new ArrayList<>(installed.entrySet());
+            Collections.sort(appList, (a, b) -> a.getValue().compareToIgnoreCase(b.getValue()));
+            section(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_installed_apps));
+            for (final Map.Entry<String, String> ent : appList) {
+                final String pkg = ent.getKey();
+                row(ent.getValue(),
+                        () -> ControlPanelOverlay.isNotificationAppHidden(this, pkg)
+                                ? I18n.resourceString(SettingsActivity.this, R.string.settings_notif_status_hidden)
+                                : I18n.resourceString(SettingsActivity.this, R.string.settings_notif_status_shown),
+                        () -> {
+                            boolean nextHidden = !ControlPanelOverlay.isNotificationAppHidden(this, pkg);
+                            ControlPanelOverlay.setNotificationAppHidden(this, pkg, nextHidden);
+                            refreshAll();
+                        });
+            }
+        }
+
+        section(I18n.resourceString(SettingsActivity.this, R.string.text_reset_043c3c));
+        row(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_reset_hidden),
+                () -> "",
+                () -> {
+                    ControlPanelOverlay.clearHiddenNotificationPackages(this);
+                    rebuildMainRows();
+                    showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_reset_hidden_done));
+                });
     }
 
     private void subMenuSearchApps() {
@@ -3041,6 +3247,28 @@ public class SettingsActivity extends Activity {
         in.requestFocus();
     }
 
+    private void wallpaperQualityRow() {
+        row(I18n.resourceString(SettingsActivity.this, R.string.text_wallpaper_quality),
+                () -> CustomMedia.getWallpaperQualityLabel(this),
+                () -> {
+                    boolean next = !CustomMedia.isMaxResolutionWallpaperEnabled(this);
+                    CustomMedia.setMaxResolutionWallpaperEnabled(this, next);
+                    SCENE_THUMB_CACHE.clear();
+                    sCachedBackdropKey = null;
+                    if (next) {
+                        if (CustomMedia.isCustomWallpaperEnabled(this, CustomMedia.SCOPE_SCENE)
+                                && CustomMedia.getCustomWallpaperSubMode(this, CustomMedia.SCOPE_SCENE) == CustomMedia.CUSTOM_MODE_REDDIT) {
+                            CustomMedia.fetchNextRedditWallpaperAsync(this, CustomMedia.SCOPE_SCENE, null);
+                        }
+                        if (CustomMedia.isCustomWallpaperEnabled(this, CustomMedia.SCOPE_CLASSIC)
+                                && CustomMedia.getCustomWallpaperSubMode(this, CustomMedia.SCOPE_CLASSIC) == CustomMedia.CUSTOM_MODE_REDDIT) {
+                            CustomMedia.fetchNextRedditWallpaperAsync(this, CustomMedia.SCOPE_CLASSIC, null);
+                        }
+                    }
+                    refreshAll();
+                });
+    }
+
     private void subMenuCustomWallpaper(final String scope) {
         boolean isScene = CustomMedia.SCOPE_SCENE.equals(scope);
         mainHeadView.setText(isScene
@@ -3073,6 +3301,9 @@ public class SettingsActivity extends Activity {
                     rebuildMainRows();
                 });
 
+        wallpaperQualityRow();
+        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_wallpaper_quality_hint));
+
         if (subMode == CustomMedia.CUSTOM_MODE_SINGLE_MULTI) {
             section(I18n.resourceString(SettingsActivity.this, R.string.text_custom_wallpapers_unlimited));
             row(I18n.resourceString(SettingsActivity.this, R.string.text_auto_change_interval),
@@ -3083,12 +3314,14 @@ public class SettingsActivity extends Activity {
                     });
             row("＋  " + I18n.resourceString(SettingsActivity.this, R.string.text_add_new_wallpaper),
                     () -> I18n.resourceString(SettingsActivity.this, R.string.text_choose_image_d3f17f),
-                    () -> CustomMedia.showImageFilePicker(
+                    () -> {
+                        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
+                        CustomMedia.showImageFilePicker(
                             this,
                             I18n.resourceString(SettingsActivity.this, R.string.text_select_wallpaper_image),
                             false,
-                            1920,
-                            1080,
+                            wb[0],
+                            wb[1],
                             null,
                             null,
                             bmp -> {
@@ -3098,7 +3331,8 @@ public class SettingsActivity extends Activity {
                                 }
                                 rebuildMainRows();
                                 showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_added_custom_wallpaper_s, slot));
-                            }));
+                            });
+                    });
 
             int totalSlots = CustomMedia.getCustomSlotCount(this, scope);
             int activeSlot = CustomMedia.getActiveCustomSlot(this, scope);
@@ -3127,12 +3361,14 @@ public class SettingsActivity extends Activity {
                         });
                 row("   ↻  " + I18n.resourceString(SettingsActivity.this, R.string.text_replace_wallpaper) + slot,
                         () -> I18n.resourceString(SettingsActivity.this, R.string.text_choose_image_d3f17f),
-                        () -> CustomMedia.showImageFilePicker(
+                        () -> {
+                            int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
+                            CustomMedia.showImageFilePicker(
                                 this,
                                 slotTitle,
                                 false,
-                                1920,
-                                1080,
+                                wb[0],
+                                wb[1],
                                 I18n.resourceString(SettingsActivity.this, R.string.text_remove_this_wallpaper),
                                 () -> {
                                     CustomMedia.removeCustomWallpaperSlot(this, scope, slot);
@@ -3146,7 +3382,8 @@ public class SettingsActivity extends Activity {
                                     }
                                     CustomMedia.setActiveCustomSlot(this, scope, slot);
                                     rebuildMainRows();
-                                }));
+                                });
+                        });
                 if (isScene) {
                     final boolean hasFg = CustomMedia.hasCustomSceneForeground(this, slot);
                     row("   ✦  " + I18n.resourceString(SettingsActivity.this, R.string.text_depth_effect_foreground_png) + slot,
@@ -3353,19 +3590,70 @@ public class SettingsActivity extends Activity {
         section(dispName);
         row(Profiles.switchLabel(this, dispName),
                 () -> Profiles.current(this).id.equals(p.id) ? I18n.resourceString(SettingsActivity.this, R.string.text_active_60b543) : chev(),
-                () -> {
+                () -> PinLock.guardProfileSwitch(this, p, false, () -> {
                     Profiles.setCurrent(this, p.id);
                     closeSubMenu();
-                });
+                }));
         row(I18n.resourceString(SettingsActivity.this, R.string.text_rename_e8372b),
                 () -> chev(),
                 () -> promptRenamePerson(p, rowIdx));
+        if (!PinLock.hasProfilePin(this, p.id)) {
+            row(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_set),
+                    () -> I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                    () -> PinLock.promptSetPin(
+                            this,
+                            I18n.resourceString(SettingsActivity.this, R.string.profile_pin_set_title, dispName),
+                            pin -> {
+                                PinLock.setProfilePin(this, p.id, pin);
+                                rebuildMainRows();
+                                showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_saved));
+                            }));
+        } else {
+            row(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_change),
+                    () -> I18n.resourceString(SettingsActivity.this, R.string.status_on),
+                    () -> PinLock.promptVerifyPin(
+                            this,
+                            dispName,
+                            I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
+                            pin -> PinLock.verifyProfilePin(this, p.id, pin),
+                            () -> PinLock.promptSetPin(
+                                    this,
+                                    I18n.resourceString(SettingsActivity.this, R.string.profile_pin_change),
+                                    newPin -> {
+                                        PinLock.setProfilePin(this, p.id, newPin);
+                                        showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_saved));
+                                    })));
+            row(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_remove),
+                    () -> "",
+                    () -> PinLock.promptVerifyPin(
+                            this,
+                            dispName,
+                            I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
+                            pin -> PinLock.verifyProfilePin(this, p.id, pin),
+                            () -> {
+                                PinLock.clearProfilePin(this, p.id);
+                                rebuildMainRows();
+                                showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_removed));
+                            }));
+        }
         if (all.size() > 1) {
             row(I18n.resourceString(SettingsActivity.this, R.string.text_remove_person),
                     () -> "",
                     () -> {
-                        Profiles.delete(this, p.id);
-                        closeSubMenu();
+                        Runnable doDel = () -> {
+                            Profiles.delete(this, p.id);
+                            closeSubMenu();
+                        };
+                        if (PinLock.hasProfilePin(this, p.id)) {
+                            PinLock.promptVerifyPin(
+                                    this,
+                                    dispName,
+                                    I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
+                                    pin -> PinLock.verifyProfilePin(this, p.id, pin),
+                                    doDel);
+                        } else {
+                            doDel.run();
+                        }
                     });
         }
     }
@@ -3390,7 +3678,10 @@ public class SettingsActivity extends Activity {
         boolean isAmbient = ControlPanelOverlay.ACTION_AMBIENT.equals(actionKey);
         boolean isLockMode = isAmbient && ControlPanelOverlay.isAmbientLockScreenMode(this);
         boolean isPower = ControlPanelOverlay.ACTION_POWER.equals(actionKey);
-        boolean isPowerNative = isPower && ControlPanelOverlay.isPowerNativeMenuMode(this);
+        String powerMode = isPower ? ControlPanelOverlay.getPowerModeType(this) : ControlPanelOverlay.POWER_MODE_DEFAULT;
+        boolean isPowerNative = isPower && ControlPanelOverlay.POWER_MODE_NATIVE_MENU.equals(powerMode);
+        boolean isPowerReboot = isPower && ControlPanelOverlay.POWER_MODE_REBOOT.equals(powerMode);
+        boolean isPowerShutdown = isPower && ControlPanelOverlay.POWER_MODE_SHUTDOWN.equals(powerMode);
 
         String defaultTitle = isAmbient
                 ? I18n.resourceString(SettingsActivity.this, R.string.text_default_ambient_mode)
@@ -3405,7 +3696,7 @@ public class SettingsActivity extends Activity {
 
         choiceRow("↺  " + defaultTitle,
                 defaultSubtitle,
-                curPkg.isEmpty() && !isLockMode && !isPowerNative,
+                curPkg.isEmpty() && !isLockMode && !isPowerNative && !isPowerReboot && !isPowerShutdown,
                 () -> {
                     ControlPanelOverlay.clearCustomAction(this, actionKey);
                     closeSubMenu();
@@ -3426,6 +3717,22 @@ public class SettingsActivity extends Activity {
         }
 
         if (isPower) {
+            choiceRow("↻  " + I18n.resourceString(SettingsActivity.this, R.string.cp_power_mode_reboot),
+                    I18n.resourceString(SettingsActivity.this, R.string.cp_power_mode_reboot_sub),
+                    isPowerReboot,
+                    () -> {
+                        ControlPanelOverlay.setPowerModeType(this, ControlPanelOverlay.POWER_MODE_REBOOT);
+                        closeSubMenu();
+                        showStatusMsg(actionTitle + ": " + I18n.resourceString(SettingsActivity.this, R.string.cp_power_mode_reboot));
+                    });
+            choiceRow("⏻  " + I18n.resourceString(SettingsActivity.this, R.string.cp_power_mode_shutdown),
+                    I18n.resourceString(SettingsActivity.this, R.string.cp_power_mode_shutdown_sub),
+                    isPowerShutdown,
+                    () -> {
+                        ControlPanelOverlay.setPowerModeType(this, ControlPanelOverlay.POWER_MODE_SHUTDOWN);
+                        closeSubMenu();
+                        showStatusMsg(actionTitle + ": " + I18n.resourceString(SettingsActivity.this, R.string.cp_power_mode_shutdown));
+                    });
             choiceRow("⏻  " + I18n.resourceString(SettingsActivity.this, R.string.text_android_power_menu_shutdown_reboot_stand),
                     I18n.resourceString(SettingsActivity.this, R.string.text_show_native_android_shutdown_reboot_and),
                     isPowerNative,
@@ -3603,6 +3910,13 @@ public class SettingsActivity extends Activity {
                     ButtonMapper.setTarget(this, keyCode, tapCount, ButtonMapper.TARGET_INPUTS_OVERLAY);
                     closeSubMenu();
                 });
+        choiceRow("⊞  " + I18n.resourceString(SettingsActivity.this, R.string.bm_open_all_apps),
+                null,
+                ButtonMapper.TARGET_ALL_APPS.equals(current),
+                () -> {
+                    ButtonMapper.setTarget(this, keyCode, tapCount, ButtonMapper.TARGET_ALL_APPS);
+                    closeSubMenu();
+                });
         choiceRow("🌙  " + I18n.resourceString(SettingsActivity.this, R.string.text_ambient_mode_standby),
                 null,
                 ButtonMapper.TARGET_AMBIENT.equals(current),
@@ -3622,6 +3936,20 @@ public class SettingsActivity extends Activity {
                 ButtonMapper.TARGET_POWER_OFF.equals(current),
                 () -> {
                     ButtonMapper.setTarget(this, keyCode, tapCount, ButtonMapper.TARGET_POWER_OFF);
+                    closeSubMenu();
+                });
+        choiceRow("↻  " + I18n.resourceString(SettingsActivity.this, R.string.bm_reboot_device),
+                null,
+                ButtonMapper.TARGET_REBOOT.equals(current),
+                () -> {
+                    ButtonMapper.setTarget(this, keyCode, tapCount, ButtonMapper.TARGET_REBOOT);
+                    closeSubMenu();
+                });
+        choiceRow("⏻  " + I18n.resourceString(SettingsActivity.this, R.string.bm_power_off_shutdown),
+                null,
+                ButtonMapper.TARGET_SHUTDOWN.equals(current),
+                () -> {
+                    ButtonMapper.setTarget(this, keyCode, tapCount, ButtonMapper.TARGET_SHUTDOWN);
                     closeSubMenu();
                 });
         choiceRow("⌨  " + I18n.resourceString(SettingsActivity.this, R.string.text_send_key_code_remote_media_system),
@@ -4733,12 +5061,13 @@ public class SettingsActivity extends Activity {
     }
 
     private void pickCustomSceneWallpaper(int slot) {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
         CustomMedia.showImageFilePicker(
                 this,
                 I18n.resourceString(SettingsActivity.this, R.string.text_choose_custom_scene_image) + (slot > 1 ? " (" + slot + ")" : ""),
                 false,
-                1920,
-                1080,
+                wb[0],
+                wb[1],
                 null,
                 null,
                 bmp -> {
@@ -4883,12 +5212,13 @@ public class SettingsActivity extends Activity {
     }
 
     private void pickCustomClassicWallpaper() {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
         CustomMedia.showImageFilePicker(
                 this,
                 I18n.resourceString(SettingsActivity.this, R.string.text_choose_custom_background_image),
                 false,
-                1920,
-                1080,
+                wb[0],
+                wb[1],
                 null,
                 null,
                 bmp -> {
@@ -5290,6 +5620,15 @@ public class SettingsActivity extends Activity {
         list.addView(r, lp);
     }
 
+    private void clockColorRow() {
+        row(I18n.resourceString(SettingsActivity.this, R.string.text_clock_color),
+                () -> Scenes.clockColorLabel(this),
+                () -> {
+                    Scenes.cycleClockColor(this);
+                    refreshAll();
+                });
+    }
+
     private void subMenuLockScreenSettings() {
         mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_lock_screen_settings_d4db1f));
         backSubMenuRow();
@@ -5301,6 +5640,7 @@ public class SettingsActivity extends Activity {
                     Scenes.cycleLockClockPos(this);
                     refreshAll();
                 });
+        clockColorRow();
         row(I18n.resourceString(SettingsActivity.this, R.string.text_auto_launch_lock_screen_when_idle),
                 () -> Scenes.lockIdleLabel(this),
                 () -> {
@@ -5336,6 +5676,7 @@ public class SettingsActivity extends Activity {
         }
 
         section(I18n.resourceString(SettingsActivity.this, R.string.text_custom_folder_shuffle));
+        wallpaperQualityRow();
         lockCustomImageRow();
         lockFolderShuffleRow();
 
@@ -5425,12 +5766,13 @@ public class SettingsActivity extends Activity {
     }
 
     private void pickCustomLockWallpaper() {
+        int[] wb = CustomMedia.getPreferredWallpaperBounds(this);
         CustomMedia.showImageFilePicker(
                 this,
                 I18n.resourceString(SettingsActivity.this, R.string.text_choose_lock_screen_image),
                 false,
-                1920,
-                1080,
+                wb[0],
+                wb[1],
                 null,
                 null,
                 bmp -> {

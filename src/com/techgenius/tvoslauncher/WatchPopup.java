@@ -840,7 +840,7 @@ final class WatchPopup {
             host.handler.post(() -> {
                 thumbs.put(id, bmp);
                 ImageView v = thumbViews.get(id);
-                if (v != null) v.setImageBitmap(bmp);
+                if (v != null) SceneHome.applyWatchThumbBitmap(v, bmp, host);
             });
         });
     }

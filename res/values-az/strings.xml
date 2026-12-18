@@ -1684,4 +1684,91 @@
         <item quantity="one">"%1$s gün əvvəl"</item>
         <item quantity="other">"%1$s gün əvvəl"</item>
     </plurals>
+
+    <string name="cal_source_lunar">"Ay Təqvimi"</string>
+    <string name="text_wallpaper_quality">"Divar kağızı keyfiyyəti"</string>
+    <string name="text_wallpaper_quality_compressed">"Standart (Sıxılmış)"</string>
+    <string name="text_wallpaper_quality_max">"Maksimum (Orijinal Çözünürlük)"</string>
+    <string name="text_wallpaper_quality_hint">"Maksimum seçim yerli və Reddit divar kağızlarını sıxmadan orijinal keyfiyyətdə saxlayır; Gecə Səhnələrini, Kilid Ekranını və saatı tam orijinal çözünürlükdə ARGB_8888 formatında göstərir. 1 GB TV qutularında daha çox RAM istifadə edir."</string>
+    <string name="widget_bible_fallback_ref">"İncil"</string>
+    <string name="widget_bible_load_failed">"Ayə yüklənə bilmədi. İnternet bağlantınızı yoxlayıb Yenilə düyməsinə basın."</string>
+    <string name="widget_bible_loading">"Günün ayəsi yüklənir..."</string>
+    <string name="widget_bible_offline">"Bağlantı yoxdur. Yenidən cəhd etmək üçün OK düyməsinə basın."</string>
+    <string name="widget_bible_refreshing">"Günün ayəsi yenilənir..."</string>
+    <string name="widget_bible_source">"Mənbə: %1$s"</string>
+    <string name="widget_bible_title">"Günün Ayəsi"</string>
+
+    <string name="bm_open_all_apps">"Bütün Tətbiqləri Aç"</string>
+    <string name="bm_reboot_device">"Cihazı Yenidən Başlat"</string>
+    <string name="bm_power_off_shutdown">"Gücü Söndür"</string>
+    <string name="cp_power_mode_reboot">"Cihazı Yenidən Başlat"</string>
+    <string name="cp_power_mode_reboot_sub">"TV-ni birbaşa ADB ilə yenidən başladır və ya sistem güc menyusunu açır"</string>
+    <string name="cp_power_mode_shutdown">"Gücü Söndür"</string>
+    <string name="cp_power_mode_shutdown_sub">"TV-ni ADB ilə tam söndürür və ya sistem güc menyusunu açır"</string>
+    <string name="cp_power_options_title">"Güc Seçimləri"</string>
+    <string name="text_clock_color">"Saat rəngi"</string>
+    <string name="clock_color_glass">"Liquid Glass"</string>
+    <string name="clock_color_white">"Dəqiq Ağ"</string>
+    <string name="clock_color_gold">"İsti Qızılı"</string>
+    <string name="clock_color_blue">"Buz Mavisi"</string>
+    <string name="clock_color_mint">"Nanə Yaşılı"</string>
+    <string name="clock_color_rose">"Zərif Çəhrayı"</string>
+    <string name="clock_color_violet">"Lavanda"</string>
+    <string name="text_classic_dock_style">"Dock üslubu"</string>
+    <string name="text_dock_style_banners">"Bannerlər"</string>
+    <string name="text_dock_style_compact">"Kompakt Kvadrat"</string>
+    <string name="notifications_title" formatted="false">"Bildirişlər"</string>
+    <string name="notifications_clear_all" formatted="false">"Hamısını təmizlə"</string>
+    <string name="notifications_empty_title" formatted="false">"Bildiriş yoxdur"</string>
+    <string name="notifications_empty_desc" formatted="false">"Bütün bildirişlər oxunub"</string>
+    <string name="notifications_access_needed" formatted="false">"Bildiriş icazəsi tələb olunur"</string>
+    <string name="notifications_access_desc" formatted="false">"TV bildirişlərini burada görmək və idarə etmək üçün bildiriş icazəsi verin."</string>
+    <string name="notifications_enable_btn" formatted="false">"Bildiriş icazəsini aktiv et"</string>
+    <string name="notifications_ongoing_toast" formatted="false">"Davam edən bildirişi bağlamaq olmaz"</string>
+    <string name="notifications_time_now" formatted="false">"İndi"</string>
+    <string name="control_item_media_controls" formatted="false">"Media idarəetməsi"</string>
+    <string name="control_item_notifications_panel" formatted="false">"Bildiriş paneli"</string>
+    <string name="settings_notif_hidden_apps" formatted="false">"Tətbiqləri bildirişlərdən gizlət"</string>
+    <string name="settings_notif_hidden_apps_all_shown" formatted="false">"Bütün tətbiqlər göstərilir"</string>
+    <string name="settings_notif_hidden_apps_count" formatted="false">"%s gizlədilib"</string>
+    <string name="settings_notif_hidden_apps_info" formatted="false">"Əsas ekran Sürətli Parametrlər bildiriş panelindən gizlədiləcək tətbiqləri seçin."</string>
+    <string name="settings_notif_active_apps" formatted="false">"Aktiv və gizli bildiriş tətbiqləri"</string>
+    <string name="settings_notif_installed_apps" formatted="false">"Quraşdırılmış tətbiqlər"</string>
+    <string name="settings_notif_status_hidden" formatted="false">"Gizli"</string>
+    <string name="settings_notif_status_shown" formatted="false">"Göstərilir"</string>
+    <string name="settings_notif_reset_hidden" formatted="false">"Bütün bildiriş tətbiqlərini göstər"</string>
+    <string name="settings_notif_reset_hidden_done" formatted="false">"Bütün bildiriş tətbiqləri bərpa olundu"</string>
+    <string name="applock_title" formatted="false">"Tətbiq Kilidi"</string>
+    <string name="applock_status_not_set" formatted="false">"PIN təyin edilməyib"</string>
+    <string name="applock_status_no_apps" formatted="false">"0 tətbiq kilidlənib"</string>
+    <string name="applock_status_count" formatted="false">"%s kilidli"</string>
+    <string name="applock_pin_saved" formatted="false">"Tətbiq Kilidi PIN-i saxlandı"</string>
+    <string name="applock_info" formatted="false">"Seçilmiş tətbiqləri başlatıcının istənilən yerindən açmazdan əvvəl 4 rəqəmli PIN tələb edin."</string>
+    <string name="applock_security_section" formatted="false">"Tətbiq Kilidi PIN-i"</string>
+    <string name="applock_change_pin" formatted="false">"Tətbiq Kilidi PIN-ini dəyiş"</string>
+    <string name="applock_pin_changed" formatted="false">"Tətbiq Kilidi PIN-i dəyişdirildi"</string>
+    <string name="applock_remove_pin" formatted="false">"Tətbiq Kilidi PIN-ini sil"</string>
+    <string name="applock_remove_pin_confirm" formatted="false">"Tətbiq Kilidi PIN-i silinsin və bütün tətbiqlərin kilidi açılsın?"</string>
+    <string name="applock_pin_removed" formatted="false">"Tətbiq Kilidi söndürüldü"</string>
+    <string name="applock_manage_apps" formatted="false">"Kilidli tətbiqləri idarə et"</string>
+    <string name="applock_status_locked" formatted="false">"Kilidli"</string>
+    <string name="applock_status_unlocked" formatted="false">"Kilidsiz"</string>
+    <string name="applock_unlock_title" formatted="false">"%s kilidini aç"</string>
+    <string name="pin_enter_to_open_app" formatted="false">"4 rəqəmli Tətbiq Kilidi PIN-ini daxil edin"</string>
+    <string name="profile_unlock_title" formatted="false">"%s kilidini aç"</string>
+    <string name="pin_enter_to_switch_profile" formatted="false">"4 rəqəmli profil PIN-ini daxil edin"</string>
+    <string name="pin_enter_new_sub" formatted="false">"Yeni 4 rəqəmli PIN daxil edin"</string>
+    <string name="pin_confirm_new_sub" formatted="false">"Təsdiqləmək üçün PIN-i yenidən daxil edin"</string>
+    <string name="pin_enter_current_sub" formatted="false">"Cari 4 rəqəmli PIN-i daxil edin"</string>
+    <string name="pin_mismatch_error" formatted="false">"PIN-lər uyğun gəlmədi — yenidən cəhd edin"</string>
+    <string name="pin_wrong_error" formatted="false">"Yanlış PIN — yenidən cəhd edin"</string>
+    <string name="profile_pin_set" formatted="false">"Profil PIN-i təyin et"</string>
+    <string name="profile_pin_set_title" formatted="false">"%s üçün PIN təyin et"</string>
+    <string name="profile_pin_change" formatted="false">"Profil PIN-ini dəyiş"</string>
+    <string name="profile_pin_remove" formatted="false">"Profil PIN-ini sil"</string>
+    <string name="profile_pin_saved" formatted="false">"Profil PIN-i saxlandı"</string>
+    <string name="profile_pin_removed" formatted="false">"Profil PIN-i silindi"</string>
+    <string name="setup_profile_pin_title" formatted="false">"Profil PIN Kilidi"</string>
+    <string name="setup_profile_pin_set" formatted="false">"4 rəqəmli PIN təyin edildi · Dəyişmək və ya silmək üçün toxunun"</string>
+    <string name="setup_profile_pin_optional" formatted="false">"İstəyə bağlı · Profil dəyişdirməyi PIN ilə qoruyun"</string>
 </resources>
