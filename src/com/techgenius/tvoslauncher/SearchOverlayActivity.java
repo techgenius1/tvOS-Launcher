@@ -119,7 +119,7 @@ public class SearchOverlayActivity extends Activity {
         search.layer.post(() -> {
             if (search != null && !closing) {
                 search.firstKey().requestFocus();
-                handleIntentExtras(getIntent());
+                handleIntentExtras(getIntent(), LaunchTrust.isInitialLaunchTrusted(this, getIntent()));
             }
         });
     }
@@ -127,14 +127,16 @@ public class SearchOverlayActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        boolean trusted = LaunchTrust.isNewIntentTrusted(this, intent);
+        if (!trusted) return;
         setIntent(intent);
         if (search != null && !closing) {
-            handleIntentExtras(intent);
+            handleIntentExtras(intent, true);
         }
     }
 
-    private void handleIntentExtras(Intent intent) {
-        if (intent == null || search == null) return;
+    private void handleIntentExtras(Intent intent, boolean trusted) {
+        if (intent == null || search == null || !trusted) return;
         String q = intent.getStringExtra("q");
         if (q != null && !q.isEmpty()) {
             search.setQuery(q);
@@ -344,7 +346,7 @@ public class SearchOverlayActivity extends Activity {
             Intent i = new Intent(SearchOverlayActivity.this, MainActivity.class)
                     .putExtra("panel", "weather")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            Suggestions.start(SearchOverlayActivity.this, i);
+            Suggestions.start(SearchOverlayActivity.this, LaunchTrust.markInternal(i));
         }
 
         @Override
@@ -353,7 +355,7 @@ public class SearchOverlayActivity extends Activity {
             Intent i = new Intent(SearchOverlayActivity.this, MainActivity.class)
                     .putExtra("panel", "profiles")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            Suggestions.start(SearchOverlayActivity.this, i);
+            Suggestions.start(SearchOverlayActivity.this, LaunchTrust.markInternal(i));
         }
 
         @Override

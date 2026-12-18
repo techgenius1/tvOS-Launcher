@@ -1396,7 +1396,7 @@ final class AdbWifi {
                                         back.putExtra("page", SettingsActivity.ADVANCED);
                                         back.putExtra("keep_if_same", true);
                                     }
-                                    starter.startActivity(back);
+                                    starter.startActivity(LaunchTrust.markInternal(back));
                                 } catch (Throwable ignored) { }
                                 MAIN.postDelayed(AdbWifi::dismissPairingOverlay, 200);
                                 // Belt-and-suspenders fallback on hyper-strict Android 14+ OEM ROMs:

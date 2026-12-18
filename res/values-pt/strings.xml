@@ -7,6 +7,25 @@
     <string name="cinema_failed_detail">Não foi possível carregar a programação. Tente novamente.</string>
     <string name="cinema_trailer">Trailer</string>
     <string name="cinema_trailer_error">Não foi possível reproduzir o trailer.</string>
+    <string-array name="welcome_greetings" translatable="false">
+        <item>"Welcome"</item>
+        <item>"Hoş Geldiniz"</item>
+        <item>"Ласкаво просимо"</item>
+        <item>"Добро пожаловать"</item>
+        <item>"Välkommen"</item>
+        <item>"स्वागत है"</item>
+        <item>"স্বাগতম"</item>
+        <item>"வரவேற்கிறோம்"</item>
+        <item>"స్వాగతం"</item>
+        <item>"Bienvenue"</item>
+        <item>"Bienvenido"</item>
+        <item>"Willkommen"</item>
+        <item>"ようこそ"</item>
+        <item>"Benvenuto"</item>
+        <item>"Bem-vindo"</item>
+        <item>"欢迎"</item>
+        <item>"ברוכים הבאים"</item>
+    </string-array>
     <string name="text_12_hour" formatted="false">"12 horas"</string>
     <string name="text_1_set_tvos_launcher_as_default_via_local" formatted="false">"1. Definir tvOS Launcher como predefinido via ADB local"</string>
     <string name="text_24_hour" formatted="false">"24 horas"</string>
@@ -1127,12 +1146,12 @@ Queres eliminar os ficheiros?"</string>
     <string name="message_product_1_s" formatted="false">"Produto: %1$s"</string>
     <string name="message_board_device_1_s" formatted="false">"Placa/Dispositivo: %1$s"</string>
     <string name="message_oem_family_1_s" formatted="false">"Família OEM: %1$s"</string>
-    <string name="message_exact_tv_model_found_and_selected_automatically" formatted="false">"Modelo de TV exato encontrado e selecionado automaticamente:"</string>
+    <string name="message_exact_tv_model_found_and_selected_automatically" formatted="false">"Modelo de TV exato encontrado e selecionado automaticamente:\n\n• %1$s (%2$s)\n%3$s"</string>
     <string name="message_choose_closest_tv_model_1_s" formatted="false">"Escolher modelo de TV mais próximo — %1$s"</string>
     <string name="message_on_google_tv_sets_wi_fi_networks_saved_during_in" formatted="false">"Em Google TVs, as redes Wi-Fi guardadas durante a configuração inicial"</string>
     <string name="message_no_disabled_app_list_has_been_saved_by_cleanyour" formatted="false">"Nenhuma lista de apps desativadas foi guardada pelo CleanYourTV"</string>
     <string name="message_no_saved_disabled_app_backup_was_found_and_no_tv" formatted="false">"Nenhuma cópia de apps desativadas encontrada e nenhum modelo de TV"</string>
-    <string name="message_your_current_tvos_launcher_settings_have_been_sa" formatted="false">"As tuas definições atuais do tvOS Launcher foram guardadas"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa" formatted="false">"As tuas definições atuais do tvOS Launcher foram guardadas em:\n\n%1$s"</string>
     <string name="message_persistent_adb_mode_keep_port_1_s_open" formatted="false">"Modo ADB persistente (manter porta %1$s aberta)"</string>
     <string name="message_connected_paired_port_1_s_open" formatted="false">"Ligado e emparelhado (porta %1$s aberta)"</string>
     <string name="message_port_1_s_open_ready_to_pair" formatted="false">"Porta %1$s aberta · Pronto a emparelhar"</string>
@@ -1143,7 +1162,7 @@ Queres eliminar os ficheiros?"</string>
 O manter ativo monitoriza e restaura o serviço de acessibilidade"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins" formatted="false">"AVISO: a limpeza manual lista TODAS as apps de sistema instaladas"</string>
     <string name="message_browse_search_all_1_s_tv_models" formatted="false">"📋 Ver / pesquisar todos os %1$s modelos de TV"</string>
-    <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"A analisar pacotes de sistema instalados via ADB e a comparar"</string>
+    <string name="message_scanning_installed_system_packages_over_adb_and" formatted="false">"A analisar pacotes de sistema instalados via ADB e a comparar em %1$s modelos de TV…"</string>
     <string name="message_all_1_s_tv_models" formatted="false">"Todos os %1$s modelos de TV"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"WRITE_SECURE_SETTINGS e todas as permissões do launcher concedidas"</string>
     <string name="control_item_memory" formatted="false">"Memória / Apps recentes"</string>
@@ -1310,12 +1329,8 @@ Permite o acesso ao armazenamento e tenta de novo"</string>
     <string name="cyt_disabled_for_model_empty" formatted="false">"%1$s pacotes desativados com sucesso.
 
 • Lista de apps desativadas guardada (%3$s)"</string>
-    <string name="cyt_restore_model_confirmation" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.
-
-O restauro usará o modelo de TV selecionado"</string>
-    <string name="cyt_restore_model_confirmation_empty" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.
-
-O restauro usará o modelo de TV selecionado"</string>
+    <string name="cyt_restore_model_confirmation" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.\n\nO restauro usará o modelo de TV selecionado (%1$s) e reativará os seus %2$s pacotes através de ADB."</string>
+    <string name="cyt_restore_model_confirmation_empty" formatted="false">"Nenhuma lista de apps desativadas guardada foi encontrada.\n\nO restauro usará o modelo de TV selecionado e reativará os seus %2$s pacotes através de ADB."</string>
     <string name="cyt_critical_service_warning" formatted="false">"%1$s (%2$s) is a critical system service required for your TV remote and Bluetooth connectivity.\n\nIt cannot be disabled under any circumstances."</string>
     <string name="cyt_core_package_warning" formatted="false">"%1$s (%2$s) is a core system package.\n\nDisabling it may break system settings, TV inputs, or cause instability. Disable anyway?"</string>
     <string name="cyt_no_model_packages_scan" formatted="false">"Nenhum dos pacotes listados em %1$s (%2$s) está instalado nesta TV.

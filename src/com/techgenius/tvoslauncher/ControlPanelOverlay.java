@@ -105,6 +105,7 @@ public final class ControlPanelOverlay {
         Intent i = new Intent(c, MainActivity.class)
                 .putExtra("panel", "cc")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        LaunchTrust.markInternal(i);
         try {
             c.startActivity(i);
         } catch (Exception ignored) { }
@@ -785,6 +786,7 @@ public final class ControlPanelOverlay {
         Intent i = new Intent(c, MainActivity.class)
                 .putExtra("panel", "weather")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        LaunchTrust.markInternal(i);
         try {
             c.startActivity(i);
         } catch (Exception ignored) {}
@@ -2183,6 +2185,7 @@ public final class ControlPanelOverlay {
         Intent i = new Intent(c, SearchOverlayActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
         if (query != null && !query.isEmpty()) i.putExtra("q", query);
+        LaunchTrust.markInternal(i);
         try {
             c.startActivity(i);
         } catch (Throwable ignored) {
@@ -2191,6 +2194,7 @@ public final class ControlPanelOverlay {
                     .putExtra("panel", "search")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             if (query != null && !query.isEmpty()) fallback.putExtra("q", query);
+            LaunchTrust.markInternal(fallback);
             try {
                 c.startActivity(fallback);
             } catch (Throwable ignored2) { }
@@ -2244,6 +2248,7 @@ public final class ControlPanelOverlay {
             Intent i = new Intent(c, MainActivity.class)
                     .putExtra("panel", "inputs")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            LaunchTrust.markInternal(i);
             try {
                 c.startActivity(i);
             } catch (Exception ignored) {}
@@ -2653,6 +2658,7 @@ public final class ControlPanelOverlay {
                     continue; // Skip Android TV stub activities that immediately exit
                 }
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                LaunchTrust.markIfInternal(c, i);
                 c.startActivity(i);
                 return true;
             } catch (Exception ignored) { }

@@ -185,27 +185,28 @@ public class SettingsActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         Clicks.init(this);
-        String lang = getIntent().getStringExtra("lang");
+        boolean trustedLaunch = LaunchTrust.isInitialLaunchTrusted(this, getIntent());
+        String lang = trustedLaunch ? getIntent().getStringExtra("lang") : null;
         if (lang != null && !lang.isEmpty()) {
             I18n.setLang(this, lang);
         }
-        String token = getIntent().getStringExtra("tmdb_token");
+        String token = trustedLaunch ? getIntent().getStringExtra("tmdb_token") : null;
         if (token != null && !token.trim().isEmpty()) {
             Suggestions.prefs(this).edit().putString(Suggestions.K_TOKEN, token.trim()).apply();
             Suggestions.changed(this);
             Toast.makeText(this, I18n.resourceString(SettingsActivity.this, R.string.text_tmdb_connected), Toast.LENGTH_SHORT).show();
         }
-        String pg = getIntent().getStringExtra("page");
+        String pg = trustedLaunch ? getIntent().getStringExtra("page") : null;
         if (pg != null && !pg.isEmpty()) {
             currentSection = resolvePageExtra(pg);
         }
         buildUi();
         selectSection(currentSection, false, 0);
-        String sub = getIntent().getStringExtra("submenu");
+        String sub = trustedLaunch ? getIntent().getStringExtra("submenu") : null;
         if (sub != null && !sub.isEmpty()) {
             openSubMenu(sub);
         }
-        int scrollY = getIntent().getIntExtra("scroll_y", 0);
+        int scrollY = trustedLaunch ? getIntent().getIntExtra("scroll_y", 0) : 0;
         if (scrollY > 0 && scroller != null) {
             scroller.postDelayed(() -> scroller.scrollTo(0, u(scrollY)), 200);
         }
@@ -214,6 +215,7 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (!LaunchTrust.isNewIntentTrusted(this, intent)) return;
         setIntent(intent);
         String lang = intent.getStringExtra("lang");
         if (lang != null && !lang.isEmpty()) {
@@ -1808,7 +1810,7 @@ public class SettingsActivity extends Activity {
                 () -> chev(),
                 () -> {
                     getSharedPreferences("setup", MODE_PRIVATE).edit().putInt("cur_step", 0).apply();
-                    startActivity(new Intent(this, SetupActivity.class).putExtra("step", 0));
+                    startActivity(LaunchTrust.markInternal(new Intent(this, SetupActivity.class).putExtra("step", 0)));
                 });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_open_android_tv_settings),
                 () -> chev(),
@@ -2201,7 +2203,7 @@ public class SettingsActivity extends Activity {
         Intent setup = new Intent(this, SetupActivity.class)
                 .putExtra("step", 0)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(setup);
+        startActivity(LaunchTrust.markInternal(setup));
         finish();
     }
 

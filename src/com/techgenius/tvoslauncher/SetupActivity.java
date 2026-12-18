@@ -126,22 +126,24 @@ public class SetupActivity extends Activity {
         steps.add(this::defaultHomeSetup);
         steps.add(this::buttonMapperSetup);
         steps.add(this::finish_);
-        if (getIntent().getBooleanExtra("skip", false)) {  // adb: --ez skip true marks setup as done
+        boolean trustedLaunch = LaunchTrust.isInitialLaunchTrusted(this, getIntent());
+        if (trustedLaunch && getIntent().getBooleanExtra("skip", false)) {  // adb: --ez skip true marks setup as done
             getSharedPreferences("setup", MODE_PRIVATE).edit().putBoolean(K_DONE, true).putInt("cur_step", 0).apply();
             finish();
             return;
         }
-        String initLang = getIntent().getStringExtra("lang");
+        String initLang = trustedLaunch ? getIntent().getStringExtra("lang") : null;
         if (initLang != null && !initLang.isEmpty()) {
             I18n.setLang(this, initLang);
         }
         int savedStep = getSharedPreferences("setup", MODE_PRIVATE).getInt("cur_step", 0);
-        show(getIntent().getIntExtra("step", savedStep), 0);  // adb: --ei step N opens a page directly
+        show(trustedLaunch ? getIntent().getIntExtra("step", savedStep) : savedStep, 0);  // adb: --ei step N opens a page directly
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (!LaunchTrust.isNewIntentTrusted(this, intent)) return;
         setIntent(intent);
         String lang = intent.getStringExtra("lang");
         if (lang != null && !lang.isEmpty()) {

@@ -160,6 +160,7 @@ public final class RecentAppsOverlay {
         Intent i = new Intent(c, MainActivity.class)
                 .putExtra("panel", "recents")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        LaunchTrust.markInternal(i);
         try {
             c.startActivity(i);
         } catch (Exception ignored) { }
@@ -629,7 +630,7 @@ public final class RecentAppsOverlay {
                             Intent i = new Intent(c, SettingsActivity.class)
                                     .putExtra("page", "advanced")
                                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                            c.startActivity(i);
+                            c.startActivity(LaunchTrust.markInternal(i));
                         } catch (Exception ignored) { }
                     });
             btnRow.addView(openSettingsBtn, new LinearLayout.LayoutParams(
