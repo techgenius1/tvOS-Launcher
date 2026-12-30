@@ -1684,6 +1684,13 @@
         <item quantity="one">"%1$s dag sedan"</item>
         <item quantity="other">"%1$s dagar sedan"</item>
     </plurals>
+    <string name="message_coming_today">"Kommer idag"</string>
+    <string name="message_coming_tomorrow">"Kommer imorgon"</string>
+    <string name="message_coming_on">"Kommer %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Kommer om %1$s dag"</item>
+        <item quantity="other">"Kommer om %1$s dagar"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"Månkalender"</string>
     <string name="text_wallpaper_quality">"Bakgrundsbildskvalitet"</string>

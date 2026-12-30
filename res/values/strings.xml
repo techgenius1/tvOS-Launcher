@@ -64,6 +64,13 @@
         <item quantity="one">"%1$s day ago"</item>
         <item quantity="other">"%1$s days ago"</item>
     </plurals>
+    <string name="message_coming_today">"Coming today"</string>
+    <string name="message_coming_tomorrow">"Coming tomorrow"</string>
+    <string name="message_coming_on">"Coming %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Coming in %1$s day"</item>
+        <item quantity="other">"Coming in %1$s days"</item>
+    </plurals>
     <plurals name="message_closed_apps">
         <item quantity="one">"Closed %1$s app"</item>
         <item quantity="other">"Closed %1$s apps"</item>

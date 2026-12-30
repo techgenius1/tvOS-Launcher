@@ -1684,6 +1684,13 @@
         <item quantity="one">"%1$s gün əvvəl"</item>
         <item quantity="other">"%1$s gün əvvəl"</item>
     </plurals>
+    <string name="message_coming_today">"Bu gün çıxır"</string>
+    <string name="message_coming_tomorrow">"Sabah çıxır"</string>
+    <string name="message_coming_on">"%1$s çıxır"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"%1$s gün sonra çıxır"</item>
+        <item quantity="other">"%1$s gün sonra çıxır"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"Ay Təqvimi"</string>
     <string name="text_wallpaper_quality">"Divar kağızı keyfiyyəti"</string>

@@ -47,6 +47,15 @@
         <item quantity="many">"%1$s dni temu"</item>
         <item quantity="other">"%1$s dnia temu"</item>
     </plurals>
+    <string name="message_coming_today">"Premiera dzisiaj"</string>
+    <string name="message_coming_tomorrow">"Premiera jutro"</string>
+    <string name="message_coming_on">"Premiera %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Premiera za %1$s dzień"</item>
+        <item quantity="few">"Premiera za %1$s dni"</item>
+        <item quantity="many">"Premiera za %1$s dni"</item>
+        <item quantity="other">"Premiera za %1$s dnia"</item>
+    </plurals>
     <plurals name="message_closed_apps">
         <item quantity="one">"Zamknięto %1$s aplikację"</item>
         <item quantity="few">"Zamknięto %1$s aplikacje"</item>

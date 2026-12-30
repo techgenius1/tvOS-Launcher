@@ -12,11 +12,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.TimeZone;
 
 /**
  * Stremio account access for the dock's "continue watching" popup.
@@ -220,28 +217,6 @@ final class StremioCloud extends WatchCloud {
                 .put("ids", ids != null ? ids : new JSONArray()).put("all", ids == null);
         Object r = call("datastoreGet", body);
         return r instanceof JSONArray ? (JSONArray) r : new JSONArray();
-    }
-
-    /** Stremio times are ISO-8601 strings ("2026-11-02T20:15:31.123Z") or epoch milliseconds. */
-    private static long time(Object v) {
-        if (v instanceof Number) return ((Number) v).longValue();
-        if (!(v instanceof String) || ((String) v).isEmpty()) return 0;
-        String s = (String) v;
-        try {
-            SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-            f.setTimeZone(TimeZone.getTimeZone("UTC"));
-            long t = f.parse(s).getTime();  // parses the leading part; fraction + "Z" follow
-            int dot = s.indexOf('.', 19);
-            if (dot == 19) {
-                int end = dot + 1;
-                while (end < s.length() && end < dot + 4 && Character.isDigit(s.charAt(end))) end++;
-                String ms = (s.substring(dot + 1, end) + "000").substring(0, 3);
-                t += Integer.parseInt(ms);
-            }
-            return t;
-        } catch (Exception e) {
-            return 0;
-        }
     }
 
     // ------------------------------------------------------------------ HTTP

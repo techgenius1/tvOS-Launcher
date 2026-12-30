@@ -43,6 +43,14 @@
     <plurals name="news_age_days">
         <item quantity="other">"לפני %1$s ימים"</item>
     </plurals>
+    <string name="message_coming_today">"יוצא היום"</string>
+    <string name="message_coming_tomorrow">"יוצא מחר"</string>
+    <string name="message_coming_on">"יוצא ב-%1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"יוצא בעוד יום אחד"</item>
+        <item quantity="two">"יוצא בעוד יומיים"</item>
+        <item quantity="other">"יוצא בעוד %1$s ימים"</item>
+    </plurals>
     <plurals name="message_closed_apps">
         <item quantity="one">"נסגרה אפליקציה אחת"</item>
         <item quantity="other">"נסגרו %1$s אפליקציות"</item>

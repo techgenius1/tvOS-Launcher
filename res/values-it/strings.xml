@@ -1684,6 +1684,13 @@
         <item quantity="one">"%1$s giorno fa"</item>
         <item quantity="other">"%1$s giorni fa"</item>
     </plurals>
+    <string name="message_coming_today">"Esce oggi"</string>
+    <string name="message_coming_tomorrow">"Esce domani"</string>
+    <string name="message_coming_on">"Esce il %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Esce tra %1$s giorno"</item>
+        <item quantity="other">"Esce tra %1$s giorni"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"Calendario lunare"</string>
     <string name="text_wallpaper_quality">"Qualità sfondo"</string>

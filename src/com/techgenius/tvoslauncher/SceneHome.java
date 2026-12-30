@@ -130,6 +130,9 @@ final class SceneHome {
     FrameLayout sheetLayer;
     View sheetReturnFocus;
 
+    /** {@link WatchCardData#progress} of a card without a progress bar (an episode that isn't out yet). */
+    static final float NO_PROGRESS_BAR = -1f;
+
     static final class WatchCardData {
         String key;
         String pkg;
@@ -1079,7 +1082,7 @@ final class SceneHome {
             try {
                 List<WatchCloud.Item> cloudItems = cloud.loadCache(cloud.profile());
                 if (cloudItems == null || cloudItems.isEmpty()) {
-                    cloudItems = cloud.continueWatching(cloud.profile(), MAX_SHELF_ITEMS);
+                    cloudItems = cloud.continueWatching(cloud.profile(), cloud.maxItems());
                 }
                 if (cloudItems != null) {
                     String appName = host.appLabel(pkg);
@@ -1092,20 +1095,8 @@ final class SceneHome {
                         c.title = (it.title == null || it.title.isEmpty())
                                 ? (it.isSeries() ? I18n.resourceString(host, R.string.text_series) : I18n.resourceString(host, R.string.text_movie))
                                 : it.title;
-                        StringBuilder sub = new StringBuilder();
-                        if (it.season >= 0 && it.episode >= 0) sub.append('S').append(it.season).append(" · E").append(it.episode);
-                        else if (it.episode >= 0) sub.append('E').append(it.episode);
-                        long leftMin = Math.max(0, it.duration - it.position) / 60_000L;
-                        if (it.upNext) {
-                            if (sub.length() > 0) sub.append(" · ");
-                            sub.append(I18n.resourceString(host, R.string.text_up_next));
-                        } else if (leftMin > 0) {
-                            if (sub.length() > 0) sub.append(" · ");
-                            sub.append(leftMin).append(I18n.resourceString(host, R.string.text_min_left));
-                        }
-                        if (sub.length() == 0) sub.append(I18n.resourceString(host, R.string.text_resume_playback));
-                        c.subtitle = sub.toString();
-                        c.progress = (float) Math.max(0.05, Math.min(1.0, it.fraction()));
+                        c.subtitle = WatchPopup.subtitle(host, it);
+                        c.progress = it.upcoming() ? NO_PROGRESS_BAR : (float) Math.max(0.05, Math.min(1.0, it.fraction()));
                         String base = it.baseId();
                         c.backdropUrl = (base != null && base.startsWith("tt"))
                                 ? "https://images.metahub.space/background/medium/" + base + "/img"
@@ -1412,6 +1403,8 @@ final class SceneHome {
         LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(2.5f));
         prlp.topMargin = dp(4.5f);
+        // Kept in the layout, so the text sits at the same height as on the other cards.
+        if (d.progress == NO_PROGRESS_BAR) barTrack.setVisibility(View.INVISIBLE);
         body.addView(barTrack, prlp);
 
         card.setOnFocusChangeListener((v, has) -> {

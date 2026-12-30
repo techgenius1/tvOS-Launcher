@@ -11,8 +11,12 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
 /**
  * A streaming app's cloud account, as used by the dock's continue-watching popup (WatchPopup).
@@ -59,6 +63,11 @@ abstract class WatchCloud {
         long position, duration, lastWatched;
         /** The previous episode was finished and this one hasn't been started. */
         boolean upNext;
+        /** When an up-next episode airs (or aired); 0 when unknown. */
+        long release;
+
+        /** An up-next episode that isn't out yet. Checked live, so a cached card turns into "Up next" by itself. */
+        boolean upcoming() { return upNext && release > System.currentTimeMillis(); }
 
         double fraction() { return duration > 0 ? position / (double) duration : 0; }
 
@@ -137,7 +146,10 @@ abstract class WatchCloud {
 
     // ------------------------------------------------------------------ continue watching
 
-    /** Up to {@code max} in-progress titles (one per movie/show) for one profile, newest first. */
+    /** Most cards in this app's row. */
+    int maxItems() { return 5; }
+
+    /** Up to {@code max} titles to continue (one per movie/show) for one profile, newest first. */
     abstract List<Item> continueWatching(int profile, int max) throws Exception;
 
     private static final String K_CW = "cw_cache";
@@ -175,6 +187,7 @@ abstract class WatchCloud {
                 it.duration = o.optLong("dur");
                 it.lastWatched = o.optLong("at");
                 it.upNext = o.optBoolean("next", false);
+                it.release = o.optLong("rel");
                 out.add(it);
             }
             return out;
@@ -190,11 +203,50 @@ abstract class WatchCloud {
                 a.put(new JSONObject().put("id", it.contentId).put("type", it.type).put("video", it.videoId)
                         .put("title", it.title).put("poster", it.poster).put("s", it.season).put("e", it.episode)
                         .put("pos", it.position).put("dur", it.duration).put("at", it.lastWatched)
-                        .put("next", it.upNext));
+                        .put("next", it.upNext).put("rel", it.release));
             }
             prefs.edit().putString(cwKey(profile), a.toString()).apply();
         } catch (Exception ignored) {
         }
+    }
+
+    // ------------------------------------------------------------------ dates
+
+    /** Epoch milliseconds from an ISO-8601 UTC string ("2026-11-02T20:15:31.123Z") or a number; 0 when unknown. */
+    static long time(Object v) {
+        if (v instanceof Number) return ((Number) v).longValue();
+        if (!(v instanceof String) || ((String) v).isEmpty()) return 0;
+        String s = (String) v;
+        try {
+            SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            f.setTimeZone(TimeZone.getTimeZone("UTC"));
+            long t = f.parse(s).getTime();  // parses the leading part; fraction + "Z" follow
+            int dot = s.indexOf('.', 19);
+            if (dot == 19) {
+                int end = dot + 1;
+                while (end < s.length() && end < dot + 4 && Character.isDigit(s.charAt(end))) end++;
+                String ms = (s.substring(dot + 1, end) + "000").substring(0, 3);
+                t += Integer.parseInt(ms);
+            }
+            return t;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    /** Calendar days from today to that moment, in the TV's time zone: 0 = today, 1 = tomorrow. */
+    static int daysUntil(long time) {
+        return (int) Math.round((startOfDay(time) - startOfDay(System.currentTimeMillis())) / 86_400_000.0);
+    }
+
+    private static long startOfDay(long time) {
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(time);
+        c.set(Calendar.HOUR_OF_DAY, 0);
+        c.set(Calendar.MINUTE, 0);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        return c.getTimeInMillis();
     }
 
     // ------------------------------------------------------------------ HTTP
