@@ -1684,6 +1684,13 @@
         <item quantity="one">"Vor %1$s Tag"</item>
         <item quantity="other">"Vor %1$s Tagen"</item>
     </plurals>
+    <string name="message_coming_today">"Kommt heute"</string>
+    <string name="message_coming_tomorrow">"Kommt morgen"</string>
+    <string name="message_coming_on">"Kommt am %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Kommt in %1$s Tag"</item>
+        <item quantity="other">"Kommt in %1$s Tagen"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"Mondkalender"</string>
     <string name="text_wallpaper_quality">"Hintergrundbild-Qualität"</string>

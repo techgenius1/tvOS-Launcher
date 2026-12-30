@@ -1681,6 +1681,12 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s일 전"</item>
     </plurals>
+    <string name="message_coming_today">"오늘 공개"</string>
+    <string name="message_coming_tomorrow">"내일 공개"</string>
+    <string name="message_coming_on">"%1$s 공개"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="other">"%1$s일 후 공개"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"음력"</string>
     <string name="text_wallpaper_quality">"배경화면 화질"</string>

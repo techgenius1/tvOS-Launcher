@@ -6,6 +6,15 @@
         <item quantity="many">"%1$s днів тому"</item>
         <item quantity="other">"%1$s дня тому"</item>
     </plurals>
+    <string name="message_coming_today">"Вийде сьогодні"</string>
+    <string name="message_coming_tomorrow">"Вийде завтра"</string>
+    <string name="message_coming_on">"Вийде %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Вийде через %1$s день"</item>
+        <item quantity="few">"Вийде через %1$s дні"</item>
+        <item quantity="many">"Вийде через %1$s днів"</item>
+        <item quantity="other">"Вийде через %1$s дня"</item>
+    </plurals>
     <plurals name="message_closed_apps">
         <item quantity="one">"Закрито %1$s застосунок"</item>
         <item quantity="few">"Закрито %1$s застосунки"</item>

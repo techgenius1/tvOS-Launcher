@@ -1681,6 +1681,12 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s日前"</item>
     </plurals>
+    <string name="message_coming_today">"今日配信"</string>
+    <string name="message_coming_tomorrow">"明日配信"</string>
+    <string name="message_coming_on">"%1$s配信"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="other">"%1$s日後に配信"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"旧暦"</string>
     <string name="text_wallpaper_quality">"壁紙の画質"</string>

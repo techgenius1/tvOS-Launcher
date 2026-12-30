@@ -1684,6 +1684,13 @@
         <item quantity="one">"Il y a %1$s jour"</item>
         <item quantity="other">"Il y a %1$s jours"</item>
     </plurals>
+    <string name="message_coming_today">"Sort aujourd\'hui"</string>
+    <string name="message_coming_tomorrow">"Sort demain"</string>
+    <string name="message_coming_on">"Sort le %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Sort dans %1$s jour"</item>
+        <item quantity="other">"Sort dans %1$s jours"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"Calendrier lunaire"</string>
     <string name="text_wallpaper_quality">"Qualité du fond d'écran"</string>

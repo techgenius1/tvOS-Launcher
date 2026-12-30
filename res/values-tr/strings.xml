@@ -44,6 +44,12 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s gün önce"</item>
     </plurals>
+    <string name="message_coming_today">"Bugün yayında"</string>
+    <string name="message_coming_tomorrow">"Yarın yayında"</string>
+    <string name="message_coming_on">"%1$s yayında"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="other">"%1$s gün sonra yayında"</item>
+    </plurals>
     <plurals name="message_closed_apps">
         <item quantity="other">"%1$s uygulama kapatıldı"</item>
     </plurals>

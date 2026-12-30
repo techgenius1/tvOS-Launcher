@@ -1321,6 +1321,12 @@
     <plurals name="news_age_days">
         <item quantity="other">"%1$s ngày trước"</item>
     </plurals>
+    <string name="message_coming_today">"Ra mắt hôm nay"</string>
+    <string name="message_coming_tomorrow">"Ra mắt ngày mai"</string>
+    <string name="message_coming_on">"Ra mắt %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="other">"Ra mắt sau %1$s ngày"</item>
+    </plurals>
 
     <!-- Added local feature & UI strings -->
     <string name="adb_mode_wifi">"ADB WiFi — Gỡ lỗi không dây (Android 11+)"</string>

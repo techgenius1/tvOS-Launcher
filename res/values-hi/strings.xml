@@ -1684,6 +1684,13 @@
         <item quantity="one">"%1$s दिन पहले"</item>
         <item quantity="other">"%1$s दिन पहले"</item>
     </plurals>
+    <string name="message_coming_today">"आज आएगा"</string>
+    <string name="message_coming_tomorrow">"कल आएगा"</string>
+    <string name="message_coming_on">"%1$s को आएगा"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"%1$s दिन में आएगा"</item>
+        <item quantity="other">"%1$s दिन में आएगा"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"चंद्र कैलेंडर"</string>
     <string name="text_wallpaper_quality">"वॉलपेपर गुणवत्ता"</string>

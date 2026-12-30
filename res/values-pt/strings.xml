@@ -1721,6 +1721,13 @@ Queres analisar?"</string>
         <item quantity="one">"Há %1$s dia"</item>
         <item quantity="other">"Há %1$s dias"</item>
     </plurals>
+    <string name="message_coming_today">"Estreia hoje"</string>
+    <string name="message_coming_tomorrow">"Estreia amanhã"</string>
+    <string name="message_coming_on">"Estreia a %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Estreia dentro de %1$s dia"</item>
+        <item quantity="other">"Estreia dentro de %1$s dias"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"Calendário lunar"</string>
     <string name="text_wallpaper_quality">"Qualidade do papel de parede"</string>

@@ -1684,6 +1684,13 @@
         <item quantity="one">"Hace %1$s día"</item>
         <item quantity="other">"Hace %1$s días"</item>
     </plurals>
+    <string name="message_coming_today">"Se estrena hoy"</string>
+    <string name="message_coming_tomorrow">"Se estrena mañana"</string>
+    <string name="message_coming_on">"Se estrena el %1$s"</string>
+    <plurals name="message_coming_in_days">
+        <item quantity="one">"Se estrena en %1$s día"</item>
+        <item quantity="other">"Se estrena en %1$s días"</item>
+    </plurals>
 
     <string name="cal_source_lunar">"Calendario lunar"</string>
     <string name="text_wallpaper_quality">"Calidad del fondo de pantalla"</string>

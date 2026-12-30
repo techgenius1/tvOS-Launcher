@@ -41,7 +41,6 @@ import io.nayuki.qrcodegen.QrCode;
  */
 final class WatchPopup {
 
-    private static final int MAX_ITEMS = 5;
     private static final long REFRESH_AFTER_MS = 60_000L;  // don't re-pull on every quick resume
     /** QR size: small enough that the sign-in box stays between the clock and the dock. */
     private static final float QR_DP = 96;
@@ -367,7 +366,7 @@ final class WatchPopup {
                     profile = ps.get(0).index;
                     cloud.setProfile(profile);
                 }
-                result = cloud.continueWatching(profile, MAX_ITEMS);
+                result = cloud.continueWatching(profile, cloud.maxItems());
             } catch (WatchCloud.NotSignedInException e) {
                 signedOut = true;
             } catch (Exception e) {
@@ -432,7 +431,7 @@ final class WatchPopup {
                     || !java.util.Objects.equals(x.poster, y.poster)
                     || x.season != y.season || x.episode != y.episode
                     || x.position != y.position || x.duration != y.duration
-                    || x.upNext != y.upNext) {
+                    || x.upNext != y.upNext || x.release != y.release) {
                 return false;
             }
         }
@@ -800,14 +799,17 @@ final class WatchPopup {
         d.appName = appName;
         d.title = it.title == null || it.title.isEmpty()
                 ? (it.isSeries() ? I18n.resourceString(host, R.string.text_series) : I18n.resourceString(host, R.string.text_movie)) : it.title;
-        d.subtitle = subtitle(it);
-        d.progress = (float) Math.max(0.0, Math.min(1.0, it.fraction()));
+        d.subtitle = subtitle(host, it);
+        d.progress = it.upcoming() ? SceneHome.NO_PROGRESS_BAR : (float) Math.max(0.0, Math.min(1.0, it.fraction()));
         d.thumb = thumbs.get(it.contentId);
         return d;
     }
 
-    /** "S2 · E4 · 23 min left" for shows, "23 min left" for movies, "S2 · E5 · Up next". */
-    private String subtitle(WatchCloud.Item it) {
+    /**
+     * "S2 · E4 · 23 min left" for shows, "23 min left" for movies, "S2 · E5 · Up next", and
+     * "S2 · E6 · Coming in 4 days" for an episode that isn't out yet.
+     */
+    static String subtitle(MainActivity host, WatchCloud.Item it) {
         StringBuilder sb = new StringBuilder();
         if (it.season >= 0 && it.episode >= 0) {
             sb.append('S').append(it.season).append(" · E").append(it.episode);
@@ -817,13 +819,26 @@ final class WatchPopup {
         long leftMin = Math.max(0, it.duration - it.position) / 60_000L;
         if (it.upNext) {
             if (sb.length() > 0) sb.append(" · ");
-            sb.append(I18n.resourceString(host, R.string.text_up_next));
+            sb.append(it.upcoming() ? comingLabel(host, it.release)
+                    : I18n.resourceString(host, R.string.text_up_next));
         } else if (leftMin > 0) {
             if (sb.length() > 0) sb.append(" · ");
             sb.append(leftMin).append(I18n.resourceString(host, R.string.text_min_left));
         }
         if (sb.length() == 0) sb.append(I18n.resourceString(host, R.string.text_resume_playback));
         return sb.toString();
+    }
+
+    /** "Coming today" / "tomorrow" / "in 4 days"; more than a week away it's the date, like the Nuvio app. */
+    private static String comingLabel(MainActivity host, long release) {
+        int days = WatchCloud.daysUntil(release);
+        if (days <= 0) return I18n.resourceString(host, R.string.message_coming_today);
+        if (days == 1) return I18n.resourceString(host, R.string.message_coming_tomorrow);
+        if (days <= 7) return I18n.resourceQuantityString(host, R.plurals.message_coming_in_days, days, days);
+        java.util.Locale loc = I18n.locale(host);
+        String date = new java.text.SimpleDateFormat(
+                android.text.format.DateFormat.getBestDateTimePattern(loc, "dMMM"), loc).format(new java.util.Date(release));
+        return I18n.resourceString(host, R.string.message_coming_on, date);
     }
 
     /** 16:9 art like the shelf: the title's backdrop when it has an IMDb id, else its poster. */

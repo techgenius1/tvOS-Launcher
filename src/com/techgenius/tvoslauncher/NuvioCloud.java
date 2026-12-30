@@ -22,6 +22,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /**
  * Nuvio Cloud account access for the dock's "continue watching" popup.
@@ -38,7 +41,8 @@ final class NuvioCloud extends WatchCloud {
     static final String KEY = "sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN";
     static final String PREFS = "nuvio_cloud";
     private static final String K_ACCESS = "access", K_REFRESH = "refresh", K_EXPIRES = "expires_at",
-            K_PROFILE = "profile", K_META = "meta_cache", K_PROFILES = "profiles_cache";
+            K_PROFILE = "profile", K_META = "meta_cache", K_PROFILES = "profiles_cache",
+            K_NEXT = "next_up_", K_SHARED_ADDONS = "shared_addons";
     static final int MAX_PROFILES = MAX_CACHED_PROFILES;
     /** Nuvio marks >= 90% as watched (WatchProgress.COMPLETED_THRESHOLD). */
     static final double WATCHED_FRACTION = 0.90;
@@ -121,6 +125,9 @@ final class NuvioCloud extends WatchCloud {
 
     @Override String popupPrefKey() { return "nuvio_popup"; }
 
+    /** More than the default five, so Up next and upcoming episodes fit behind the half-watched titles. */
+    @Override int maxItems() { return 12; }
+
     @Override boolean isSignedIn() {
         return !prefs.getString(K_REFRESH, "").isEmpty();
     }
@@ -138,6 +145,7 @@ final class NuvioCloud extends WatchCloud {
     @Override List<Profile> profiles() throws Exception {
         JSONArray a = new JSONArray(rpc("sync_pull_profiles", new JSONObject()));
         List<Profile> out = new ArrayList<>();
+        Set<String> sharedAddons = new HashSet<>();
         for (int i = 0; i < a.length(); i++) {
             JSONObject o = a.optJSONObject(i);
             if (o == null) continue;
@@ -147,11 +155,12 @@ final class NuvioCloud extends WatchCloud {
             p.index = idx;
             p.name = o.isNull("name") ? "" : o.optString("name", "").trim();
             out.add(p);
+            if (idx != 1 && o.optBoolean("uses_primary_addons")) sharedAddons.add(String.valueOf(idx));
         }
-        java.util.Collections.sort(out, (x, y) -> Integer.compare(x.index, y.index));
+        Collections.sort(out, (x, y) -> Integer.compare(x.index, y.index));
         JSONArray cache = new JSONArray();
         for (Profile p : out) cache.put(new JSONObject().put("i", p.index).put("n", p.name));
-        prefs.edit().putString(K_PROFILES, cache.toString()).apply();
+        prefs.edit().putString(K_PROFILES, cache.toString()).putStringSet(K_SHARED_ADDONS, sharedAddons).apply();
         return out;
     }
 
@@ -183,7 +192,9 @@ final class NuvioCloud extends WatchCloud {
             }
         }
         SharedPreferences.Editor e = prefs.edit()
-                .remove(K_ACCESS).remove(K_REFRESH).remove(K_EXPIRES).remove(K_PROFILES);
+                .remove(K_ACCESS).remove(K_REFRESH).remove(K_EXPIRES).remove(K_PROFILES)
+                .remove(K_SHARED_ADDONS);
+        for (int p = 1; p <= MAX_PROFILES; p++) e.remove(K_NEXT + p);
         clearCache(e);
         e.apply();
     }
@@ -243,10 +254,14 @@ final class NuvioCloud extends WatchCloud {
      * Follows the app's rules (NuvioTV HomeViewModelContinueWatching):
      * - Per title only its most recent entry counts (ties, e.g. a season marked watched at once:
      *   the highest episode). An older half-watched episode never comes back once a later one
-     *   was finished. Episodes marked watched (watched_items) count as finished entries too.
+     *   was finished. Episodes marked watched (watched_items) count as finished entries too, also
+     *   for shows that have no playback progress (any more).
      * - That entry not finished (under 90%): a resume card.
-     * - A show whose latest entry is finished: an "Up next" card for the episode after the
-     *   furthest finished one, once it has aired. Finished movies and shows drop out.
+     * - A show whose latest entry is finished: a card for the episode after the furthest finished
+     *   one, "Up next" once it has aired and "Coming in 4 days" before that (see
+     *   {@link #fetchNextEpisode}). Not for shows removed from the row in the app.
+     *   Finished movies, and shows without a next episode, drop out.
+     * - Newest first. A new episode counts from the day it aired, so its show moves to the front.
      */
     @Override List<Item> continueWatching(int profile, int max) throws Exception {
         JSONObject body = new JSONObject().put("p_profile_id", profile).put("p_limit", 200);
@@ -267,40 +282,89 @@ final class NuvioCloud extends WatchCloud {
             it.lastWatched = o.optLong("last_watched");
             consider(it, latest, furthestFinished);
         }
-        // "Mark as watched" lands in watched_items. The official app also writes a 100% progress
-        // row, but other Nuvio apps (e.g. Nuvio Native Legacy) may write only the watched item,
-        // so each one counts as a finished entry at its watched_at time. Only for titles that have
-        // progress, like the app: a show only ever marked watched doesn't get an Up next card.
-        java.util.Set<String> withProgress = new java.util.HashSet<>(latest.keySet());
-        for (Item it : watchedItems(profile)) {
-            if (withProgress.contains(it.contentId)) consider(it, latest, furthestFinished);
-        }
+        for (Item it : watchedItems(profile)) consider(it, latest, furthestFinished);
 
+        AppSettings settings = appSettings(profile);
         List<Item> recent = new ArrayList<>(latest.values());
-        java.util.Collections.sort(recent, (a, b) -> Long.compare(b.lastWatched, a.lastWatched));
+        Collections.sort(recent, (a, b) -> Long.compare(b.lastWatched, a.lastWatched));
         List<Item> out = new ArrayList<>();
-        int lookups = 0;
+        List<Item> seeds = new ArrayList<>();
         for (Item it : recent) {
-            if (out.size() >= max) break;
             if (!finished(it)) {
-                if (it.position > 0) out.add(it);
+                out.add(it);
                 continue;
             }
             Item seed = furthestFinished.get(it.contentId);
-            if (seed == null || !seed.baseId().startsWith("tt") || lookups >= MAX_NEXT_UP_LOOKUPS) continue;
-            lookups++;
-            Item next = nextUp(seed, it.lastWatched);
-            if (next != null) out.add(next);
+            if (seed == null || !seed.baseId().startsWith("tt") || seeds.size() >= MAX_NEXT_UP_SHOWS
+                    || settings.dismissed.contains(it.contentId)) {
+                continue;
+            }
+            seed.lastWatched = it.lastWatched;
+            seeds.add(seed);
+        }
+        for (Item next : nextUp(profile, seeds)) {
+            if (settings.showUpcoming || !next.upcoming()) out.add(next);
         }
 
+        final long now = System.currentTimeMillis();
+        Collections.sort(out, (a, b) -> Long.compare(rowTime(b, now), rowTime(a, now)));
+        if (out.size() > max) out = new ArrayList<>(out.subList(0, max));
         enrich(profile, out);
         saveCache(profile, out);
         return out;
     }
 
+    /** A new episode stops moving its show to the front this long after it aired. */
+    private static final long NEW_EPISODE_MS = 60L * 86_400_000L;
+
+    /** What the row is sorted by: when the title was last watched, or when its new episode came out since. */
+    private static long rowTime(Item it, long now) {
+        boolean newEpisode = it.upNext && it.release > it.lastWatched
+                && it.release <= now && now - it.release < NEW_EPISODE_MS;
+        return newEpisode ? it.release : it.lastWatched;
+    }
+
+    /** The Nuvio app's own settings for this row, synced per profile. */
+    private static final class AppSettings {
+        /** Shows the user removed from the row; the app forgets one again when it's watched on. */
+        final Set<String> dismissed = new HashSet<>();
+        /** "Show unaired next up" (on by default). */
+        boolean showUpcoming = true;
+    }
+
+    /** The app's defaults when they can't be loaded. */
+    private AppSettings appSettings(int profile) throws Exception {
+        AppSettings s = new AppSettings();
+        try {
+            JSONObject body = new JSONObject().put("p_profile_id", profile).put("p_platform", "tv");
+            JSONObject row = new JSONArray(rpc("sync_pull_profile_settings_blob", body)).optJSONObject(0);
+            JSONObject blob = row != null ? row.optJSONObject("settings_json") : null;
+            JSONObject features = blob != null ? blob.optJSONObject("features") : null;
+            if (features == null) return s;
+            // Every setting is stored as {"type": ..., "value": ...}.
+            JSONObject layout = features.optJSONObject("layout_settings");
+            JSONObject unaired = layout != null ? layout.optJSONObject("show_unaired_next_up") : null;
+            if (unaired != null) s.showUpcoming = unaired.optBoolean("value", true);
+            JSONObject trakt = features.optJSONObject("trakt_settings");
+            JSONObject keys = trakt != null ? trakt.optJSONObject("dismissed_next_up_keys") : null;
+            JSONArray ids = keys != null ? keys.optJSONArray("value") : null;
+            for (int i = 0; ids != null && i < ids.length(); i++) {
+                s.dismissed.add(ids.optString(i).split("\\|", 2)[0].trim());  // older apps: "id|season|episode"
+            }
+        } catch (NotSignedInException e) {
+            throw e;
+        } catch (Exception e) {
+            android.util.Log.w("NuvioCloud", "Couldn't load Nuvio's settings", e);
+        }
+        return s;
+    }
+
     /** Adds one progress or watched entry: tracks each title's latest entry and furthest finished episode. */
     private static void consider(Item it, Map<String, Item> latest, Map<String, Item> furthestFinished) {
         if (it.contentId.isEmpty()) return;
+        // Opened but never really started (e.g. the stream didn't load): not progress, and it
+        // must not hide the show's Up next card.
+        if (!finished(it) && it.position <= 0) return;
         Item prev = latest.get(it.contentId);
         if (prev == null || it.lastWatched > prev.lastWatched
                 || (it.lastWatched == prev.lastWatched && episodeOrder(it, prev) > 0)) {
@@ -340,6 +404,7 @@ final class NuvioCloud extends WatchCloud {
                     it.episode = o.isNull("episode") ? -1 : o.optInt("episode", -1);
                     it.videoId = it.isSeries() && it.season >= 0 && it.episode >= 0
                             ? it.contentId + ":" + it.season + ":" + it.episode : it.contentId;
+                    if (it.isSeries() && it.episode < 0) continue;  // a whole show, not an episode
                     it.position = 1;
                     it.duration = 1;
                     it.lastWatched = o.optLong("watched_at");
@@ -355,8 +420,17 @@ final class NuvioCloud extends WatchCloud {
         return out;
     }
 
-    /** Next-up lookups per refresh: each one asks Cinemeta for the show's episode list. */
-    private static final int MAX_NEXT_UP_LOOKUPS = 8;
+    /** Most recently watched shows checked for a next episode. */
+    private static final int MAX_NEXT_UP_SHOWS = 100;
+    /**
+     * Shows looked up online per refresh (each one downloads the show's episode list), and how
+     * many at once. Answers are kept, so the next refresh gets further.
+     */
+    private static final int MAX_NEXT_UP_LOOKUPS = 32, NEXT_UP_THREADS = 3;
+    /** How long an answer is used: air dates move and new episodes get announced; aired ones stay. */
+    private static final long NEXT_AIRED_TTL_MS = 7 * 86_400_000L, NEXT_OPEN_TTL_MS = 12 * 3_600_000L;
+    /** Like the Nuvio app: a new season shows up this many days before its first episode. */
+    private static final int NEW_SEASON_DAYS = 7;
 
     private static boolean finished(Item it) {
         return it.duration > 0 && it.fraction() >= WATCHED_FRACTION;
@@ -367,55 +441,85 @@ final class NuvioCloud extends WatchCloud {
         return Integer.compare(a.episode, b.episode);
     }
 
-    /** Positive "next episode" lookups ("tt123:2:5" -> next item); an aired episode stays aired. */
-    private final Map<String, Item> nextUpCache = new HashMap<>();
-
     /**
-     * The episode after {@code seed} (season 0 specials skipped), as an "Up next" card, or null
-     * when the show has no further episode that has aired yet.
+     * Cards for the episode after each finished one in {@code seeds} (most recently watched
+     * first). Shows without a next episode, or that couldn't be looked up, are left out.
      */
-    private Item nextUp(Item seed, long lastWatched) {
-        String id = seed.baseId();
-        String key = id + ":" + seed.season + ":" + seed.episode;
-        Item cached;
-        synchronized (nextUpCache) {
-            cached = nextUpCache.get(key);
+    private List<Item> nextUp(int profile, List<Item> seeds) {
+        JSONObject old;
+        try {
+            old = new JSONObject(prefs.getString(K_NEXT + profile, "{}"));
+        } catch (Exception e) {
+            old = new JSONObject();
         }
-        if (cached == null) {
+        long now = System.currentTimeMillis();
+        List<Item> due = new ArrayList<>();
+        for (Item seed : seeds) {
+            JSONObject known = old.optJSONObject(nextKey(seed));
+            if (due.size() < MAX_NEXT_UP_LOOKUPS && (known == null || nextExpired(known, now))) due.add(seed);
+        }
+        List<MetaAddon> addons = due.isEmpty() ? new ArrayList<>() : metaAddons(profile);
+        ExecutorService pool = Executors.newFixedThreadPool(NEXT_UP_THREADS);
+        Map<String, Future<JSONObject>> lookups = new HashMap<>();
+        for (Item seed : due) lookups.put(nextKey(seed), pool.submit(() -> fetchNextEpisode(seed, addons)));
+        pool.shutdown();
+
+        List<Item> out = new ArrayList<>();
+        JSONObject kept = new JSONObject();  // only this row's shows, so the cache can't grow forever
+        for (Item seed : seeds) {
+            String key = nextKey(seed);
+            JSONObject next = old.optJSONObject(key);
+            Future<JSONObject> lookup = lookups.get(key);
             try {
-                cached = fetchNextEpisode(id, seed.season, seed.episode);
+                if (lookup != null) next = lookup.get();
+            } catch (InterruptedException e) {
+                pool.shutdownNow();
+                Thread.currentThread().interrupt();
+                return out;
             } catch (Exception e) {
-                return null;  // offline / Cinemeta down: no card this time
+                // Offline / server down: the older answer, if any, still beats no card.
             }
-            if (cached == null) return null;
-            synchronized (nextUpCache) {
-                nextUpCache.put(key, cached);
+            if (next == null) continue;
+            try {
+                kept.put(key, next);
+            } catch (Exception ignored) {
             }
+            if (!next.has("v")) continue;  // no next episode
+            Item it = new Item();
+            it.contentId = seed.contentId;
+            it.type = "series";
+            it.videoId = next.optString("v");
+            it.season = next.optInt("s", -1);
+            it.episode = next.optInt("e", -1);
+            it.release = next.optLong("r");
+            it.upNext = true;
+            it.lastWatched = seed.lastWatched;
+            out.add(it);
         }
-        Item it = new Item();
-        it.contentId = id;
-        it.type = "series";
-        it.videoId = cached.videoId;
-        it.season = cached.season;
-        it.episode = cached.episode;
-        it.title = cached.title;
-        it.poster = cached.poster;
-        it.upNext = true;
-        it.lastWatched = lastWatched;
-        return it;
+        if (!lookups.isEmpty()) prefs.edit().putString(K_NEXT + profile, kept.toString()).apply();
+        return out;
     }
 
-    private static Item fetchNextEpisode(String imdbId, int season, int episode) throws Exception {
-        String url = "https://v3-cinemeta.strem.io/meta/series/" + imdbId + ".json";
-        JSONObject meta = new JSONObject(get(url)).optJSONObject("meta");
-        if (meta == null) return null;
-        JSONArray videos = meta.optJSONArray("videos");
-        if (videos == null) return null;
-        // Release dates are ISO strings; comparing the "yyyy-MM-dd" part is enough.
-        java.text.SimpleDateFormat day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT);
-        day.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
-        String today = day.format(new java.util.Date());
+    /** "tt0903747:2:5": the finished episode an answer belongs to, so watching on asks again. */
+    private static String nextKey(Item seed) {
+        return seed.baseId() + ":" + seed.season + ":" + seed.episode;
+    }
 
+    private static boolean nextExpired(JSONObject next, long now) {
+        long release = next.optLong("r");
+        boolean aired = release > 0 && release <= now;
+        long age = now - next.optLong("at");
+        return age < 0 || age > (aired ? NEXT_AIRED_TTL_MS : NEXT_OPEN_TTL_MS);
+    }
+
+    /**
+     * Looks up the episode after {@code seed} (season 0 specials skipped), aired or not. A later
+     * season only counts from {@link #NEW_SEASON_DAYS} days before its first episode.
+     * Returns {at: time asked} plus, when there is one, v: video id, s/e: season/episode, r: air time.
+     */
+    private static JSONObject fetchNextEpisode(Item seed, List<MetaAddon> addons) throws Exception {
+        String id = seed.baseId();
+        JSONArray videos = episodes(id, addons);
         JSONObject best = null;
         int bestS = 0, bestE = 0;
         for (int i = 0; i < videos.length(); i++) {
@@ -424,24 +528,130 @@ final class NuvioCloud extends WatchCloud {
             int s = v.optInt("season", -1);
             int e = v.has("episode") ? v.optInt("episode", -1) : v.optInt("number", -1);
             if (s <= 0 || e < 0) continue;
-            boolean after = s > season || (s == season && e > episode);
-            if (!after) continue;
-            String released = v.optString("released", "");
-            if (released.length() < 10 || released.substring(0, 10).compareTo(today) > 0) continue;
-            if (best == null || s < bestS || (s == bestS && e < bestE)) {
-                best = v;
-                bestS = s;
-                bestE = e;
+            boolean after = s > seed.season || (s == seed.season && e > seed.episode);
+            if (!after || (best != null && (s > bestS || (s == bestS && e >= bestE)))) continue;
+            if (s != seed.season) {
+                long release = airTime(v.opt("released"));
+                if (release <= 0 || daysUntil(release) > NEW_SEASON_DAYS) continue;
+            }
+            best = v;
+            bestS = s;
+            bestE = e;
+        }
+        JSONObject out = new JSONObject().put("at", System.currentTimeMillis());
+        if (best == null) return out;
+        return out.put("v", best.optString("id", id + ":" + bestS + ":" + bestE))
+                .put("s", bestS).put("e", bestE).put("r", airTime(best.opt("released")));
+    }
+
+    /**
+     * The show's episode list from the account's own metadata add-on, so air dates match the ones
+     * in the Nuvio app (add-ons can differ by a day); else from Cinemeta.
+     */
+    private static JSONArray episodes(String id, List<MetaAddon> addons) throws Exception {
+        for (MetaAddon a : addons) {
+            if (!a.supports(id)) continue;
+            try {
+                JSONArray videos = videos(get(a.url("/meta/series/" + Uri.encode(id, ":") + ".json")));
+                if (videos.length() > 0) return videos;
+            } catch (Exception ignored) {
+                // Add-on down or doesn't know the show: ask the next one.
             }
         }
-        if (best == null) return null;
-        Item next = new Item();
-        next.videoId = best.optString("id", imdbId + ":" + bestS + ":" + bestE);
-        next.season = bestS;
-        next.episode = bestE;
-        next.title = meta.optString("name", "");
-        next.poster = meta.optString("poster", "");
-        return next;
+        return videos(get("https://v3-cinemeta.strem.io/meta/series/" + id + ".json"));
+    }
+
+    private static JSONArray videos(String json) throws Exception {
+        JSONObject meta = new JSONObject(json).optJSONObject("meta");
+        JSONArray videos = meta != null ? meta.optJSONArray("videos") : null;
+        return videos != null ? videos : new JSONArray();
+    }
+
+    /** Epoch milliseconds of a release date; a plain "2027-01-03" is that day in the TV's time zone. */
+    private static long airTime(Object released) {
+        if (released instanceof String && ((String) released).trim().length() == 10) {
+            try {
+                return new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+                        .parse(((String) released).trim()).getTime();
+            } catch (Exception e) {
+                return 0;
+            }
+        }
+        return time(released);
+    }
+
+    /** One of the account's add-ons that has show metadata. */
+    private static final class MetaAddon {
+        /** The add-on's URL without "/manifest.json", and its "?..." part (usually empty). */
+        final String base, query;
+        /** Ids it knows start with one of these; empty = any id. */
+        final List<String> idPrefixes = new ArrayList<>();
+
+        MetaAddon(String url) {
+            String u = url.trim();
+            int q = u.indexOf('?');
+            query = q >= 0 ? u.substring(q) : "";
+            if (q >= 0) u = u.substring(0, q);
+            base = u.replaceAll("/+$", "").replaceAll("/manifest\\.json$", "").replaceAll("/+$", "");
+        }
+
+        String url(String path) { return base + path + query; }
+
+        boolean supports(String id) {
+            for (String p : idPrefixes) if (id.startsWith(p)) return true;
+            return idPrefixes.isEmpty();
+        }
+    }
+
+    /** Add-ons asked per show before falling back to Cinemeta. */
+    private static final int MAX_META_ADDONS = 2;
+
+    /**
+     * The first add-ons with show metadata, in the order set in the Nuvio app. Empty when they
+     * can't be loaded. Their URLs can contain the user's own keys: never store or log them.
+     */
+    private List<MetaAddon> metaAddons(int profile) {
+        List<MetaAddon> out = new ArrayList<>();
+        try {
+            Set<String> shared = prefs.getStringSet(K_SHARED_ADDONS, new HashSet<>());
+            int owner = shared.contains(String.valueOf(profile)) ? 1 : profile;
+            String user = new JSONArray("[" + rpc("get_sync_owner", new JSONObject()) + "]").getString(0);
+            JSONArray rows = new JSONArray(authed("GET", "/rest/v1/addons?select=url,enabled&user_id=eq."
+                    + Uri.encode(user) + "&profile_id=eq." + owner + "&order=sort_order", null));
+            for (int i = 0; i < rows.length() && out.size() < MAX_META_ADDONS; i++) {
+                JSONObject o = rows.getJSONObject(i);
+                if (!o.optBoolean("enabled", true)) continue;
+                MetaAddon a = new MetaAddon(o.optString("url", ""));
+                try {
+                    if (readManifest(a, new JSONObject(get(a.url("/manifest.json"))))) out.add(a);
+                } catch (Exception ignored) {
+                    // Add-on down: try the next one.
+                }
+            }
+        } catch (Exception e) {
+            android.util.Log.w("NuvioCloud", "Couldn't load Nuvio's add-ons: " + e.getClass().getSimpleName());
+        }
+        return out;
+    }
+
+    /** Whether the add-on has metadata for shows; also fills in the ids it supports. */
+    private static boolean readManifest(MetaAddon a, JSONObject manifest) {
+        JSONArray resources = manifest.optJSONArray("resources");
+        for (int i = 0; resources != null && i < resources.length(); i++) {
+            // Either "meta", or {"name": "meta", "types": [...], "idPrefixes": [...]}.
+            JSONObject r = resources.optJSONObject(i);
+            if (!"meta".equals(r != null ? r.optString("name") : resources.optString(i))) continue;
+            JSONArray types = r != null ? r.optJSONArray("types") : null;
+            if (types == null) types = manifest.optJSONArray("types");
+            boolean series = types == null || types.length() == 0;
+            for (int t = 0; types != null && t < types.length(); t++) series |= "series".equals(types.optString(t));
+            if (!series) continue;
+            JSONArray ids = r != null ? r.optJSONArray("idPrefixes") : null;
+            if (ids == null || ids.length() == 0) ids = manifest.optJSONArray("idPrefixes");
+            for (int p = 0; ids != null && p < ids.length(); p++) a.idPrefixes.add(ids.optString(p));
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -526,14 +736,18 @@ final class NuvioCloud extends WatchCloud {
 
     // ------------------------------------------------------------------ session + HTTP
 
-    /** Authenticated RPC; refreshes the session once if the access token was rejected. */
     private String rpc(String name, JSONObject body) throws Exception {
+        return authed("POST", "/rest/v1/rpc/" + name, body);
+    }
+
+    /** Authenticated call; refreshes the session once if the access token was rejected. */
+    private String authed(String method, String path, JSONObject body) throws Exception {
         String token = accessToken();
         try {
-            return post("/rest/v1/rpc/" + name, body, token);
+            return send(method, path, body, token);
         } catch (HttpException e) {
             if (e.code != 401) throw e;
-            return post("/rest/v1/rpc/" + name, body, refresh());
+            return send(method, path, body, refresh());
         }
     }
 
@@ -578,20 +792,26 @@ final class NuvioCloud extends WatchCloud {
                 .apply();
     }
 
-    /** POST to Nuvio. Unauthenticated calls send the public key as the bearer, like Nuvio's own apps. */
     private static String post(String path, JSONObject body, String bearer) throws Exception {
+        return send("POST", path, body, bearer);
+    }
+
+    /** Request to Nuvio. Unauthenticated calls send the public key as the bearer, like Nuvio's own apps. */
+    private static String send(String method, String path, JSONObject body, String bearer) throws Exception {
         HttpURLConnection con = (HttpURLConnection) new URL(BASE + path).openConnection();
         try {
-            con.setRequestMethod("POST");
+            con.setRequestMethod(method);
             con.setConnectTimeout(10_000);
             con.setReadTimeout(15_000);
-            con.setDoOutput(true);
             con.setRequestProperty("apikey", KEY);
             con.setRequestProperty("Authorization", "Bearer " + (bearer != null ? bearer : KEY));
-            con.setRequestProperty("Content-Type", "application/json");
             con.setRequestProperty("Accept", "application/json");
-            try (OutputStream os = con.getOutputStream()) {
-                os.write((body != null ? body : new JSONObject()).toString().getBytes(StandardCharsets.UTF_8));
+            if (method.equals("POST")) {
+                con.setDoOutput(true);
+                con.setRequestProperty("Content-Type", "application/json");
+                try (OutputStream os = con.getOutputStream()) {
+                    os.write((body != null ? body : new JSONObject()).toString().getBytes(StandardCharsets.UTF_8));
+                }
             }
             int code = con.getResponseCode();
             InputStream in = code < 400 ? con.getInputStream() : con.getErrorStream();
